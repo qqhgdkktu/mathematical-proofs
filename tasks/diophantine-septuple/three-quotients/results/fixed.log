@@ -1,0 +1,16 @@
+after 3 index 1 modulo 12
+after 5 index 1 modulo 60
+after 7 index 1 modulo 420
+after 83 index 1 modulo 34860
+h, omission, prime 13 1 83
+M, extra rows and tests 3079521244800 13 19
+Strict, boundary, simple {2: 11, 3: 7, 5: 3, 7: 3, 11: 3, 13: 3, 47: 1, 83: 2, 163: 1} 49 77
+Log columns (1, 80) (67, 3) 39 heights [53, 76, 75, 17, 1] solution (11, 11, 71)
+Global J E 74 59 local J E 57 27 difference 36
+Conditional on rank two.
+h, omission, prime 15 0 71
+M, extra rows and tests 2634289257600 14 23
+Strict, boundary, simple {2: 11, 3: 7, 5: 3, 7: 3, 11: 3, 13: 3, 53: 1, 71: 2, 101: 1} 50 118
+Log columns (1, 50) (15, 0) 52 heights [59, 28, 42, 61, 4] solution (0, 19, 41)
+Global J E 68 44 local J E 10 21 difference 12
+Rank two. Nonzero solutions excluded.

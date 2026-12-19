@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Nine isogeny classes in a family of rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Weil restriction and local isogeny tests},
+ pdfkeywords={rational Diophantine septuple, Weil restriction, isogeny, Tate curve, Frobenius}}
+\title{Nine isogeny classes in a family of rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{20 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Nine isogeny classes in an elliptic orbit}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\widehat\phi}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\CT}{\mathrm{CT}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Nine isogeny classes in a family of\\[1.5pt]
+rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large Weil restriction, Tate parameters and ordinary reduction\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 20 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}A rank criterion for adjoining a seventh rational number to a sextuple in an elliptic orbit gives eighteen auxiliary curves over biquadratic fields. Complementary pairs of anchors give equal ranks. We prove that the resulting nine abelian fourfolds over $\Q$ are simple over $\Q$ and have endomorphism ring $\Z$ over $\Q$. Distinct members admit no nonzero homomorphisms even over $\overline{\Q}$. The assertion holds at every admissible specialization. We also determine the least degree over the rationals and the geometric kernel of the isogeny between complementary fourfolds. These facts delimit what can follow from the known isogenies. At index seventeen the least odd initial isogeny bound is 63. Simultaneous rank jumps remain possible.
+
+\section{The nine tests}
+On the curve
+\begin{equation}
+ E_0:\ Y^2=(X+2673)(X-972)(X-1100),\qquad z=X/1485,
+\end{equation}
+take $P=(0,53460)$ and $S=(1296,15876)$. The point $P$ has infinite order, and $S$ has order three. For every odd $h$ with $|h|\ge3$ put
+\[
+ t=(-55/36,-27/20,5/9,0),\quad u_k=z(hP+kS)\ (0\le k\le2),\quad
+ V_h=\{t_0,t_1,t_2,u_0,u_1,u_2\}.
+\]
+Each pair of distinct entries has product one less than a rational square \cite{dkms,orbit}. An extension is a nonzero $\xi\in\Q\setminus V_h$ with $1+\xi v$ a rational square for all $v\in V_h$. Both signs and the square zero are allowed.
+
+Let $\mathcal A_{ij,k}$ be the Weil restriction to $\Q$ of the elliptic curve over $K_{ij}$ defined in §2. Its rational points are precisely the points of the elliptic curve over that field. Write $A_{j,k}=\mathcal A_{0j,k}$ for $1\le j\le3$.
+
+\theorem{1}{Separation}For each such $h$, writing $\lambda,\mu$ for any two distinct labels $(j,k)$, we have
+\begin{equation}\label{main}
+ \boxed{\quad\operatorname{End}_{\Q} A_\lambda=\Z,\qquad
+ \operatorname{Hom}_{\overline{\Q}}(A_\lambda,A_\mu)=0.\quad}
+\end{equation}
+Each $A_\lambda$ is simple over $\Q$. In the list of eighteen, complementary pairs with the same $k$ give exactly the nine isogeny classes over $\Q$.
+
+\newpage
+\section{The curves and their geometric factors}
+For $0\le i<j\le3$ put $a=t_i$, $d=t_j$. Take the remaining $b,c$ in their original order. Write
+\[
+ e=r^2=\frac{b-a}{b-d},\qquad f=s^2=\frac{c-a}{c-d},\qquad
+ K_{ij}=\Q(r,s),\qquad u=u_k,\quad G=u-a,\quad H=u-d .
+\]
+Set $D=(1-r)(1-s)(H-G)$. The curve of \cite[§2]{orbit} has equation
+\begin{align}
+ B_{ij,k}:\quad y^2&=x(x^2+Ax+B),\notag\\
+ A&=-2D(Hrs-G),\qquad B=D^2(eH-G)(fH-G),\label{model}\\
+ C&=A^2-4B=4D^2GH(r-s)^2.\notag
+\end{align}
+The values $u_k$ avoid the four anchors \cite{orbit}. The formula for the $j$-invariant, denoted here by $\mathfrak j$, is
+\begin{equation}\label{j}
+ \mathfrak j=256(T+1)^3/T,\qquad
+ T=C/B=c_\pm R,\qquad R=\frac{(u-a)(u-d)}{(u-b)(u-c)},
+\end{equation}
+where $c_\pm=4(e+f\pm2\sqrt{ef})/((1-e)(1-f))$. Indeed $eH-G=(e-1)(u-b)$ and similarly for $f$. Changing one sign interchanges $c_+$ and $c_-$. Changing both signs leaves $T$ unchanged.
+
+For $i=0$ the arithmetic of the constants is as follows. The third column gives the class of $(1-f)/(1-e)$, the fourth that of $ef$, in $\Q^\times/\Q^{\times2}$.
+\begin{center}
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$ij$ & $([e],[f])$ & $[\delta^2]$ & $[ef]$ & $c_++c_-$ & $c_+c_-$\\
+\midrule
+$01$ & $(105,33)$ & $21$ & $385$ & $92725/64$ & $625/4$\\
+$02$ & $(-14,-11)$ & $7$ & $154$ & $-31208/5625$ & $104976/15625$\\
+$03$ & $(-6,15)$ & $-3$ & $-10$ & $-28136/3025$ & $1882384/75625$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two classes in column two and the class in column three are independent in each row. Over $\overline{\Q}$, $A_{j,k}$ splits into the four curves conjugate to \eqref{model}. There are two copies for each sign in \eqref{j}. We will separate the two signs up to geometric isogeny.
+
+\subhd{Local tests}Write $\partial_v(E)=\max(0,-v(\mathfrak j(E)))$. At an odd prime it is $\max(0,T_v,-2T_v)$ where $T_v=v(T)$. A positive value means potentially multiplicative reduction. If $E,E'$ are geometrically isogenous, these depths vanish together. When positive, their ratio has the square class of the isogeny degree $N$ in $\Q^\times$. Indeed factor the isogeny into prime degrees over a finite extension. At each step of degree $\ell$ the Tate parameters satisfy $q_2=q_1^\ell$ or $q_2^\ell=q_1$, by \cite[Theorem A.1]{dok}. This also proves that at equal positive depths the ratio of the two Tate parameters is a root of unity.
+
+\newpage
+\section{Different shifts}
+We recall the elementary part of the argument of \cite[Theorem 4]{three}. For any two different shifts there is a prime outside $\Sigma=\{2,3,5,7,11,13,17,19,23\}$ at which one of the corresponding points reduces to $\pm P$. The three abscissae $u_k$ then reduce to $0,-32/45,13/20$ in some order. These residues and the three nonzero anchors are distinct outside $\Sigma$. By the table both constants $c_\pm$ are units there. Thus for the shift reducing to zero one has a pole of $\mathfrak j$ in every row, while both other shifts have integral $\mathfrak j$ in every row. This separates the chosen factors and also supplies a pole for the zero shift.
+
+Here are details of the choice of prime. At $103$, $P$ has order four in reduction, which separates shift zero from the other two. At $41$ it has order twelve and $S=8P$. This separates shifts one and two when $h\equiv3,5,7,9\bmod12$.
+
+Suppose $h\equiv\epsilon\bmod12$ for $\epsilon=\pm1$ and put $R_0=(h-\epsilon)P$, a nonzero multiple of $12P$. The square root of the reduced denominator of $X(12P)$ is
+\[
+ D_0=394668810340643749612484314048457384832071045882520.
+\]
+Every prime in $\Sigma$ divides $D_0$. Write $S=(s_0,b_0)$ and let $F$ denote the cubic in (1). For $Q$ away from the poles the chord formula gives
+\begin{equation}
+ X(Q\pm S)-s_0=\frac{F'(s_0)(X(Q)-s_0)+2b_0^2\mp2b_0Y(Q)}
+ {(X(Q)-s_0)^2}.
+\end{equation}
+At $p\mid D_0$ the formal parameter of $R_0$ has valuation $m\ge v_p(D_0)$ since the formal group law is integral. Substituting valuations $-2m,-3m$ in the identity proves $v_p(X(R_0\pm S)-s_0)\ge v_p(D_0)$.
+
+If both abscissae were integers, $|x|=|X(R_0+S)-s_0|\ge D_0$ since $R_0$ is nontorsion. Each factor of $F(X(R_0+S))$ has absolute value at most $2|x|$. Apply the same identity with $Q=R_0+S$ and $2S=-S$ to get
+\[
+ 0<|X(R_0-S)-s_0|\le
+ \frac{2127384}{D_0}+\frac{2b_0^2}{D_0^2}
+       +\frac{6b_0}{\lfloor\sqrt{D_0}\rfloor}<1.
+\]
+This contradicts integrality. A denominator prime of either abscissa is outside $\Sigma$ and gives $R_0\pm S=O$ in reduction, as required.
+
+\subhd{The other shifts have poles too}For $k=1,2$ and odd $h$ we have $5u_k\equiv2\bmod5$ and $u_k\equiv1\bmod7$. Indeed the parameters $-X/Y$ of $2P$ at 5 and $6P$ at 7 have valuations 1 and 2. At integral representatives $h_0P+kS$ with $h_0=1$ at 5 and $h_0=1,3,5$ at 7, direct calculation gives the two residues. Adding a multiple of the corresponding formal point preserves them by the integral chord expansion. At 7, only $u-a$ vanishes for rows $01,02$ and both constants are units. In row $03$ the two constants have valuation $-2$ at 5 and $v_5(R)\le-1$, since $5b\equiv2\bmod5$. Thus each sign has a pole, with equal depth for both signs in its row. In particular none of the curves has complex multiplication, since a CM invariant is integral.
+
+\newpage
+\section{The two signs in each row}
+At every shift each pair of signs has equal positive depths at some place by §3. Hence an isogeny between the signs would have square degree.
+
+\subhd{Rows 02 and 03}The trace and norm in §2 give valuations $(-4,-2)$ for $c_\pm$ in row $02$ at 5 and $(-2,0)$ in row $03$ at 11, in some order. Thus the valuations of $T$ are $m,m+2$ with $m\in\Z$. If $m=-2,0$ exactly one depth vanishes. For $m=-1$ the depths are 2 and 1. Otherwise their ratio is $x/(x+2)$ or its reciprocal for some positive integer $x$. This is never a square, since $x^2<x(x+2)<(x+1)^2$. All cases contradict the local test.
+
+\subhd{Row 01, shifts one and two}For ordinary good reduction over $\F_p$, the geometric endomorphism algebra is the quadratic field with discriminant class $a_p^2-4p$, where $a_p$ is the trace of Frobenius \cite[Corollary 13.7]{mit}. The ordinary field is unchanged by finite base extension, and every geometric endomorphism is defined over some such extension. Geometrically isogenous ordinary reductions have the same field. An isogeny in characteristic zero specializes after a finite extension, and twists do not affect the test. For $T(T+4)\ne0$ we may use the curve
+\begin{equation}\label{trace}
+ y^2=x\big(x^2+x+1/(T+4)\big),
+\end{equation}
+which has invariant \eqref{j}. At 61, $P$ has order eight. Choose $\sqrt{ef}=6$ in the residue field. For $k=1$ the values of $u$ at $h=1,3,5,7\bmod8$ are $2,44,25,22$. For $k=2$ replace $h$ by $-h$. The first two lines below therefore cover all odd indices at these shifts.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $u$ & $(T_+,T_-)$ & $(a_{p,+},a_{p,-})$ & discriminant classes\\
+\midrule
+$61$ & $2,25$ & $(48,1)$ & $(-2,-10)$ & $-15,-1$\\
+$61$ & $44,22$ & $(38,44)$ & $(-2,-6)$ & $-15,-13$\\
+$8573$ & $1895$ & $(2772,3055)$ & $(-30,-90)$ & $-2087,-1637$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All traces are prime to the indicated characteristic. The two classes in each line are different.
+
+\subhd{Row 01, shift zero}A finite list of ordinary reductions alone faces a difficulty here. At indices close to 1 in the relevant congruences, $u$ vanishes modulo all the chosen primes. We first use the unit part of the Tate parameter at 103.
+
+As $u_0$ is unchanged by $h\mapsto-h$, write $h=1+4n$ after a possible sign change. Put $p=103$. At $4P$ the parameter $\tau=-X/Y$ is $9785\bmod p^2$. The formal addition law gives $\tau(4nP)\equiv n\tau(4P)\bmod p^2$. Expanding the abscissa at $P$ gives
+\begin{equation}\label{linear}
+ u\equiv2Y(P)n\tau(4P)/1485\equiv4326n\pmod{p^2}.
+\end{equation}
+
+\newpage
+Both invariants have valuation $-2v_p(u)\le-2$. Their Tate parameters lie in $\Q_p$ because $ef$ splits there and the inverse expansion starts $q=\mathfrak j^{-1}+744\mathfrak j^{-2}+\cdots$ with integral coefficients. If the curves were isogenous, $q_-/q_+$ would be a root of unity by §2. Every root of unity in $\Q_{103}$ has order dividing $102$. Thus $(\mathfrak j_+/\mathfrak j_-)^{102}\equiv1\bmod p^2$.
+
+Choose $\sqrt{ef}\equiv514\bmod p^2$. Then $c_+\equiv-4$, $c_-\equiv624$. With $v=1/R$, equations \eqref{j} and \eqref{linear} give $v\equiv7622n\bmod p^2$ and
+\begin{equation}\label{unit}
+ \left(\frac{\mathfrak j_+}{\mathfrak j_-}\right)^{102}
+ =\left(\frac{(c_++v)^3c_-}{(c_-+v)^3c_+}\right)^{102}
+ \equiv 1+103(57+41n)\pmod{103^2}.
+\end{equation}
+The last step is linear since $v^2\equiv0$. The necessary residue is $n\equiv79\bmod103$, or $h\equiv317\bmod412$. At $8573$ the point $P$ has order $206$, so this residue fixes $u=1895$ in reduction. Taking $\sqrt{ef}=2471$ gives the last line of the table in §4. The distinct ordinary fields contradict the proposed isogeny.
+
+\section{Endomorphisms and homomorphisms}
+\par\textit{Proof of Theorem 1.}\enspace We have separated shifts and signs. At a fixed shift the invariants in different rows lie in distinct quadratic fields $\Q(\sqrt{ef})$. If a curve from one row were geometrically isogenous to a curve in another, apply an automorphism that fixes the first field and conjugates the second. Elliptic curves with equal invariant are geometrically isomorphic. By transitivity this would make the two signs in the second row isogenous, contrary to §4. The product decomposition over $\overline{\Q}$ now gives the Hom assertion.
+
+Over $K=K_{0j}$ a single sign change already gives a geometrically nonisogenous curve. Changing both signs in \eqref{model} gives a quadratic twist by
+\[
+ \frac{(1+r)(1+s)}{(1-r)(1-s)}
+ =\frac{1-f}{1-e}\left(\frac{1+r}{1-s}\right)^2.
+\]
+This is a nonsquare in $K$ by the independence in §2. Since our curve $B_{0j,k}$ is non-CM, its geometric endomorphisms are the integers. Thus all geometric maps to this twist are integral multiples of an isomorphism which changes sign under the twisting involution. No nonzero map is defined over $K$.
+
+By adjunction, $\operatorname{End}_{\Q} A_{j,k}$ is additively the sum of the $K$-homomorphism groups from the four conjugate curves to $B_{0j,k}$. Only the identity summand remains. The endomorphism ring is therefore $\Z$, and Poincaré reducibility gives simplicity over $\Q$. The complementary isogenies are made explicit below. \done
+
+\newpage
+\section{The complementary isogenies}
+\theorem{2}{Degree and kernel}For complementary labels at one shift, write $A$ and $A'$ for the two fourfolds. The group $\operatorname{Hom}_{\Q}(A,A')$ is infinite cyclic. Its generator $T_0$ is an isogeny satisfying
+\begin{equation}
+ \deg T_0=256,\qquad
+ \ker T_0(\overline{\Q})\simeq(\Z/4\Z)^2\oplus(\Z/2\Z)^4.
+\end{equation}
+
+\prf We recall the trace construction of \cite[§6]{orbit}. In its notation $M=\Q(r,s,\delta)$ has degree eight, where $\delta^2=(1-f)/(1-e)$. Set $K=\Q(r,s)$ and $K'=\Q(r\delta/s,\delta)$. The involutions $\tau$ changing $\delta$ and $\sigma$ changing both $r,s$ fix $K$ and $K'$ respectively. Choose the conjugate models $E$ and $E'$ of the two curves as in that construction. Over $M$ there is a two-isogeny $\Phi:E\to E'$ with kernel generated by $(0,0)$.
+
+Apply $\Phi$ after base extension from $K$ to $M$, then take the trace to $K'$. This gives the map $T_0$ of Weil restrictions. The reverse map $T_1$ uses $\widehat\Phi$ and the trace to $K$. The identities in \cite[§6]{orbit} hold over any scalar extension, with tensor products in place of fields, so $T_1T_0=T_0T_1=[4]$ on the respective varieties. For clarity, over $\overline{\Q}$ the base extension copies coordinates along the two embeddings above each embedding of $K$. The trace adds along fibers over embeddings of $K'$. The reverse map uses the transposed array of dual isogenies. In particular $T_1$ is the dual for the product principal polarizations. Hence
+\[
+ (\deg T_0)^2=\deg[4]=4^8 .
+\]
+
+There are two blocks of size two in this array, indexed by embeddings of $K\cap K'=\Q(rs)$. Each block has four nonzero entries, one for each compatible pair of embeddings, since $KK'=M$. Every entry is a two-isogeny and its dual also has kernel generated by $(0,0)$ in the chosen coordinates. Modulo two the image of every entry is precisely this dual kernel. In each block both source kernels and both target image lines are therefore fixed, independent of the other index. The induced two-by-two matrix on the one-dimensional quotients and lines has every entry one over $\F_2$, hence rank one. On $A[2]$ the total image has dimension two. The kernel of $T_0$ is killed by four, has order $2^8$ and has $2$-torsion of dimension six. This gives the indicated group.
+
+By Theorem 1 and the existence of the isogeny, the Hom group has rank one. The map $T_0$ is primitive, since divisibility by an integer $m>1$ would make every nonzero geometric entry divisible by $m$, forcing $m^2\mid2$. This proves minimality as well. \done
+
+\newpage
+\section{Consequences for the extension problem}
+For the product of the nine representatives, \eqref{main} gives
+\[
+ \operatorname{End}_{\Q}\left(\prod_{\lambda} A_\lambda\right)=\Z^9.
+\]
+For the product of all eighteen restrictions the ring over $\Q$ is the product of nine copies of
+\[
+ \left\{\begin{pmatrix}a&4b\\ c&d\end{pmatrix}:a,b,c,d\in\Z\right\}.
+\]
+Indeed use the two primitive generators in opposite directions and their composition $[4]$. In particular no homomorphism of these products mixes two different rows or shifts after grouping the complementary labels.
+
+Write $r_\lambda=\rk A_\lambda(\Q)$. The accompanying rank criterion \cite[Theorem 1]{orbit} gives $r_\lambda\ge3$ for all nine labels and $r_\lambda\ge4$ for each label if there is an extension. Thus the product has rank at least $27$, and an extension requires at least $36$. In the companion parity calculation \cite{parity}, the number $m$ of odd $2$-Selmer bounds ranges from two to five. An extension would force the sum of those nine bounds to be at least $36+m$, since each odd bound must then be at least five. This stronger inequality concerns descent bounds only. In particular any one certified upper bound of three excludes the index. The result here shows why the nine tests cannot be reduced further by homomorphisms between their factors. It gives no independence statement about the ranks as $h$ varies. It leaves open obstructions from a common input point on the covering curves.
+
+\input{v17/bounds}
+\newpage
+\section{Verification and scope}
+The script \file{separation.py} checks the constants, denominator inequality, reduction orders, residue computation in \eqref{unit} and all traces by direct summation. A separate test via division polynomials uses \file{division\_check.py}. The SageMath script \file{independent.py} recomputes the quotient of invariants directly from \eqref{model}, with the common twist removed, at $103$ actual multiples and computes the ordinary fields from these models. Lean checks the finite congruence and selected arithmetic steps, including the distribution of parity vectors supplied by the formula in the companion note. The geometric arguments and the deductions from Tate uniformization are written proofs.
+
+\subhd{Provenance}Prepared with AI assistance in the mathematical derivation, implementation and exposition. This research note has not undergone external peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{orbit} M. Aharodni, \emph{Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit}, companion note, 20 December 2026, §§1--6, 10.
+\bibitem{parity} M. Aharodni, \emph{Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples}, companion note, 20 December 2026.
+\bibitem{three} M. Aharodni, \emph{A height criterion for rational sextuples and three genus-two quotients}, companion note, Theorem 4, 2026.
+\bibitem{dok} T. Dokchitser and V. Dokchitser, \href{https://arxiv.org/abs/1208.5519}{Local invariants of isogenous elliptic curves}, \emph{Trans. Amer. Math. Soc.} \textbf{367} (2015), 4339--4358, Appendix A.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{IMRN} 2017 (2017), 490--508.
+\bibitem{fisher} T. Fisher, \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}, arXiv:1509.03234, Theorem 2.1 and Lemma 2.2.
+\bibitem{mit} A. V. Sutherland, \href{https://math.mit.edu/classes/18.783/2022/LectureNotes13.pdf}{Ordinary and supersingular elliptic curves}, MIT 18.783, Lecture 13, 2022.
+\end{thebibliography}
+\end{document}

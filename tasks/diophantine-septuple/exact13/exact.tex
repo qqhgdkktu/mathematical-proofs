@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Nonextendibility of a rational Diophantine sextuple from the orbit of 13P},
+ pdfauthor={Mikita Aharodni},pdfsubject={An exact Mordell-Weil rank and an application of elliptic Chabauty},
+ pdfkeywords={rational Diophantine septuple, Cassels-Tate pairing, elliptic Chabauty, Selmer group, V13, rank three}}
+\title{Nonextendibility of a rational Diophantine sextuple from the orbit of 13P}
+\author{Mikita Aharodni}
+\date{20 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A rational Diophantine sextuple at index 13}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\widehat\phi}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\CT}{\mathrm{CT}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Nonextendibility of a rational Diophantine\\[1.5pt]
+sextuple from the orbit of $13P$\par}
+\vspace{6pt}
+{\large A rank-three calculation over $\Q(\sqrt{105},\sqrt{33})$ and elliptic Chabauty\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 20 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}We determine the rational numbers that satisfy all six square conditions for one member of a family of rational Diophantine sextuples. The only such number is zero. A two-isogeny descent on an elliptic curve over a totally real quartic field gives an initial rank bound of 51. Three pairings reduce it to 3. On the other hand, a nonzero solution would give a fourth independent point. For this implication a calculation in two residue disks at 103 suffices. We provide finite certificates for the descent and the local calculations.
+
+\section{Statement}
+A rational Diophantine tuple consists of distinct nonzero rationals such that $1+xy$ is a rational square for every pair of distinct entries. Write $\Q^2=\{y^2:y\in\Q\}$, including zero. On
+\begin{equation}
+ E_0:\ Y^2=(X+2673)(X-972)(X-1100),\qquad z=X/1485,
+\end{equation}
+take $P=(0,53460)$ and $S=(1296,15876)$, where $S$ has order three. Put
+\[
+ a=-55/36,\qquad d=-27/20,\qquad b=5/9,\qquad
+ u_j=z(13P+jS),\quad 0\le j\le2 .
+\]
+The six entries of $V_{13}=\{a,d,b,u_0,u_1,u_2\}$ are distinct and nonzero. All fifteen pair conditions hold by direct substitution. This is an instance of the elliptic orbit construction associated with \cite{dkms}.
+
+\theorem{1}{The fixed sextuple}For the auxiliary curve $B_{01,2}(13)$ of §2 over $K=\Q(\sqrt{105},\sqrt{33})$ one has
+\begin{equation}\label{main}
+ \boxed{\quad \rk B_{01,2}(13)(K)=3,\qquad
+ \{x\in\Q:1+tx\in\Q^2\ \text{for all }t\in V_{13}\}=\{0\}.\quad}
+\end{equation}
+In particular $V_{13}$ cannot be extended to a rational Diophantine septuple. We impose no sign or height condition. Other indices and the existence of a rational Diophantine septuple in general are outside the assertion.
+
+The proof of the rank implication in §§2--4 specializes the method of \cite{orbit,bruin}. It uses only a quotient modulo doubling on $E_0$. Sections 5--9 give the rank calculation. No assumption on the finiteness of a Tate--Shafarevich group is needed.
+
+\newpage
+\section{The auxiliary curve and the choice of a square root}
+Set
+\[
+ e=\frac{b-a}{b-d}=\frac{375}{343},\quad f=\frac{a}{d}=\frac{275}{243},\quad
+ g=\frac{u_2-a}{u_2-d},\qquad r^2=e,\quad s^2=f.
+\]
+Thus $K=\Q(r,s)$. Changing either sign conjugates the entire construction. Put $D=(1-r)(1-s)(1-g)$. We use the label of \cite{orbit} for the curve
+\begin{equation}\label{B}
+ B_{01,2}(13):\quad y^2=X'(X'^2+A_*X'+B_*),\quad
+ A_*=-2D(rs-g),\quad B_*=D^2(e-g)(f-g).
+\end{equation}
+Here $A_*^2-4B_*=4D^2g(r-s)^2\ne0$ and $B_*\ne0$.
+
+\subhd{A global sign}For $t=a,b,0$, on the curve $E_0$ there is a function $w_t$ over $\Q$ satisfying
+\begin{equation}
+ w_t(R)^2=\frac{1+t\,z(P+2R)}{1+d\,z(P+2R)},\qquad w_t(O)=1.
+\end{equation}
+Indeed, before translation and doubling, the ratio has divisor $2(T_t-T_d)$ for the corresponding points of order two, with $T_0=O$. Translation preserves the class of the half-divisor in $\operatorname{Pic}^0$, and pullback by doubling kills it. A function for the resulting principal divisor, normalized at $O$, descends to $\Q$. Squaring and evaluating at $O$ fixes the constant.
+
+Write $w=w_a$. Then $w^2-e=(1-e)w_b^2$ and $w^2-f=(1-f)w_0^2$. The function
+\[
+ W(w)=\frac{(w-r)(w-s)}{(1-r)(1-s)}
+\]
+has even divisor over $K$. Its two factors have only even zeros and have identical pole divisors. Applying the same pullback argument once more gives a function $J_0$ on $E_0$ over $K$ with
+\begin{equation}\label{J}
+ J_0(U)^2=W(w(2U)),\qquad J_0(O)=1 .
+\end{equation}
+For $T\in E_0[2](\Q)$ the quotient $J_0(U+T)/J_0(U)$ is a constant sign. In particular it has the same value at all four embeddings.
+
+\subhd{Map to the cubic}For $x=z(P+4U)$ put $v=w(2U)$ and take $Z=J_0(U)\sqrt{(1+u_2x)/(1+dx)}$ when the second factor is rational. Then
+\begin{align}
+ Z^2&=(v-r)(v-s)(v^2-g)/D,\notag\\
+ X'&=D(e-g)\frac{v-s}{v-r},\qquad
+ y=D^2(e-g)(r-s)\frac{Z}{(v-r)^2}.                       \label{map}
+\end{align}
+Substitution gives \eqref{B} and $-2D\,dX'/(2y)=dv/Z$. Denote the point by $Q(x)$. The marks $0,u_0,u_1$ use $U=O,3P,3P+S$, respectively. The sign of $Z$ changes only the sign of the point. In computing a mark, $W(v)$ selects a unique sign of $v$ since $W(v)W(-v)$ has the nonsquare class of $(1-e)(1-f)$ in $K$.
+
+\section{Two residue disks above zero}
+Suppose $x\ne0$ satisfies the six tests. Each of the six diagonal values $1+t^2$ is a nonsquare, so $x$ is distinct from the six entries. For every two distinct $t,t'\in V_{13}$ the rational number $1-t'/t$ is a nonsquare, as checked for all thirty ordered pairs. Thus $x=-1/t$ is impossible. No zero radicand or pole has been discarded. The first three tests give a point $R$ of $E_0(\Q)$ with $X(R)=1485x$. Indeed for the roots $\lambda_i=-2673,972,1100$ the quotients $(1485x-\lambda_i)/(-\lambda_i)$ are the three squares, and $\prod_i(-\lambda_i)=53460^2$.
+
+\newpage
+Let $\mathcal H=E_0(\Q)$. The split cubic Kummer map $\delta$ with coordinates $X-\lambda_i$ modulo squares has kernel $2\mathcal H$ \cite[Chap.~X]{silverman}. At a root replace the vanishing coordinate by the product of the other two. Our point satisfies $\delta(R)=\delta(P)$.
+
+\subhd{Computing the quotient}Write $X=n/c^2$ in lowest terms for a point away from the roots and infinity. The first difference is positive. A prime of odd valuation in $n-\lambda_i c^2$ occurs to odd valuation in exactly one other coordinate and divides the corresponding root difference. The differences are $3^6\cdot5$, $7^3\cdot11$, $2^7$. It follows that the possible triples have the form
+\[
+ (ij,ki,kj),\quad i\in\{1,3,5,15\},\quad j\in\{1,7,11,77\},
+ \quad k\in\{\pm1,\pm2\}.
+\]
+Test $n-\lambda_\nu c^2\equiv d_\nu y_\nu^2$ modulo $16,9,25$ for a triple $(d_\nu)$, requiring $n,c$ not both divisible by the underlying prime. The successive counts are $64,24,12,8$. The eight survivors are exactly $\delta(E_0[2])$ and its translate by $\delta(P)=(33,-3,-11)$, where
+\[
+ \delta(E_0[2])=\{(1,1,1),(5,-10,-2),(77,2,154),(385,-5,-77)\}.
+\]
+This covers the exceptional points as well. Hence $\mathcal H=\langle P,E_0[2]\rangle+2\mathcal H$. Write $R=P+2V$ and $V=\epsilon P+T+2U'$ with $\epsilon=0$ or $1$ and $2T=O$. In the second case replace $R$ by $-R$. We obtain $R=P+4U$ for some $U\in\mathcal H$.
+
+\subhd{Reduction at 103}Five iterations give $U=nP+T+32W'$ with $2T=O$. Modulo 103 the group has order 96, and $P,S$ have orders 4 and 3. Consequently $32W'$ reduces to $jS$ for some $j$, and $R$ reduces to $P+jS$. The three abscissae are $0,77,64$, also the reductions of $1485u_j$. The corresponding test with $u_j$, multiplied by $1485^2$, gives $98,53,74$. The last two are nonsquares. Thus $j=0$ and $x\equiv0$.
+
+For even $n$ we have $U\equiv T'$ and for odd $n$ we have $U\equiv3P+T'$, with $T'\in E_0[2](\Q)$ since the cubic splits. This yields the two centers $x_*=0,u_0$ in the next calculation.
+
+\section{The fourth point}
+Write $p=103$. For the four embeddings of $K$ into $\Q_p$ order the residue pairs $(r,s)$ as
+\[
+ (76,61),\ (76,42),\ (27,61),\ (27,42).
+\]
+The reductions of $(e,f,g)$ are $(8,13,40)$ and those of $(u_0,u_1,u_2)$ are $(0,100,47)$. All four cubics in \eqref{B} have good reduction.
+
+At either center the denominators of the functions in §2 and the squared quantities are units. On its residue disk the square roots defined by rational functions are regular units, since the local rings of the smooth model are normal. In detail the ratio defining $w_t$ is a unit near $2U_*$, and $w(2U_*)\equiv1$ for $U_*=O,3P$. Consequently $W(w(2U))$ is a unit there as a function of $U$. Translation by $T'$ in \eqref{J} now gives $v\equiv v_*$ and $J_0(U)\equiv\pm J_0(U_*)$ with one common sign. The rational square root in $Z$ is a unit reducing to $\pm1$ and can be signed so that $Z\equiv Z_*$ at all four places simultaneously.
+
+\newpage
+\subhd{Logarithms}Use the componentwise elliptic logarithm $\Lambda$ for the invariant differential in \eqref{map}. In each component put $N=\#B_{01,2}(13)(\F_p)$ for that reduction. The four values are $94,110,98,114$. With $\tau=-X'/y$, we have
+\begin{equation}
+ \frac{\Lambda(Q)}p \equiv -\frac{2D}{N}\frac{\tau([N]Q)}p\pmod p.
+\end{equation}
+In fact $[N]Q$ lies in the formal group and its logarithm for $dX'/(2y)$ equals $\tau$ modulo $p^2$. This follows by integrating the integral power series for the differential, since $\nu-v_p(\nu)\ge2$ for $\nu\ge2$. The mark calculations in projective coordinates over $\Z/p^2\Z$ give, in order $0,u_0,u_1$,
+\begin{equation}
+ (Z_i)\equiv\begin{pmatrix}1&1&1&1\\-1&1&1&-1\\30&7&81&91\end{pmatrix},
+ \qquad
+ L=\left(\frac{\Lambda(Q_i)}p\right)\equiv
+ \begin{pmatrix}16&20&67&30\\57&50&97&43\\61&43&98&1\end{pmatrix}.
+\end{equation}
+
+Set $\Delta=v-v_*$. This lies in $p\Z_p$. For $x\notin\{0,u_0\}$ it is nonzero by the fractional linear formula for $v^2$. The series for $1/Z(v_*+t)$ is integral since $2Z_*$ is a unit. Integrating on the chosen branch gives
+\[
+ \frac{\Lambda(Q(x))-\Lambda(Q(x_*))}{\Delta}
+     \equiv 1/Z_* \pmod p,
+\]
+even for arbitrarily deep congruences, since $\nu-1-v_p(\nu)\ge1$ for $\nu\ge2$. Appending the last row to $L$ gives determinant $63$ or $14$ modulo $103$. These row operations are invertible over $\Q_p$. Since $\Lambda$ is a homomorphism, independence of these rows over $\Q_p$ excludes an integral relation even up to torsion. The three marks are independent, and any such $x$ gives a fourth independent point.
+
+\section{The isogeny calculation}
+Write $g=G/H$ in lowest terms with $H>0$. We have $H-G=v_0^2>0$ by an exact integer square test. Put $c=(1-r)(1-s)$ and
+\begin{equation}\label{AB}
+ A=-2c(Hrs-G),\qquad B=c^2(eH-G)(fH-G),\qquad C=A^2-4B.
+\end{equation}
+The coordinate rescaling by $(H/v_0)^2,(H/v_0)^3$ identifies \eqref{B} with $E$ below. We use both members of the isogeny pair
+\[
+ E:\ y^2=x(x^2+Ax+B),\qquad E':\ y^2=x(x^2-2Ax+C).
+\]
+Here $x$ is a cubic coordinate. The map $\phi:E\to E'$ has kernel generated by $(0,0)$ and dual $\dd$. Let $M=E'(K)/\phi E(K)$ and $M'=E(K)/\dd E'(K)$. We use $\F_2$-dimensions. The abscissa of $\phi$ on $x\ne0$ is $x+A+B/x$. The isogeny sequence (composition with the dual gives $[2]$) gives
+\begin{equation}\label{rank}
+ \rk E(K)=\dim M+\dim M'-2.
+\end{equation}
+
+\newpage
+\subhd{The spaces}In the notation of \cite[§2]{higher}, $S_1=\sel^\phi(E/K)$ and $S'_1=\sel^{\dd}(E'/K)$. They contain $M,M'$ by the abscissa maps on $E',E$, taking the value $1$ at infinity and the linear coefficient of the cubic at $(0,0)$. The data use side 0 for $S'_1$ and side 1 for $S_1$. Write $S_2,S'_2$ for the respective images of $\sel^2(E'/K),\sel^2(E/K)$ in these spaces.
+
+The alternating pairings on $S_1,S'_1$ have kernels $S_2,S'_2$. The mixed pairing on $S_2\times S'_2$ has kernels $S_3,S'_3$ containing $M,M'$ by \cite[Theorem~2.1]{higher}. Here is the dimension count to be established.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule constraint & unprimed & primed & bound from \eqref{rank}\\\midrule
+Isogeny Selmer groups &21&32&51\\
+Liftability to multiplication by two &21&24&43\\
+Mixed pairing &2&5&5\\
+One nonzero alternating pair on $S'_3$ &$\le2$&$\le3$&3\\\bottomrule
+\end{tabular}
+\end{center}
+The first three rows describe the Selmer spaces. The last row bounds the two rational subspaces. In particular the last step must take place on the right kernel of the mixed pairing. A nonzero value elsewhere on the full 2-Selmer group could repeat a constraint already imposed.
+
+\subhd{Coordinates for the certificates}Take $w^4-w^3-98w^2-384w-384=0$. In the power basis $1,w,w^2,w^3$ the chosen $r,s$ have coefficients
+\[
+ (30/49,-145/392,-45/784,5/784),\qquad
+ (-50/9,-635/216,-55/432,5/144).
+\]
+The checks include the two square identities. The local calculation at 103 uses the alternate generator $(49r+27s)/5$ with polynomial $(X^2-138)^2-4\cdot105\cdot33$.
+
+\section{Completeness of the Selmer lists}
+Let $\SSS$ be the set of all finite places over $p\le23$ and over the prime divisors of the squarefree parts of $GH$ or $(eH-G)(fH-G)$. We verify the support by primality tests and exact division. It comprises 159 places over 67 rational primes. Outside $\SSS$ the two models have good reduction. Their local images consist of unit classes. Indeed both linear coefficients are units, so a nonzero abscissa has even valuation. The dimensions then give equality.
+
+\subhd{Local dimensions}Each of the two kernels has size two. The ratios of cokernel size to kernel size multiply under composition. For multiplication by two on a finite-place group the ratio is $|2|_v^{-1}$ by restriction to an open additive subgroup in the formal group. Thus the local image dimensions sum to two at odd residue characteristic and to $2+[K_v:\Q_2]$ above two. At small primes the program gives abscissae until this dimension is reached. The prime 2 splits completely, so an odd unit is a square precisely when it is 1 modulo 8.
+
+At each place of $\SSS$ over $p>23$ one of $B,C$ has valuation one and the other is a unit. If $v(B)=1$, then $A$ is a unit. On $E'$ the expression $x((x-A)^2-4B)$ cannot be a square if $v(x-A)>0$, by its odd valuation. Otherwise the bracket is a square by Hensel's lemma. The exceptional class $C$ is also a square. Thus the image on $E'$ is trivial and the other is full. For $v(C)=1$ interchange the curves using the isomorphic double dual. The counts for a full image on $E,E'$ are 78 and 64. At all four real places $A<0$ and $B>0$. The image on $E$ is trivial, whereas $x=A$ gives $-4AB>0$ on $E'$ and represents the negative class.
+
+\newpage
+\subhd{Global dimension}The discriminant of $K$ is $1334025=1155^2$. The Minkowski bound $24\cdot1155/4^4<109$ leaves sixteen prime ideals outside $\SSS$ of norm at most 108, lying over $41,97,103,107$. For each the verifier checks that the ideal, or its product with a fixed prime above 2, is principal by verifying an equality of ideals. Hence the localized class group is trivial. The $\SSS$-unit theorem gives dimension $159+4=163$ for $K(\SSS,2)$, the square classes of even valuation outside $\SSS$. The computation reaches this dimension already after localization. It does not rely on a conjectural class number.
+
+Taking the quotients by the local images gives the following matrices over $\F_2$. The two lists have full possible rank and meet every local condition.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule space&rows&columns&rank&independent classes\\\midrule
+$S'_1$&152&163&131&32\\
+$S_1$&174&163&142&21\\\bottomrule
+\end{tabular}
+\end{center}
+\section{First pairing and lifts}
+Use $(a_1,b_1)=(A,B)$ or $(-2A,C)$ and write $a_1^2-4b_1=q\gamma^2$, where $q$ is a positive squarefree integer. Both choices of $q$ have a prime divisor $p>23$ unramified in $K$, so both are nonsquares. For a class $\xi$ on the corresponding side the covering
+\begin{equation}\label{cover}
+ \eta^2=\xi U^4+a_1U^2V^2+(b_1/\xi)V^4
+\end{equation}
+maps to its cubic by $(U,\eta)\mapsto(\xi U^2,\xi U\eta)$ on $V=1$. The coordinates
+\[
+ (R_0,R_1,R_2)=(2\xi U^2+a_1V^2,2\eta,\gamma V^2)
+\]
+lie on $R_0^2-\xi R_1^2-qR_2^2=0$. For a supplied point $(x,y,z)$ of this conic, put $\ell=xR_0-\xi y R_1-qzR_2$.
+
+\subhd{The first tangent}For the 32 classes on side 0, use $\ell/V^2$ as a pushout function \cite[§3]{higher}. The conic projection forgets the sign of $U$ on $V=1$ and is ramified at both points at infinity on the covering. A conic tangent cuts twice its point. Hence half the divisor of the quotient represents the difference of the two points at infinity, since every fiber of the projection is equivalent to twice either ramification point. The two points at infinity are exchanged by the deck involution $(U,\eta)\mapsto(-U,-\eta)$ of the map to the cubic. Their difference is the desired nonzero kernel point.
+
+We evaluate $(\ell,\xi')_v$ on local points of \eqref{cover}. Either sign of $\eta$ works, since the product of the two tangent values is $q(zR_0-xR_2)^2$ and $q$ pairs trivially with all columns locally. This last assertion is checked at the recorded places. In case one tangent vanishes use the other. The 90 recorded places give $32\cdot90=2880$ directions. At all other places of $\SSS$ and all real places the columns are squares.
+
+Outside $\SSS$ the coefficients $\xi,q,\gamma$ are units and the conic point is primitive. Take $U,V$ primitive. The conic vector is primitive, so any nonzero tangent value has even valuation. Indeed in a hyperbolic basis through the tangent point the equation is $2ij+u k^2=0$ with $u$ a unit and tangent coordinate $j$. When $j$ reduces to zero, $i$ is a unit and $v(j)$ is even. The square denominator causes no change. At the recorded places the verifier finds the square class of a sum $a\pm\sqrt b$ by Hensel lifting. It chooses the sign with smaller valuation, increasing precision until the relative error has valuation strictly greater than $2v(2)$. Thus the omitted symbols are trivial.
+
+Multiplication gives an alternating matrix $T$ of rank 8 and hence $\dim S'_2=24$. To establish $S_2=S_1$ we exhibit lifts of all 21 basis classes on side 1.
+
+\newpage
+\subhd{The 21 lifts}Now $(a_1,b_1)=(-2A,C)$. For the conic point $(x,y,z)$ with $z\ne0$, let $u=l+\rho m/z$ and $v=m/z$. The scalar $\rho$ is chosen separately for each form by reducing $x/y$ modulo the part of $(z)$ away from $\SSS$. Put
+\begin{align*}
+ X&=x(u^2+\xi v^2)-2\xi yuv,& Y&=2xuv-y(u^2+\xi v^2),\\
+ Z&=-z(u^2-\xi v^2),& F&=(\gamma^2X-a_1\gamma Z)/\xi,\\
+ G_*&=2\gamma Z,& H_*&=\gamma^2Y.
+\end{align*}
+The linear map from $(u^2,uv,v^2)$ to $(X,Y,Z)$ is invertible since $\xi z(x^2-\xi y^2)\ne0$. One has $X^2-\xi Y^2=q Z^2$ and $H_*^2=\xi F^2+a_1FG_*+(b_1/\xi)G_*^2$. For the recorded twist $h$ use the intersection
+\begin{equation}\label{lift}
+ F(l,m)=h s_1^2,\qquad G_*(l,m)=h s_2^2 .
+\end{equation}
+It maps to \eqref{cover} by $(s_1,s_2,H_*/h)$. This is the multiplication-by-two covering above $\xi$ in \cite[§5, eqs.~(9)--(10)]{higher}. Indeed $(F:G_*:H_*)$ parametrizes the conic in the squared coordinates of \eqref{cover}. Adjoining the two square roots with a common twist gives the indicated degree-two lift.
+
+The twists, determinants and resultants are units off $\SSS$, and the coefficients are integral there. Thus the two binary quadratics have disjoint simple roots on reduction, giving smooth genus-one intersections. The Hasse bound and Hensel lifting supply local points. At each finite place of $\SSS$ both values divided by $h$ are checked to be nonzero squares on a recorded direction. This gives 3339 directions.
+
+At a real place with $\xi<0$ both forms divided by $h$ are definite and positive by the two individual conic points used below. For $\xi>0$, $G_*$ has two simple zeros. The inequality $x^2-\xi y^2=qz^2>0$ gives the sign of $X$ at both zeros as the sign of $x$. We verify $xh>0$, so $F/h>0$ there. Taking the appropriate side of either zero gives a simultaneous real point. These tests prove liftability at all places.
+
+\section{Restriction of the mixed pairing}
+For $Q=F/h,G_*/h$, denote its symmetric matrix by the same letter. We have a point $(P,t)$ with $P^{\mathsf T}QP=t^2$ on each of the 42 conics. At $U=(l,m)^{\mathsf T}$ the tangent is
+\[
+ L_Q=P^{\mathsf T}QU-t\sqrt{U^{\mathsf T}QU}.
+\]
+The product $L_{F/h}L_{G_*/h}$ divided by the square of a linear form is a pushout function by \cite[Lemma~7.1]{higher}. The two cones correspond to the unique nonzero rational point of order two on $E'$, since $16B$ is a nonsquare.
+
+Reversing one root changes the tangent's square class by $-\det Q$ when both signs give nonzero values. This follows by taking the determinant of the binary Gram matrix of $P,U$. The verifier checks that these classes are orthogonal locally to all columns. It uses a nonvanishing sign. Outside $\SSS$ primitivity and the tangent argument of §7 again apply, since $l,m$ cannot both vanish in the reduction of a primitive point. Real contributions are trivial because the columns are totally positive.
+
+\subhd{The matrix}The local products against the 32 classes give a $21\times32$ array $N$. The mixed pairing is its restriction to $\ker T$ in the second variable. Binary elimination gives
+\begin{equation}
+ \rk T=8,\qquad \rk N=20,\qquad \rk\binom{T}{N}=27,\qquad
+ \rk(N|_{\ker T})=27-8=19.
+\end{equation}
+The matrix on the full space depends on the lifts. Only the restricted rank applies here. Its left and right kernels $S_3,S'_3$ have dimensions $2,5$. In particular $\dim M\le2$ and $\dim M'\le5$.
+
+\newpage
+\subhd{A pairing on the remaining space}Let $\pi:\sel^2(E/K)\to S'_2$ be the natural projection. The kernel is the image of $S_1$, by the isogeny exact sequence with the local Kummer conditions. For $\alpha\in S_1=S_2$ and $y\in\pi^{-1}(S'_3)$, functoriality gives
+\[
+ \langle\alpha,y\rangle_E=\Theta_2(\alpha,\pi y)=0
+\]
+by the definition in \cite[§3]{higher}, where $\alpha$ on the left denotes its image. Thus the ordinary alternating Cassels--Tate pairing on $\pi^{-1}(S'_3)$ descends to $S'_3$. It kills $M'$ since rational classes have rational Kummer lifts. A single nonzero value on this quotient therefore implies $\dim M'\le3$.
+
+\section{A nonzero value on the right kernel}
+Use $I=A^2-3B$, $J=-2A^3+9AB$. Substitution of $(9x+3A,27y)$ identifies $E$ with $Y^2=X^3-27IX-27J$. Let $L=K[\theta]/(\theta^3-3I\theta+J)$. For a form $g_*=a_0x^4+b_0x^3z+c_0x^2z^2+d_0xz^3+e_0z^4$ take
+\begin{equation}
+ Z(g_*)=(4a_0\theta+3b_0^2-8a_0c_0)/3 .
+\end{equation}
+The three quartics in the certificate, named $g_0,g_1,k_3$, have invariants $I,J$ and define locally soluble coverings. We check 477 square values at the finite places of $\SSS$ and 12 positive values at the real places by exact signs. Good reduction handles the other places. They represent elements of $\sel^2(E/K)$ by \cite[Lemma~2.1]{quartics}. Their three cubic invariants multiply to $m^2$ for a verified $m\in L^\times$.
+
+\subhd{The projection}The square class $\pi(g_*)$ is $Z(g_*)(-A)$. Indeed let $h$ be the Hessian as in \cite[§3]{quartics}, and $G_1=(4\theta g_*+h)/3$. Then $Z(g_*)G_1$ is a square. On the standard covering $X=3h/(4g_*)$, so $X+3\theta=9G_1/(4g_*)$ and $x=G_1(-A)/(4g_*)$. Here $g_*$ is a square in the function field of the covering. Its intermediate $\dd$-cover has $x=\xi t^2$. Thus $\xi$ and $Z(g_*)(-A)$ agree modulo squares already over $K$, by geometric integrality.
+
+With the first element of the 32-element basis at bit zero, the masks of $g_0,g_1,k_3$ are
+\[
+ 3727293168,\qquad 367671276,\qquad 3418606876 .
+\]
+For each mask the verifier checks that the corresponding product of basis elements divided by the projected class is a square in $K$. All three vectors are killed by both $T$ and $N$. This verifies membership in $S'_3$ independently of the sign calculation.
+
+\subhd{The symbol product}Take $(g_i,g_j,g_k)$ to be a permutation of the three forms. For the quadratic covariant $H_i$ in \cite[eq.~(4)]{quartics}, put
+\[
+ \Gamma=[\theta^2]\,Z(g_j)Z(g_k)H_i/m,\qquad
+ \alpha=g_j(1,0),\qquad \alpha'=g_k(1,0).
+\]
+By \cite[Theorem~3.1]{quartics} the required value is the product of $(\alpha,\Gamma(x_v,z_v))_v$ at local points on the first covering. We check that $\Gamma$ is integral and primitive outside $\SSS$ and $\operatorname{disc}\Gamma=(64/81)\alpha\alpha'$.
+
+One must include prime divisors of $\alpha$ outside $\SSS$. Let $\mathfrak a$ be the outside part of $(\alpha)$, $N_0=\norm\mathfrak a$. Hermite normal form verifies $\mathcal O_K/\mathfrak a=\Z/N_0\Z$ via the natural map. The element $\beta=\Gamma(1,0)$ is a unit modulo $\mathfrak a$. At each prime of $\mathfrak a$, $\Gamma$ reduces to $\beta$ times a square of a linear form. At every outside prime one can choose a local point avoiding its reduced zeros, as the residue field has at least 29 elements and the Hasse bound exceeds four. The product outside $\SSS$ is therefore the Jacobi symbol of the residue of $\beta$ modulo $N_0$, with multiplicities. No factorization of $N_0$ is needed.
+
+For $g_i=g_0$, $g_j=g_1$ and root number 1 in the verifier, 23 finite symbols in $\SSS$ are negative, all four real ones are positive and the outside symbol is $+1$ for a 3956-bit modulus. Thus the product equals $-1$. All six permutations and all four square roots in $L$ give the same answer. This is one nonzero pairing. By §8 and \eqref{rank} we obtain $\rk E(K)\le2+3-2=3$. Section 4 gives equality and excludes all nonzero solutions. Since zero works, Theorem~1 follows. \done
+\newpage
+\section{Computational record}
+\subhd{A second lower bound}One can check the lower bound without the elliptic logarithms. On the scaled model of §5 use the three abscissae
+\[
+ c(eH-G)\frac{v-s}{v-r}
+\]
+from the marks, choosing the ordinate with positive first nonzero coefficient in the given power basis. For a degree-one prime in the table, let $n$ denote the group order. When $5\mid n$ the final column gives the coefficients of the three reductions after multiplication by $n/5$, taking the first image as generator.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $p$&$w\bmod p$&$n$&coefficients modulo $5$\\\midrule
+41&36&52&---\\
+223&54&220&$(1,0,1)$\\
+233&97&230&$(1,4,2)$\\
+313&189&340&$(1,2,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+The first good reduction excludes rational 5-torsion. The determinant of the last three rows is 4 modulo 5. Thus any integral relation has coefficients divisible by 5 and can be divided by 5. This proves independence.
+
+\subhd{Certificates}The directory \file{data} contains the two lists of square classes, points on conics, twists, local directions and three quartics. The conic points were obtained by imposing local congruences on triples of algebraic integers and reducing the resulting lattices over $\Z$. Binary quartics were obtained by parametrizing one of two conics and substituting in the other. The verifiers check the witnesses directly. No completeness of the searches for these points or forms is required.
+
+\subhd{Reproduction and scope}Run \file{sh verify.sh all} as described in the README. We used SageMath 10.10, PARI 2.17.4 and Lean 4.36.0. Separate calculations checked the logarithm residues and the local symbol products. Lean checks the given binary matrix products, the two determinants and the conditional dimension argument. The number field arithmetic and the geometric proof are outside the formalization. AI tools assisted with the mathematics, code, independent checks and exposition. This note has not been externally refereed.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{orbit} M. Aharodni, \emph{A rank condition for extending rational Diophantine sextuples in an elliptic orbit}, companion research note, 19 December 2026, §§1--4.
+\bibitem{bruin} N. Bruin, \href{https://doi.org/10.1515/crll.2003.076}{Chabauty methods using elliptic curves}, \emph{J. Reine Angew. Math.} \textbf{562} (2003), 27--49.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{IMRN} 2017 (2017), 490--508.
+\bibitem{higher} T. Fisher, \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}, arXiv:1509.03234, §§2--5 and 7.
+\bibitem{quartics} T. Fisher, \href{https://doi.org/10.1007/s40993-022-00376-z}{On binary quartics and the Cassels--Tate pairing}, \emph{Res. Number Theory} \textbf{8} (2022), \href{https://arxiv.org/abs/2208.14977}{arXiv:2208.14977}, Theorem~3.1.
+\bibitem{silverman} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}
+\end{document}

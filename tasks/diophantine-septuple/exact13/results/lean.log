@@ -1,0 +1,9 @@
+'Orbit13.sizes' does not depend on any axioms
+'Orbit13.firstSurjection' depends on axioms: [propext]
+'Orbit13.inFirstKernel' depends on axioms: [propext]
+'Orbit13.mixedSurjection' depends on axioms: [propext]
+'Orbit13.twoProjections' depends on axioms: [propext]
+'Orbit13.both_disks' does not depend on any axioms
+'Orbit13.one_pair' does not depend on any axioms
+'Orbit13.rank_three' depends on axioms: [propext, Quot.sound]
+'Orbit13.no_extension' depends on axioms: [propext, Quot.sound]

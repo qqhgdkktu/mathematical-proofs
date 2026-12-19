@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit},
+ pdfauthor={Mikita Aharodni},pdfsubject={Descent over an elliptic function field and specialized ranks},
+ pdfkeywords={rational Diophantine septuple, elliptic surface, rank jump, two-isogeny, elliptic Chabauty}}
+\title{Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit}
+\author{Mikita Aharodni}
+\date{20 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rank jumps in an elliptic orbit}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\widehat\phi}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\CT}{\mathrm{CT}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Simultaneous rank jumps and rational\\[1.5pt]
+Diophantine sextuples in an elliptic orbit\par}
+\vspace{6pt}
+{\large Descent over a genus-one base and elliptic Chabauty in the fibres\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 20 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}For one family of rational Diophantine sextuples we determine six Mordell--Weil groups over biquadratic constant extensions of a genus-one function field. Each is $\Z^3\oplus\Z/2\Z$ with height matrix $16I_3$ on a free basis. A seventh rational entry would force the rank to jump at three specified points of the base on each curve. A trace construction pairs the eighteen tests. At every index we identify a curve on which an extension would force every $2$-power descent bound to be at least five. Simultaneous jumps remain possible in the present argument.
+
+\section{The orbit and the rank condition}
+Write $\Q^2=\{q^2:q\in\Q\}$, including zero. Set
+\begin{equation}
+ E_0:\ Y^2=F(X)=(X+2673)(X-972)(X-1100),\qquad z=X/1485.
+\end{equation}
+Let $P=(0,53460)$ and $S=(1296,15876)$. The point $P$ has infinite order, and $S$ has order three. For every odd $|h|\ge3$ put
+\[
+ t=(-55/36,-27/20,5/9,0),\quad u_k=z(hP+kS),\quad
+ V_h=\{t_0,t_1,t_2,u_0,u_1,u_2\}.
+\]
+These are rational Diophantine sextuples in the construction of \cite{dkms,anchors}. An extension is a nonzero $\xi\in\Q\setminus V_h$ with $1+\xi t'\in\Q^2$ for every $t'\in V_h$. We allow both signs. Replacing $h$ by $-h$ interchanges labels 1 and 2, so we take $h\equiv1\bmod4$.
+
+\theorem{1}{Simultaneous jumps}Let $U$ be the variable point on $E_0$. For $0\le i<j\le3$ take the curve $\mathcal B_{ij}$ of §2 at $u=z(P+4U)$ over $K_{ij}(E_0)$. Write $B_{ij,k}(h)$ for its value at $U=(h-1)P/4+kS$, where $0\le k\le2$. For every label one has
+\begin{equation}\label{main}
+ \boxed{\quad \rk\mathcal B_{ij}(K_{ij}(E_0))=3,\qquad
+ V_h\ \text{extends}\ \Longrightarrow\ \rk B_{ij,k}(h)(K_{ij})\ge4.\quad}
+\end{equation}
+Each specialized rank is at least three. Complementary pairs give equal ranks. Thus a single rank of three among nine tests excludes an extension. The converse is not asserted.
+
+\subhd{How to use the criterion}At $h=13$ the exact rank of $B_{01,2}$ is three \cite{exact}. For a new index the local test for independence of a putative fourth point is uniform. It is the arithmetic upper bound on rank that must be established anew. Section 12 gives a rule for choosing a curve using only the residue of $h$ modulo twelve. Sections 13 and 14 determine the full group before specialization.
+
+\newpage
+\section{Curves and marked points}
+Put $a=t_i,d=t_j$ and let $b,c$ be the remaining entries of $t$ in their original order. Use the parameters
+\begin{equation}
+ e=\frac{b-a}{b-d}=r^2,\quad f=\frac{c-a}{c-d}=s^2,\quad
+ K_{ij}=\Q(r,s),\quad G=u-a,\quad H=u-d.
+\end{equation}
+Write $D=(1-r)(1-s)(H-G)$ and define
+\begin{align}
+ \mathcal B_{ij}:\quad y^2&=x(x^2+Ax+B),\notag\\
+ A&=-2D(Hrs-G),\qquad B=D^2(eH-G)(fH-G),\label{curve}\\
+ C&=A^2-4B=4D^2GH(r-s)^2.\notag
+\end{align}
+The pairs of square classes defining the six fields in lexicographic order are
+\[
+ (105,33),\ (-14,-11),\ (-6,15),\ (30,-3),\ (22,7),\ (165,21).
+\]
+The curve is smooth away from $u=a,d,b,c$ in the affine line. This normalization multiplies the coordinates used in \cite{orbit} by $H^2,H^3$ and is integral even when $H$ vanishes modulo a prime. We use $g=G/H$ when $H\ne0$.
+
+\subhd{A single choice of signs}For $R$ variable on $E_0$, the ratios
+\[
+ w_\theta(R)^2=\frac{1+\theta z(P+2R)}{1+d z(P+2R)},\qquad w_\theta(O)=1
+\]
+admit rational square roots. Here $\theta$ ranges over the four entries of the list $t$. Before translation and doubling the half-divisor represents a difference of two points of order dividing two, with $O$ for the zero anchor. Translation preserves the class and pullback by doubling kills it. Normalization at $O$ fixes the constant and descends the function. Put $v=w_a(R)$. Then $v^2-e=(1-e)w_b^2$ and $v^2-f=(1-f)w_c^2$. The function $(v-r)(v-s)$ has even divisor by these identities and its two factors have the same poles. The same argument gives a function $J$ over $K_{ij}$ with
+\begin{equation}\label{sign}
+ J(W)^2=\frac{(w_a(2W)-r)(w_a(2W)-s)}{(1-r)(1-s)},\qquad J(O)=1.
+\end{equation}
+Translation of $W$ by rational two-torsion changes $J$ by a constant sign.
+
+\subhd{The map}For $\xi=z(P+4W)$ set $v=w_a(2W)$ and
+$Z=J(W)\sqrt{(1+u\xi)/(1+d\xi)}$. Then
+\begin{align}
+ Z^2&=(v-r)(v-s)(Hv^2-G)/D,\notag\\
+ x&=D(eH-G)\frac{v-s}{v-r},\quad
+ y=D^2(eH-G)(r-s)\frac{Z}{(v-r)^2},\qquad
+ -2D\frac{dx}{2y}=\frac{dv}{Z}. \label{map}
+\end{align}
+Direct substitution proves the formulas. The three marks are $\xi=0$ and $z(P+4U\pm S)$. They give sections by taking $W=O,U\pm S$. Indeed $1+d\xi$ is a square by doubling. If $Y=mX+n$ is the line through $P+4U$ and $\pm S$, its third abscissa is $1485\xi$. Evaluating $F(X)-(mX+n)^2$ at zero gives $1+u\xi=(n/53460)^2$.
+
+\newpage
+\section{The disk of a putative extension}
+The anchor group calculation in \cite[Lemma 2]{anchors} gives $E_0(\Q)=\langle P,S,E_0[2]\rangle$ with $P$ generating the free part. The three anchor squares give $X=1485\xi$ and a point with the same split Kummer coordinates as $P$. The three branch values themselves are excluded by direct substitution. At each $-1/t_i$, $i<3$, another anchor test fails. Thus the point belongs to $P+2E_0(\Q)$, and
+\[
+ \xi=z(mP+jS),\qquad m\ \text{odd}.
+\]
+This is the only use of a global generator calculation. At $103$, $P$ has order four. Comparing with the three outer entries leaves $j=0$. Choose $m\equiv1\bmod4$ by negation.
+
+For a prime $q$ of good reduction write the reduced abscissae of two points as $(X_1:Z_1),(X_2:Z_2)$ with finite denominator one or $(1:0)$ at a pole. A necessary condition is
+\begin{equation}
+ 1485^2 Z_1Z_2+X_1X_2\quad\text{a square or zero in }\F_q.
+\end{equation}
+At a pole the leading coefficient of $X$ in $-X/Y$ is one and its order is $-2$, so the projective normalization uses squares.
+
+\subhd{A short sieve}Starting with $M=4$, test $m=1+Mu$ for $0<u<v$, keeping a common odd $h$ modulo the least common multiple of the indicated periods in each row. Each pair $(q,r)$ means $rP=O\bmod q$, with $r\mid Mv$. The counts refer to surviving pairs $(u,h)$ after successive primes. An empty set allows the replacement $M\gets Mv$.
+\begin{center}\small
+\begin{tabular}{c ll}
+\toprule
+$v$& primes and periods & counts\\ \midrule
+3 & $(199,3),(13,6),(23,12)$ & $8,6,0$\\
+2 & $(1091,24)$ & $0$\\
+103 & $(3797,206),(8573,206),(48079,309),(74419,412)$ & $9234,1698,324,54$\\
+    & $(2467,618),(18713,618),(2543,1236),(7487,1236)$ & $24,12,6,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We conclude that
+\begin{equation}\label{sieve}
+ \xi=z(mP),\qquad m\equiv1\pmod{2472}.
+\end{equation}
+This sieve uses a different final prime factor from the one in \cite{orbit}.
+
+\subhd{A common branch}At every logarithm prime below, $2\operatorname{ord}(P\bmod p)$ divides 2472. Hence $W=(m-1)P/4$ reduces to a point of order dividing two. All such points lift to $E_0[2](\Q)$. On the disk of $O$ the functions in \eqref{sign} are regular units, since their squares are units and the local rings of the smooth model are normal. Translation by a two-torsion lift changes $J$ by a common sign. The rational factor in $Z$ is a square root of a unit reducing to one. Changing the sign of the point if necessary, we have
+\[
+             \xi\equiv0,\qquad v\equiv1,\qquad Z\equiv1\pmod p
+\]
+in all embeddings at once. In particular no extension with a zero radicand was lost.
+
+\newpage
+\section{Eighteen uniform tests}
+Fix a label and use all four embeddings of $K_{ij}$ in the unramified quadratic extension of $\Q_p$. Linear independence after this scalar extension suffices. We take logarithms with the differential in \eqref{map}, component by component, as in elliptic Chabauty \cite{bruin}. Write $\Lambda$ for this vector logarithm and $L_\eta=\Lambda(Q(\eta))/p$ for a mark.
+
+\subhd{The nodal case}At $103$ the outer abscissae reduce to $(0,100,47)$. For $k=1,2$ reduction is good. For $k=0$ the specialization $u\equiv0$ makes $B$ vanish when $d\ne0$, or $C$ vanish when $d=0$. In the first case $A$ is a unit and the node is at $x=0$. In the second it is at $x=-A/2$. In both cases the marked ordinates are units. Thus the points belong to the smooth locus. Its reduction has order $p^2-1$ or $p^2+1$ over $\F_{p^2}$, according as the tangents split or do not split. This permits exactly the same logarithm calculation as at good reduction.
+
+For any $N$ prime to $p$ killing the reduction of a mark in a given component, the formal parameter $\tau=-x/y$ gives
+\begin{equation}\label{log}
+ L_\eta\equiv\frac{-2D}{Np}\,\tau([N]Q(\eta))\pmod p.
+\end{equation}
+The formal group logarithm agrees with its linear term modulo $p^2$ in the kernel of reduction. The order and unit checks in this calculation are included in the certificates.
+
+\subhd{Two determinants}In the branch of §3 use $t=v-1$, with $Z(0)=1$. By \eqref{map},
+\begin{align}
+ L(t)-L(0)&=t\mathbf 1+J_2t^2+\sum_{\nu\ge3} a_{\nu-1}t^\nu/\nu,\notag\\
+ J_2&=-\tfrac14\left(\frac1{1-r}+\frac1{1-s}+\frac{2H}{H-G}\right),\label{jet}
+\end{align}
+where $L(t)=\Lambda(Q(\xi))$ and the $a_i$ are integral, by expansion of $1/Z$. Here $\mathbf 1$ has four entries equal to one. The ordinary determinant has columns
+\begin{equation}
+ [L_0,L_{u_l},L_{u_m},\mathbf 1],\qquad \{l,m\}=\{0,1,2\}\setminus\{k\}.
+\end{equation}
+A nonzero reduction proves independence of the marks. At an extension $t_\xi\ne0$ by injectivity of $\xi\mapsto v^2$. Replace the last column by $J_1(t_\xi)=(L(t_\xi)-L(0))/t_\xi$, preserving its reduction. This proves independence of all four points.
+
+For $p=103$, $k\ne0$, $h=1+8n$, the mark $u_0$ lies on the same branch since $2nP$ reduces to two-torsion. Write $l$ for the remaining label. Use
+\[
+ [L_0,L_{u_l},\mathbf 1,J_2].
+\]
+Replace the last two columns by $J_1(t_{u_0})$ and the divided difference of $J_1$ at $t_{u_0},t_\xi$. The arguments are distinct. Their reductions give the stated columns since the tail has valuations at least $\nu-2-v_p(\nu)>0$ for $\nu\ge3$. The first replacement alone proves independence of the marks.
+
+\newpage
+\section{Covering the exceptional residue classes}
+Write $h=H_0+Mn$, $M=\operatorname{lcm}(4,2\operatorname{ord}(P\bmod p))$. At 103 this is $M=8$. In every component the outer entries vary affinely modulo $p^2$. Indeed $\Delta=MP$ lies in the formal group and $[n]\Delta$ has parameter $n\tau(\Delta)\bmod p^2$. The same applies to $MP/2$ in the arguments of $w$. In \eqref{sign} the change in $W$ may first be translated by rational two-torsion, which introduces only a common sign. The square roots of units are analytic on a fixed residue branch. Consequently after matching signs, all coordinates of the marks and the model are affine modulo $p^2$. The smooth group law and \eqref{log} make the normalized logarithms affine modulo $p$. This argument works on a nodal reduction because it uses only the smooth part of the Weierstrass family.
+
+\subhd{Computation of signs}For $R=(h-1)P/2+2lS$, let $L(A,B)$ denote the chord ordinate as a function of $X$. At $\lambda=-1485/\theta$ the ratio $L(P+R,R)(\lambda)/L(P,R)(\lambda)$ squares to $1+\theta z(P+2R)$ by the chord identity. Its value at $R=O$ is one by a limit. Take the value one for $\theta=0$. Ratios give the prescribed $w_\theta$. With $\gamma=e,f$ and the corresponding $\theta=b,c$, set
+\[
+ c_\gamma=(v-\gamma)/(1-\gamma)+w_\theta,\qquad
+ b_\gamma=(v-1)/(1-\gamma).
+\]
+Then $J=(c_e+b_e r)(c_f+b_f s)/(2\sqrt{c_ec_f})$ up to sign. Indeed the square is \eqref{sign}, and the quotient of the numerator by $2J$ is a rational function over $\Q$. Its square is $c_ec_f$ and its value at $O$ is two, fixing the sign under conjugation. This gives simultaneous signs. At a removable zero the alternative direct square test of \cite{orbit} gives the same choice up to sign.
+
+\subhd{Finite covering}The determinant has degree at most three in $n$. All vanishing classes at 103 are listed below as values of $h\bmod824$. Complementary rows were computed separately.
+\begin{center}\small
+\begin{tabular}{c c c c}
+\toprule $ij$ & $k=0$ & $k=1$ & $k=2$\\\midrule
+$01,23$ & $169$ & $\varnothing$ & $73,233,493,517,805$\\
+$02,13$ & $129$ & $77,201,601$ & $61,145,153$\\
+$03,12$ & $129,197,489,777$ & $77,505,769$ & $21,721,801$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the monic polynomial for $01,0$ on $1+8n$ is $n^3+89n^2+2n+64$, with sole root 21. For $h=169+412n$ at $3797$ the ordinary test gives $n^3+2580n^2+684n+307$, with no root. In general \file{exceptions.csv} gives 62 root-free tests covering all 138 labelled lifts modulo 2472. Each row supplies $p,H_0,i,j,k,M,N$ and the three lower coefficients in descending order. Root absence follows by taking the gcd with $n^p-n$. This completes the proof of the specialized lower bounds and of the implication in \eqref{main}. Specializing the three sections proves the generic lower bound as well.
+
+\newpage
+\section{Complementary pairs of anchors}
+
+\textbf{Proposition.}
+Let $F=\mathbb Q$ or $F=\mathbb Q(E_0)$, and let $u\in F$ differ from
+all four anchors. In the definition of the auxiliary curve use $u$ in
+place of $u_k$. Curves formed from complementary pairs have equal ranks
+over their respective biquadratic extensions of $F$. More precisely,
+there are homomorphisms between their point groups in both directions
+whose two compositions are multiplication by four.
+
+\textit{Proof.}
+In this section undo the scaling of §2 on each curve, dividing its coordinates by $H^2,H^3$ for that pair. Write $a,d$ for one pair and $b,c$ for the other. Put
+\[
+ e=r^2=\frac{b-a}{b-d},\qquad f=s^2=\frac{c-a}{c-d},\qquad
+ g=\frac{u-a}{u-d},\qquad \delta^2=\frac{b-d}{c-d}=\frac{1-f}{1-e}.
+\]
+For the complementary pair the parameters can be chosen as
+\[
+ r'=r\delta/s,\qquad s'=\delta,\qquad
+ g'=\frac{u-b}{u-c}=\delta^2\frac{g-e}{g-f}.
+\]
+In lexicographic order of the pairs the square classes of
+$(e,f,\delta^2)$ are
+\[
+ (105,33,21),\ (-14,-11,7),\ (-6,15,-3),\ (30,-3,15),\ (22,7,-11),\ (165,21,33).
+\]
+Each triple is independent, as one sees from prime valuations.
+This remains true over $\mathbb Q(E_0)$ since $E_0$ is geometrically
+integral and $\mathbb Q$ is algebraically closed in its function field.
+Consequently $M=F(r,s,\delta)$ has degree eight over $F$.
+The involution $\tau$ changing the sign of $\delta$ fixes
+$L=F(r,s)$, and the involution $\sigma$ changing the signs of both
+$r,s$ fixes $L'=F(r',s')$. These are the full fixed fields.
+
+Write $C(A,B)$ for $Y^2=X(X^2+AX+B)$. Change the first pair's choice
+of $s$ to $-s$, a field conjugation. Its curve $C$ has coefficients
+\[
+ D=(1-r)(1+s)(1-g),\qquad A=2D(rs+g),\qquad B=D^2(e-g)(f-g).
+\]
+Let $C'=C(A',B')$ be the complementary curve with the signs above,
+and write $D'=(1-r')(1-s')(1-g')$. Define
+\[
+ t=\frac{\delta(1+r)}{1+s},\qquad
+ \beta=\frac{\delta(\delta^2-1)(1-t)}{2s(g-f)}.
+\]
+Here $t\ne 1$, since $t^2=(1+r)(1-s)/((1-r)(1+s))$ and $r\ne s$.
+The identities
+\[
+ 1-g'=\frac{(\delta^2-1)(1-g)}{g-f},\qquad
+ (s-r\delta)(1-\delta)=\frac{(r+s)(1-r)(1+s)(1-t)^2}{2(1-r^2)}
+\]
+give
+\[
+ \beta^2=\frac{D'\delta^2(r-s)}{2s(g-f)D},\qquad
+ A'=\beta^2(-2A),\qquad B'=\beta^4(A^2-4B).
+\]
+For the last two equalities one may substitute
+$r's'-g'=\delta^2(r-s)(g+rs)/(s(g-f))$ and
+$(r'^2-g')(s'^2-g')=\delta^4g(e-f)^2/(s^2(g-f)^2)$.
+
+Let $S_v(X,Y)=(v^2X,v^3Y)$, which scales the coefficients by $v^2,v^4$.
+The usual two-isogeny
+\[
+ \phi\colon C\longrightarrow C(-2A,A^2-4B),\qquad
+ (X,Y)\longmapsto (X+A+B/X,\ Y(1-B/X^2))
+\]
+is compatible with these scalings. Thus $\Phi=S_\beta\phi$ is a
+two-isogeny $C\to C'$ over $M$. Write $\widehat\Phi$ for its dual.
+On $C(M)$ define $J=S_{1/t}\sigma$. This is an automorphism of the
+point group since $\sigma(D)=t^2D$. As
+$\sigma(t)=1/t$, $\tau(t)=-t$ and $\sigma(\beta)t=\beta$, we obtain
+\[
+ J^2=1,\qquad \tau J=-J\tau,\qquad
+ \sigma\Phi=\Phi J,\qquad J\widehat\Phi=\widehat\Phi\sigma .
+\]
+The last relation also follows by duality from
+$\sigma(\Phi)S_t=\Phi$, where $\sigma(\Phi)$ means coefficient
+conjugation and $S_t\colon C\to C^\sigma$.
+
+\newpage
+Now set
+\[
+ T=(1+\sigma)\Phi\colon C(L)\to C'(L'),\qquad
+ T'=(1+\tau)\widehat\Phi\colon C'(L')\to C(L).
+\]
+For $P\in C(L)$ the equality $\tau P=P$ gives
+$T'TP=2(1+\tau)(1+J)P=4P$.
+For $Q\in C'(L')$ put $R=\widehat\Phi Q$.
+Then $JR=R$ and $TT'Q=\Phi(1+J)(1+\tau)R=2\Phi R=4Q$.
+Tensoring with $\mathbb Q$ proves the rank assertion.
+\hfill$\square$
+
+In particular the eighteen labels give at most nine distinct rank
+conditions. The statement applies to each member of the orbit and to
+$u=z(P+[4]U)$ over the function field, with $U$ its generic point.
+
+\section{Descent over the function field}\label{descent}
+We prove the upper bound in \eqref{main} without a rank computation in a number field. By §6 we need only $ij=01,02,03$. Let $K=K_{ij}$ and $L=K(E_0)$. Write $E=\mathcal B_{ij}$ and $E'$ for its two-isogenous curve with coefficients $-2A,C$ as in \eqref{curve}. The standard isogeny descent map $\alpha_E$ takes an ordinary point to its abscissa in $L^\times/L^{\times2}$, $O$ to 1 and $(0,0)$ to $B$ \cite[Chap.~X]{silverman}. Put $d_E=\dim_{\F_2}\operatorname{im}\alpha_E$. The analogous map for $E'$ uses $C$. Then
+\begin{equation}\label{ranks}
+ \rk E(L)=d_E+d_{E'}-2.
+\end{equation}
+Indeed the kernel of each map is the image of the dual isogeny. Passing through $E(L)/2E(L)$ loses $2-\dim E(L)[2]$ dimensions from the two cokernels. The groups are finitely generated by the function-field Mordell--Weil theorem \cite{lang}, since the $j$-invariant is nonconstant, as seen at a simple zero of $B$.
+
+\subhd{Allowed supports}For $I\subset\{0,1,2,3\}$ of size two let $S_I$ consist of the closed points of $E_0/K$ above $u=t_i$ for $i\in I$, under $u=z(P+4U)$. We write $I=ij$ for a pair. The map has degree 32, unramified above all four $t_i$, since $F(1485t_i)\ne0$. Let
+\[
+ W_I=\{\gamma\in L^\times:\operatorname{ord}_Q\gamma\equiv0\bmod2
+                  \text{ for }Q\notin S_I\}/(K^\times L^{\times2}).
+\]
+The image for $E'$ maps to $W_{ij}$, and that for $E$ maps to $W_{I}$ for the complementary pair $I$. Indeed a negative valuation of $x$ is even by the leading term $x^3$ and a positive one is even where the linear coefficient is a unit. At a pole of $u$ the pole order is two, so the change $(x,y)\mapsto(\pi^2x,\pi^3y)$ with a uniformizer $\pi$ gives unit linear coefficient on both models.
+
+\subhd{Opposite fibres}The original square class, before quotienting by constants, specializes to a square at every point of the opposite support. Here specialization of a class of even valuation means taking the leading unit modulo squares. For $E$ one has $\operatorname{ord}(C)=1$ there and $A,B$ are units. In
+\begin{equation}
+ y^2=x\big((x+A/2)^2-C/4\big)
+\end{equation}
+a unit $x$ cannot reduce to $-A/2$, since this would give valuation one. Thus its residue is square. For positive or negative valuation the leading coefficient is square by $B\equiv(A/2)^2$ or by the leading cubic term. The two exceptional values of $\alpha_E$ obey the same condition. The argument for $E'$ uses $(-2A)^2-4C=16B$.
+
+\newpage
+\section{The closed points and the constants}
+Write $\lambda=(-2673,972,1100)$, $T_i=(\lambda_i,0)$ for $1\le i\le3$ and $T_0=O$. For $Q\in E_0$ let $\delta(Q)$ be the three split Kummer coordinates $X(Q)-\lambda_i$ modulo squares. Use ones at $O$ and replace a zero by the product of the other two differences. Over a field containing the coordinates of $Q$, adjoining their square roots gives the field of a half of $Q$. This is the split halving formula \cite{silverman}. In particular the field degree is two to the dimension of their span.
+
+\subhd{The three nonzero targets}For $t_i\ne0$ take $D_i,H_i$ as below, putting $q=\sqrt{D_i}$. In each row $P+2H_i=(1485t_i,c_iq)$.
+\begin{center}\small
+\begin{tabular}{c r ll r}
+\toprule $i$&$D_i$&$X(H_i)$&$Y(H_i)$&$c_i$\\\midrule
+0&4321&$9486+126q$&$1191330+18270q$&$8085/8$\\
+1&1129&$114+30q$&$-42450+1158q$&$18711/8$\\
+2&106&$576+36q$&$20340-2340q$&$1155$\\\bottomrule
+\end{tabular}
+\end{center}
+For each $T\in E_0[2]$ the norms to $\Q$ of the three coordinates of $\delta(H_i+T)$ have classes, in row order,
+\begin{equation}\label{norms}
+      (165,30,22),\qquad (21,-6,-14),\qquad (105,15,7).
+\end{equation}
+Translation by $T$ multiplies the coordinates by rational classes, preserving the norm classes. No entry is square in $\Q$. An element of $\Q(q)$ becoming square in $K(q)$ must have class generated over $\Q(q)$ by the two rational radicands of $K$, hence square rational norm. Thus all three coordinates remain nonsquare. Their product is square, so the halves of $H_i+T$ form one orbit of length four over $K(q)$. Since $q\notin K$ and $P+4U$ recovers $q$ up to the displayed choice of conjugate, this gives four closed points of degree eight above $t_i$ over $K$.
+
+\subhd{The zero target}Here $4U=O$ or $-2P$. The points $2U=O$ give four rational points. For $2U=T_m$ with $m=1,2,3$, and for $2U=-P+T_m$ with $m=0,1,2,3$, respectively, the degrees of the halving fields are
+\[
+\begin{array}{c|c|c}
+ K & T_1,T_2,T_3 & -P+T_0,\ldots,-P+T_3\\\hline
+ K_{01}&2,4,4&2,2,4,4\\
+ K_{02}&4,4,2&2,4,4,2\\
+ K_{03}&4,2,4&4,2,4,2
+\end{array}
+\]
+These follow by reducing $\delta(P)=(33,-3,-11)$ and
+$\delta(T_1)=(385,-5,-77)$, $\delta(T_2)=(5,-10,-2)$ modulo the two field generators. Each degree $d$ contributes $4/d$ orbits. Thus there are fourteen closed points above zero and $|S_I|=8$ or 18 according as $3\notin I$ or $3\in I$.
+
+\newpage
+\subhd{Bounding the parity vectors}Sending a class in $W_I$ to its valuation parities has kernel of dimension two, identified with $E_0(K)[2]$ by taking the half-divisor class. Indeed if this half is principal the function is a constant times a square. The functions $X-\lambda_1,X-\lambda_2$ realize two independent classes. A parity vector must give zero in
+\[
+ \operatorname{Pic}(E_0/K)/2=\Z/2\Z\oplus E_0(K)/2E_0(K)
+\]
+by degree and sum of points, using $O$ as origin. For $3\in I$ these constraints have rank at least four. Use $O,T_1,T_2$ and a degree-two orbit of halves of $-P+T_m$. The sum of that orbit is $-P+T_m+T'$ for some $T'\in E_0[2]$. None of the seven nonzero combinations of $P,T_1,T_2$ is divisible by two, by the table above. Thus
+\begin{equation}\label{capacity}
+ \dim W_I\le10\quad(3\notin I),\qquad \dim W_I\le16\quad(3\in I).
+\end{equation}
+
+\subhd{Why quotienting by constants loses nothing}Suppose $c\in K^\times$ is square in every residue field of the opposite pair. If it contains the zero target, evaluation at $O$ suffices. Otherwise fix a target $t_i$ of that pair and put $M=K(\sqrt{D_i})$. In $M^\times/M^{\times2}$ the class of $c$ is trivial or one of the three coordinates of $\delta(H_i+T)$, for every $T$. This follows from the description of the multiquadratic halving field. Its norm to $K$ is square, since $c\in K$.
+
+For $K_{01}$ the relevant rows are 0 and 1, and for $K_{02}$ they are 0 and 2. None of their norm classes in \eqref{norms} is square in the indicated field. For $K_{03}$ the rows are 1 and 2. In each, only the middle norm becomes square. Compare $T=O$ and $T=T_3$. The middle coordinate changes by the class of $1100-972=128$, namely 2, which remains nonsquare in both $K_{03}(\sqrt{1129})$ and $K_{03}(\sqrt{106})$. Hence only the trivial class survives in $M$ in every case. The two classes $D_i$ of the opposite pair are independent over $K$ by their rational prime factors. Thus $c$ is square in $K$ itself. This proves that each isogeny image embeds in its indicated $W_I$.
+
+\subhd{Evaluation at two points}Choose a prime $p$ split in $K$, one embedding into $\Q_p$ and two points of $E_0(\F_p)$ mapping into the opposite pair under $u$. Require $p>11$, distinct reduced targets and nonzero ordinates of the images $P+4U$. Hensel's lemma lifts both points to the exact opposite fibres. At each lift take the leading unit of the function in the local parameter on the base curve. Divide the two values and take the quadratic character of the $p$-adic unit part of the quotient. This gives a linear functional on $W_I$ because parameter changes contribute squares, and constants cancel. By §7 it vanishes on the isogeny image.
+
+\subhd{Variation of the descent data}The finite set of primes used for the lower bound is uniform. The support of the coefficients in the isogeny descent varies. In fact for each positive integer $m$ and each finite set of primes $\Sigma$, there is an arithmetic progression of odd $h$ on which each of the twelve numbers $u_k-t_i$ has at least $m$ prime divisors outside $\Sigma$ of positive odd valuation. One may start in any prescribed progression of odd indices. This statement concerns the support, with no assertion about the growth of Selmer ranks.
+
+\prf Enlarge $\Sigma$ to include $2,3,5,7,11$. For fixed $i,k$, even valuations outside this set would put $u_k-t_i$ in finitely many square classes. Each class leads to a double cover of $E_0$ given by $z(R)-t_i=dY_1^2$. The two simple zeros are the only branch points. The smooth completion has genus two and hence finitely many rational points \cite{falt}. Since $P$ has infinite order, all but finitely many indices have a new odd valuation, necessarily positive because poles outside $\Sigma$ have even valuation. Choose one such index. Continuity of the local group law preserves this valuation on a subprogression, since a sufficiently small open subgroup in $E_0(\Q_p)$ has finite index. Add the prime to $\Sigma$ and repeat for each target and label. \done
+
+\newpage
+\section{A finite rank certificate}
+We bound the dimension of the common kernel of the preceding functionals. Choose test functions
+\[
+ f=A_0(X)+YB_0(X)\in K[E_0\setminus\{O\}].
+\]
+The data files contain 78 such functions. They were obtained by imposing simple zeros on prescribed orbits and, where needed, a double zero to make the sum of the zeros $O$. Linear algebra in the monomials $X^i,X^jY$ with bounded pole order gives the coefficients. Only their membership in $W_I$ is required. In particular we need no assumption that the functions generate $W_I$.
+
+\subhd{Checking membership}When $B_0=0$ a zero at a branch abscissa has even order. All other odd factors of $A_0$ in the data divide the denominator of $X(4U)$ and are used only for $3\in I$. When $B_0\ne0$ the two coefficients are coprime. For each odd factor of $A_0^2-FB_0^2$ put $Y=-A_0/B_0$ in the residue field and check $z(P+4U)\in\{t_i:i\in I\}$. Coprimality ensures there is just one zero above the factor, so the norm records its order, including at a branch point. The pole order at $O$ is $\max(2\deg A_0,3+2\deg B_0)$.
+
+\subhd{The matrices}For each prime use every embedding and every finite point of the required opposite fibres at which all functions have nonzero reductions. Within an embedding compare each such point with the first. The leading-unit test is now ordinary evaluation. Write $0$ for a square and $1$ for a nonsquare. The independent computation uses the group law directly and gives the same ranks.
+\begin{center}\small
+\begin{tabular}{cc l rrrr}
+\toprule
+$K$& $I$ & primes & functions & rows & rank & bound\\\midrule
+$K_{01}$ & 01 & $97,103,131,157$ & 10&188&8&2\\
+&23 & $97,101,107,131,157$ &16&264&13&3\\
+$K_{02}$ &02 & $23,59,157$ &10&144&8&2\\
+&13 & $113,137,157,397,449$ &16&332&13&3\\
+$K_{03}$ &03 & $127,131,179,491,557,659$ &16&328&14&2\\
+&12 & $59,103,127$ &10&140&7&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+A rank $r$ on any collection of test vectors proves rank at least $r$ on the whole space. Subtracting these ranks from \eqref{capacity} proves $d_{E'}\le2$ and $d_E\le3$ in all three cases. By \eqref{ranks} the rank is at most three. The lower bound in §5 and the transfers of §6 finish the proof of Theorem~1. \done
+
+\subhd{Specialization}The three marked sections span the generic group after tensoring with $\Q$. Their values are independent at every admissible specialization by §§3--5. Specialization is therefore injective on the free part, and also on torsion by the formal group in residual characteristic zero. The remaining issue for this method is surjectivity after tensoring with $\Q$ for at least one label at each index.
+
+\newpage
+\input{parity}
+\input{classification}
+
+\newpage
+\section{Choosing a specialized curve}
+A useful consequence of §\ref{parity-family} is a rule requiring only $h\bmod12$. Orient $h\equiv1\bmod4$. The following labels give an odd first $2$-Selmer bound.
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+$h\bmod12$& $k$ & $u_k\bmod64$ & curve\\\midrule
+1 & 1 & 32 & $B_{03,1}$\\
+5 & 2 & 0 & $B_{02,2}$\\
+9 & 1 & 0 & $B_{02,1}$\\\bottomrule
+\end{tabular}
+\end{center}
+Use the representatives $1,5,9$ directly on $E_0$. Adding a multiple of $12P$ changes the formal parameter at infinity by an element of $8\Z_2$ in the translating formal group. The expansion in §\ref{parity-family} gives no change in $X\bmod64$, as $v_2(Y)=2$ at the representatives and the quadratic coefficient is even. This proves the table. At each of the same indices $B_{01,k}$ with the indicated $k$ has even first bound. An odd bound may exceed three.
+
+\subhd{Example}At $h=13$ the table selects $B_{03,1}$. Another eligible curve is $B_{01,2}$, for which a separate arithmetic descent gives rank three \cite{exact}. Section 6 gives rank three also for $B_{23,2}$. For $h=17$, the rule and §11 single out $B_{02,2}$ and $B_{01,1}$, respectively. Their upper bounds are not determined here. The function-field bound above does not use either specialized upper bound.
+
+\input{higher}
+\newpage
+\input{halving}
+\newpage
+\input{heights}
+\newpage
+\section{Scope and verification}
+The natural remaining question is whether for each admissible $h$ at least one of the nine specialized ranks is three. Theorem~1 would then exclude a seventh entry for the entire orbit. A proof that all ranks jump at some index would only show the limitation of this criterion at that index. It would still leave six square conditions to solve. The existence of a rational Diophantine septuple outside this orbit is a separate question.
+
+\subhd{Checks}The two-isogeny calculation uses 78 test functions and 1,396 comparisons in six matrices. The functions are supplied as rational coefficients in the basis $1,w,w^2,w^3$, with $w=\sqrt m+\sqrt n$ for the square classes in §2. Two computations check the supports, using differentiation of the multiplication formula and direct addition respectively. Independent programs use modular division polynomials and $p$-adic point arithmetic for the supplementary logarithms. A second dyadic computation checks the partition at uniform depth 15. Two halving algorithms check the specialization at $5P$ with all ordinate signs and both halves.
+
+The command \file{sh verify.sh all} in the accompanying directory reruns the checks. We used Python 3, SageMath 10.10 and Lean 4.36.0. Lean checks the six supplied matrix inverses, a conditional dimension bound, the zeros of the primary determinant polynomials, the covering by supplementary tests and the nonzero determinants of multiplication by $X^p-X$ modulo the supplementary cubics. It also checks the change of Gram matrix, the odd-index argument and two conditional parity deductions. The arithmetic geometry, primality, construction of the matrices and local computations are outside the Lean formalization.
+
+\subhd{Acknowledgement}AI tools assisted with the mathematical arguments, computation, independent consistency checks and exposition. This preprint has not been externally refereed.
+
+\begin{thebibliography}{12}\small
+\setlength{\itemsep}{1pt}
+\bibitem{anchors} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/1085257f5af07e4199cf1e1afc504c6dcbf39c12/tasks/diophantine-septuple/unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, research note, 2026, Lemma 2.
+\bibitem{orbit} M. Aharodni, \emph{A rank condition for extending rational Diophantine sextuples in an elliptic orbit}, companion note, 19 December 2026.
+\bibitem{exact} M. Aharodni, \emph{Nonextendibility of a rational Diophantine sextuple from the orbit of $13P$}, companion note, 20 December 2026.
+\bibitem{bruin} N. Bruin, \href{https://doi.org/10.1515/crll.2003.076}{Chabauty methods using elliptic curves}, \emph{J. Reine Angew. Math.} \textbf{562} (2003), 27--49.
+\bibitem{cassels} J. W. S. Cassels, \href{https://doi.org/10.1515/crll.1965.217.180}{Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer}, \emph{J. Reine Angew. Math.} \textbf{217} (1965), 180--199.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{IMRN} 2017 (2017), 490--508.
+\bibitem{falt} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\bibitem{fisher} T. Fisher, \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}, arXiv:1509.03234, Theorem 2.1 and Lemma 2.2.
+\bibitem{lang} S. Lang and A. Néron, Rational points of abelian varieties over function fields, \emph{Amer. J. Math.} \textbf{81} (1959), 95--118.
+\bibitem{shioda} M. Schütt and T. Shioda, \href{https://arxiv.org/abs/0907.0298}{Elliptic surfaces}, arXiv:0907.0298, Corollary 6.11 and §11.
+\bibitem{silverman} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}
+\end{document}

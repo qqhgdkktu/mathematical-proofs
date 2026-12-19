@@ -1,0 +1,265 @@
+\section{Both parities occur at every index}\label{parity-family}
+
+In §§10--11 we use the unscaled $g$-model of §6, now with the original signs. For a curve $C$ over a number field $K$ write
+\[
+ s_2(C/K)=\dim_{\mathbb F_2}\operatorname{Sel}^{2}(C/K)
+          -\dim_{\mathbb F_2} C(K)[2].
+\]
+This is the rank bound from a full first 2-descent. In particular it need not
+equal the Mordell--Weil rank.
+
+\textbf{Theorem.}
+Let $h$ be odd, $|h|\ge3$. Take $k=1$ if $h\equiv1\pmod6$,
+$k=2$ if $h\equiv5\pmod6$, and either $k=1$ or $2$ if $3\mid h$.
+Then $w=v_2(u_k)\ge5$ and the following parities hold over the
+respective fields $K_{ij}$.
+\[
+\begin{array}{c|c|c}
+ C & \text{condition} & s_2(C/K_{ij})\pmod2\\ \hline
+ B_{01,k}(h)& w\ge5&0\\
+ B_{02,k}(h)& w\ge6&1\\
+ B_{03,k}(h)& w=5&1
+\end{array}
+\]
+Thus among the eighteen curves at any index there is at least one of
+each parity. Where three independent points are known, an even value
+forces $s_2\ge4$. It does not supply a fourth point.
+
+\subsection{Local dimensions}
+
+Write $C:y^2=x(x^2+Ax+B)$, $C':y^2=x(x^2-2Ax+F)$,
+$F=A^2-4B$, and let $\phi:C\to C'$ kill $(0,0)$.
+Let $d_v(C')$ denote the dimension of $C'(K_v)/\phi C(K_v)$,
+and $d_v(C)$ the corresponding dimension for the dual isogeny.
+These are the dimensions of the abscissa images modulo squares,
+with values $1$ at infinity and $F$ or $B$ at $(0,0)$.
+At finite places they add to $2+v_2(\#(\mathcal O_v/2\mathcal O_v))$,
+by multiplicativity of the cokernel-to-kernel ratio and the formal group.
+In particular the sum is two at odd places.
+
+Cassels's isogeny formula \cite{cassels} and the 2-isogeny exact sequence \cite[§2]{fisher} give
+\begin{equation}\label{parity-ratio}
+ s_2(C/K)\equiv
+ \dim\operatorname{Sel}^{\phi}(C/K)-
+ \dim\operatorname{Sel}^{\widehat\phi}(C'/K)
+ =\sum_v(d_v(C')-1)\pmod2.
+\end{equation}
+Indeed the two rational kernels have equal order two. In the exact
+sequence, the image of $\operatorname{Sel}^{2}(C/K)$ in
+$\operatorname{Sel}^{\widehat\phi}(C'/K)$ has even codimension by
+the alternating isogeny pairing. The dimension lost from
+$\operatorname{Sel}^{\phi}(C/K)$ is $2-\dim C(K)[2]$.
+No finiteness of the Tate--Shafarevich group is assumed.
+
+We use two elementary tests.
+\begin{enumerate}
+\item If $v(B)>2v(A)$ at an odd place, or if
+$v(B)-2v(A)>4$ at a dyadic place with $v(2)=1$, then
+\[
+ d_v(C')=1 \quad\Longleftrightarrow\quad
+ A\notin K_v^{\times2}\quad\text{and}\quad (A,B)_v=1.
+\]
+The dimension in this range is zero in all other cases. Indeed $F$ is square and for
+$x\ne0$ the product $x((x-A)^2-4B)$ has to be square or zero.
+If $v((x-A)/A)\le 2v(2)$, the bracket is square by Hensel's lemma.
+Otherwise $x$ has class $A$. For nonsquare $A$ this class occurs exactly
+when $4B=z^2-Ay^2$. Any solution has $v(z/A)>2v(2)$, since in the other
+case $z^2-4B$ is a nonzero square. Take $x=A+z$.
+At an odd place with $A$ of even valuation, the condition for dimension
+one is just that $A$ be nonsquare and $v(B)$ even.
+The same test applies to $C'$ with coefficients $-2A,F$ since
+its double dual is isomorphic to $C$ by a square scaling.
+\item At an odd place where $v(A)$ is odd and $v(B),v(F)$ are even
+with the integral normalization of $v$, scale by a square to put
+$\min(v(B),v(F))$ in $\{0,2\}$. If it is zero both curves have good
+reduction, giving dimensions $(1,1)$. Otherwise $v(A)\ge1$.
+If $B$ is nonsquare it gives a nonsquare unit class on $C$.
+If $F$ is square at least one root $(-A\pm\sqrt F)/2$ has valuation one,
+giving an odd class on $C$. Interchanging $B,F$ gives the dual statements.
+Together these supply the required two dimensions. In particular the
+dimensions depend only on the minimum and the two square tests.
+\end{enumerate}
+
+\subsection{Orbit congruences}
+
+For $u=u_k$ with $k=1,2$ and odd $h$,
+\[
+ 5u\equiv2\pmod5,\qquad u\equiv1\pmod7,\qquad u\equiv\pm1\pmod{11}.
+\]
+At $2$ the labels of the theorem give $v_2(u)\ge5$. Here are details
+for checking these statements even at bad reduction. On the given
+integral model of $E_0$ use the local notation $z=-X/Y$ at infinity in place of the scaled abscissa. For an integral
+point $T$ and a formal point $Q$ the chord formula expands as
+\[
+ X(T+Q)=X(T)+2Y(T)z+
+ (3X(T)^2+1202X(T)-4469256)z^2+O(z^3)
+\]
+with integral coefficients. This follows by substituting the integral
+Laurent expansion $X(Q)=z^{-2}-601+O(z^2)$ in the chord formula.
+For $p=2,5,7,11$ respectively the multiples $6P,2P,6P,4P$
+have parameter valuations $2,1,2,1$. Use representatives
+$h_0=1,3,-1$ modulo six at 2 and 7, $h_0=1$ at 5 and $h_0=\pm1$
+at 11. Direct substitution at $h_0P+kS$ gives the displayed residues,
+with $11\mid Y(T)$ at 11. At 2 for the indicated labels,
+$v_2(X(T))\ge5$ and $v_2(Y(T))=2$. The quadratic coefficient is even.
+Every multiple of the indicated formal point retains the given lower
+bound on the parameter valuation, so the residues persist.
+
+\subsection{The odd and infinite places}
+
+Put $c=(1-r)(1-s)$ and $D=c(1-g)$, so that
+\[
+ A=-2D(rs-g),\qquad B=D^2(e-g)(f-g),\qquad
+ F=4D^2g(r-s)^2.
+\]
+Both $B$ and $F$ are rational up to squares. The norm of $A$ equals
+$16(1-e)^2(1-f)^2(1-g)^4(g^2-ef)^2$. At the real places $d_v(C')=1$ exactly when the
+right side on $C'$ is positive for some negative $x$, equivalently
+$B>0$ and either $A<0$ or $F<0$. The total real contribution is even
+by the norm of $A$. A totally imaginary field here has two complex
+places, again giving even total contribution.
+
+At $p>11$, put $m=\min(0,v_p(u))$ and
+$G=(u-a)p^{-m}$, $H=(u-d)p^{-m}$.
+The integer $m$ is even by the Weierstrass equation.
+Scaling $A,B$ by the square $(u-d)^2p^{-m}$ and its square,
+respectively, replaces $D,rs-g,e-g,f-g$ in the expressions for $A,B$
+by $c(a-d),Hrs-G,He-G,Hf-G$. The last factor in $F$ becomes
+$GH(r-s)^2$ in place of $g(r-s)^2$.
+The four residues $0,e,f,\infty$ are distinct. Either both curves have
+good reduction or exactly one of $B,F$ has positive valuation and $A$
+is a unit. The number of places is two or four. The positive valuation
+is the same at all places, and the number where $A$ (or $-2A$) is
+nonsquare is even, by the norm and the finite-field norm criterion.
+The first local test gives even total contribution.
+
+The remaining contributions to \eqref{parity-ratio}, reduced modulo two,
+are
+\[
+\begin{array}{c|rrrr}
+ ij & 3&5&7&11\\ \hline
+ 01 &0&1&1&0\\
+ 02 &0&0&1&0\\
+ 03 &0&1&0&1
+\end{array}
+\]
+Here the parameters $(e,f)$, in row order, are
+\[
+ (375/343,275/243),\qquad(-32/343,-11/4),\qquad(-32/243,15/4).
+\]
+\begin{itemize}
+\item At 3 for $01,03$ one has ramification index two, $v(c)=-5$
+and $rs$ in an unramified subfield. Thus $v(A)$ is odd, $v(B),v(F)$
+are even. For $01$ there are two places with the same valuations of
+$B,F$ and the same square tests. For $03$ the unique completion contains
+square roots of all rational 3-adic numbers, so the second test gives
+dimensions $(1,1)$. At 3 for $02$, and at 7 for $03$, the prime splits
+completely. Pair $(r,s)$ with $(-r,-s)$. The ratio of their $D$'s has
+class $(1-e)(1-f)$, respectively $7$ and $-3$, a local square in each
+case. The models are locally isomorphic by scaling.
+\item At 5 for $01$ there is one place. Here $v_5(g)<0$ and both
+$r,s$ have positive valuation. Then $v(F)>2v(A)$ and $-2A$ is square
+since $-2A/(4g^2)$ reduces to one. Hence $d_v(C)=0$.
+At 7 for $01,02$ there is one place of residue degree two,
+$v_7(g)>0$, $v(r)<0$ and $s^2\equiv-1$.
+Again $v(F)>2v(A)$, and $-2A/(4r^2)$ reduces to $-s(1-s)$,
+whose residue norm is $2$, a square modulo seven.
+At 11 for $01,02$ all factors needed for good reduction are units.
+\item At 5 for $02$ there are four places. Here
+$v_5(g-1)=3$, $v_5(e-g)\ge3$, $v_5(f-g)=1$.
+For $r,s$ with the same sign modulo five, $v(rs-g)=1$ and
+$v(c)=4$ or $0$. With opposite signs these valuations are zero and
+$3$ or $1$. Thus $v(A)$ is even everywhere. The excess
+$v(B)-2v(A)$ is positive and has constant parity. The norm of $A$
+gives even total contribution as before.
+\item At 5 for $03$ there are two ramified quadratic places. One has
+$v_5(g-1)=2$, $v_5(e-g)\ge3$, with $s$ reducing to zero.
+Both $v(A)$ and $v(B)$ are even, with $v(B)>2v(A)$.
+The two $A$-classes differ by $1-e$ since the signs of $r$ differ.
+This is nonsquare, as $(1-e)/25\equiv2\pmod5$.
+At 11 the prime splits completely and $v(g-1)=v(e-g)=v(f-g)=1$.
+For equal signs of $r,s$ modulo eleven one has
+$v(D)=1$ or $3$, $v(r-s)=1$ and $v(rs-g)\ge1$,
+giving good reduction after scaling. For opposite signs $v(D)=2$,
+$v(A)=2$ and $v(B)=6$. The two $A$-classes differ by $-3$, a
+nonsquare modulo eleven.
+\end{itemize}
+
+\subsection{The places over two}
+
+In this subsection normalize $v(2)=1$. For $01$ the four places are
+rational. Order the signs of $r,s$ by taking the positive signs to mean
+$1\bmod4$. At $u=0$ substitute $g=f$ in $A$, which is nonzero.
+For $w\ge5$ one has $v(g-f)=w+7$ and $v(e-f)=7$.
+The following values of $A$ therefore persist at $u$ since the relative
+change has valuation at least $w+1$.
+\[
+\begin{array}{c|rrrr}
+ (r,s) & ++ & +- & -+ & --\\ \hline
+ v(r-s)&6&1&1&6\\
+ v(A)&20&12&12&14\\
+ 2^{-v(A)}A\bmod8&5&5&1&1\\
+ v(B/A^2)&w&w+10&w+10&w
+\end{array}
+\]
+The first test applies. At the first two places $(A,B)_2=(5,B)_2$
+is positive exactly when $w$ is even. The other two give zero
+dimensions on $C'$. Thus the total is even.
+
+For $02$ there is a single place with ramification index and residue
+degree two. Here $v(B/A^2)=w-2\ge4$ and $v(g)=-2$.
+The class of $A$ is not represented by any unit in $1+4\mathcal O$.
+Indeed its norm down to $\mathbb Q_2(r)=\mathbb Q_2(\sqrt2)$ has class
+$(1-f)(g^2-ef)$, hence $15$ since $v(ef/g^2)=7$.
+A norm of an element of $1+4\mathcal O$ is in that same unit group
+of the smaller field, where the only possible classes are $1,5$
+by reduction modulo the maximal ideal and Hensel's lemma.
+Neither $15$ nor $15/5$ is a square in $\mathbb Q_2(\sqrt2)$.
+
+We claim $d_v(C')=1$. In the first local test, for
+$v((x-A)/A)<2$ the bracket is square. At equality the two factors
+have classes $A$ times a $1+4\mathcal O$ unit, and a $1+4\mathcal O$
+unit, respectively. This is impossible. The norm equation in that test
+has a solution because $B$ is rational up to squares and $N(A)$ is a
+square, by the projection formula for Hilbert symbols.
+For such a solution $v(z/A)=2$ is likewise impossible, so the class
+$A$ occurs. The contribution $d_v(C')-1$ is zero.
+
+For $03$ and $w=5$ there is a single totally ramified quartic place.
+Apply the abscissa test to the pair with coefficients
+$A_1=-2A$, $B_1=F$, so its target is isomorphic to $C$.
+Then $v(B_1/A_1^2)=3$ and $A_1$ has class $1-s$ since in
+$4D(rs-g)$ we may replace $1-g,rs-g$ by $-g$ and $1-r$ by $1$,
+all changes being squares. Put $y^2=-4-2s$,
+$\pi=1+y$. Such $y$ exists, since one can take
+$(\sqrt{-6}\pm\sqrt{-10})/2$ with the appropriate sign.
+The polynomial $y^4+8y^2+1$ becomes Eisenstein at two in $\pi$.
+The exact norm
+\[
+ N\big((1-s)\pi^4-(1+\pi^2)^2\big)=117376
+\]
+has 2-adic valuation seven. Hence $A_1$ has a representative in
+$U_7\setminus U_8$, where $U_n=1+\pi^n\mathcal O$.
+This class and $5$ generate the image of $U_7$ modulo squares.
+Indeed $U_9$ consists of squares, $U_7/U_9$ has order four,
+no square can have exact depth seven by expanding $(1+t)^2$,
+and $5$ generates the nontrivial unramified square class. In fact $5$ lies at depth eight, and no square has exact depth eight since at depth four the two summands in $2t+t^2$ cancel to higher order because the residue field is $\mathbb F_2$.
+
+For a nonzero abscissa on the target, if $v((x-A_1)/A_1)<3/2$
+the bracket is square. At equality its class is represented in $U_8$.
+For a larger valuation $x/A_1\in U_7$. The exceptional abscissa zero
+gives the trivial class. Thus the image has dimension at most two.
+To obtain the class $5$, take $x=A_1(1+\pi^3)^2\cdot5/\alpha$
+with $\alpha\in U_7$ representing $A_1$.
+Then $v((x-A_1)/A_1)=3/2$ and the bracket, divided by $(x-A_1)^2$,
+has exact depth eight, hence class $5$.
+
+Finally $B_1$ has class $1$ or $5$, since it is rational up to squares
+and the field contains $\sqrt{-1}$ and $\sqrt{10}$.
+Write $B_1=\beta^2$ or $5\beta^2$. In the first case set $t=1$.
+In the second solve $l^2+l=1+\alpha$ by Hensel's lemma and put
+$t=1+2l$, giving $t^2-5=4\alpha$.
+In both cases $x=A_1+2\beta t$ has class $A_1$ and
+$(x-A_1)^2-4B_1$ is zero or has that same class.
+Thus $d_v(C)=2$, $d_v(C')=4$ and the contribution is odd.
+This proves the theorem. \hfill$\square$

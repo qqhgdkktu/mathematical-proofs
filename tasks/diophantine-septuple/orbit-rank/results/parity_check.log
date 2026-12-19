@@ -1,0 +1,6 @@
+Formal increments and representatives modulo 12 verified.
+Pair 1 place counts at 2,3,5,7,11: [4, 2, 1, 1, 1]
+Pair 2 place counts at 2,3,5,7,11: [1, 4, 4, 1, 1]
+Pair 3 place counts at 2,3,5,7,11: [1, 1, 2, 4, 4]
+Dyadic table for 01: [(6, 20, 5), (1, 12, 5), (1, 12, 1), (6, 14, 1)]
+Dyadic norm for 03: 117376 valuation 7

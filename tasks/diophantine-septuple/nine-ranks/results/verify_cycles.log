@@ -1,0 +1,4 @@
+S0395: 15 strict pair tests passed
+cycle masks: total, rank, rank using zero 105 14 14
+cycles using 0 {'0123': 45, '0112': 6, '0121': 2, '0122': 7}
+cycles omitting 0 {'012': 42, '011': 3}

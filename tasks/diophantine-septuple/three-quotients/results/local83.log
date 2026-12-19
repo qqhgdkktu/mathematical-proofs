@@ -1,0 +1,15 @@
+elliptic local slope 27
+r j 1 0 N local combined det[0,1,2] exceptions 5728 57 3 0 27 72 [0, 10]
+columns at k=0 and increments (7, 35) (7, 35) (6, 38) (74, 38)
+r j 3 0 N local combined det[0,1,2] exceptions 7008 37 66 43 72 24 []
+columns at k=0 and increments (66, 62) (2, 39) (15, 42) (2, 57)
+r j 3 1 N local combined det[0,1,2] exceptions 8016 74 20 9 40 57 []
+columns at k=0 and increments (75, 46) (77, 23) (64, 0) (10, 80)
+r j 3 2 N local combined det[0,1,2] exceptions 5152 35 64 24 7 66 [60, 82]
+columns at k=0 and increments (41, 68) (61, 39) (39, 65) (26, 28)
+r j 5 0 N local combined det[0,1,2] exceptions 6672 76 22 23 63 3 [11, 51]
+columns at k=0 and increments (82, 3) (15, 15) (48, 56) (76, 4)
+r j 5 1 N local combined det[0,1,2] exceptions 7296 62 8 18 78 41 [7, 66]
+columns at k=0 and increments (21, 16) (1, 53) (51, 6) (18, 55)
+r j 5 2 N local combined det[0,1,2] exceptions 5968 27 56 56 61 80 [2, 46]
+columns at k=0 and increments (62, 50) (34, 31) (66, 61) (57, 30)

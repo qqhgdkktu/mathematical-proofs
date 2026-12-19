@@ -1,0 +1,20 @@
+CHECK companion SHA-256 PASS (b3b1e76f03f83787...)
+CHECK curve models and birational identities PASS
+CHECK torsion basis, Weil matrix, and good-prime orders PASS (proved_16=True)
+CHECK global 2-Selmer dimension 8 (recomputed) PASS
+CHECK Selmer witnesses (540) and basis conversions PASS
+CHECK 16 exact norm identities and support S' (141 primes) for eps_1 PASS
+CHECK finite (141 primes) + real (4 variants) Hilbert replay for eps_1 PASS
+CHECK 16 exact norm identities and support S' (141 primes) for eps_2 PASS
+CHECK finite (141 primes) + real (4 variants) Hilbert replay for eps_2 PASS
+PASS status=NO_INFORMATION ct_rank=0 rank_upper=4 min_margin=54
+checks: 35008, failures: 0
+CHECK companion SHA-256 PASS (16871dba80b2e5a2...)
+CHECK curve models and birational identities PASS
+CHECK torsion basis, Weil matrix, and good-prime orders PASS (proved_16=True)
+CHECK global 2-Selmer dimension 7 (recomputed) PASS
+CHECK Selmer witnesses (592) and basis conversions PASS
+CHECK 16 exact norm identities and support S' (213 primes) for eps_1 PASS
+CHECK finite (213 primes) + real (4 variants) Hilbert replay for eps_1 PASS
+PASS status=NO_INFORMATION ct_rank=0 rank_upper=3 min_margin=58
+checks: 25233, failures: 0

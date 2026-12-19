@@ -1,0 +1,56 @@
+\section{An initial descent at index seventeen}
+For the curve $E=B_{ij,k}$ of \eqref{model} over $K=K_{ij}$, let $\phi:E\to E'$ be the isogeny with kernel $\{O,(0,0)\}$. The curve $E'$ has coefficients $-2A,C$ in the same form. Put
+\[
+ d=\dim_{\F_2}\sel^{\widehat\phi}(E'/K),\qquad
+ d'=\dim_{\F_2}\sel^\phi(E/K),\qquad b=d+d'-2.
+\]
+Thus $d$ counts locally admissible abscissa classes on $E$, and $d'$ those on $E'$. The isogeny exact sequence and the alternating pairing of \cite[§2]{fisher} give
+\begin{equation}
+ \rk E(K)\le s_2(E/K)\le b,\qquad
+ s_2(E/K)\equiv b\pmod2,
+\end{equation}
+where $s_2$ is the dimension of the full $2$-Selmer group less the dimension of $E(K)[2]$. In particular $b$ does not determine $s_2$.
+
+\subhd{Computation}For $h=17$ the triples $(d,d',b)$ are
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$ij$ & $k=0$ & $k=1$ & $k=2$\\\midrule
+$01$ & $(88,3,89)$ & $(48,19,65)$ & $(42,18,58)$\\
+$02$ & $(66,17,81)$ & $(72,11,81)$ & $(78,7,83)$\\
+$03$ & $(18,62,78)$ & $(16,44,58)$ & $(25,35,58)$\\
+$12$ & $(57,13,68)$ & $(43,21,62)$ & $(33,29,60)$\\
+$13$ & $(15,78,91)$ & $(15,62,75)$ & $(5,82,85)$\\
+$23$ & $(5,96,99)$ & $(17,48,63)$ & $(19,41,58)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+The two sides of a complementary pair need not have the same initial bound, even though their ranks coincide. The least odd bound is $63$ at $B_{23,1}$, compared with $65$ at $B_{01,1}$ and $83$ at $B_{02,2}$. The advantage of the odd bounds is that further alternating pairings can in principle reduce them to three. The lower even value $58$ cannot be reduced to three by the parity-preserving sequence of \cite{fisher}. An even bound does not by itself exclude actual rank three. These calculations leave the extension question at $h=17$ open.
+
+\subhd{Choice of model}Write $(u-a)/(u-d)=G_0/H_0$ in lowest terms, $H_0>0$. Let $q$ have the sign of $H_0-G_0$ and be its squarefree part with that sign. In place of \eqref{model} use
+\[
+ D_0=q(1-r)(1-s),\quad A_0=-2D_0(H_0rs-G_0),\quad
+ B_0=D_0^2(eH_0-G_0)(fH_0-G_0).
+\]
+Relative to the model obtained from \eqref{model} by dividing the coordinates by $H^2,H^3$, the coefficient ratio for $A_0$ is $H_0^2 q/(H_0-G_0)$, a square, and that for $B_0$ is its square. Thus the rational change of coordinates preserves the abscissa classes and both dimensions.
+
+\subhd{Support and local images}The file \file{support.json} lists 216 rational primes, including all primes up to 23. The verifier proves primality, removes these small primes from $H_0-G_0$ and checks that the absolute remainder is a square. Outside the small set the rational numbers
+\[
+ (eH_0-G_0)(fH_0-G_0),\qquad G_0H_0
+\]
+have disjoint support and only simple zeros. The verifier establishes this by exact division, with no bound on the size of the input. The defining constants $e,f,1-e,1-f,e-f$ are units there and the fields are unramified. Hence the same tests give the supports of $B_0$ and $C_0=A_0^2-4B_0$.
+
+At any other odd place outside the small set both curves have good reduction. Their abscissa images are the unit square classes. At $v(B_0)=1$ we have $v(C_0)=0$ and $A_0$ is a unit. On the dual curve the equation is
+\[
+ y^2=x\big((x-A_0)^2-4B_0\big).
+\]
+If $v(x-A_0)>0$, its right side has odd valuation. Otherwise the bracket is a square, forcing $x$ to be a square for $x\ne0$. At zero the assigned class $C_0$ is square as well. Thus the dual image is trivial and the original image is full, by local duality. Interchange the curves for $v(C_0)=1$.
+
+At every place above a small prime the verifier forms a basis of local square classes by testing for full rank of the Hilbert matrix. It then finds independent abscissa classes, accepting a nonzero candidate only when substitution gives zero or a square in the completion. The class of $(0,0)$ is the linear coefficient. For a finite place above $p$ the two images are orthogonal complements of total dimension
+\[
+ 2+\mathbf1_{p=2}[K_v:\Q_2].
+\]
+The computation checks this dimension and orthogonality at every place. The sampling procedure can fail to find enough classes, in which case verification stops. No completeness conclusion depends on the number of trials. At a real embedding the negative class occurs precisely when $B_0<0$ or when $A_0>0$ and $C_0>0$, by the signs of the real roots. The dual rule is identical with the coefficients exchanged.
+
+\subhd{Global calculation}For each side let $S$ contain all places over the small primes and those where the local image is full among the remaining primes. Use the group of square classes with even valuations outside $S$. The script computes its generators in proof mode, checking the dimension against $r_1+r_2+|S|+\dim_{\F_2}\mathrm{Cl}_{K,S}[2]$, where $(r_1,r_2)$ is the signature. Impose orthogonality to the opposite image at each small place and the sign conditions at real places. Where the required image is trivial outside $S$, the valuation is already even, so pairing with a uniformizer suffices. The two nullities give $d,d'$. Run \file{v17/descent.py} with SageMath 10.10 to regenerate all eighteen rows.

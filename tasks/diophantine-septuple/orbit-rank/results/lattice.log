@@ -1,0 +1,4 @@
+'OrbitRank.descentFloors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.successiveBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRank.newGram' does not depend on any axioms
+'OrbitRank.indexOne' depends on axioms: [propext, Quot.sound]

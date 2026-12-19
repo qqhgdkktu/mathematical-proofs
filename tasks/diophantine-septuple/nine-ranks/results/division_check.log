@@ -1,0 +1,6 @@
+103-adic candidates after sign modulo 412 [317]
+p,h,k,u,traces,disc 61 1 1 2 [-2, -10] [-240, -144]
+p,h,k,u,traces,disc 61 3 1 44 [2, -6] [-240, -208]
+p,h,k,u,traces,disc 61 5 1 25 [2, 10] [-240, -144]
+p,h,k,u,traces,disc 61 7 1 22 [-2, 6] [-240, -208]
+p,h,k,u,traces,disc 8573 317 0 1895 [-30, 90] [-33392, -26192]

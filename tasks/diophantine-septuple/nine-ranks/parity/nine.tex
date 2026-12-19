@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Local two-isogeny ratios and a period of 240},
+ pdfkeywords={rational Diophantine septuple, two-isogeny, Selmer group, parity, rank jump}}
+\title{Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{20 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Parity of nine Selmer bounds}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\widehat\phi}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\CT}{\mathrm{CT}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Parity of nine Selmer bounds in an elliptic\\[1.5pt]
+orbit of rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large Local two-isogeny ratios and a period of 240\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 20 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}For each odd index of an elliptic orbit of rational
+Diophantine sextuples, nine elliptic curves give necessary rank
+conditions for adjoining a seventh entry. We determine the simultaneous
+parities of their first $2$-Selmer bounds. They have least even
+period 240 and take 22 distinct values. The proof combines local
+isogeny ratios with square-class certificates over two quartic
+completions at two. The parity of the actual ranks remains undetermined
+in general.
+
+\section{The simultaneous classification}
+On $E_0:Y^2=(X+2673)(X-972)(X-1100)$ take $P=(0,53460)$,
+$S=(1296,15876)$. For each odd integer $h$ with $|h|\ge3$ set
+\[
+ t=(-55/36,-27/20,5/9,0),\quad u_k=X(hP+kS)/1485,\qquad
+ V_h=\{t_0,t_1,t_2,u_0,u_1,u_2\}.
+\]
+These sextuples belong to the construction of \cite{dkms,orbit}.
+For the curves defined in \S2 write $p_k=(s_2(B_{0j,k}(h)/K_{0j})
+\bmod 2)_{j=1,2,3}$, where $s_2$ is the first $2$-Selmer bound.
+Negating $h$ interchanges $p_1,p_2$. Put
+$c_5=[h\equiv\pm1\pmod5]$, $c_3=[3\nmid h]$, with brackets
+denoting indicators. Define $\epsilon_k,\eta_k$ by membership in
+the following residue sets.
+\[
+\begin{array}{c|l|l}
+ k&\epsilon_k=1\quad(h\bmod48)&\eta_k=1\quad(h\bmod12)\\ \hline
+ 0&3,9,15,33,39,45&5,7\\
+ 1&17,23,29,35,41,47&1,3\\
+ 2&1,7,13,19,25,31&9,11
+\end{array}
+\]
+\textbf{Theorem.}
+For every such $h$, the three vectors in $\mathbb F_2^3$ satisfy
+\begin{equation}\label{main}
+ \boxed{\begin{aligned}
+ p_0&=(\epsilon_0+c_5+c_3,\ 1+\eta_0+c_5+c_3,\ 1+\eta_0+c_5),\\
+ p_k&=(\epsilon_k,\ 1+\eta_k,\ \eta_k)\qquad(k=1,2).
+ \end{aligned}}
+\end{equation}
+The least even period is 240. The 120 odd classes give 22 distinct
+vectors $(p_0,p_1,p_2)$. Exactly $12,12,42,54$ classes have
+$2,3,4,5$ odd entries, respectively. In particular at each of the
+shifts $k=1,2$ exactly one of the bounds for $02,03$ is odd.
+
+The earlier selection rule in \cite[\S12]{orbit} gives an odd
+bound at a chosen shift. Formula \eqref{main} treats all three
+shifts simultaneously, including the unshifted point. The proof
+occupies \S\S2--5. Section 6 explains what the classification
+implies for a possible seventh entry.
+
+\newpage
+\section{The curves and the parity formula}
+Fix $j\in\{1,2,3\}$ and $k\in\{0,1,2\}$. Put $u=u_k$,
+$a=t_0$, $d=t_j$ and let $b,c_0$ be the other two anchors in their
+original order. Define
+\begin{align*}
+ e&=(b-a)/(b-d)=r^2, & f&=(c_0-a)/(c_0-d)=s^2, &
+ K_{0j}&=\Q(r,s),\\
+ g&=(u-a)/(u-d), & c&=(1-r)(1-s), & D&=c(1-g).
+\end{align*}
+The six entries are distinct and nonzero by \cite[\S1]{orbit}, so
+the following cubic is nonsingular. Changing signs of the radicals
+gives conjugate curves. We use the $g$-model of \cite[\S10]{orbit},
+\begin{equation}\label{curve}
+ \begin{aligned}
+ C=B_{0j,k}(h)\colon y^2&=x(x^2+Ax+B),\\
+ A&=-2D(rs-g),\qquad B=D^2(e-g)(f-g),\\
+ F&=A^2-4B=4D^2g(r-s)^2.
+ \end{aligned}
+\end{equation}
+Write $K=K_{0j}$ and $C'$ for the curve with coefficients $-2A,F$.
+The two-isogeny $\phi:C\to C'$ with kernel generated by $(0,0)$
+has dual $\widehat\phi$. For any place $v$ let $d_v(C')$ denote
+the dimension over $\F_2$ of $C'(K_v)/\phi C(K_v)$, and $d_v(C)$
+the corresponding dimension for $\widehat\phi$. The abscissa modulo
+squares identifies these quotients with the local descent images.
+On $C$ use the exceptional classes $1,B$ at infinity and $(0,0)$,
+and on $C'$ use $1,F$. At finite places the dimensions sum to
+$2+v_2(\#(\mathcal O_v/2\mathcal O_v))$, by the local index of
+doubling. In particular they sum to two at odd places.
+
+By Cassels's formula \cite{cassels} and the alternating isogeny
+pairing \cite[\S2]{fisher},
+\begin{equation}\label{ratio}
+ s_2(C/K):=\dim_{\F_2}\sel^2(C/K)-\dim_{\F_2} C(K)[2]
+ \equiv\sum_v(d_v(C')-1)\pmod2 .
+\end{equation}
+Indeed the isogeny Selmer dimensions differ by the indicated sum,
+since the two rational kernels have the same size. In passing to
+the full $2$-Selmer group the first dimension loses
+$2-\dim C(K)[2]$, and the second loses an even number.
+For local comparisons at a rational prime $p$ use the valuation
+$v(p)=1$, calling its multiple by the ramification index the
+integral order.
+
+\subhd{Odd-place tests}
+Suppose $v(B)>2v(A)$. Then $d_v(C')=1$ exactly when $A$ is
+nonsquare and the Hilbert symbol $(A,B)_v=1$, and otherwise it
+is zero. In fact $F$ is square and the abscissa test on $C'$ uses
+$x((x-A)^2-4B)$. Outside $v(x-A)>v(A)$ the bracket is square.
+Inside, $x$ has class $A$. For nonsquare $A$ this class occurs
+precisely when $4B=z^2-Ay^2$ is soluble. Such a solution has
+$v(z)>v(A)$, since otherwise $z^2-4B$ is a nonzero square.
+Take $x=A+z$. When $A$ has even integral order, the criterion
+reduces to $A$ nonsquare and $B$ of even integral order.
+The test also applies to the dual curve since its double dual
+is isomorphic to $C$.
+
+\newpage
+If the integral orders of $B,F$ are even, use square scaling on
+$x$ to make their minimum zero or two. Minimum zero gives good
+reduction when both orders are zero. With minimum two, $A^2=F+4B$
+forces $A$ into the maximal ideal. Nonsquare $B$ supplies a
+nonsquare unit class on $C$, and square $F$ supplies an odd class
+since at least one root $(-A\pm\sqrt F)/2$ has order one.
+Interchanging $B,F$ gives the dual statements. The two independent
+dimensions so obtained exhaust the dimension sum. We call this the
+second test, using it when the minimum is two or both orders are zero.
+
+\section{Local contributions and the index disks}
+The following table gives the parameters of the three rows.
+\[
+\begin{array}{c|rr|rrr}
+ & e& f&[e]&[f]&[(1-e)(1-f)]\\ \hline
+ 01&375/343&275/243&105&33&21\\
+ 02&-32/343&-11/4&-14&-11&7\\
+ 03&-32/243&15/4&-6&15&-3
+\end{array}
+\]
+The last three columns represent rational square classes. Both
+$B,F$ are rational up to squares and
+$N(A)=16(1-e)^2(1-f)^2(1-g)^4(g^2-ef)^2$ is square.
+
+\subhd{Inputs from the companion paper}
+We use the following local results of \cite[\S\S10--11]{orbit}.
+Contributions to \eqref{ratio} at infinity, $3$ and $p>11$ vanish
+modulo two for all shifts. Those arguments use the table above and
+the even order of any pole of $u$ at $p>11$, with no restriction
+on $k$. For $k=1,2$ the combined contributions at $5,7,11$ in row
+order are $(0,1,0)$. These use $5u\equiv2\pmod5$, $u\equiv1\pmod7$
+and $u\equiv\pm1\pmod{11}$ and are independent of the dyadic disk.
+For $01$ the dyadic contribution is zero when $w=v_2(u)\ge5$.
+For $U=4u\equiv1\pmod8$ it is $[U\not\equiv17\pmod{32}]$.
+This last calculation is a statement on disks of $u$ and applies
+unchanged to $k=0$.
+
+\subhd{Formal increments}
+Use $t'=-X/Y$ as parameter at infinity. For an integral point
+$R$ and formal point $Q$ the chord law gives
+\[
+ X(R+Q)=X(R)+2Y(R)t'(Q)+O(t'(Q)^2)
+\]
+with integral coefficients. The formal parameters of $3P,6P,12P,48P$
+at two have valuations $1,2,3,5$. Thus $k=0$ is in the formal
+group exactly when $3\mid h$. For all shifts one checks at
+$h=1,3,\ldots,47$ that either $w\ge5$, $v_2(Y)=2$ or $w=-2$,
+$U\equiv1\pmod8$. For an integral representative adding $12P$
+fixes $X$ modulo 64. For a formal representative adding $48P$
+changes $t'$ by a multiple of 32, so $4X=4/t'^2-4\cdot601+O(4t'^2)$
+is fixed modulo 32. Indeed the change of $4/t'^2$ has valuation
+at least $2+5+2-4=5$, and the remaining integral power series
+is stable to the same precision. Hence
+\begin{equation}\label{disks}
+ \epsilon_k=[w=-2,\ U\not\equiv17\pmod{32}],\qquad \eta_k=[w=5].
+\end{equation}
+
+\newpage
+\section{The odd places for the unshifted point}
+For $u=u_0$ we claim the following contributions modulo two.
+\[
+\begin{array}{c|ccc}
+ &5&7&11\\ \hline
+ 01&c_5&c_3&0\\
+ 02&1+c_5&c_3&0\\
+ 03&c_5&0&1
+\end{array}
+\]
+Here $v_5(u)\ge1$, with $v_5(u)\ge2$ precisely when $c_5=1$.
+Indeed $10P$ has formal parameter valuation two and $Y(hP)$ is
+divisible by five for the five odd representatives modulo ten,
+so $X$ is fixed modulo 125 on each class. Similarly $v_{11}(u)\ge1$
+using $\pm P$ and $4P$. At seven use $6P$ and $\pm P,3P$.
+When $c_3=1$ we have $u\equiv0\pmod7$ and otherwise both
+$u-t_1,u-t_2$ are divisible by 49.
+
+At a single place of local degree four the two rational square
+classes $e,f$ generate the entire local square-class
+group at the odd prime. Thus all rational classes become squares.
+
+At eleven for $01,02$ we have $v(g)\ge1$, $v(r)=0$,
+$v(s)=1/2$ and $v(A)=1/2$. Thus both dimensions are one by the
+second test. At seven for $03$, pair $(r,s)$ with $(-r,-s)$.
+The twist ratio has class $(1-e)(1-f)\sim-3$, a square there,
+so paired curves are isomorphic. For $01,02$ the unique completion again contains the rational
+square roots. If $c_3=0$, then $v(g)\le-2$ and $v(rs)=-3/2$, so
+$A$ has odd integral order and both dimensions are one. If $c_3=1$,
+then $g\equiv f\equiv-1$ and $v(B)>2v(A)$. The reduction of
+$A/(2r^2(1-g))$ is $s(1-s)$, of residue norm two, a square modulo
+seven. Hence $A$ is square and $d_v(C')=0$.
+
+At five for $01$, $v(r)=3/2$, $v(s)=1$ and $v(g)\ge2$.
+For $v(g)>2$ the second test gives dimensions one as above.
+For $v(g)=2$ the quotient $A/(2g)$ reduces to one, so $A$ is
+square. Since $v(f-g)=1+v(u)$, we have good reduction after
+scaling if $v(u)=1$, and $v(B)>2v(A)$ otherwise. In this last
+case $d_v(C')=0$. For $03$ there are two ramified quadratic
+places. If $v(u)=1$ and $v(g)=0$, reduction is good after
+scaling. If $v(u)=1$ and $v(g)>0$, then $v(A)$ is half-integral
+at both places and the second test gives equal dimensions since
+the orders of $B,F$ differ between places by multiples of four
+and their classes are rational up to squares. For $v(u)>1$ we
+have $v(g)<0$ and $v(F)>2v(A)$. The two classes of $-2A$ differ
+by $1-e$ since $rs/g$ has positive valuation. This is nonsquare
+as $(1-e)/25\equiv2\pmod5$. The
+orders of $A,F$ are even, giving total contribution one.
+
+\subhd{The two split cases}
+Consider $02$ at five and $03$ at eleven. In each case $r,s$
+reduce to signs. Locally put $m=v(a-d)$ and
+$i=v(u-a)$, $j=v(u-d)$, reusing $j$ only in this calculation.
+Here $m=2,1$ respectively. First suppose $i,j\ge m$. Then
+$\min(i,j)=m$ and
+\begin{align*}
+ v(1-g)&=v(e-g)=v(f-g)=m-j,\\
+ v(B)&=2v(c)+4(m-j),\qquad v(F)-v(B)=|i-j|+2v(r-s),
+\end{align*}
+where $c=(1-r)(1-s)$. Equal signs give $v(r-s)=1$ and even
+$v(c)$, opposite signs give $v(r-s)=0$ and odd $v(c)$.
+Within either pair the classes of $-2A$, when nonzero, differ by
+$(1-e)(1-f)$, a nonsquare unit class ($7$ or $-3$).
+
+\newpage
+When $v(F)>v(B)$ we have $v(B)=2v(A)$ and use the first test
+on the dual curve. For equal signs the pair contributes one
+precisely when $|i-j|$ is even. For opposite signs and $i\ne j$,
+both quadratic coefficients have odd valuation. Their Hilbert
+symbols against $F$ differ precisely for $|i-j|$ odd. Thus the
+opposite pair contributes one in that case only. If $i=j$ the
+opposite pair contributes zero by the second test. The total is one.
+
+Only $02$ at five can have $\min(i,j)<m$, in which case $i=j=1$.
+Put $z=v(u)$. We have $v(1-g)=v(e-g)=1$, $v(f-g)=z$.
+For $z=1$ the equal signs give good reduction after scaling, while
+the opposite signs give even $v(A)$ and $v(B)-2v(A)=2$, hence
+contribute one by the nonsquare ratio. For $z>1$ the values of
+$v(rs-g)$ are one for equal signs and zero for opposite signs.
+All $v(A)$ are even, $v(B)>2v(A)$ and the parity of $v(B)$ is
+common. The norm of $A$ gives even total contribution. Since
+$i,j\ge2$ requires $z=1$, this proves the odd-place table.
+
+
+\section{The quartic completions at two}
+We show that $02$ and $03$ each contribute $\eta_k$. Again use
+$v(2)=1$. At either unique place the dimension sum is six.
+For either orientation of the isogeny, write $(A_*,B_*)$ for the
+source coefficients. If $v(B_*/A_*^2)\ge4$ and the class of $A_*$
+has no representative in $1+4\mathcal O$, the target dimension is
+one. Indeed the exceptional class $A_*^2-4B_*$ is square.
+Write $z=x-A_*$. If $v(z/A_*)<2$, the bracket $z^2-4B_*$
+is square. At equality the bracket and $x/A_*$ have classes in
+$1+4\mathcal O$, excluding a point. At greater depth $x$ has
+class $A_*$. The norm equation $4B_*=z^2-A_*y^2$ is soluble
+by the projection formula for Hilbert symbols, since $B_*$ is
+rational up to squares and $N(A_*)$ is square. The same comparison
+forces $v(z/A_*)>2$ for a solution, giving the required class.
+
+\subhd{The integral disk with $w\ge6$}
+For $02$ use the original source. Then $v(g)=-2$ and
+$v(B/A^2)=w-2$. The norm of $A$ down to $\Q_2(r)=\Q_2(\sqrt2)$
+has class $(1-f)(g^2-ef)\sim15$. Norms of units in
+$1+4\mathcal O$ remain in that group in the smaller field.
+Over either quadratic subfield used here with residue field
+$\F_2$, such a unit has class $1$ or $5$ by reduction of its
+coefficient of four and Hensel's lemma. Neither $15$ nor $3$
+is a square in $\Q_2(\sqrt2)$.
+
+For $03$ take $(-2A,F)$ as source. Now $v(g)=-w-2$,
+$v(F/(4A^2))=w-2$, and $-2A$ has class $1-s$ since $1-r$,
+$1-1/g$ and $1-rs/g$ are squares. Write $y^2=-4-2s$,
+$\pi=1+y$, as in \cite[\S10]{orbit}. Here
+$y=(\sqrt{-6}\pm\sqrt{-10})/2$ with appropriate signs, and
+$\pi^4-4\pi^3+14\pi^2-20\pi+10=0$ is Eisenstein.
+The norm of $(1-s)\pi^4-(1+\pi^2)^2$ is $117376$, of
+$2$-adic valuation seven. Hence the class has a representative
+of exact depth seven in the integral filtration. No square has
+exact depth seven, by expanding $(1+t)^2$. Thus the class does
+not meet $1+4\mathcal O$, which has depth eight. The criterion
+proves the assertion for both fields.
+\newpage
+\subhd{Two collision disks}
+On $U\equiv1\pmod8$ put $\alpha=4a$ and $\beta=4t_1$. For
+$U\equiv\alpha$ or $\beta$ modulo $2^{11}$, respectively,
+$v(g)\ge11$ or $v(e-g)\ge11$. Since $v(rs)=3/2$,
+$v(f)=-2$, the source $(-2A,F)$ or $(A,B)$ respectively has
+$v(B_*/A_*^2)\ge4$. For $02$ the integral order of $A_*$ is odd.
+For $03$ its norm to $\mathbb Q_2(s)$ has class
+$(1-e)(g^2-ef)\sim10$. This cannot come from $1+4\mathcal O$,
+whose norm would have class $1$ or $5$ in that quadratic field. Neither $10$ nor $2$ is square in
+$\mathbb Q_2(s)=\mathbb Q_2(\sqrt{-1})$. This treats both disks.
+
+For the other disks use the witnesses in \file{data/nine.json},
+checked by \file{nine.py}. They cover the rest of $U\equiv1\pmod8$
+and all of $U\equiv128\pmod{256}$, the latter equivalent to $w=5$.
+With $H=U-4d$, $G=U-4a$ and $L=(1-r)(2-2s)(4a-4d)$ the
+scaled integral coefficients are
+\[
+ A=-2L(2Hrs-2G),\qquad B=L^2(eH-G)(4fH-4G).
+\]
+These differ from the $g$-model by the square scaling factor
+$4H^2$ on the abscissa. We use both these coefficients and the
+dual coefficients $-2A,A^2-4B$.
+
+\subhd{Verification of the dyadic witnesses}
+For $02$ take $\pi^2=2$, $\omega^2+\omega+3=0$ and the integral
+basis $1,\pi,\omega,\pi\omega$. Then
+$r=4\pi\sqrt{-1/343}$ and $2s=1+2\omega$.
+For $03$ use the power basis of $\pi=1+y$ above, so $r=4(y+y^{-1})/27$, $2s=-4-y^2$.
+In these bases the integral order $v_\pi$ of a vector is the
+minimum of $e_2v_2$ of its coefficients plus the respective
+weights $(0,1,0,1)$ or $(0,1,2,3)$, where $e_2=v_\pi(2)$.
+This follows from independence of the residue basis for $02$
+and the Eisenstein equation for $03$.
+
+A nonzero local square class is determined by the parity of the
+integral order and the unit part modulo $\pi^{2e_2+1}$ up to
+squares, by Hensel's lemma. The program enumerates the units and
+their squares in this finite ring. In each field there are 32
+unit classes. Arithmetic is performed modulo $2^{72}$ and the
+precision checks include the divisions needed for normalization.
+
+Each data row specifies the field, $u_*,n$ defining
+$U=u_*+2^nt$ for $t\in\mathbb Z_2$, and the two lists of
+abscissae in the corresponding basis. For every listed $x$ form
+$Z(t)=x^2+A(U)x+B(U)$ on the indicated model. Check
+\[
+ v_\pi(Z(i)-Z(0))\ge v_\pi(Z(0))+2e_2+1\qquad(i=1,2).
+\]
+The same inequality holds for all $t$ by expansion in
+$1,t,\binom{t}{2}$. Hence $Z$ has constant nonzero class. It
+must equal the class of $x$ for $x\ne0$, while for $x=0$
+it gives the exceptional class directly. The two lists have
+independent classes separately and total size six, proving
+completeness. The counts by target dimension are
+\[
+\begin{array}{c|rrrrr|r}
+ &1&2&3&4&5&\text{total}\\ \hline
+ 02&48&9&65&0&50&172\\
+ 03&32&0&102&4&44&182
+\end{array}
+\]
+The disks are pairwise disjoint within each field and cover 8384
+residues modulo $2^{16}$ apiece, exactly the required set.
+Even target dimensions occur precisely on the $w=5$ disks.
+Together with the analytic cases this proves the dyadic assertion.
+Summing the contributions gives \eqref{main}.
+Enumeration of the odd classes modulo 240 proves the stated counts
+and rules out every smaller even period. \done
+
+\newpage
+\section{Consequences and verification}
+For $n\ge1$ let $b_n(C)$ be the dimension of the image of
+$\sel^{2^n}(C/K)\to\sel^2(C/K)$ minus $\dim C(K)[2]$.
+This is a nonincreasing sequence of upper bounds on the rank with
+$b_1=s_2$. Its parity is constant by \cite[Theorem~2.1 and
+Lemma~2.2]{fisher}, as applied in \cite[\S12]{orbit}. In particular
+the nine entries in \eqref{main} describe every finite level.
+The complementary pairs $23,13,12$ have the same respective
+parities as $01,02,03$ by \cite[\S\S6,12]{orbit}.
+
+For all nine curves the rank is at least three. A seventh entry,
+meaning $\xi\in\Q^\times\setminus V_h$ with $1+\xi t$ a rational
+square for all $t\in V_h$, would force all nine ranks to be at least
+four by \cite[Theorem~1]{orbit}. Thus an even entry forces $b_n\ge4$
+already, while an odd entry forces $b_n\ge5$ if an extension exists.
+No assumption on finiteness of the Tate--Shafarevich group is used.
+The parity of a descent bound does not determine the rank. Whether
+one specialized rank is three at every index remains open here.
+
+\subhd{Examples}
+For $h=13$ we get $(101,001,110)$ in the indicated order, writing each
+triple without commas. Thus $02$ at shift two has odd bound. For
+$h=17$ the triples are $(110,110,010)$. A rank upper bound of
+three still requires a separate argument in any selected case.
+
+\subhd{Reproduction}
+Run \file{python3 nine.py} with assertions enabled and
+\file{data/nine.json} in place. The script checks the short
+periods, all 354 local certificates, the two residue covers and
+the distribution of the parity vectors. It uses only the Python
+standard library. For a separate sample check run
+\file{sage -python nine\_tate.py}. This uses Tate's algorithm at
+$2,3,5,7,11$ for each of the nine curves and the 24 odd indices
+from 3 to 49. On each curve the sample check compares the local dimensions by
+using the ratios of Tamagawa numbers and of minimal differentials.
+The finite sample does not enter the proof. The analytic arguments and the inputs from \cite{orbit} are
+outside these scripts.
+
+\subhd{Acknowledgement}
+AI tools assisted with the arguments, code, calculations and exposition.
+This note has not been externally refereed. Lean checks the period and distribution from the stated formula. The local arguments have no Lean formalization.
+
+\begin{thebibliography}{4}\small
+\setlength{\itemsep}{1pt}
+\bibitem{orbit} M. Aharodni, \emph{Simultaneous rank jumps and rational
+Diophantine sextuples in an elliptic orbit}, companion research note,
+20 December 2026, Theorem~1 and \S\S6,10--12.
+\bibitem{cassels} J. W. S. Cassels, \href{https://doi.org/10.1515/crll.1965.217.180}{Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer}, \emph{J. Reine Angew. Math.} \textbf{217} (1965), 180--199.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{IMRN} 2017 (2017), 490--508.
+\bibitem{fisher} T. Fisher, \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}, arXiv:1509.03234, Theorem 2.1 and Lemma 2.2.
+\end{thebibliography}
+\end{document}

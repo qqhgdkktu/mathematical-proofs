@@ -1,0 +1,11 @@
+01: trace 92725/64, norm 625/4
+02: trace -31208/5625, norm 104976/15625
+03: trace -28136/3025, norm 1882384/75625
+Both nonzero shifts: 5u = 2 mod 5 and u = 1 mod 7
+Orders at 103 and 41: 4, 12. Denominator root: 394668810340643749612484314048457384832071045882520
+Tate test at 103: n = [79] mod 103, h = 317 mod 412 after sign choice
+p=61, h=1, u=2, T=[48, 1], traces=[-2, -10], discriminants=[-240, -144]
+p=61, h=3, u=44, T=[38, 44], traces=[-2, -6], discriminants=[-240, -208]
+p=61, h=5, u=25, T=[48, 1], traces=[-2, -10], discriminants=[-240, -144]
+p=61, h=7, u=22, T=[38, 44], traces=[-2, -6], discriminants=[-240, -208]
+p=8573, h=317, u=1895, T=[2772, 3055], traces=[-30, -90], discriminants=[-33392, -26192]

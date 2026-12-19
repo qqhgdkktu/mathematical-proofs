@@ -1,0 +1,60 @@
+square [(1, 4), (1, 6), (1, 7), (2, 3), (2, 5), (2, 6), (3, 5), (3, 6), (4, 6), (4, 7), (5, 6)] f times a square [(1, 2), (1, 3), (1, 5), (2, 4), (2, 7), (3, 4), (3, 7), (4, 5), (5, 7)] remaining [(6, 7)]
+exceptional finite k [-4, -2, 0, 4/3, 2, 4, 8]
+-4 False True poles []
+-2 True False poles [1, 2, 3, 6]
+0 False False poles [2, 3, 5, 6]
+4/3 True True poles [3, 4, 5, 6, 7]
+2 False True poles [1, 2, 3, 5]
+4 True False poles []
+8 False False poles []
+n,eps,k 4 0 -4/3 tuple [216/185, 7344/185, 518/45, 25900/690561, 4004/1665, 166600/37, 100/333] failed [(6, 7)]
+n,eps,k 4 1 28 tuple [-1568/4485, -23616/73255, 16675/7644, 102190725/44382244, 181071/73255, -62869859/162355620, 663/460] failed [(6, 7)]
+26 nondegenerate specializations tested, all 21 pairs each
+Saturated generators and exceptional fibres verified.
+omitted, subset size, w-dependent, marked count, two lower bounds
+6 2 False 12 28 20
+6 2 True 18 26 24
+6 3 False 31 28 16
+6 4 False 15 32 28
+6 4 True 12 52 38
+6 5 False 6 120 60
+7 2 False 18 32 28
+7 2 True 12 34 28
+7 3 False 22 32 24
+7 3 True 12 42 38
+7 4 False 20 44 20
+7 4 True 4 58 44
+7 5 False 6 92 40
+7 5 True 4 146 66
+Exact scores at 4G [(15, 16), (17, 58), (18, 67), (19, 51)]
+sieve 2 2 674 0
+sieve 4 4 1348 0
+sieve 12 12 2560 2
+sieve 24 24 3681 4
+sieve 120 120 2940 13
+sieve 360 18 1418 28
+sieve 720 9 1434 38
+sieve 5040 9 1434 53
+sieve 55440 9 1407 71
+sieve 110880 9 1401 87
+sieve 332640 9 1401 100
+sieve 4324320 9 1401 118
+sieve 21621600 9 1401 130
+sieve 367567200 9 1401 147
+sieve 6983776800 9 1401 162
+sieve 48886437600 9 1401 176
+sieve 1124388064800 9 1401 191
+sieve 2248776129600 9 1401 207
+sieve 65214507758400 9 1401 223
+sieve 2021649740510400 9 1401 239
+sieve 6064949221531200 9 1401 250
+sieve 224403121196654400 9 1401 266
+sieve 9200527969062830400 9 1401 283
+sieve 395622702669701707200 9 1401 300
+sieve 4351849729366718779200 9 1401 314
+sieve 204536937280235782622400 9 1401 330
+sieve 2658980184643065174091200 9 1401 344
+First pass [(0, 337), (1, 325), (2, 208), (3, 264), (4, 1), (1329490092321532587045600, 2), (1329490092321532587045601, 131), (1329490092321532587045602, 131), (1329490092321532587045603, 2)]
+4 mod M excluded with periods dividing M and primes through 73
+Necessary n mod 1329490092321532587045600 in {0,1,2,3} on both torsion translates.
+For an ordinary parameter this forces |n| >= 1329490092321532587045597

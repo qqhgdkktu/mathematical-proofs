@@ -1,0 +1,73 @@
+\section{The Mordell--Weil lattice}\label{sec:heights}
+\theorem{2}{The generic group}For all six curves over $K_{ij}(E_0)$ the torsion subgroup is $\langle T\rangle$ of order two.
+A basis modulo torsion is $Q_0,R,Q_+-R$, with Shioda matrix $16I_3$.
+Thus the three original marks have index two modulo torsion.
+
+\prf Work on the relatively minimal elliptic surface over the geometric
+base. Write $N(W)=P+4W$, $N=N(U)$, $v(W)=w_a(2W)$ and let
+$B_\theta\in E_0[2]$ lie over $z=-1/\theta$, with $B_0=O$.
+The discriminant $16B^2C$ gives 32 fibres of type $I_2$ over each of
+$b,c$ and 32 of type $I_1$ over each of $a,d$. At the 16 double poles
+of $u$, scaling by $(\pi^2,\pi^3)$ for a uniformizer $\pi$ gives good
+reduction. Thus $\chi=192/12=16$. Let $m(V,W)$ count the $I_2$ fibres
+where both sections meet the nonidentity component. The height formula
+\cite[Cor.~6.11, \S11.8]{shioda} gives
+\begin{align*}
+ \langle V,W\rangle&=16+V\cdot O+W\cdot O-V\cdot W-\tfrac12 m(V,W),\\
+ \langle V,V\rangle&=32+2V\cdot O-\tfrac12 m(V,V).
+\end{align*}
+A nonzero section meeting only identity components has
+height at least 32. Doubling any section puts it on those components,
+so torsion has exponent two. Since $C$ has simple zeros, only $T=(0,0)$
+gives nonzero two-torsion.
+
+\subhd{The three heights}
+The exceptional values $0,\infty,\pm r,\pm s$ of $v(U\pm S)$ require
+$N\pm S\in E_0[2]$. Then $N$ is rational of order three or six, so
+$u$ is finite and avoids all anchors since $z(B_\theta\pm S)$ in the order of the four anchors is
+$-52/165,\ 12/5,\ 8/15,\ 48/55$. Thus all three sections pass through the node
+exactly over $b$ among the $I_2$ fibres. Their common correction is 16.
+
+Above a fixed $N$, the 16 lifts split equally between the two signs of
+$v(U)$ whenever finite and nonzero. Indeed, some translation by
+two-torsion negates $w_a$, for otherwise it would descend under doubling,
+contradicting the nonzero half-divisor class $B_a-B_d$. Hence
+$v(U\pm S)=r$ at eight lifts of $B_b\mp S$, with $v(U\pm S)-r$
+vanishing to order two by ramification of $z$. These give double poles
+of the minimal abscissa and there are no others by \eqref{map}.
+Thus $Q_\pm\cdot O=8$, whereas $Q_0\cdot O=0$. The heights are
+$16,32,32$.
+
+\subhd{Reflections}
+For $N\in E_0[2]$ the reflection $\rho_U(W)=2U-W$ negates $N(W)$.
+The sign of $v\circ\rho_U/v$ is $(-1)^{\operatorname{ord}_U v}$ by
+comparison at the centre. It is positive exactly for $N=B_b,B_c$.
+There $J\circ\rho_U/J$ likewise has sign $(-1)^{\operatorname{ord}_U J}$,
+negative exactly at the eight lifts with $v(U)=r,s$, respectively,
+by \eqref{sign}. Composing reflections at two lifts of $B_b$ with
+opposite signs gives a translation by two-torsion negating $J$.
+It fixes $Q_0$ and negates both $Q_\pm$, since the remaining square
+root in \eqref{map} can be taken as
+$n_\pm w_0(2(U\pm S))/53460$ with the chord intercept of \S2.
+Invariance of the pairing gives $\langle Q_0,Q_\pm\rangle=0$.
+
+\subhd{Intersections}
+A meeting of $Q_+,Q_-$ forces $v_+=v_-$ by the fractional linear
+abscissa in \eqref{map}. At $u=b$ compare $x/(u-b)$ on the blow-up
+of the node, and at a pole compare $\pi^2x$. Hence $\xi_+=\xi_-$,
+so $N\in E_0[2]$, and only $B_b,B_c$ remain. For $N\ne O$ the two
+nonzero intercepts are opposite and $w_0(2W)$ is reflection-invariant.
+At $N=O$ both intercepts have the same simple polar part
+$-X(S)Y(N)/X(N)$, while $w_0(2W)$ changes sign by its simple zero
+at $U$ since $d\ne0$. Here $\pi^3y$ is a unit, as $eH-G$ has
+a double pole and $v_\pm$ avoid $r,s$. Thus in either case the nonzero
+minimal ordinates coincide exactly when the reflection negates $J$.
+Each meeting is simple, since $z$ is unramified at $N\pm S$ with
+opposite derivatives in invariant coordinates, and hence both
+$\xi_+-\xi_-$ and the minimal abscissa difference vanish simply.
+Consequently $Q_+\cdot Q_-=16$ and $\langle Q_+,Q_-\rangle=0$.
+
+Since $2R=Q_+-Q_-$ the indicated basis candidates have matrix $16I_3$.
+Their index $m$ is odd by \S\ref{sec:half}. If $G_0$ is a Gram matrix
+of the full lattice, then $2^{12}=m^2\det G_0$ and all entries of
+$G_0$ lie in $\tfrac12\Z$. Hence $m=1$. \done

@@ -1,0 +1,9 @@
+Exact signs against PARI nfeltsign: 864 OK
+Finite local square tests against nfislocalpower and coset representatives: 34344 OK
+Small-place Hilbert test against opposite candidates: OK
+Rejected altered list 0 0
+Rejected altered list 0 1
+Rejected altered list 0 2
+Rejected altered list 1 0
+Rejected altered list 1 1
+Rejected altered list 1 2

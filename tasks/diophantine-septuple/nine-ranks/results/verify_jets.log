@@ -1,0 +1,9 @@
+Residue tests 35598
+Type, exceptional, number of tests
+e False 3360
+f False 3360
+g False 1172
+g True 178
+infinity False 1680
+ordinary False 22780
+ordinary True 3068

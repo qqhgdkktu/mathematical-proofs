@@ -1,0 +1,29 @@
+input 1 L [[79, 5, 28, 74], [79, 5, 28, 74], [24, 10, 54, 82]] delta [[1, 4, 44, 50], [21, 24, 64, 70], [37, 37, 43, 21]] T [1, 1, 1, 1] C [45, 21, 69, 45]
+pair 0 1 k 1 b 1 zeros [] det(1) 70
+input 5 L [[28, 7, 50, 99], [38, 86, 43, 6], [94, 23, 79, 41]] delta [[1, 4, 44, 50], [21, 79, 39, 70], [37, 66, 60, 21]] T [1, 1, 1, 1] C [45, 21, 69, 45]
+pair 0 1 k 1 b 5 zeros [] det(1) 46
+pair 0 1 k 2 b 1 zeros [9, 29] det(1) 72
+pair 0 1 k 2 b 5 zeros [61, 64, 100] det(1) 63
+pair 0 2 k 1 b 1 zeros [25, 75] det(1) 39
+pair 0 2 k 1 b 5 zeros [9] det(1) 14
+pair 0 2 k 2 b 1 zeros [18, 19] det(1) 7
+pair 0 2 k 2 b 5 zeros [7] det(1) 41
+pair 0 3 k 1 b 1 zeros [63, 96] det(1) 17
+pair 0 3 k 1 b 5 zeros [9] det(1) 81
+pair 0 3 k 2 b 1 zeros [90, 100] det(1) 57
+pair 0 3 k 2 b 5 zeros [2] det(1) 65
+pair 1 2 k 1 b 1 zeros [63, 96] det(1) 86
+pair 1 2 k 1 b 5 zeros [9] det(1) 22
+pair 1 2 k 2 b 1 zeros [90, 100] det(1) 46
+pair 1 2 k 2 b 5 zeros [2] det(1) 38
+pair 1 3 k 1 b 1 zeros [25, 75] det(1) 39
+pair 1 3 k 1 b 5 zeros [9] det(1) 14
+pair 1 3 k 2 b 1 zeros [18, 19] det(1) 7
+pair 1 3 k 2 b 5 zeros [7] det(1) 41
+pair 2 3 k 1 b 1 zeros [] det(1) 34
+pair 2 3 k 1 b 5 zeros [] det(1) 43
+pair 2 3 k 2 b 1 zeros [9, 29] det(1) 85
+pair 2 3 k 2 b 5 zeros [61, 64, 100] det(1) 15
+h = 1 + 8n histogram {10: 10, 12: 93}
+h = 5 + 8n histogram {8: 1, 10: 5, 12: 97}
+h=13 all 12 determinants at 103 are nonzero

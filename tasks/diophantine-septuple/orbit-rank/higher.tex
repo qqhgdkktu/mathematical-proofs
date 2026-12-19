@@ -1,0 +1,36 @@
+\subhd{A restriction at every finite descent level}
+Let $b_n(C)$ be the dimension of the image of
+$\sel^{2^n}(C/K)\to\sel^2(C/K)$ minus $\dim C(K)[2]$, with $n\ge1$.
+Thus $b_1=s_2$. For the odd label in the table and the even label
+$B_{01,k}$ at the same $k$, respectively, we have
+\begin{equation}\label{floor}
+  b_n(C_{\mathrm{even}})\ge4,\qquad
+  V_h\ \text{extends}\quad\Longrightarrow\quad b_n(C_{\mathrm{odd}})\ge5.
+\end{equation}
+These statements also hold for the respective complementary labels.
+
+\prf Write $S_m,S'_m$ for the two filtrations by isogeny descent in
+\cite[§2]{fisher}. The bound is $\dim S_{2n-1}+\dim S'_{2n}-2$.
+At an odd step each dimension decreases by an even number. At an
+even step both decrease by the same number. Hence $b_n$ has constant
+parity and is at least the rank. Theorem~1 now gives \eqref{floor}.
+
+To see that complementary labels have the same parity, put
+$A_C=\Sha(C/K)$ and $a_n(C)=\log_2\# A_C[2^n]$, with $a_0=0$.
+The Kummer exact sequences give
+\[
+ b_n(C)=\rk C(K)+a_n(C)-a_{n-1}(C).
+\]
+Indeed the image on the right of these sequences is $2^{n-1}A_C[2^n]$,
+and reduction is surjective on the Mordell--Weil terms.
+In the notation of §6 use restriction to $M$, the indicated isogeny
+and corestriction to the other field. These maps preserve local
+triviality. After restriction to $M$ their compositions equal $[4]$,
+by precisely the two trace identities of §6 on cohomology.
+The kernel of restriction is killed by two, since corestriction
+composed with restriction is $[2]$. Thus each transfer on $\Sha$
+has kernel killed by eight. This kernel is finite as it lies in the image of the finite $8$-Selmer group. The two sequences $a_n$ differ by a bounded amount.
+As $b_n$ is a nonincreasing sequence of nonnegative integers, it
+stabilizes. Its stable value is the same on both sides by the displayed
+identity and equality of ranks. This proves equality of parities
+without any finiteness assumption on $\Sha$. \done

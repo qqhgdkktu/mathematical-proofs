@@ -1,0 +1,23 @@
+\section{How often the zero mark can be used}
+For a sextuple with all pair radicands nonzero, adjoin the vertex $0$. For each of the 105 four-cycles $H$ count
+\[
+ m_H=\#\{i\in\{1,\ldots,6\}:t_i\notin H,\ %
+                       \lambda_H(t_i)=\lambda_H(0)\},\qquad
+ m=\max_H m_H .
+\]
+There are three available nonzero marks for a cycle containing $0$, and two otherwise. The criterion $m\ge2$ is equivalent to the following requirement. One can choose a cycle and a fifth vertex such that the mark $0$ and at least two distinct unused nonzero marks all give points on one twist in Theorem 2. Indeed, if $0\in H$, choose the fifth vertex among the three outside $H$ so that two matches remain. If $0\notin H$, choose the fifth vertex to be $0$. The converse follows by forgetting the fifth vertex. This is a condition on known points. It does not ensure their independence or determine the class of a possible new point.
+
+\subhd{The published census}We use the file \file{sextuples.csv} in the supplement to \cite{bank}. Its 4388 rows represent sign classes of sextuples. All pair conditions were checked by exact rational arithmetic. We omit S4133, the only row with a zero radicand. The other 4387 rows give the following distribution.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Maximum $m$ & $0$ & $1$ & $2$ & $3$ & Total\\\midrule
+Rows & 988 & 2069 & 367 & 963 & 4387\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus 1330 rows pass the stated test and 3057 do not. In particular S0395 is one of 988 rows on which no cycle matches even a single nonzero mark with zero. In 835 rows all three cycles on a single four-element set have $m_H=3$ simultaneously. These proportions describe the given file alone.
+
+\subhd{Verification}The script \file{census.py} compares the classes modulo $\Gamma_H$ by integer square tests. A second script, \file{census\_signs.py}, directly tries the eight sign choices modulo overall negation. Orient the four edges from $a,d$ to $b,c$ when forming each sum or difference. The signs factored out at the two initial vertices both occur twice. The number of differences must be even, and each such pattern occurs. The two calculations compare their lists of matches by a digest of the ordered records. This covers $4387(60\cdot3+45\cdot2)=1\,184\,490$ comparisons, retaining the cycle and the index of every mark.
+
+\subhd{The elliptic orbit}For the ten odd indices $5\le h\le23$ in \cite{orbit}, the only cycles with $m_H>0$ are the three on $\{0,-55/36,-27/20,5/9\}$. Each has $m_H=3$. At $h=3$ there are two additional cycles with $m_H=2$. This finite check shows why a search over all cycles at $h=17$ does not give a new matched set of anchors. It proves no uniform claim about the other indices.

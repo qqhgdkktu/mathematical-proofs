@@ -1,0 +1,8 @@
+r j0 1 0 ordinate 1 zeros [0, 10]
+r j0 3 0 ordinate 1 zeros []
+r j0 3 1 ordinate 17 zeros []
+r j0 3 2 ordinate 2 zeros [60, 82]
+r j0 5 0 ordinate 28 zeros [11, 51]
+r j0 5 1 ordinate 28 zeros [7, 66]
+r j0 5 2 ordinate 41 zeros [2, 46]
+581 determinants and both logarithm columns checked.

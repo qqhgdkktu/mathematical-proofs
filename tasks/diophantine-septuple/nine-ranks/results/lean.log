@@ -1,0 +1,8 @@
+'NineRanks.tateResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineRanks.discriminants' does not depend on any axioms
+'NineRanks.kernelType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineRanks.distribution' does not depend on any axioms
+'NineRanks.leastPeriod' does not depend on any axioms
+'NineRanks.atSeventeen' does not depend on any axioms
+'NineRanks.oneBound' depends on axioms: [propext, Quot.sound]
+'NineRanks.newEntryBound' depends on axioms: [propext, Quot.sound]

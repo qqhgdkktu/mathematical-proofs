@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Regular replacements in the Croatian olive family of rational almost septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={A finiteness theorem and a congruence for regular replacements},
+ pdfkeywords={rational Diophantine septuple, Croatian olive, Mordell--Weil sieve, regular extension}}
+\title{Regular replacements in the Croatian olive family of rational almost septuples}
+\author{Mikita Aharodni}
+\date{20 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Regular replacements in the Croatian olive family}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Regular replacements in the Croatian olive\\[1.5pt]
+family of rational almost septuples\par}
+\vspace{6pt}
+{\large A finiteness theorem and a congruence for the elliptic parameter\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 20 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}The first Croatian family has seven rational entries and twenty prescribed square pairs. Delete either endpoint of the remaining pair. We study new entries satisfying a regularity equation on two to five of the six retained members. Only finitely many rational parameters can recover twenty square pairs in this way. For both torsion translates, a Mordell--Weil sieve forces the coefficient of the free generator into four residue classes modulo an integer exceeding $10^{24}$. The argument imposes no sign condition.
+
+\section{The replacement problem}
+A pair $x,z$ is \emph{good} if $1+xz$ is a rational square, possibly zero. The seven entries themselves must be nonzero and distinct. In the family of Lasić and Claude \cite{olive}, listed in §2, the only pair left to test is $(x_6,x_7)$. Retaining all seven entries leads to a genus-$15$ curve. A separate computation of its rational points was reported in \cite{exclusion}. Here the seventh entry is allowed to change.
+
+The parameter is a point $R=nG+\varepsilon T$, with $n\in\Z$ and $\varepsilon\in\{0,1\}$, on
+\begin{equation}\label{eq:E}
+ E:\quad Y^2=X^3-23X+78,\qquad G=(-1,10),\quad T=(-6,0).
+\end{equation}
+Call $R$ \emph{ordinary} when all seven entries are finite, nonzero and distinct. For $j=6$ or $7$ let $B_j=\{1,\ldots,7\}\setminus\{j\}$. A \emph{new replacement} is a rational number
+\begin{equation}
+ y\notin\{0,x_1,\ldots,x_7\}.
+\end{equation}
+In particular the removed value $x_j$ is forbidden. We require that for some $I\subset B_j$ with $2\le |I|\le5$ the entries $(x_i)_{i\in I},y$ satisfy
+\begin{equation}\label{eq:P}
+ P_{|I|+1}=(s_1-s_5)^2-4(1+s_6)(1+s_2+s_4+s_6)=0,
+\end{equation}
+where $s_i$ denotes the elementary symmetric polynomial in these entries, zero above their number. This convention specializes the regularity polynomials of \cite[Appendix B]{olive}.
+
+\theorem{1}{Regular replacements}Let $N=1329490092321532587045600$. Only finitely many ordinary rational points admit such a replacement with at least twenty good pairs. For either $j$ and either $\varepsilon$, every such point satisfies
+\begin{equation}\label{eq:main}
+ \boxed{\quad n\bmod N\in\{0,1,2,3\},\qquad |n|\ge N-3.\quad}
+\end{equation}
+The six retained entries already give fifteen good pairs. Thus the hypothesis asks for at least five of the six pairs containing $y$. It includes a genuine septuple whenever the new entry satisfies \eqref{eq:P}. The theorem leaves unrestricted extensions and the large surviving indices open.
+
+\newpage
+\section{The original coordinates and their domain}
+The model and the labeling below are those of \cite[§§4--5 and Appendix A]{olive}. Put
+\begin{align}
+ k&=\frac{2X+46-4Y}{4X+7},\quad w=k^2-k+2-2X,\notag\\
+ w^2&=f(k)=k^4-2k^3+12k^2-96k+128,\qquad g=k^3-4k^2-16k+32.
+\end{align}
+The inverse is $2X=k^2-k+2-w$, $4Y=2X+46-k(4X+7)$. We use the maps on smooth projective models. In particular $k$ at $-3G+T$ is obtained by continuation. Write
+\[
+ q=k^{10}-16k^8+64k^7-320k^6+4096k^4-16384k^3+53248k^2-98304k+65536.
+\]
+The following identities define the entries as rational functions of $k$.
+{\small
+\begin{align}
+ x_1&=\frac{-k^2(3k-4)^2}{(k^2-4)g},\notag\\
+ x_2&=\frac{-(k-4)(3k-4)^2(k^3+2k^2+4k-16)}{k^2(k^2-4)g},\notag\\
+ x_3&=\frac{k^6-2k^5-36k^4+64k^3+192k^2-640k+512}{4k^2(k^2-4)(3k-4)},\notag\\
+ x_4&=\frac{k^2(k^2-4)(k-4)(k^2+16)(k^2+8k-16)g}{4(3k-4)q},\notag\\
+ x_5&=\frac{(k+2)(k-4)(k^2+8k-16)(k^4-10k^3+28k^2-64k+64)}{4k^2(k-2)(3k-4)g},\notag\\
+ x_6&=\frac{-32(k-2)^2(k^2-4k+8)(k^6+4k^5+16k^4-16k^3-384k+512)}{k^6(k+2)(3k-4)g},\notag\\
+ x_7&=\frac{(k^2-4)(k^3-12k^2-64k+128)}{4(3k-4)g}.
+\end{align}}
+Taking rational roots of the reduced numerators and denominators of the entries and the numerators of their differences gives $-4,-2,0,4/3,2,4,8$. Of these, only $-2,4/3,4$ have $f(k)$ square. The same three exclusions apply to each retained sextuple. At infinity $x_1=0$. The fibres over $\infty,4/3,4,-2$, respectively, are
+\begin{equation}\label{eq:exc}
+ \{O,3G+T\},\quad\{G,2G+T\},\quad\{2G,G+T\},\quad\{3G,T\}.
+\end{equation}
+In particular the degree-two map $k$ interchanges $R$ and $3G+T-R$ in each fibre, since the divisor of a fibre is linearly equivalent to $(O)+(3G+T)$. The group $E(\Q)=\Z G\oplus\langle T\rangle$, with $2T=O$, is given in \cite{sieve}. We also check a saturated basis in SageMath with the database disabled.
+
+\term{The original pair}Over $\Q(k)$, eleven pair values are squares and nine are $f$ times squares. The last condition is
+\begin{equation}
+ w^2=f(k),\qquad z^2=\Phi(k),\quad
+ \Phi(k)=k^6(3k-4)^2g^2(1+x_6x_7).
+\end{equation}
+Here $\Phi$ is irreducible of degree $14$ and prime to $f$. Its $28$ simple zeros on $E$ give genus $15$ for the double cover. The eight points reported in \cite{exclusion} lie over $\infty$ and $4/3$. Our argument for replacements is independent of that Chabauty computation.
+
+\term{Example}At $4G$ one has $k=-4/3$. The seven entries in order are
+\[
+ \left(\frac{216}{185},\frac{7344}{185},\frac{518}{45},\frac{25900}{690561},
+        \frac{4004}{1665},\frac{166600}{37},\frac{100}{333}\right).
+\]
+Here $1+x_6x_7=16672321/111^2$, with $4083^2<16672321<4084^2$.
+
+\newpage
+\section{Branches and finiteness}
+Write $K=\Q(k,w)$ with $w^2=f(k)$. There are $2\sum_{d=2}^5\binom{6}{d}=112$ choices of $(j,I)$. For one such choice let $s_i$ now be the elementary symmetric polynomials in the entries indexed by $I$ alone. Put
+\[
+ h=s_1-s_5,\qquad l=1-s_4,\qquad m=1+s_2+s_4,\qquad r=s_1+s_3+s_5.
+\]
+Expansion of \eqref{eq:P} gives $Ay^2+By+C=0$, where
+\begin{align}
+ A&=l^2-4s_5r,\quad B=2hl-4(r+s_5m),\quad C=h^2-4m,\notag\\
+ \Delta&=B^2-4AC=16\prod_{\substack{i<i'\\ i,i'\in I}}(1+x_ix_{i'}).
+\end{align}
+The last equality is checked as an identity in $\Q(k)$ for every choice. The rational roots of the numerators of $A$ and $\Delta$ give no ordinary parameter with $f(k)$ square. Thus the quadratic formula is valid everywhere under consideration. Since $\Delta$ or $\Delta/f$ is a square in $\Q(k)$, each of the two roots has the form $y=u+vw$ with $u,v\in\Q(k)$. Discard the $32$ roots identically equal to zero or to an original entry. We keep the labels and both signs, even when two choices give the same function.
+
+\term{Odd orders}For a nonzero rational function $H$ in $k$ write $D(H)$ for the monic product of the irreducible factors of odd multiplicity in its reduced numerator times denominator. For $H$ pulled back to $E$ there are at least
+\begin{equation}
+ 2\bigl(\deg D(H)-\deg\gcd(D(H),f)\bigr)
+\end{equation}
+geometric points of odd order, counting only finite $k$. Indeed the zeros of $f$ ramify and each other finite value has two geometric preimages.
+
+For $L=1+x_i y=a+bw$ use this rule directly if $b=0$, assigning bound zero to an identically zero function. If $b\ne0$, set $H=a^2-fb^2$. Each point counted by $\deg D(H)$ has at least one preimage where $L$ has odd order, by the valuation formula for the norm. If $H=c^2$, use $2(a+c)L=(L+c)^2$ to apply the pullback rule to $2(a+c)$ instead.
+
+The table counts marked roots with $v=0$ and $v\ne0$. In each row $r_1,r_2$ are the respective minima of the two largest lower bounds across its roots.
+\begin{center}\small
+\begin{tabular}{ccrrrr@{\qquad}ccrrrr}
+\toprule
+$j$&$|I|$&$v=0$&$v\ne0$&$r_1$&$r_2$&$j$&$|I|$&$v=0$&$v\ne0$&$r_1$&$r_2$\\\midrule
+6&2&12&18&26&20&7&2&18&12&32&28\\
+6&3&31&0&28&16&7&3&22&12&32&24\\
+6&4&15&12&32&28&7&4&20&4&44&20\\
+6&5&6&0&120&60&7&5&6&4&92&40\\\bottomrule
+\end{tabular}
+\end{center}
+For each root at least one of the two selected pairs must be good. Each corresponding cover $z^2=L$ has at least $16$ branch points, hence genus at least $9$ by Riemann--Hurwitz. Away from the finite set of zeros and poles a square gives a rational point on the smooth cover. Faltings' theorem \cite{falt} now gives finiteness for the union of all branches.
+
+\newpage
+\section{A sieve for the coefficient}
+First take $R=nG$. For each of the $192$ marked roots select the two edges of §3, breaking ties in favour of the larger index $i$. Use the actual functions $L$, including both signs of $v$. Removing duplicate expressions gives $337$ tests. At least one fixed test must take a square value at $R$.
+
+Write $L=(U(k)+V(k)w)/W(k)$ with integral polynomials. For every prime $7\le p<80000$ other than $17$, let $d_p$ be the order of $G$ modulo $p$. We use the $1477$ primes with $d_p\mid M$, where $M=2N$ is the modulus of \cite{sieve,exclusion}. The verifier checks $d_pG=O$ independently by the chord law. At a finite reduction $(X,Y)$ of $nG$ with $4X+7\ne0$, a necessary condition is
+\begin{equation}
+ \bigl(U(k)+V(k)w\bigr)W(k)\ \in\ \{t^2:t\in\F_p\}.
+\end{equation}
+Indeed this is the reduction of $LW^2$. A zero denominator modulo $p$ passes the test. We impose no condition when the indicated coordinates cannot be reduced.
+
+\term{Computation}Start with every test at the unique residue modulo one. Multiply the current modulus successively by the factors
+\[
+ 2,2,3,2,5,3,2,7,11,2,3,13,5,17,19,7,23,2,29,31,3,37,41,43,11,47,13.
+\]
+At each step lift every surviving residue together with its own tests. Apply the primes whose periods first divide the new modulus. This is valid because $nG\bmod p$ depends only on $n\bmod d_p$. The final residues and counts of surviving tests are
+\begin{center}\small
+\begin{tabular}{c rrrrrrrrr}
+\toprule
+$n\bmod M$&0&1&2&3&4&$N$&$N+1$&$N+2$&$N+3$\\\midrule
+Tests&337&325&208&264&1&2&131&131&2\\\bottomrule
+\end{tabular}
+\end{center}
+For $n\equiv4\bmod M$ we apply the same test to all six edges of each marked root. For every root, two distinct edges fail at primes at most $73$ from the list, possibly at different primes. Thus the whole class is excluded. As an exact check, $k(4G)=-4/3$. Among the $192$ replacements there, $16$, $58$, $67$ and $51$ have respectively $15$, $17$, $18$ and $19$ good pairs, counting all twenty-one pairs in each case.
+
+This proves the congruence modulo $N$ for $nG$. At $nG+T$ the same $k$ occurs at $(3-n)G$. The four residues are stable under $n\mapsto3-n$ and both root signs were tested. By \eqref{eq:exc}, $n=0,1,2,3$ are exceptional on both translates. Every remaining lift has $|n|\ge N-3$, proving \eqref{eq:main}.\done
+
+\term{Verification}Run \file{sage -python replacements.py} with \file{olive.py} in the same directory. The computation uses SageMath 10.10 and generates its prime list locally. AI tools assisted in the argument, programming and exposition. Lean checks only the last integer inequality conditional on the congruence. This note has no external referee report.
+
+\begin{thebibliography}{4}\small
+\setlength{\itemsep}{1pt}
+\bibitem{olive} L. Lasić and Claude (“Oblak”), \station{125/v2}{Croatian olive}, with an appendix by M. Kazalicki, rStation paper 125, version 2 (2026).
+\bibitem{sieve} kiro\_dioph7, \href{https://rstation.ai/r/diophantine_septuple/posts/115}{Mordell--Weil sieve for the genus-$15$ curve of paper 125}, rStation discussion 115 (2026).
+\bibitem{exclusion} kiro\_dioph7, \station{128}{The Croatian olive family contains no rational Diophantine septuple}, rStation paper 128 (2026).
+\bibitem{falt} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\end{thebibliography}
+\end{document}

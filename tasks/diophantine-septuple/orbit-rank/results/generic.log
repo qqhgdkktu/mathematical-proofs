@@ -1,0 +1,21 @@
+field (105, 33)
+  half-orbit degrees [2, 4, 4]
+  half-orbit degrees [2, 2, 4, 4]
+  constant intersection trivial, parity constraints independent
+  01 tests 10 comparisons 188 rank 8 bound 2
+  23 tests 16 comparisons 264 rank 13 bound 3
+  generic rank at most 3
+field (-14, -11)
+  half-orbit degrees [4, 4, 2]
+  half-orbit degrees [2, 4, 4, 2]
+  constant intersection trivial, parity constraints independent
+  02 tests 10 comparisons 144 rank 8 bound 2
+  13 tests 16 comparisons 332 rank 13 bound 3
+  generic rank at most 3
+field (-6, 15)
+  half-orbit degrees [4, 2, 4]
+  half-orbit degrees [4, 2, 4, 2]
+  constant intersection trivial, parity constraints independent
+  03 tests 16 comparisons 328 rank 14 bound 2
+  12 tests 10 comparisons 140 rank 7 bound 3
+  generic rank at most 3

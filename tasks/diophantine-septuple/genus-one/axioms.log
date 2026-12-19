@@ -1,0 +1,7 @@
+'Contact.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.equalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.inverseImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]

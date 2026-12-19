@@ -1,0 +1,22 @@
+V13: 15 square tests, 6 diagonal nonsquares, 30 ordered zero-radicand exclusions
+Kummer counts: [64, 24, 12, 8]
+E[2] images: [(1, 1, 1), (5, -10, -2), (77, 2, 154), (385, -5, -77)] P: (33, -3, -11)
+At 103: #E=96, ord(P)=4, ord(S)=3, outer X=[0, 77, 64]
+Scaled diagonal tests: [98, 53, 74] only j=0 survives
+u mod 103: [0, 100, 47] v at the marks: [1, 1, 66]
+Embeddings (r,s): [(76, 61), (76, 42), (27, 61), (27, 42)]
+Reduction orders #B: [94, 110, 98, 114]
+Z rows (0, u0, u1):
+[  1   1   1   1]
+[102   1   1 102]
+[ 30   7  81  91]
+Formal parameter rows tau([#B]Q)/103 mod 103:
+[  6 102  16  58]
+[ 60  49  37  90]
+[ 10   3  48  50]
+Logarithm rows Lambda(Q)/103 mod 103:
+[16 20 67 30]
+[57 50 97 43]
+[61 43 98  1]
+Center 0 direction [1 1 1 1] det 63
+Center u0 direction [102   1   1 102] det 14

@@ -1,0 +1,26 @@
+S: 67 rational primes, 159 finite and 4 real places
+Rational primes p > 23 dividing B and C respectively: 32 26
+Minkowski bound <109, checked 16 outside prime ideals, Cl_S = 0
+finite 2 local dimensions 1 2
+finite 2 local dimensions 1 2
+finite 2 local dimensions 0 3
+finite 2 local dimensions 1 2
+finite 3 local dimensions 1 1
+finite 3 local dimensions 1 1
+finite 5 local dimensions 0 2
+finite 7 local dimensions 0 2
+finite 11 local dimensions 1 1
+finite 13 local dimensions 2 0
+finite 13 local dimensions 2 0
+finite 17 local dimensions 2 0
+finite 17 local dimensions 2 0
+finite 19 local dimensions 1 1
+finite 19 local dimensions 1 1
+finite 23 local dimensions 1 1
+finite 23 local dimensions 1 1
+Places over p>23 with full image on each side: 78 64
+Real places: 4 times (0, 1)
+Dimension K(S,2) and rank after localization: 163
+Side 0 matrix 152 x 163 rank 131 kernel 32 list rank 32 valuation rank 32
+Side 1 matrix 174 x 163 rank 142 kernel 21 list rank 21 valuation rank 21
+Verified both Selmer bases.

@@ -798,5 +798,245 @@
     "abstract": "We bound the auxiliary prime ideals needed to correct successive norm lifts. For one target two degree-sixteen lifts have equal octic norm. A local calculation at 2767 obstructs their uncorrected sum and difference at the next stage.",
     "keyword": "rational Diophantine septuple, S3457, ray class groups, norm equations",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ray3457/ray.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-quotients",
+    "type": "manuscript",
+    "title": "A height criterion for rational sextuples and three genus-two quotients",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          17
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/three-quotients/quotients.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-translations",
+    "type": "manuscript",
+    "title": "Diophantine tuples over curves of genus one with three constant entries",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/genus-one/translations.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-quartic",
+    "type": "manuscript",
+    "title": "A rank condition for extending rational Diophantine sextuples in an elliptic orbit",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quartic13/quartic.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-rank",
+    "type": "manuscript",
+    "title": "A two-isogeny descent for the orbit of 13P over a biquadratic field",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/rank13/rank.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-exact",
+    "type": "manuscript",
+    "title": "Nonextendibility of a rational Diophantine sextuple from the orbit of 13P",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/exact13/exact.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-orbit",
+    "type": "manuscript",
+    "title": "Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/orbit-rank/orbit.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-cycles",
+    "type": "manuscript",
+    "title": "Invariant two-torsion and twists for rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/cycles/cycles.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-olive",
+    "type": "manuscript",
+    "title": "Regular replacements in the Croatian olive family of rational almost septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/olive/olive.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-nine",
+    "type": "manuscript",
+    "title": "Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/parity/nine.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-separation",
+    "type": "manuscript",
+    "title": "Nine isogeny classes in a family of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/separation.pdf"
   }
 ]

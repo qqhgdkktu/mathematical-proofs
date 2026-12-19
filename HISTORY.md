@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-20
+
+- Added [ten septuple preprints](tasks/diophantine-septuple/#elliptic-orbits-and-rank-jumps) and their verification files. A separate descent resolves the index 13 case left conditional in the 17 December paper. The general existence question remains open.
+
 ## 2026-12-16
 
 - Added the [height comparison](tasks/diophantine-septuple/quadratic3457/) for five fixed sextuples, including S3457. The proof is awaiting external review. Earlier bounds on a possible seventh element are retained for comparison.

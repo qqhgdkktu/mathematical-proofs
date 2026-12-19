@@ -1,0 +1,89 @@
+\section{The complete parity table for the two curves over \texorpdfstring{$K_{01}$}{K01}}
+
+\textbf{Theorem.}
+For odd $|h|\ge3$, the odd values of $s_2(B_{01,k}(h)/K_{01})$
+occur precisely in the following classes.
+\[
+\begin{array}{c|l|l}
+ k & h\bmod48 & \text{with the convention }h\equiv1\pmod4\\ \hline
+ 1 & 17,23,29,35,41,47 & 17,29,41\\
+ 2 & 1,7,13,19,25,31 & 1,13,25
+\end{array}
+\]
+In particular, for either fixed label the parity is even at three
+quarters of the indices. The conclusion concerns the first 2-Selmer
+rank, without a corresponding assertion about the Mordell--Weil rank.
+
+\textit{Proof.}
+For the two labels all calculations of \S\ref{parity-family} away
+from 2 apply unchanged. At 2 we have treated $v_2(u)\ge5$.
+For the remaining labels $h\equiv1\pmod6$, $k=2$ or
+$h\equiv-1\pmod6$, $k=1$, the point on $E_0$ is in the formal group,
+with parameter of valuation one, by taking $h_0=\pm1$ as before.
+Thus $U=4u$ is a unit. Adding $48P$ changes the formal parameter
+by a multiple of $2^5$ since $v_2(z(48P))=5$. In
+$4X=4z^{-2}-4\cdot601+O(4z^2)$ this leaves the residue modulo 32
+unchanged. Indeed if $z'=z+\epsilon$, $v_2(\epsilon)\ge5$, then
+$v_2(4(z^{-2}-(z')^{-2}))\ge2+5+2-4=5$, and the integral
+power-series tail multiplied by four also has this stability.
+Direct evaluation of the 24 odd representatives gives
+$U\equiv1\pmod8$. We prove that the parity on this disk is odd
+except when $U\equiv17\pmod{32}$. Substitution gives the stated table.
+
+Set $\alpha=4a$, $\delta=4d$, $G=U-\alpha$, $H=U-\delta$,
+$l=\alpha-\delta$ and $L=(1-r)(1-s)l$.
+Scaling the coefficients by $H^2,H^4$ gives
+\[
+ A=-2L(Hrs-G),\qquad B=L^2(eH-G)(fH-G),\qquad
+ F=4L^2(r-s)^2GH.
+\]
+At the four dyadic embeddings we may count $d_v(C)$ rather than
+$d_v(C')$, since their sum is three and there are four places.
+Apply the first local test of \S\ref{parity-family} to the dual curve,
+with quadratic coefficient $A_1=-2A$ and linear coefficient $F$.
+
+Write $J=Hrs-G=l+H(rs-1)$. For equal signs $v_2(rs-1)=5$,
+$v_2(r-s)=6$ and $J/l\equiv1\pmod8$. Hence
+$v_2(F/A_1^2)=v_2(GH)\ge6$. The classes of $A_1$ at $++$ and $--$
+are $5$ and $1$. Their combined contribution to $\sum d_v(C)$ is one
+if $v_2(GH)$ is even and zero otherwise.
+
+If $U\equiv\alpha$ or $\delta$ modulo $2^{10}$, then the larger of
+$v_2(G),v_2(H)$ is at least ten, the smaller five. For opposite signs
+$v_2(rs-1)=v_2(r-s)=1$. Thus $v_2(J)=5$ and
+$v_2(F/A_1^2)=v_2(GH)-10\ge5$. The classes of $A_1$ in the order
+$++,+-,-+,--$ are $(5,14,6,1)$ at $\alpha$ and $(5,2,10,1)$ at
+$\delta$, unchanged throughout the respective disks by the formula
+for $J$. Their product is square and $F$ has class $GH$ in each
+embedding. The product of the four symbols $(A_1,F)_2$ is therefore
+positive. Exactly three coefficients are nonsquare, so the sum of
+the four dimensions is odd. The collision points themselves are
+excluded by the distinct entries of the sextuple.
+
+\subsection{Finite verification on the remaining disks}
+
+The program \texttt{classification.py} gives a finite calculation for
+the two embeddings with opposite signs. On a disk $U=u_0+t$ with
+$t\in2^n\mathbb Z_2$, use either coefficient pair $(A,B)$ or
+$(-2A,F)$. For a fixed integer abscissa $x$ expand
+\[
+ x^2+A(u_0+t)x+B(u_0+t)=z_0+z_1t+z_2t^2.
+\]
+If $w_0=v_2(z_0)$ and
+$\min(n+v_2(z_1),2n+v_2(z_2))\ge w_0+3$,
+this polynomial has constant nonzero square class throughout the
+disk. For $x\ne0$ it supplies a witness when this class equals that
+of $x$. At $x=0$ the polynomial itself gives the exceptional class.
+Tests use zero and $2^i m$ with $14\le i\le17$ and odd $1\le m<256$.
+When the two spans have dimensions adding to three they are complete.
+A disk with too few witnesses is subdivided, and a failure to reach
+the required dimension at the permitted depth aborts the verification.
+
+All coefficients are computed modulo $2^{112}$ and a witness is
+accepted only for $w_0+3\le112$. The square roots of $e,f$ are lifted
+one extra bit before reduction. In addition the depth exceeds both
+$v_2(G)$ and $v_2(H)$ on every ordinary disk to fix the equal-sign
+contribution. The counts at depths $9,10,11,12,13,15$ are respectively
+$40,36,12,4,20,16$. Together with the two analytic disks at depth ten
+they partition $1+8\mathbb Z_2$. The sum is odd precisely away from
+$17+32\mathbb Z_2$, as claimed. \hfill$\square$

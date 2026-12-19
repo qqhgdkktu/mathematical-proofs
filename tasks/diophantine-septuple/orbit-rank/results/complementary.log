@@ -1,0 +1,9 @@
+Cross ratios, square multiplier and involution identities verified.
+Degree-two map, scaling, and both doubling compositions verified.
+01: square classes [105, 33, 21], degree 8, k=0,1,2 checked.
+02: square classes [-14, -11, 7], degree 8, k=0,1,2 checked.
+03: square classes [-6, 15, -3], degree 8, k=0,1,2 checked.
+12: square classes [30, -3, 15], degree 8, k=0,1,2 checked.
+13: square classes [22, 7, -11], degree 8, k=0,1,2 checked.
+23: square classes [165, 21, 33], degree 8, k=0,1,2 checked.
+At h=13 both transfer compositions give [4] on the marks above zero.

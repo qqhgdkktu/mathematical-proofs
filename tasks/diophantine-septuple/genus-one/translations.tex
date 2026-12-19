@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Diophantine tuples over curves of genus one with three constant entries},
+ pdfauthor={Mikita Aharodni},pdfsubject={A converse to the elliptic translation construction},
+ pdfkeywords={rational Diophantine septuple, Diophantine sextuple, function fields, elliptic curve, translation}}
+\title{Diophantine tuples over curves of genus one with three constant entries}
+\author{Mikita Aharodni}
+\date{19 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Diophantine tuples with three constant entries}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/1085257f5af07e4199cf1e1afc504c6dcbf39c12/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\sol}{\mathcal X}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Diophantine tuples over curves of genus one\\[1.5pt]
+with three constant entries\par}
+\vspace{6pt}
+{\large A converse to the elliptic translation construction\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 19 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}Let three entries of a Diophantine tuple be rational constants and let at least one entry vary on a curve of genus one over $\Q$. We prove that every compatible pair of varying entries comes from translation by a distinguished point on the elliptic curve of the triple. The maximum size is six if that point has order three and five otherwise. The proof counts contacts with the graph of $t\mapsto-1/t$ and allows $1+ab=0$. For rational numbers, an infinite set of pairs outside the translation construction would have to be Zariski dense on a surface of general type. The finiteness consequence for rational septuples is conditional.
+
+\section{The classification}
+Let $\mathcal C$ be a smooth projective geometrically integral curve of genus one over $\Q$ and put $K=\Q(\mathcal C)$. A Diophantine tuple in $K$ is a set of distinct nonzero elements such that $1+uv$ is a square in $K$ whenever $u\ne v$. Zero counts as a square. Fix a rational Diophantine triple $a,b,c$ and write
+\begin{equation}
+ F(t)=(1+at)(1+bt)(1+ct)=1+Ct+Bt^2+At^3,\quad A=abc.
+ \label{eq:cubic}
+\end{equation}
+Here $C=a+b+c$ and $B=ab+bc+ca$. On $E:y^2=F(t)$ let $z$ denote the $t$-coordinate, $O$ the point at infinity, and $S$ either point with $z(S)=1/A$. Such a point is rational since $A^2F(1/A)=(1+ab)(1+bc)(1+ca)$.
+
+\theorem{1}{Three constants}Suppose $K$ admits a nonconstant $u$ compatible with $a,b,c$. Among tuples in $K$ containing the triple and at least one nonconstant element, the maximum size is
+\begin{equation}
+ \boxed{\quad 6\ \text{if }[3]S=O,\qquad 5\ \text{otherwise}.\quad}
+ \label{eq:max}
+\end{equation}
+More precisely, choose $U\in E(K)$ with $z(U)=u$. The other possible nonconstant entries compatible with all four are exactly $z(U+S)$ and $z(U-S)$, counted once if equal. No further constant can occur.
+
+The construction in one direction is due to the elliptic addition law used by Dujella, Kazalicki, Mikić and Szikszai \cite[§2]{dkms}. We prove the converse for functions on a curve of genus one. The conclusion concerns rational functions. In particular it excludes a nonconstant family of septuples with three prescribed entries on any genus-one base over $\Q$. It gives no exclusion for a single rational tuple. Theorem~2 addresses this distinction by studying the locus of rational pairs outside the construction.
+
+
+\newpage
+\section{The degree of a contact divisor}
+The three square conditions on $u$ give $y_U^2=F(u)$. The resulting nonconstant map $U:\mathcal C\to E$ is finite and étale by Riemann--Hurwitz. A constant $d\in\Q^\times$ outside the triple cannot be compatible with $u$. Indeed, $-1/d$ is not a branch value of $z$, so $1+du$ has simple zeros.
+
+Let $H:\mathcal C\to E$ arise from another nonconstant entry. Fix the invariant differential $\omega=dt/y$. Its two pullbacks are nonzero elements of a one-dimensional $\Q$-space. Changing the sign of $H$ and exchanging the two entries if necessary, write
+\[
+ H^*\omega=(m/n)U^*\omega,\qquad 1\le n\le m,\quad \gcd(m,n)=1.
+\]
+Thus $[n]H-[m]U$ is constant, since its differential vanishes in characteristic zero. Over $\overline{\Q}$ choose $D$ such that $[n]D=[n]H-[m]U$. For integers $r,s$ with $rn+sm=1$ the map $V=[r]U+[s](H-D)$ satisfies
+\begin{equation}
+ U=[n]V,\qquad H=[m]V+D.                              \label{eq:primitive}
+\end{equation}
+It too is étale. When $n=1$, the point $D$ belongs to $E(\Q)$.
+
+\subhd{Intersections}Work on $E$ with variable $V$. Put $t=z([n]V)$, $q=z([m]V+D)$ and $\iota(t)=-1/t$. Consider the pullback of the graph $q=\iota(t)$ in $\mathbb P^1\times\mathbb P^1$. The maps $q$ and $\iota(t)$ cannot agree identically since the branch values of $q$ include $\infty$ whereas those of $\iota(t)$ do not. This effective divisor has degree $2(n^2+m^2)$ by bidegree $(1,1)$.
+
+It is the divisor of $1+tq$ plus the pole divisors of $t$ and $q$, both even. Its pullback along $V:\mathcal C\to E$ is even by the square condition. Étaleness and surjectivity give even multiplicities already on $E$. A contact where only one coordinate map is ramified would be simple, so none occurs. This excludes $t=0,\infty$ as well. If both maps ramify, the paired values are roots of $F$ exchanged by $\iota$.
+
+\subhd{A quartic}At a contact of multiplicity $\ell$ set
+\begin{equation}
+ B_{m,n}(t)=m^2t^4 F(-1/t)-n^2F(t).                  \label{eq:quartic}
+\end{equation}
+It has degree four and nonzero constant term. For a local function $f$ write $f'=df/\omega$ on the source. Then $t'=ny_U$, $q'=my_H$. The difference $q'-t'/t^2$ vanishes to order $\ell-1$. Hence
+\begin{equation}
+ B_{m,n}(t)=t^4(q'-t'/t^2)(q'+t'/t^2)
+             +m^2t^4\big(F(-1/t)-F(q)\big).          \label{eq:jets}
+\end{equation}
+
+
+\section{Excluding unequal differentials}
+At an unramified contact the second factor in the product in \eqref{eq:jets} is a unit. The last term has order at least $\ell$. Thus the multiplicity $b_0$ of $t$ as a root of $B_{m,n}$ equals $\ell-1$. At a joint ramification the second factor also vanishes and $t$ has local degree two. In this case $2b_0\ge\ell$.
+
+For a fixed root $t$ there are at most two choices of $U$. Each determines $H$ uniquely by
+\[
+ z(H)=-1/t,\qquad m y_H= n y_U/t^2 .
+\]
+Each pair determines at most one $V$ by \eqref{eq:primitive} with $D$ fixed. The contribution to the sum of half the contact multiplicities is at most $2b_0$, since $\ell/2\le\ell-1$ at an ordinary contact. At a joint ramification there is only one choice of $U$ and the contribution is at most $b_0$. Consequently
+\begin{equation}
+                    n^2+m^2\le 2\deg B_{m,n}=8.        \label{eq:count}
+\end{equation}
+The only coprime possibilities are $(1,1)$ and $(1,2)$.
+
+\newpage
+\subhd{The pair $(1,2)$}Here $V=U$. The same count applies to all translations $D$ giving an even contact divisor together, since $U,H$ determine $D=H-[2]U$. Two distinct choices would contribute $10>8$. Negation of $V$ exchanges $D$ and $-D$, whence $2D=O$. The degree is ten. Away from the fixed points of negation all contacts occur in pairs of equal even multiplicity. Since four does not divide ten, some contact has $V\in E[2]$. It follows that $H=D$ there. Both abscissae are finite roots of $F$.
+
+Write $\alpha=z(D)$ and $\beta=z(V)$ at this contact, so $\alpha\beta=-1$. Write $\gamma$ for the third root, $w=t-\alpha$, $\delta=\alpha-\gamma$ and $k=(\alpha-\beta)\delta$. The duplication law and translation by $(\alpha,0)$ give
+\begin{align}
+ z(2V)-\alpha&=\frac{(w^2-k)^2}{4w(w+\alpha-\beta)(w+\delta)},\notag\\
+ 1+t z(2V+D)&=\frac{\alpha(t-\beta) Q(w)}{(w^2-k)^2},\notag\\
+ Q(w)&=(w^2-k)^2+\frac{4k}{\alpha}(w+\alpha)w(w+\delta).       \label{eq:q}
+\end{align}
+The quartic $Q$ must be a square over $\overline{\Q}$. Indeed all its roots off the branch values have even multiplicity. It is nonzero at $t=\alpha,\gamma$, taking the values $k^2$ and $(\delta^2-k)^2$. The remaining possible exceptional root at $t=\beta$ must have even multiplicity too, by the degree.
+
+
+Comparing the cubic and constant coefficients forces
+\[
+ Q(w)=(w^2+2kw/\alpha+\epsilon k)^2,\qquad \epsilon\in\{1,-1\}.
+\]
+The linear term gives $\delta=\epsilon k/\alpha$, equivalently $1=\epsilon(1+1/\alpha^2)$. This is impossible for a nonzero real $\alpha$. This argument also treats triples in which one pair gives the square zero.
+
+\section{The translation is forced}
+We now have $n=m=1$, so $H=U+D$ with $D\in E(\Q)$. At a contact with $t\ne\pm i$ the two abscissae are distinct. The line through $H$ and $-U$ has slope $-y_U/t$, since $y_H=y_U/t^2$, and passes through $(0,0)$. Its third intersection is $-D$. Comparing the constant term of the cubic minus the square of this line gives
+\[
+       t\,(-1/t)\,z(-D)=-1/A,\qquad z(D)=1/A.
+\]
+This includes joint ramification. It remains to rule out contacts over $i$ and $-i$ as the only support.
+
+\subhd{The fixed points of the involution}Suppose there is a contact over $t=i$. Then $H=-U$ and $D=-2U$ for that point $U$. Since $D$ is rational, $T=\overline U-U$ is a nonzero point of order two. Relabel the roots as $\alpha=-1/a,\ \beta=-1/b,\ \gamma=-1/c$ with $T=(\alpha,0)$. Translation by $T$ acts by
+\begin{equation}
+ M(t)=\alpha+\frac{(\alpha-\beta)(\alpha-\gamma)}{t-\alpha},
+ \qquad y\longmapsto M'(t)y.                              \label{eq:mob}
+\end{equation}
+The second formula follows from invariance of $dt/y$. Now $M(i)=-i$ gives
+\[
+ (\alpha-\beta)(\alpha-\gamma)=1+\alpha^2,\qquad a(1-bc)=b+c.
+\]
+\newpage
+Consequently $(1+ab)(1-bc)=1+b^2>0$. As $1+ab$ is a rational square we have $1-bc>0$. Substitution gives
+\[
+ F(i)=(1-bc)(1+ia)^2,\qquad
+ M'(i)=-\frac{1-ia}{1+ia}.
+\]
+Thus $y_U=\pm\sqrt{1-bc}(1+ia)$ and $y_{U+T}=-\overline{y_U}$, contradicting $U+T=\overline U$. The same applies to $-i$ by conjugation. There must be a contact since the degree is positive. We conclude that $D=\pm S$.
+
+In the initial choice of signs we made the ratio of differentials positive. Reversing both signs changes $D$ to $-D$. Exchanging the maps has the same effect. The resulting list of abscissae for either sign of $U$ is therefore $z(U+S),z(U-S)$.
+
+
+\section{Attainment and the case of six entries}
+Take $D=S$ or $-S$ and $H=U+D$ for a nonconstant point $U$ as in Theorem~1. Let $y=L(t)$ be the line through $H,-U,-D$. The three abscissae are generically distinct, so
+\begin{equation}
+ F(t)-L(t)^2=A(t-z(U))(t-z(H))(t-1/A).                \label{eq:chord}
+\end{equation}
+Evaluation at zero gives $1+z(U)z(H)=L(0)^2$. Evaluation at $-1/a$ gives
+\[
+ a^2 L(-1/a)^2=(1+a z(U))(1+a z(H))(1+bc).
+\]
+The analogous formulas for $b,c$ show that all three tests at $z(H)$ hold. If a constant factor vanishes, use the other two tests and the fact that their product with the remaining test equals $y_H^2$. At most one constant factor can vanish. These identities also prove sufficiency without any assumption about the rank of $E(\Q)$.
+
+The function $z(U+D)$ differs from $z(U)$, since $D\ne O$ and $[2]U$ is nonconstant. The two translates agree only if $2S=O$. For them to be distinct and compatible, apply the necessity just proved to $U+S$ and $U-S$. Their differentials already agree, so their difference $2S$ must be $\pm S$. This forces $3S=O$, and conversely that condition suffices by \eqref{eq:chord}. This proves Theorem~1. \done
+
+\subhd{Existence of a base}For every rational Diophantine triple a suitable curve exists. Normalize $\mathbb P^1$ in the extension obtained by adjoining the three square roots of $1+at,1+bt,1+ct$. Their classes are independent even over $\overline{\Q}(t)$, by the three simple zeros. The resulting degree-eight cover has four branch values, including infinity, with inertia of order two at each. Riemann--Hurwitz gives genus one. The fibre at zero contains a rational point. In particular \eqref{eq:max} is sharp when the base is allowed to vary.
+
+\subhd{A numerical example}For $(a,b,c)=(-55/36,-27/20,5/9)$ one has
+\[
+ (A,B,C)=(55/48,601/1296,-209/90).
+\]
+Writing $X=1485t$ and $Y=53460y$ gives
+\[
+ Y^2=(X+2673)(X-972)(X-1100),\qquad S=(1296,15876).
+\]
+The tangent at $S$ has triple contact, so $S$ has order three. This gives the six-entry case. With $P=(0,53460)$ and odd $|h|\ge3$, the three abscissae $z(hP+jS)$, $j=0,1,2$, give the familiar rational specializations \cite{orbit}. The theorem rules out a seventh entry given by a function on a genus-one base with these three constants. It leaves individual specializations open.
+
+
+\newpage
+\section{Rational pairs outside the construction}
+For the fixed triple let $\mathcal R$ consist of ordered pairs $(u,v)\in(\Q^\times)^2$ completing it to a Diophantine quintuple for which $v\notin\{z(U+S),z(U-S)\}$, with $z(U)=u$. Omit infinite abscissae from that list. The set of finite values is independent of the choice of sign of $U$.
+
+\theorem{2}{A density alternative}Any algebraic curve in the $(u,v)$-plane contains only finitely many points of $\mathcal R$. If $\mathcal R$ is infinite, its lifts to the double cover of $E^2$ defined by $w^2=1+z_1z_2$ are Zariski dense. A smooth projective model of this cover is of general type with $K^2=4$.
+
+\prf Suppose a curve contains infinitely many pairs. Adjoin all seven square roots for the tests involving $u$ or $v$ and retain a reduced geometrically irreducible component with infinitely many rational lifts. This is a finite cover of the affine curve. The component is defined over $\Q$, since distinct conjugate curves meet only finitely often. Away from the finitely many singular points, the lifts give rational points on the smooth projective normalization. At least one coordinate varies and gives a nonconstant map to $E$. The genus is positive and by Faltings \cite{falt} it is one. If the other coordinate is constant it contradicts the simple-zero argument of §2. Otherwise Theorem~1 contradicts the choice of $\mathcal R$. Thus an infinite $\mathcal R$ is dense in the plane. Its lifts are dense by dimension, since a closed subset of dimension at most one cannot dominate the plane. The possible branch nodes described below have coordinates among the forbidden entries $a,b,c$, so no lift needed here is lost in resolving the nodes.
+
+On $E^2$ put $L=(O\times E)+(E\times O)$. The branch divisor is the pullback of the graph of $\iota$, in $|2L|$. It is smooth except where both coordinate maps ramify. At such a point a local equation over $\overline{\Q}$ is a difference of two squares of local parameters up to units, giving an ordinary node. The branch is reduced and nonempty, so the cover is geometrically integral. Blow up these nodes on the base, with map $\sigma$ and exceptional sum $J$. The strict transform is smooth in $|2(\sigma^*L-J)|$. For the smooth double cover $\pi$ of this blowup, ramification gives $K=\pi^*(J+\sigma^*L-J)=\pi^*\sigma^*L$. Since $L$ is ample and $L^2=2$, the assertion follows. \done
+
+\subhd{Conditional finiteness}The weak Bombieri--Lang conjecture predicts that rational points on a smooth projective surface of general type over $\Q$ are not Zariski dense \cite{lang}. For this particular surface it would imply that $\mathcal R$ is finite. Each rational septuple containing the triple supplies a pair in $\mathcal R$, since an entry has at most two neighbours by translation and there are three other entries. Fixing such a pair fixes a quadruple. The four-root cover of the line has degree 16 and five branch values of index two, hence genus five. Faltings gives finitely many further entries. Thus weak Lang for this single surface implies finitely many septuples containing the fixed triple. It does not imply their absence.
+
+Under the same hypothesis, all but finitely many sextuples containing the triple would consist of a translation triangle. Indeed a sextuple with a pair in $\mathcal R$ belongs to a finite set by the same four-root argument. In a triangle of distinct entries the neighbours of $z(U)$ are $z(U+S),z(U-S)$. Adjacency of these two forces $z(U+2S)=z(U-S)$, since the other neighbour of $z(U+S)$ is $z(U)$. Either $3S=O$ or $2U=-S$. The latter gives $z(U)=z(U+S)$, a contradiction. Thus if $3S\ne O$, even the sextuples containing the fixed triple would be finite in number.
+
+
+\newpage
+\section{A consequence for the orbit and verification}
+For the numerical triple of §5, suppose a rational seventh entry $x$ exists for an orbit indexed by $h$. Each ordered pair $(z(hP+jS),x)$ belongs to $\mathcal R$. In fact the two translation neighbours of the first coordinate are the other two entries of the orbit, both forbidden by distinctness. It follows unconditionally that any fixed nonzero polynomial relation over $\Q$ between this coordinate and $x$ holds for at most finitely many such pairs.
+
+There is also a formulation in the integer indices. Suppose that $x=z(mP)$ and that
+\[
+                         r m+s h=d
+\]
+for fixed integers $r,s,d$ with $(r,s)\ne(0,0)$. Then $(hP,mP)$ lies in the proper closed subset of $E^2$ given by $[s]Q_1+[r]Q_2=[d]P$. Its image under the two coordinate maps has dimension at most one. Theorem~2 allows only finitely many pairs of abscissae. As $P$ has infinite order by \cite[Lemma 2]{orbit} and $z$ has finite fibres, only finitely many index pairs on the line can occur. This supplies no effective bound for those pairs. An infinite set avoiding every line except for finitely many points on each is still possible.
+
+\subhd{Checks}The proof uses no numerical search. The companion file \file{Contact.lean} checks the reduction of \eqref{eq:count} to two coprime pairs, several polynomial identities and the last algebraic step in the exceptional quartic comparison. In particular $a d=s k$, $k=(a-b)d$, $ab=-1$, $s^2=1$ imply $d(2a^2+1)=0$ in any commutative ring. These letters are local to the Lean statement. In §3 they stand for $a=\alpha$, $b=\beta$, $d=\delta$, $s=\epsilon$. The real inequality, contact geometry, classification and surface arguments remain written proofs.
+
+Run \file{sh verify.sh} with Lean 4.36.0 and Python 3 with SymPy 1.14. The audit prints the transitive axiom dependencies of all seven checked statements. The rational example and the polynomial coefficient comparisons can also be checked independently with the symbolic script supplied with the note.
+
+\subhd{Status}Research preprint. AI tools assisted with the arguments, calculations and exposition. A separate AI-assisted check examined the multiplicity count, the zero-pair case, the translation formulas and the deduction for rational pairs. No external referee has reviewed this note. The existence of a rational Diophantine septuple remains unresolved here.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{Int. Math. Res. Not.} 2017 (2017), 490--508, §2.
+\bibitem{orbit} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, research note, 2026, Lemma 2 and the orbit construction.
+\bibitem{falt} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\bibitem{lang} P. Corvaja, J. L. Demeio, A. Javanpeykar, D. Lombardo and U. Zannier, \href{https://arxiv.org/abs/2011.12840}{On the distribution of rational points on ramified covers of abelian varieties}, \emph{Compos. Math.} \textbf{158} (2022), 2109--2155, introduction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+z(T_theta + S): [-52/165, 12/5, 8/15, 48/55]
+pair 0 1 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+pair 0 2 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+pair 0 3 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+pair 1 2 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+pair 1 3 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+pair 2 3 orders at a,d,b,c 1 1 2 2 degree 6 nonzero c4 at all four
+chi 16 correction 16 doubled determinant 131072
+Gram matrix on Q0,Q+,R
+[16  0  0]
+[ 0 32 16]
+[ 0 16 16]
+Gram matrix on Q0,R,Q+-R
+[16  0  0]
+[ 0 16  0]
+[ 0  0 16]

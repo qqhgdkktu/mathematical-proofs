@@ -1,8 +1,8 @@
 # Does a rational Diophantine septuple exist?
 
-**The general question remains open.** A new [computer-assisted proof for technical review](quadratic3457/quadratic.pdf) excludes S3457 and four further fixed sextuples at every height. Together with the previous 66 exclusions this covers every row of the [original table of 67](unbounded/results.csv). Earlier work rules out the Konavle family and shows that at most six of the 21 quintuples in a rational Diophantine septuple can be regular.
+**The general question remains open.** A [computer-assisted proof for technical review](quadratic3457/quadratic.pdf) excludes S3457 and four further fixed sextuples at every height. Together with the previous 66 exclusions this covers every row of the [original table of 67](unbounded/results.csv). Earlier work rules out the Konavle family and shows that at most six of the 21 quintuples in a rational Diophantine septuple can be regular.
 
-**Mikita Aharodni** · Research preprints, 13–16 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–20 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,22 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Elliptic orbits and rank jumps
+
+The [exact descent at index 13](exact13/exact.pdf) and the [height argument at index 15](three-quotients/quotients.pdf) each give zero as the sole rational solution of the six square conditions. The earlier conditional discussion of index 13 in the height paper predates the exact descent on a different curve. The [verification record](exact13/REVIEW.md) describes the checks and remaining review needs.
+
+For every admissible index, an extension would require [nine simultaneous rank jumps](orbit-rank/orbit.pdf). At index 17 the least odd initial upper bound is 63. The exact rank remains unknown.
+
+| Research question | Preprint and reproducible calculations |
+| --- | --- |
+| Can the nine tests coincide under further isogenies? | [Separation and all eighteen initial bounds at 17](nine-ranks/separation.pdf) · [Data and checks](nine-ranks/) |
+| Which bounds are odd? | [A period of 240](nine-ranks/parity/nine.pdf) |
+| How far does the construction extend to other sextuples? | [Invariant two-torsion and twists](nine-ranks/cycles/cycles.pdf) · [Index of 4,388 rows](nine-ranks/cycles/matches.json) |
+| Can a regular replacement preserve twenty square pairs? | [A finiteness result in the Croatian olive family](nine-ranks/olive/olive.pdf) |
+| What if three entries are constant over a genus-one curve? | [Nonconstant extensions](genus-one/translations.pdf) · [Checks](genus-one/) |
+
+The [initial rank criterion](quartic13/) and [two-isogeny calculation](rank13/) document intermediate steps at index 13. The latter concerns a different curve from the one used in the final exclusion. All ten papers are AI-assisted preprints for technical review. Lean covers selected statements only.
 
 ## Quadratic heights and five fixed sextuples
 
@@ -170,6 +186,8 @@ See the [extension verification record](unbounded/VERIFICATION.md), [four-descen
 AI tools assisted with derivation, implementation and exposition. The preprints have not undergone external peer review. For citation see [metadata](CITATION.cff), the [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646) and the [archived Konavle proof](https://github.com/qqhgdkktu/diophantine-septuple/tree/c51e2951bc53ad42eadb353521374172e0fe5332/konavle). Dujella’s [bibliography, no. 629](https://dujella.github.io/ref.html#629), lists the earlier paper on height and rank.
 
 ## По-русски
+
+[Новые работы](#elliptic-orbits-and-rank-jumps) исключают ненулевое продолжение шестёрок с индексами 13 и 15. Для индекса 17 и всего семейства вопрос остаётся открытым.
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. В [новом препринте](quadratic3457/RESULT-RU.md) дано доказательство непродолжимости S3457 и ещё четырёх конкретных шестёрок при любой высоте. Вместе с прежними 66 исключениями это охватывает исходную таблицу из 67 строк. Точный ранг якобиана кривой с шестью множителями не установлен. Препринт ожидает внешней проверки.
 

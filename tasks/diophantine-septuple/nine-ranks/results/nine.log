@@ -1,0 +1,5 @@
+Formal increments and residue classes for all shifts verified.
+K_02: 172 disks, 8384 residues, dimensions and frequencies: [(1, 48), (2, 9), (3, 65), (5, 50)]
+K_03: 182 disks, 8384 residues, dimensions and frequencies: [(1, 32), (3, 102), (4, 4), (5, 44)]
+Least even period 240, 22 signatures, odd entries and frequencies: [(2, 12), (3, 12), (4, 42), (5, 54)]
+Column sums: [70, 64, 64, 30, 80, 40, 30, 80, 40]

@@ -1,0 +1,4 @@
+side 0 conics 27 places 77 rows 2079 symbols 60291 rank 4 nullity 23
+packed rows [24, 24, 32093456, 4990195, 27628015, 24, 24, 24, 20, 0, 12, 0, 20, 12, 0, 20, 20, 0, 24, 12, 0, 20, 12, 20, 20, 0, 0]
+side 1 conics 20 places 68 rows 1360 symbols 28560 rank 0 nullity 20
+packed rows [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

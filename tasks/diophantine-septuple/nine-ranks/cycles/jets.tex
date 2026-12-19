@@ -1,0 +1,70 @@
+\section{A rank alternative for a fixed twist}
+This section gives a quantitative version of the elliptic Chabauty test for \eqref{eq:quartic}, including residue classes meeting a branch point. The estimate uses the rank of one specific twist. It does not assume that known values have the same twist or that the anchors lie in a prescribed orbit.
+
+Fix $H,u$ as in Theorem 2. Let $\mathcal X_\rho$ be the set of rational $\xi$ compatible with \emph{all} the anchors, with all radicands nonzero and with cycle class $[\rho]\bmod\Gamma_H$. Write $R$ for the sum of the Mordell--Weil ranks of \eqref{eq:cubic} over the field factors of $\cA$. Let $\kappa=2$ if both signs work in Theorem 2, and $\kappa=1$ otherwise. If the set is nonempty we may replace $\rho$ by a rational square multiple to make it a signed squarefree integer supported on $S$. Indeed §3 gives this support for each evaluation and the generators of $\Gamma_H$ have the same support restriction. This rescaling changes no rank.
+
+Take any prime $p\ge11$ outside $S$. Write $k_0$ for the number of field factors of $\cA$ and $k_p$ for the number of field factors of $\cA\otimes\Q_p$. The latter fields are unramified of degree one or two. Form $\Omega\subset\mathbf P^1(\F_p)$ by retaining every $\bar v$ for which, for every vertex $w\ne a,d$, the following element is a square or zero in $\F_p$, where $\theta=(w-a)/(w-d)$:
+\[
+    \frac{\bar v^2-\theta}{1-\theta}\quad\text{at finite }\bar v,
+    \qquad \frac{1}{1-\theta}\quad\text{at infinity}.
+\]
+In this section an equality with $\bar v^2$ or $\bar v^4$ and a finite right side is false at infinity.
+
+\theorem{4}{A local bound}Either $R\ge4$ or
+\begin{equation}\label{eq:localbound}
+ \boxed{\quad\kappa\,\#\mathcal X_\rho
+ \ \le\ 2^{k_p-k_0}
+ \sum_{\bar v\in\Omega}
+ \left(R+\mathbf1_{\bar v^2\ne g}
+          +\mathbf1_{\{R=3,\ \bar v^4=ef\}}\right).\quad}
+\end{equation}
+One may add the cases of exact zero radicands by the separate finite test in §6. The estimate can be used with any certified upper bound for $R$ less than four, since the right side is nondecreasing.
+
+\prf Each $\xi\in\mathcal X_\rho$ gives exactly $\kappa$ rational values of $v$ on \eqref{eq:quartic} with an ordinate over $\cA$. Distinct $\xi$ give disjoint sets of $v$. The identities $(v^2-\theta)/(1-\theta)=(y_w/y_d)^2$ imply the restrictions defining $\Omega$, after dividing by $v^2$ at infinity.
+
+\subhd{Logarithms and divided differences}Use the invariant differential
+\[
+             \frac{dv}{Z}=-2D\frac{dX}{2Y}
+\]
+and take elliptic logarithms in all four embeddings, working over an unramified quadratic extension of $\Q_p$ to split the algebra. The cubic has good reduction since $p$ is odd, $\rho$ is a unit, and $e,f,g$ are distinct nonzero units with pairwise distinct reductions different from one. The logarithms of global points lie in a vector space of dimension at most $R$, by additivity and finite generation. On a residue branch the logarithm is analytic with derivative given by this differential. This follows by translation to the kernel of reduction and integration of the formal invariant differential. Equivalently, one can use the smooth projective double cover of the $v$-line, whose four branch sections have distinct reductions in each embedding.
+
+For a parameter $t\in p\Z_p$ write the vector logarithm on one branch as
+\[
+             L(t)=L(0)+\sum_{\nu\ge1}a_{\nu-1}t^\nu/\nu
+\]
+with integral derivative coefficients $a_j$. If $m+1$ distinct parameter values have logarithms in the given vector space, their successive divided differences of orders $1,\ldots,m$ lie in it as well. For $m\le9$ the difference of order $j$ reduces to $a_{j-1}/j$ modulo $p$. Indeed, the divided difference of $t^\nu$ at $j+1$ nodes vanishes for $\nu<j$, equals one for $\nu=j$, and is a homogeneous integral polynomial of degree $\nu-j$ in the nodes for $\nu>j$. The latter terms have valuation at least $\nu-j-v_p(\nu)>0$ for $p\ge11$. Thus independent reduced columns give a lower bound for $R$.
+
+\subhd{Ordinary residue classes}Suppose first $\bar v^2\notin\{e,f,g\}$. Take $t=v-v_0$ at any finite lift $v_0$ of $\bar v$. At infinity take $t=1/v$ and replace $Z$ by $t^2Z$. The ordinate in each embedding is the square root of an analytic unit, with one branch for each residue sign when such roots exist. The derivative vector consists of four units. Divide by one common unit series and rescale each row by a constant unit. This preserves the ranks of the initial coefficient columns, by triangularity. The resulting four functions, in some order, are
+\begin{equation}\label{eq:jets}
+         1,\quad \alpha,\quad\beta,\quad\alpha\beta ,
+   \qquad \alpha^2\propto\frac{v+r}{v-r},\quad
+          \beta^2\propto\frac{v+s}{v-s},
+\end{equation}
+where the proportionality constants normalize the two functions to one at the centre. Both first derivatives are units. In particular $1,\alpha-1,(\alpha-1)(\beta-1)$ have leading orders $0,1,2$ with unit coefficients.
+
+At a finite centre the determinant of the columns of derivatives of orders $0,1,2,3$ of \eqref{eq:jets}, evaluated at $v_0$, is
+\begin{equation}\label{eq:wronskian}
+        \frac{3ef(e-f)(v_0^4-ef)}
+             {(v_0^2-e)^4(v_0^2-f)^4}.
+\end{equation}
+Indeed, for two functions $\alpha,\beta$ the corresponding determinant is
+$2(\alpha'\beta')^2(\mathcal S\alpha-\mathcal S\beta)$ with
+$\mathcal S\alpha=\alpha'''/\alpha'-\tfrac32(\alpha''/\alpha')^2$.
+Here $\alpha'/\alpha=-r/(v^2-e)$ and
+$\mathcal S\alpha=3e/(2(v^2-e)^2)$, with the analogous formula for $\beta$.
+At infinity use $(1+rt)/(1-rt)$ and $(1+st)/(1-st)$ instead. The determinant there is $3ef(e-f)$.
+
+Any exceptional zero of \eqref{eq:wronskian} is simple modulo $p$. With the normalizing constants held fixed, the determinant as a function of $v$ has the additional unit factor $\alpha^2\beta^2$. Differentiating the determinant therefore shows that the columns with orders $0,1,2,4$ are independent at an exceptional reduction. All factorials in these derivatives are units. For $R\le3$, divided differences now give at most $R+1$ distinct parameters on this branch, with one extra allowed only for $R=3$ and $\bar v^4=ef$.
+
+\subhd{Residues with $\bar v^2=e$ or $f$}Consider $e$, the other case being identical. Lift $\bar v$ to the exact root $v_0^2=e$. Use
+\[
+      t=y_b/y_d,\qquad v=v_0\sqrt{1+(1-e)t^2/e},\qquad
+      \frac{dv}{dt}=\frac{(1-e)t}{v}.
+\]
+Here $t\in p\Z_p$ and $t\ne0$ for the values under consideration. For the two embeddings with $r=v_0$, $Z$ equals $t$ times an even analytic unit. For the other two, $Z$ is an even analytic unit. These statements follow by extracting $v-v_0=(1-e)t^2/(v+v_0)$ and using the chosen square root of the remaining unit. Hence two derivative entries are even units and the other two are $t$ times even units. Within either pair the ratio is a constant times $\beta(v(t))$ or its inverse, with unit coefficient of $t^2$, because $\beta'(v_0)$ and $(1-e)/(2v_0)$ are units. Subtracting suitable constant multiples within the pairs gives leading orders $0,2$ and $1,3$, all with unit coefficients. Thus the bound here is $R+1$ per branch.
+
+\subhd{Residues with $\bar v^2=g$}Use the same parameterization with $g$ in place of $e$ and $t=y_u/y_d$. All four ordinates are now $t$ times even units, and the derivative entries are even units. With $w=t^2$, division by a common unit and constant row scalings give \eqref{eq:jets} with $v=v(w)$. The coefficient of $w$ in $v(w)-v_0$ is a unit. The ordinary calculation in the variable $w$ therefore gives independent initial derivative coefficients in orders $0,2,4,6$ in $t$, or full rank through order $8$ in the exceptional case. The first three orders $0,2,4$ are always independent.
+
+For each nonzero parameter the opposite parameter gives the negative point by \eqref{eq:cubic}, so both logarithms are in the same vector space. The centre maps to a point of order dividing two in every embedding, with logarithm zero. Consequently $l$ distinct values of $v$ on a branch supply $2l+1$ distinct parameters including the centre. Taking divided differences of orders up to $2R+1$, or up to $9$ for the exception with $R=3$, bounds $l$ by $R$, with one extra in that exception.
+
+\subhd{Counting branches}In each field factor over $\Q_p$ there are at most two analytic signs for the unit square root, after extracting the indicated power of $t$ if necessary. Only factors with square leading residue can occur. This gives at most $2^{k_p}$ choices before sign identifications. A solution over $\cA$ permits independent negation of its ordinate in each of the $k_0$ global field factors. These operations act freely on choices of analytic signs, and change neither $v$ nor the fact that the point is global. Choosing one representative of each orbit leaves at most $2^{k_p-k_0}$ choices. In the two ramified parameterizations, counting a value of $v$ on more than one branch can only enlarge the bound. Summation gives \eqref{eq:localbound}.\done

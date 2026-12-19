@@ -1,0 +1,46 @@
+83 42 3
+103 4 3
+1091 24 3
+(361 : 216 : 1)
+1 [True, False, True]
+3 [True, False, True]
+5 [True, False, True]
+7 [True, False, True]
+9 [False, True, True]
+11 [False, True, True]
+13 [False, True, True]
+15 [False, True, True]
+17 [True, True, False]
+19 [True, True, False]
+21 [True, True, False]
+23 [True, True, False]
+83 0 1 v [1, 82, 63] nonzero
+103 0 1 1 1 v [1, 1, 64] zeros []
+103 0 1 1 5 v [1, 1, 64] zeros []
+103 0 1 2 1 v [1, 1, 66] zeros [9, 29]
+103 0 1 2 5 v [1, 1, 66] zeros [61, 64, 100]
+83 0 2 v [1, 1, 77] nonzero
+103 0 2 1 1 v [1, 1, 22] zeros [25, 75]
+103 0 2 1 5 v [1, 102, 81] zeros [9]
+103 0 2 2 1 v [1, 1, 57] zeros [18, 19]
+103 0 2 2 5 v [1, 102, 46] zeros [7]
+83 0 3 v [1, 1, 7] nonzero
+103 0 3 1 1 v [1, 1, 43] zeros [63, 96]
+103 0 3 1 5 v [1, 102, 60] zeros [9]
+103 0 3 2 1 v [1, 1, 10] zeros [90, 100]
+103 0 3 2 5 v [1, 102, 93] zeros [2]
+83 1 2 v [1, 82, 75] nonzero
+103 1 2 1 1 v [1, 1, 10] zeros [63, 96]
+103 1 2 1 5 v [1, 102, 93] zeros [9]
+103 1 2 2 1 v [1, 1, 43] zeros [90, 100]
+103 1 2 2 5 v [1, 102, 60] zeros [2]
+83 1 3 v [1, 82, 37] nonzero
+103 1 3 1 1 v [1, 1, 57] zeros [25, 75]
+103 1 3 1 5 v [1, 102, 46] zeros [9]
+103 1 3 2 1 v [1, 1, 22] zeros [18, 19]
+103 1 3 2 5 v [1, 102, 81] zeros [7]
+83 2 3 v [1, 1, 68] nonzero
+103 2 3 1 1 v [1, 1, 16] zeros []
+103 2 3 1 5 v [1, 1, 16] zeros []
+103 2 3 2 1 v [1, 1, 58] zeros [9, 29]
+103 2 3 2 5 v [1, 1, 58] zeros [61, 64, 100]

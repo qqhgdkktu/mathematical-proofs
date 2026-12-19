@@ -1,0 +1,59 @@
+ranks 4 20 22
+projection 0 coeff mask 134217726 rank 1
+projection 1 coeff mask 50366464 rank 2
+projection 2 coeff mask 80318399 rank 3
+projection 3 coeff mask 25878332 rank 4
+projection 4 coeff mask 110725282 rank 5
+projection 5 coeff mask 88297603 rank 5
+projection 6 coeff mask 38799133 rank 5
+projection 7 coeff mask 118708126 rank 5
+left kernel classes [1048575, 437349, 437349] rank 2
+local points checked: 882 ambiguous permutations 5
+test 0 1 3 root 0 lead 1 local minus 23 outside 4063 -1 [] total 1
+test 0 1 3 root 0 lead 3 local minus 17 outside 5302 -1 [] total 1
+test 0 1 3 root 1 lead 1 local minus 22 outside 4063 1 [] total 1
+test 0 1 3 root 1 lead 3 local minus 18 outside 5302 1 [] total 1
+test 0 1 3 root 2 lead 1 local minus 24 outside 4063 1 [] total 1
+test 0 1 3 root 2 lead 3 local minus 21 outside 5302 -1 [] total 1
+test 0 1 3 root 3 lead 1 local minus 23 outside 4063 -1 [] total 1
+test 0 1 3 root 3 lead 3 local minus 22 outside 5302 1 [] total 1
+test 1 0 3 root 0 lead 0 local minus 17 outside 3589 -1 [] total 1
+test 1 0 3 root 0 lead 3 local minus 17 outside 5302 -1 [] total 1
+test 1 0 3 root 1 lead 0 local minus 15 outside 3589 -1 [] total 1
+test 1 0 3 root 1 lead 3 local minus 18 outside 5302 1 [] total 1
+test 1 0 3 root 2 lead 0 local minus 17 outside 3589 -1 [] total 1
+test 1 0 3 root 2 lead 3 local minus 21 outside 5302 -1 [] total 1
+test 1 0 3 root 3 lead 0 local minus 15 outside 3589 -1 [] total 1
+test 1 0 3 root 3 lead 3 local minus 22 outside 5302 1 [] total 1
+test 0 2 4 root 0 lead 2 local minus 25 outside 3461 -1 [] total 1
+test 0 2 4 root 0 lead 4 local minus 22 outside 6326 1 [] total 1
+test 0 2 4 root 1 lead 2 local minus 26 outside 3461 1 [] total 1
+test 0 2 4 root 1 lead 4 local minus 23 outside 6326 -1 [] total 1
+test 0 2 4 root 2 lead 2 local minus 19 outside 3461 -1 [] total 1
+test 0 2 4 root 2 lead 4 local minus 20 outside 6326 1 [] total 1
+test 0 2 4 root 3 lead 2 local minus 20 outside 3461 1 [] total 1
+test 0 2 4 root 3 lead 4 local minus 21 outside 6326 -1 [] total 1
+test 2 0 4 root 0 lead 0 local minus 25 outside 3589 -1 [] total 1
+test 2 0 4 root 0 lead 4 local minus 22 outside 6326 1 [] total 1
+test 2 0 4 root 1 lead 0 local minus 25 outside 3589 -1 [] total 1
+test 2 0 4 root 1 lead 4 local minus 23 outside 6326 -1 [] total 1
+test 2 0 4 root 2 lead 0 local minus 26 outside 3589 1 [] total 1
+test 2 0 4 root 2 lead 4 local minus 20 outside 6326 1 [] total 1
+test 2 0 4 root 3 lead 0 local minus 26 outside 3589 1 [] total 1
+test 2 0 4 root 3 lead 4 local minus 21 outside 6326 -1 [] total 1
+test 1 2 5 root 0 lead 2 local minus 28 outside 3461 1 [] total 1
+test 1 2 5 root 0 lead 5 local minus 18 outside 5367 1 [] total 1
+test 1 2 5 root 1 lead 2 local minus 25 outside 3461 -1 [] total 1
+test 1 2 5 root 1 lead 5 local minus 17 outside 5367 -1 [] total 1
+test 1 2 5 root 2 lead 2 local minus 32 outside 3461 1 [] total 1
+test 1 2 5 root 2 lead 5 local minus 19 outside 5367 -1 [] total 1
+test 1 2 5 root 3 lead 2 local minus 29 outside 3461 -1 [] total 1
+test 1 2 5 root 3 lead 5 local minus 18 outside 5367 1 [] total 1
+test 2 1 5 root 0 lead 1 local minus 22 outside 4063 1 [] total 1
+test 2 1 5 root 0 lead 5 local minus 18 outside 5367 1 [] total 1
+test 2 1 5 root 1 lead 1 local minus 21 outside 4063 -1 [] total 1
+test 2 1 5 root 1 lead 5 local minus 17 outside 5367 -1 [] total 1
+test 2 1 5 root 2 lead 1 local minus 25 outside 4063 -1 [] total 1
+test 2 1 5 root 2 lead 5 local minus 19 outside 5367 -1 [] total 1
+test 2 1 5 root 3 lead 1 local minus 24 outside 4063 1 [] total 1
+test 2 1 5 root 3 lead 5 local minus 18 outside 5367 1 [] total 1

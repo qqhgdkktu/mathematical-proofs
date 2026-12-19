@@ -1,0 +1,2 @@
+'OrbitCriterion.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCriterion.v15' depends on axioms: [propext, Quot.sound]

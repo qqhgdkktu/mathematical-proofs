@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A rank condition for extending rational Diophantine sextuples in an elliptic orbit},
+ pdfauthor={Mikita Aharodni},pdfsubject={Four logarithmic coordinates and a divided difference},
+ pdfkeywords={rational Diophantine septuple, elliptic Chabauty, biquadratic field, p-adic logarithm, rank}}
+\title{A rank condition for extending rational Diophantine sextuples in an elliptic orbit}
+\author{Mikita Aharodni}
+\date{19 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A rank condition for rational extensions}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/1085257f5af07e4199cf1e1afc504c6dcbf39c12/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\sol}{\mathcal X}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A rank condition for extending rational\\[1.5pt]
+Diophantine sextuples in an elliptic orbit\par}
+\vspace{6pt}
+{\large Four logarithmic coordinates and a divided difference\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 19 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}For one elliptic orbit of rational Diophantine sextuples we construct an auxiliary elliptic curve over a fixed biquadratic field. Three marked points are independent at every admissible index. A seventh rational entry would supply a fourth independent point. At index 13 this implication holds for all eighteen choices of the auxiliary data. The local calculation uses $p$-adic elliptic logarithms at 103 and, for six of the eighteen choices, at 83. A second divided difference treats two points approaching the same marked point. No upper bound of three for the required rank is established.
+
+\section{Statement}
+On the curve
+\begin{equation}
+ E:\quad Y^2=(X+2673)(X-972)(X-1100),\quad z=X/1485,
+\end{equation}
+put $P=(0,53460)$ and $S=(1296,15876)$. For odd $|h|\ge3$ define
+\[
+ u_j=z(hP+jS),\quad
+ V_h=\{-55/36,-27/20,5/9,u_0,u_1,u_2\}.
+\]
+The six entries are distinct and nonzero and the product of any two distinct entries plus one is a rational square \cite{anchors,dkms}. Since $V_{-h}=V_h$ by reversing the labels, choose $h\equiv1\bmod4$. An extension means $x\in\Q^\times\setminus V_h$ with $1+xt\in\Q^2$ for all $t\in V_h$, allowing the square zero.
+
+\theorem{1}{Uniform rank condition}Let $K_{01}=\Q(\sqrt{105},\sqrt{33})$. For every such $h$, the curve $B_{01,1}(h)$ defined in §2 has three independent points over $K_{01}$ and
+\begin{equation}
+ \boxed{\quad V_h\ \text{has an extension}\quad\Longrightarrow\quad
+ \rk B_{01,1}(h)(K_{01})\ge4.\quad}                    \label{eq:main}
+\end{equation}
+At $h=13$ both assertions hold for every $B_{ij,k}(13)$ over its own $K_{ij}$, for $0\le i<j\le3$ and $0\le k\le2$. Thus an upper bound of three in any one of those eighteen cases would exclude a seventh entry for $V_{13}$.
+
+This is a necessary condition on ranks. The eighteen labels do not signify eighteen independent obstructions. We use the method of elliptic Chabauty \cite{bruin} in a disk fixed by a congruence on the original curve.
+
+
+\newpage
+\section{The four square roots and a cubic model}
+List $t_0=-55/36$, $t_1=-27/20$, $t_2=5/9$, $t_3=0$. Fix $i<j$, put $a=t_i$, $d=t_j$, and let $b,c$ be the other two in their original order. Write
+\begin{equation}
+ e=\frac{b-a}{b-d},\quad f=\frac{c-a}{c-d},\quad
+ r^2=e,\quad s^2=f,\quad K_{ij}=\Q(r,s).
+\end{equation}
+The six pairs of square classes of $(e,f)$, in lexicographic order, are
+\[
+ (105,33),\ (-14,-11),\ (-6,15),\ (30,-3),\ (22,7),\ (165,21).
+\]
+Each gives a field of degree four. For the chosen $k$ put $g=(u_k-a)/(u_k-d)$ and $D=(1-r)(1-s)(1-g)$. Define
+\begin{equation}
+ B_{ij,k}(h):\quad y^2=X'(X'^2+A X'+B),\quad
+ A=-2D(rs-g),\quad B=D^2(e-g)(f-g).                     \label{eq:curve}
+\end{equation}
+This is smooth since $A^2-4B=4D^2g(r-s)^2$ and $B\ne0$. All denominators and differences here are nonzero by distinctness of the six entries.
+
+\subhd{A choice of sign}Let $R$ be variable on $E$ and $\xi=z(P+[2]R)$. The functions
+\[
+ \frac{1+t\xi}{1+d\xi}=w_t(R)^2,\quad w_t(O)=1,\qquad t=a,b,c
+\]
+are squares over $\Q(E)$. Indeed on the original curve the ratio has divisor twice the difference of two points in $E[2]$, with $O$ corresponding to the zero parameter. Translation leaves the class of this degree-zero divisor unchanged. Pullback by $[2]$ kills that half-divisor class in $\operatorname{Pic}^0(E)$. The resulting principal divisor has a rational function over $\Q$ by normalization at $O$, where the ratio is one.
+
+Set $v=w_a(R)$. Then $v^2-e=(1-e)w_b^2$ and $v^2-f=(1-f)w_c^2$. The function
+\[
+ W(v)=\frac{(v-r)(v-s)}{(1-r)(1-s)}
+\]
+has even divisor over $K_{ij}$. Its zeros are even by the two identities and its two factors have the same polar divisor. Pullback once more gives
+\begin{equation}
+       G(U)^2=W(w_a([2]U)),\qquad G(O)=1,                 \label{eq:G}
+\end{equation}
+for a function in $K_{ij}(E)$. For any $T\in E[2](\Q)$ the quotient $G(U+T)/G(U)$ is a constant sign. This sign is identical in every embedding.
+
+
+\section{The points and the index of a candidate}
+If $\xi=z(P+4U)$ with $U\in E(\Q)$, take $v=w_a(2U)$. Whenever the indicated rational square root exists, set
+\begin{equation}
+ Z=G(U)\sqrt{\frac{1+u_k\xi}{1+d\xi}},\quad
+ Z^2=\frac{(v-r)(v-s)(v^2-g)}{D}.
+\end{equation}
+Indeed $(v^2-g)/(1-g)=(1+u_k\xi)/(1+d\xi)$. A point $Q(\xi)$ of \eqref{eq:curve} is given by
+\begin{equation}
+ X'=D(e-g)\frac{v-s}{v-r},\quad
+ y=D^2(e-g)(r-s)\frac{Z}{(v-r)^2},\qquad
+ -2D\frac{dX'}{2y}=\frac{dv}{Z}.                        \label{eq:map}
+\end{equation}
+\newpage
+\subhd{The marked points}The remaining sign changes $Q$ to $-Q$. We use $\xi=0$ and the two $u_l$ with $l\ne k$. The first uses $U=O$, the others use $U=(h-1)P/4+lS$, since $3S=O$. Their anchor factors never vanish since $hP+lS$ has infinite order. The unit checks below also ensure that the denominators at a proposed extension are nonzero.
+
+\subhd{The sieve}By the anchor calculation \cite[Lemma 2]{anchors}, every common rational solution of the first three tests is $z(mP+iS)$ for odd $m$. The program \file{anchor.py} reproduces the finite checks behind that calculation. For clarity we give the congruence test as well. Reduce two abscissae $X$ on $E$ projectively as $(a_1:b_1),(a_2:b_2)$ with finite denominator one or $(1:0)$ at a pole. A necessary condition is
+\[
+             1485^2 b_1b_2+a_1a_2\ \text{square or zero modulo }q.
+\]
+At a pole the leading coefficient of $X$ in the parameter $-X/Y$ is one and its order is $-2$. Hence the normalization uses square factors modulo $q$.
+
+At 103 the order of $P$ is four. Comparing all three outer entries for odd $h,m$ leaves $i=0$. Choose $m\equiv1\bmod4$ by negation. Starting with $M=4$, test $m=1+Mu$ for $0<u<v$ to pass from $M$ to $Mv$. In each row below a pair $(q,r)$ means that $rP=O\bmod q$ and $r\mid Mv$. Keep a common odd $h$ modulo the least common multiple of the periods in the row. The listed primes eliminate every such lift.
+\begin{equation*}
+\begin{array}{c|l}
+v&(q,r)\\ \hline
+3&(199,3),(13,6),(23,12)\\
+5&(101,10),(137,10),(3547,15),(74353,15)\\
+7&(67,7),(2203,14),(3607,14),(433,21),(499,21),(503,28)\\
+83&(5839,166),(65033,166),(3931,249),(9931,415),(947,498),(1931,498)\\
+2&(1091,24)
+\end{array}
+\end{equation*}
+
+
+At the final prime $(1+34860)P=(361,216)$. For odd residues of $h$ from 1 to 7, 9 to 15 and 17 to 23 the failing labels are respectively $1,0,2$. Hence every extension has
+\begin{equation}
+               x=z(mP),\qquad m\equiv1\pmod{69720}.        \label{eq:sieve}
+\end{equation}
+
+\section{A determinant in the residue disk}
+Use $p=103$ with $k=1,2$ for the whole family, and $p=83$ with $k=0$ for $h=13$. In each case $K=K_{ij}$ is unramified at $p$ and the four-dimensional $\Q_p$-algebra $K\otimes\Q_p$ has integral lattice $\mathcal O=\mathcal O_K\otimes\Z_p$. We reduce vectors modulo $p$ in this lattice. All curves in use have good reduction. The unit and good reduction checks are described in §§6--8.
+
+Since $P$ has order four at 103 and order 42 at 83, \eqref{eq:sieve} implies that $U=(m-1)P/4$ reduces to a point of order dividing two. Every such point lifts to $T\in E[2](\Q)$ by the split cubic. On the residue disk of $O$, $w_t$ and $G$ are units with value one at $O$. Indeed their squares are units in the local rings of the smooth model, and those rings are integrally closed. Translation by $T$ in \eqref{eq:G} therefore gives
+\[
+                 x\equiv0,\qquad v\equiv1,\qquad Z\equiv1\pmod{p}
+\]
+after one global change of sign. The rational factor in $Z$ is a square root of a unit congruent to one. In particular a zero radicand at an extension cannot escape this test.
+
+\newpage
+\subhd{Normalized logarithms}Let $\Lambda$ denote the elliptic logarithm for the differential in \eqref{eq:map}, taken componentwise. On the chosen branch write $t=v-1$ and let $L(t)=\Lambda(Q(\xi))$. Integration gives
+\begin{align}
+ L(t)-L(0)&=t+C t^2+\sum_{\nu\ge3} a_{\nu-1}t^\nu/\nu,\quad a_i\in\mathcal O,\notag\\
+ C&=-\frac14\left(\frac1{1-r}+\frac1{1-s}+\frac2{1-g}\right).            \label{eq:jet}
+\end{align}
+The integrand is the reciprocal square root of a polynomial with integral coefficients and constant term one, since $p$ is odd. The constant vector $1$ in this algebra is denoted by $\mathbf 1$. For any mark $w$ use $L_w=\Lambda(Q(w))/p$. The reductions of all marked points have orders prime to $p$, so these vectors are integral.
+
+
+\section{Two tests for linear independence}
+\subhd{Ordinary test}Let $l_1,l_2$ be the other labels in increasing order. Test the determinant of the following four columns modulo $p$ in any integral basis of $\mathcal O$,
+\begin{equation}
+             [L_0,L_{u_{l_1}},L_{u_{l_2}},\mathbf1].           \label{eq:ord}
+\end{equation}
+A nonzero value proves independence of the three marked points. For a putative extension $x$ put $t_x=v(x)-1$. This is a nonzero element of $p\Z_p$, since $v^2=(1+a\xi)/(1+d\xi)$ is injective as a function of $\xi$ and $x\ne0$. Replacing $\mathbf1$ by $(L(t_x)-L(0))/t_x$ preserves the determinant modulo $p$ by \eqref{eq:jet}. All column operations are over $\Q_p$. The four logarithms are independent, so the four global points are independent as well.
+
+\subhd{Two nearby marks}If $h=1+8n$ and $p=103$, then $U=2nP$ for the mark $u_0$ reduces to a point of order dividing two. Thus $u_0$ lies on the same local branch after a global sign choice. Now $t_0=v(u_0)-1$ is nonzero and lies in $p\Z_p$. Write $l$ for the label different from $0,k$. Replace \eqref{eq:ord} by
+\begin{equation}
+                      [L_0,L_{u_l},\mathbf1,C].                    \label{eq:double}
+\end{equation}
+Define $J(t)=(L(t)-L(0))/t$. The column $J(t_0)$ reduces to $\mathbf1$, proving the independence of the marked points when \eqref{eq:double} is nonsingular. The distinctness assumption gives $t_x\ne t_0$. Replace the last two columns by
+\[
+               J(t_0),\qquad \frac{J(t_x)-J(t_0)}{t_x-t_0}.
+\]
+The last reduces to $C$. Indeed each term from $\nu\ge3$ is a sum of monomials of degree $\nu-2$ with integral coefficients divided by $\nu$. Its valuation is at least $\nu-2-v_p(\nu)\ge1$, tending to infinity. This bound is independent of the depth of $t_x-t_0$. Thus the four global points are again independent.
+
+\subhd{Why the two tests suffice}For $h=5+8n$ at 103 we use \eqref{eq:ord}. Even when $v(u_0)\equiv1$ the signs of its ordinate can differ between places, so it is important to use the actual global point. At 83 the six tests at $h=13$ also use \eqref{eq:ord}. A rational relation among the points, after clearing denominators, would give a $\Q_p$-linear relation among their logarithms in the product of completions. No assumption of saturation or of a known basis for the Mordell--Weil group is needed.
+
+
+\newpage
+\section{Uniformity of the calculation at 103}
+Write $h=b_0+8n$, $b_0=1$ or $5$. The argument of $z$ in $u_l$ changes by $8P$, in the kernel of reduction. The argument $U$ of $G$ changes by $2P$. Subtract the rational two-torsion point reducing to $2P$ from this increment. By \eqref{eq:G} this only changes a global sign. The remaining increment belongs to the formal group. Its $n$-fold multiple has parameter linear in $n$ modulo $p^2$.
+
+At each mark the rational expressions for $v^2$ and $W(v)$ are units on the residue disk. The square roots $w_a,G$ extend as units by normality, as at $O$. The rational square root multiplying $G$ can be chosen by its residue. Hence each marked point and the coefficients of its curve depend affinely on $n$ modulo $p^2$, with linear term divisible by $p$. One can take $h=1$ as an interpolation input since only $k=1,2$ are used and $u_0=0$ is then a repeated mark.
+
+If a point has reduction order $N$ prime to $p$ in one completion, then
+\begin{equation}
+     L_w\equiv\frac{-2D}{Np}\left(-\frac{X'}y\right)([N]Q(w))\pmod p.       \label{eq:log}
+\end{equation}
+The formal parameter agrees with the unscaled logarithm modulo $p^2$ in the kernel. Multiplication by $N$ is regular on the smooth family. This proves that each $L_w$ is affine modulo $p$ after matching the signs. The program uses $b_0,b_0+8$ and checks $b_0-8$ and $b_0+16$. The argument with the formal group proves interpolation for every integer $n$.
+
+\subhd{One full calculation}Take $(i,j,k)=(0,1,1)$. Here $(e,f)=(375/343,275/243)$. Use the four embeddings with $(r,s)$ reducing to $(76,61),(76,-61),(-76,61),(-76,-61)$ in that order. With each vector written as a row, the first two rows of \eqref{eq:double} and the first three of \eqref{eq:ord} are respectively
+\[
+ \begin{pmatrix}79&5&28&74\\24&10&54&82\end{pmatrix}
+  +n\begin{pmatrix}1&4&44&50\\37&37&43&21\end{pmatrix},
+\quad
+ \begin{pmatrix}28&7&50&99\\38&86&43&6\\94&23&79&41\end{pmatrix}
+  +n\begin{pmatrix}1&4&44&50\\21&79&39&70\\37&66&60&21\end{pmatrix}.
+\]
+In both cases $\mathbf1=(1,1,1,1)$ and $C=(45,21,69,45)$. The two determinants are
+\begin{equation}
+       70,\qquad 5+26n+90n^2+28n^3\pmod{103}.            \label{eq:det}
+\end{equation}
+The latter has no root in $\F_{103}$, by evaluation at all 103 residues. This proves the uniform implication \eqref{eq:main}.
+
+\subhd{Example at $h=13$}Here $b_0=5$ and $n=1$. The ordinary test, in the same order of the four embeddings, gives
+\[
+ \det\begin{pmatrix}
+ 29&11&94&46\\
+ 59&62&82&76\\
+ 28&89&36&62\\
+ 1&1&1&1
+ \end{pmatrix}=46\quad\text{in }\F_{103}.
+\]
+It follows unconditionally that the first three rows are independent. If the curve had rank three, every global logarithm would lie in their $\Q_{103}$-span. The last row is the reduction of the normalized secant from the point over zero to a putative new point, contradicting this containment.
+
+
+\newpage
+\section{The other choices and the case of index thirteen}
+The table gives every vanishing residue of $n$ modulo 103. The two pairs in each row give identical zero sets. In columns headed $1$ use $h=1+8n$ and \eqref{eq:double}, and in columns headed $5$ use $h=5+8n$ and \eqref{eq:ord}.
+\begin{center}
+\begin{tabular}{c cc cc}
+\toprule
+ & \multicolumn{2}{c}{$k=1$} & \multicolumn{2}{c}{$k=2$}\\
+$ij$ & $1$ & $5$ & $1$ & $5$\\ \midrule
+$01,23$ & $\varnothing$ & $\varnothing$ & $9,29$ & $61,64,100$\\
+$02,13$ & $25,75$ & $9$ & $18,19$ & $7$\\
+$03,12$ & $63,96$ & $9$ & $90,100$ & $2$\\ \bottomrule
+\end{tabular}
+\end{center}
+There are twelve nonsingular tests for 190 of the 206 classes, ten for fifteen classes and eight for $h\equiv77\bmod824$. Here the index is oriented by $h\equiv1\bmod4$. These counts describe the tests, with no assertion that a singular test gives a relation.
+
+At $h=13$ all twelve tests pass. For the remaining $k=0$ use 83. The actual residues of the determinants are
+\begin{equation}
+\begin{array}{c|rrrrrr}
+ ij&01&02&03&12&13&23\\ \hline
+ k=0,\ p=83 &20&40&1&66&24&7\\
+ k=1,\ p=103&46&14&81&22&14&43\\
+ k=2,\ p=103&63&41&65&38&41&15
+\end{array}                                                     \label{eq:all}
+\end{equation}
+For nonsplit places we write an element of $\F_{p^2}$ as the two coefficients of $1,i$, $i^2=-1$. The order of places and signs are those in \file{logarithms.py}. This proves the remaining assertion of Theorem~1. \done
+
+\subhd{Computing the global signs}To reproduce the choice of $v$, try the two rational signs. Their $W$-values have product in the class of $(1-e)(1-f)$, by the identities for $w_b,w_c$. In the six fields these classes are respectively $21,7,-3,15,-11,33$, each outside $\langle e,f\rangle$ in $\Q^\times/\Q^{\times2}$. Hence exactly one sign works by \eqref{eq:G}. For $u=(v-r)/(1-r)=u_0'+u_1'r$ choose a signed rational square root $w$ of its norm to $\Q$ in $\Q(r)$. Then $(u+w)^2=2(u_0'+w)u$. Apply the same formula to the second factor. The program chooses signs making the product of the two rational prefactors a nonzero square. This gives a square root in the basis $1,r,s,rs$. Across inputs its first coefficient nonzero modulo $p$ is chosen in the lower half of the residues. The rational root of the remaining factor is matched by its residue as well.
+
+\subhd{Why the sign matters}In the preceding example $v(u_0)\equiv1\bmod103$ but $G(U)$ at this mark reduces to $\pm rs$. In the four embeddings $rs$ has coordinates $(1,-1,-1,1)$, since $76\cdot61\equiv1\bmod103$. Replacing each local square root by one with residue $+1$ would change two coordinates of a single global vector. The resulting determinant would no longer certify independence of the stated points.
+
+
+\newpage
+\section{Verification and the missing upper bound}
+The pure Python computation works modulo $p^2$. It lifts roots in the split or unramified quadratic algebra, checks the cubic identity and its good reduction, and finds the reduction order of each mark by successive additions. For \eqref{eq:log} it computes $(X_1,y_1)=[N-1]Q$ by binary multiplication. All intermediate denominators are units. The reciprocal chord slope $(X_1-X')/(y_1-y)$ agrees with the parameter of $[N]Q$ modulo $p^2$, including the case when it vanishes at this precision. This follows by expanding the addition formulas at a vertical chord, since the reduced ordinate is nonzero.
+
+An independent implementation in SageMath constructs each number field and square root directly. It uses all four embeddings into the unramified quadratic extension of $\Q_p$ and multiplies the point by the order of its reduction. After scalar extension these are equivalent coordinates. The two computations agree on all zero sets and the nonvanishing at 13. Lean 4.36.0 verifies \eqref{eq:det} and the nonvanishing for all residues given the displayed matrices. It does not derive the matrices, the sieve or the arithmetic geometry.
+
+\subhd{An exploratory descent}For $B_{12,1}(13)$ the field is $\Q(\sqrt{30},\sqrt{-3})$. To investigate a rank upper bound we used the rational point of order two and the dual isogeny, following the framework of \cite{fisher}. The separate experiment starts with two lists of 27 and 20 candidate classes. On either scaled model $y^2=x(x^2+A x+B)$ write $A^2-4B=q\gamma^2$. For a class $d$ the program checks a point $(x,y,t)$ on $x^2-dy^2-qt^2=0$. It then verifies reflected points $(R,S,T)$ on the same conic and the local square condition $2dT(\gamma R-AT)\in K_v^{\times2}$. The tangent form $\ell=xR-dyS-qtT$ equals $-2\beta^2$ for a nonzero reflection coefficient $\beta$. Taking the square class of $\gamma T\ell$ gives the Hilbert symbols $(-2\gamma T,d')_v$ with the other listed classes.
+
+The replay checks 47 conics and 3,439 local rows. The products over the recorded places give matrices of ranks four and zero over $\F_2$. These are experimental matrices. The replay does not establish completeness of the Selmer lists or the identification with global Cassels--Tate pairings. No conclusion in Theorem~1 uses them. In particular the required rank upper bound at $h=13$ remains open here.
+
+\subhd{Reproduction and status}The README gives the commands for \file{sh verify.sh all}. AI tools assisted with the arguments, code, independent numerical check and exposition. This preprint has not been externally refereed.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{anchors} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, Lemma 2 and eq.~(7), 2026.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{IMRN} 2017 (2017), 490--508.
+\bibitem{bruin} N. Bruin, \href{https://doi.org/10.1515/crll.2003.076}{Chabauty methods using elliptic curves}, \emph{J. Reine Angew. Math.} \textbf{562} (2003), 27--49.
+\bibitem{fisher} T. Fisher, \href{https://www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf}{Higher descents on an elliptic curve with a rational 2-torsion point}, §3.
+\end{thebibliography}
+\end{document}

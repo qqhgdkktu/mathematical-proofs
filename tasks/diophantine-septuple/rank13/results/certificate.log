@@ -1,0 +1,13 @@
+S: 61 primes, 147 places, all 47 conics primitive outside S
+above 2 (local dimension, image of list) per side: [[(4, 3), (2, 0)]]
+above 3 (local dimension, image of list) per side: [[(1, 0), (1, 0)]]
+above 5 (local dimension, image of list) per side: [[(0, 0), (2, 0)]]
+above 7 (local dimension, image of list) per side: [[(2, 2), (0, 0)], [(2, 2), (0, 0)], [(2, 2), (0, 0)], [(2, 2), (0, 0)]]
+above 11 (local dimension, image of list) per side: [[(0, 0), (2, 0)], [(1, 0), (1, 0)]]
+above 13 (local dimension, image of list) per side: [[(1, 1), (1, 1)], [(1, 1), (1, 1)], [(1, 1), (1, 1)], [(1, 1), (1, 1)]]
+above 17 (local dimension, image of list) per side: [[(1, 0), (1, 0)], [(1, 0), (1, 0)]]
+above 19 (local dimension, image of list) per side: [[(0, 0), (2, 2)], [(0, 0), (2, 2)], [(0, 0), (2, 2)], [(0, 0), (2, 2)]]
+above 23 (local dimension, image of list) per side: [[(0, 0), (2, 1)], [(0, 0), (2, 1)]]
+K(S,2) localization rank 149 omitted places with trivial lists: [70, 79]
+side 0 matrix 142 x 149 rank 122 kernel 27 list parity rank 27
+side 1 matrix 156 x 149 rank 129 kernel 20 list parity rank 20

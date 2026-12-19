@@ -1,0 +1,3 @@
+'OrbitRank.sixInverses' depends on axioms: [propext]
+'OrbitRank.sizes' does not depend on any axioms
+'OrbitRank.rankCeiling' depends on axioms: [propext, Quot.sound]

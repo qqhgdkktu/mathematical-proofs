@@ -1,0 +1,6 @@
+pair 0 1 e,f 375/343 275/243 norm class outside <e,f>
+pair 0 2 e,f -32/343 -11/4 norm class outside <e,f>
+pair 0 3 e,f -32/243 15/4 norm class outside <e,f>
+pair 1 2 e,f 32/375 -243/100 norm class outside <e,f>
+pair 1 3 e,f 32/275 343/100 norm class outside <e,f>
+pair 2 3 e,f 15/11 343/243 norm class outside <e,f>

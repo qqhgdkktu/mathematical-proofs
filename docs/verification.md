@@ -37,6 +37,19 @@ The [height argument](../tasks/triangular-split/height/HEIGHT.md) studies a diff
 
 ## Rational Diophantine septuples
 
+The [orbit papers](../tasks/diophantine-septuple/#elliptic-orbits-and-rank-jumps) share inputs. Keep their directories together. With SageMath 10.10, Python and Lean 4.36.0 configured as in the [reproduction guide](../tasks/diophantine-septuple/nine-ranks/), run the following from `tasks/diophantine-septuple/`.
+
+~~~sh
+set -e
+sh genus-one/verify.sh
+for d in three-quotients quartic13 rank13 exact13 orbit-rank nine-ranks
+do
+  sh "$d/verify.sh" all
+done
+~~~
+
+Each script compares computed results with stored records. The [index 13 audit](../tasks/diophantine-septuple/exact13/REVIEW.md) separates the arithmetic checks from formal implications. The optional full census requires an external CSV. See the reproduction guide for its source and checksum.
+
 From `tasks/diophantine-septuple/`, run `sh verify-s3457.sh quick` or `sh verify-s3457.sh full`. The latter requires a SageMath 10.10 Python and Lean 4.36.0. Set `SAGE_PYTHON` and `LEAN` if needed. The [height comparison](../tasks/diophantine-septuple/quadratic3457/) can be checked separately with `sh quadratic3457/verify.sh full`. See its [audit](../tasks/diophantine-septuple/quadratic3457/AUDIT.md) for shared inputs and the scope of Lean, which checks the final congruences given the numerical data. The [octic computation](../tasks/diophantine-septuple/ideals3457/) and [norm lifts](../tasks/diophantine-septuple/lift00/) are independent of this proof.
 
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.

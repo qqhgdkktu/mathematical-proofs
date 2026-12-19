@@ -1,0 +1,5 @@
+independent rows of first [0, 1, 2, 3, 4, 5, 6, 7]
+first rank, array rank, restricted rank 8 20 19
+mixed kernels 2 5
+right inverses checked on 8 and 19 coordinates
+Lean inputs match both arrays, both projection masks and the two certificates

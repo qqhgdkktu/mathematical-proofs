@@ -1,0 +1,4 @@
+All 21 parametrizations, 42 conics, 32 tangent points and 84 real lift tests passed
+Counter({'N': 3339, 'T': 2880})
+ranks 8 20 27
+Ranks, both masks verified

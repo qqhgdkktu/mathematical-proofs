@@ -1,0 +1,12 @@
+Support size 159, 21 parameter identities, 42 tangent points, all integrality checks passed.
+place 1 2 0
+place 21 47 1
+place 41 149 1
+place 61 1171 3
+place 81 6011 1
+place 101 9283181 3
+place 121 12954314814421 1
+place 141 701887835936575297 1
+first pairing: 32 conics, 2880 local directions, rank 8
+Ranks 8 20 19 left/right kernels 2 5
+pivot columns (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19) pivot rows (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)
