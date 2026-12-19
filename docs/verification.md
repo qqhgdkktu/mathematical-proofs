@@ -25,13 +25,14 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ### Reproduce the latest results
 
-From the repository root, use CPython 3.12 with assertions enabled and a C++17 compiler named `c++` with `__int128` support. Install the pinned dependencies once. All four replay commands below run offline.
+From the repository root, use CPython 3.12 with assertions enabled and a C++17 compiler named `c++` with `__int128` support. Install the pinned dependencies once. All five replay commands below run offline.
 
 ~~~sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 cd tasks/depolarizing-threshold
 python -m pip install -r audit/update-20261219/requirements.txt
+python -B audit/update-20261220/check.py
 python -B audit/update-20261219/check.py
 python -B audit/stabilizer-factors/replay.py
 python -B audit/update-20261216/methods/replay.py hashes upper
@@ -40,6 +41,7 @@ python -B audit/blocks/check.py four upper
 
 | Calculation | Expected output and scope |
 | --- | --- |
+| [20 December note](../tasks/depolarizing-threshold/audit/update-20261220/) | `PASS 55377/250000 blocks 105 pieces 280 max 558` and `Matching residual and multiplier` verify the five-use certificate. `ALL NORMAL BLOCKS PASS 10 96 2095` covers the local estimate. The exterior search is numerical. [Full log](../tasks/depolarizing-threshold/audit/update-20261220/logs/replay.txt) |
 | [19 December note](../tasks/depolarizing-threshold/audit/update-20261219/) | `BOTH EXACT CHECKS PASS` for q₅ < 0.221557, `LOCAL FIVE MARGINS PASS` and `DIRECT CHECK PASS` for the local calculations. Review the [argument in Russian](../tasks/depolarizing-threshold/reports/local-bounds-ru.pdf) for the analytical steps. |
 | [Six-use search](../tasks/depolarizing-threshold/audit/update-20261219/six/) | `NUMERICAL REPLAY PASS` covers 720 saved records. `ALL NEGATIVE FLOAT SCORES EXCLUDED 16` confirms interval exclusion at q₃ for the 16 inputs with a negative floating-point score. No global exclusion follows. |
 | [17 December paper](../tasks/depolarizing-threshold/paper/stabilizer-factors.md) | `ENVELOPE PASS`, `COVER PASS` and `REPLAY PASS` cover the stabilizer moment calculation and the one-logical-qubit application. The [supplement](../tasks/depolarizing-threshold/audit/stabilizer-factors/) lists the separate checks. |

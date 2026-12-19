@@ -25,6 +25,31 @@
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
   },
   {
+    "id": "aharodni-2026-hybrid-five",
+    "type": "manuscript",
+    "title": "Пять кубитов. Исключение окрестностей точек равенства",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Technical note",
+    "language": "ru",
+    "abstract": "For arbitrary complex inputs and operators, the five-use threshold of the quadratic test satisfies q₃ ≤ q₅ < 0.221508. A separate four-copy test excludes neighbourhoods of equality states. The unassisted capacity threshold remains open.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, local stability, interval arithmetic, computer-assisted proof",
+    "URL": "https://github.com/qqhgdkktu/mathematical-proofs/blob/main/tasks/depolarizing-threshold/audit/update-20261220/README.md"
+  },
+  {
     "id": "aharodni-2026-local-bounds-depolarizing",
     "type": "manuscript",
     "title": "Насколько близок пятикубитный порог к трёхкубитному",
