@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Aharodni
     given-names: Mikita
-date-released: "2026-12-19"
+date-released: "2026-12-20"
 repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
 url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold"
 keywords:

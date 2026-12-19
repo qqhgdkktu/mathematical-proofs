@@ -1,0 +1,96 @@
+
+Running geometry.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+local coefficient 5.259614068595364e-07 full support PASS
+LOCAL CUT AND TANGENT CONSTANTS PASS
+CUBIC MOMENT OBSTRUCTION PASS 216
+
+Running lift.py
+FOUR COPY OPERATOR PASS 170 terms, norm bound < 2200, margin >= 39/500000000000
+Swap trace cross-check 7 max error 9.668337117349801e-14
+
+Running station_test.py
+Stationarity cross-check 2 sites 36 terms, max error 1.3947004136484323e-16
+Stationarity cross-check 3 sites 120 terms, max error 1.6253778095606084e-16
+
+Running local5/strong.py .00055 .00219 .00177
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+claim .00055 .00219 .00177
+(0, 0, 1) 197 11 controls [(0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 0.875), (0.875, 1)] sec 1.26
+(0, 1, 1) 264 21 controls [(0, 0.0625), (0.0625, 0.125), (0.125, 0.1875), (0.1875, 0.25), (0.25, 0.3125), (0.3125, 0.375), (0.375, 0.5), (0.5, 0.625), (0.625, 0.75), (0.75, 1)] sec 4.25
+(0, 2, 1) 64 3 controls [(0, 1)] sec 4.27
+(1, 0, 1) 198 9 controls [(0, 0.125), (0.125, 0.25), (0.25, 0.5), (0.5, 1)] sec 5.32
+(1, 1, 1) 262 5 controls [(0, 0.5), (0.5, 1)] sec 6.17
+(1, 2, 1) 64 3 controls [(0, 1)] sec 6.18
+(0, 0, -1) 197 11 controls [(0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 0.875), (0.875, 1)] sec 7.39
+(0, 1, -1) 264 21 controls [(0, 0.0625), (0.0625, 0.125), (0.125, 0.1875), (0.1875, 0.25), (0.25, 0.3125), (0.3125, 0.375), (0.375, 0.5), (0.5, 0.625), (0.625, 0.75), (0.75, 1)] sec 10.71
+(1, 0, -1) 195 7 controls [(0, 0.25), (0.25, 0.5), (0.5, 1)] sec 11.56
+(1, 1, -1) 262 5 controls [(0, 0.5), (0.5, 1)] sec 12.54
+ALL NORMAL BLOCKS PASS 10 96 2095
+Certificate SHA256 62a8e5dcef1e59cac789bc84006c74d36f4de2e396d4d51cdc2a323bcd36cfc8
+
+Running upper/verify.py upper/certificate.json
+q 55377/250000 read 0.43
+stationarity terms 66 sector 5
+multiplier SHA256 3874d62d0510d5bba84f05f12b0caefbb2d9abb05d1c1a2677a81aac7800332b
+subtracted full norm coefficient 1/10000000000
+transposed (2, 3, 4) denominator bits 354
+transposed (2,) denominator bits 354
+transposed (3, 4) denominator bits 354
+P exact SHA256 6c83230e470ff9811edb738ce0327680517342884646660ebb4d0435af632cd8
+computed P 367 bits 12.63
+00000 1547 ok 20 sec 18.72
+00001 1243 ok 40 sec 22.26
+00002 313 ok 60 sec 22.4
+00011 998 ok 80 sec 24.54
+00012 251 ok 90 sec 24.68
+00022 63 ok 100 sec 24.69
+00111 802 ok 120 sec 25.95
+00112 202 ok 140 sec 26.0
+00122 51 ok 150 sec 26.0
+00222 13 ok 160 sec 26.01
+01111 647 ok 180 sec 26.8
+01112 164 ok 190 sec 26.86
+01122 42 ok 200 sec 26.87
+01222 11 ok 205 sec 26.87
+02222 3 ok 210 sec 26.87
+11111 527 ok 230 sec 27.39
+11112 136 ok 250 sec 27.42
+11122 36 ok 260 sec 27.42
+11222 10 ok 270 sec 27.42
+12222 3 ok 275 sec 27.42
+22222 1 ok 280 sec 27.42
+PASS 55377/250000 blocks 105 pieces 280 max 558 sec 27.42
+
+Running upper/alternate.py upper/certificate.json
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+direct W-dependent swap sums PASS multiplier
+direct W-dependent swap sums PASS target
+integer tensor power, two orderings PASS 175590 23.3
+integer tensor power, two orderings PASS 175590 24.5
+integer tensor power, two orderings PASS 175590 30.3
+multiplier SHA256 3874d62d0510d5bba84f05f12b0caefbb2d9abb05d1c1a2677a81aac7800332b
+integer tensor power, two orderings PASS 175590 36.0
+transposed (2, 3, 4) denominator bits 354
+integer tensor power, two orderings PASS 175590 45.5
+transposed (2,) denominator bits 354
+integer tensor power, two orderings PASS 175590 54.8
+transposed (3, 4) denominator bits 354
+integer tensor power, two orderings PASS 175590 57.4
+integer tensor power, two orderings PASS 175590 59.2
+integer tensor power, two orderings PASS 175590 66.3
+P exact SHA256 6c83230e470ff9811edb738ce0327680517342884646660ebb4d0435af632cd8
+Matching residual and multiplier. Exact checks passed.
+
+Running screen.py
+archive 360 {'exterior': 236, 'quartic': 124} scored 236 min numerical Schur margin 5.236027744615068e-05
+nearby 288 {'quartic': 101, 'refined': 65, 'exterior': 96, 'frame': 26} scored 96 min numerical Schur margin 1.3611354210407711e-08
+boundary 192 {'refined': 52, 'tangent': 48, 'exterior': 92} scored 140 min numerical Schur margin 8.594411848861228e-09
+
+Running exterior.py
+Two gradient comparisons PASS
+36 starts {'exterior': 2836, 'tangent': 1737, 'frame': 597, 'quartic': 6} screened 5176 scored 4573
+best numerical Schur margins {'random': 9.768368891549528e-10, 'pair': 9.604418371722545e-10, 'overlap': 9.603429163007604e-10}
+Completed mode all
