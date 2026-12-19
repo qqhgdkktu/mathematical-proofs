@@ -2,6 +2,8 @@
 
 Mikita Aharodni · 16 December 2026 · Computer-assisted preprints for technical review
 
+This guide replays the original December 16 certificates. For the later five-use endpoints, see [0.221570](audit/update-20261216/) and [0.221557](audit/update-20261219/). Each update supplies its own certificate and checks.
+
 | What to read | What to run | What the calculation supports |
 |---|---|---|
 | [Four uses, §§2–7](reports/four-use-en.pdf) · [LaTeX](paper/four-use.tex) | `four` | q₄ = q₃ for the quadratic criterion, including the singular endpoint |

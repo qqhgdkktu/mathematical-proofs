@@ -1,0 +1,6 @@
+Running upper verify.py certificate.json
+PASS 221557/1000000 blocks 84 pieces 224 max 558 sec 51.99
+Running upper alternate.py certificate.json
+P exact SHA256 ed95792588b6aad8adf1cc3bc4a2acf705b158deafd448589c1e0d9af8560fac
+BOTH EXACT CHECKS PASS
+Selected checks complete

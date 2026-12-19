@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 title: "Qubit depolarizing channel threshold: quadratic tests on three to six uses and finite quantum codes"
-message: "Please cite the research note and identify the Git commit used for numerical verification."
+message: "Cite the specific preprint or technical note from CITATION.bib and the Git commit used for verification."
 type: software
 authors:
   - family-names: Aharodni
     given-names: Mikita
-date-released: "2026-12-16"
+date-released: "2026-12-19"
 repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
-url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold"
+url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold"
 keywords:
   - qubit depolarizing channel
   - quantum capacity

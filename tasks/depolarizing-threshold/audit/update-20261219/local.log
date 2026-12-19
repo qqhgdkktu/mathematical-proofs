@@ -1,0 +1,11 @@
+Running local5 strong.py .00055 .00219 .00177
+ALL NORMAL BLOCKS PASS 10 96 2095
+Running local5 reserve.py .00055 .00204 .00177 .00029
+ALL NORMAL BLOCKS PASS 10 94 2095
+Running local5 margins.py
+LOCAL FIVE MARGINS PASS
+Running local5 cross.py
+15 dense complex perturbations, relative error 1.1785196685762765e-13 sign flip 0.07344786016059612
+Running six direct.py
+DIRECT CHECK PASS
+Selected checks complete

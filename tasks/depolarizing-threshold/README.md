@@ -1,8 +1,8 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
-**The quadratic test has the same threshold on four uses as on three.** For all complex inputs and operators, q₄ = q₃ ≈ 0.22139222157712458. The five-use result is **q₃ ≤ q₅ < 0.221702**. Whether five or six uses improve the test is open. Neither upper bound applies to the unrestricted quantum capacity threshold q∗.
+**For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221557.** These bounds allow arbitrary complex inputs and operators. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
-**Mikita Aharodni** · 16 December 2026 · Research notes for technical review · [По-русски](#по-русски)
+**Mikita Aharodni** · Updated 19 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
 Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4** conditional on the transfer for the lower bound. That implication relies on [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
@@ -10,6 +10,9 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 19 Dec · [Five-use bound and local stability on five and six uses](audit/update-20261219/) | [Results and checks](audit/update-20261219/) | [PDF](reports/local-bounds-ru.pdf) · [HTML](audit/update-20261219/note.html) | [Reproduction](audit/update-20261219/#reproduction) |
+| 17 Dec · [Removing stabilizer factors from the quadratic test for the qubit depolarizing channel](paper/stabilizer-factors.md) | [rStation 169](https://rstation.ai/problems/math/papers/169) | [Обзор](#по-русски) | [Replay](audit/stabilizer-factors/) |
+| 16 Dec · [Five uses and a sharp bound for one logical qubit](audit/update-20261216/) | [Supplement](audit/update-20261216/) | [Метод](audit/update-20261216/methods/README.md) | [Reproduction](audit/update-20261216/#reproduce-the-results) |
 | 16 Dec · [Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel](paper/four-use.tex) | [PDF](reports/four-use-en.pdf) | [Обзор](#по-русски) | [Proof checks](BLOCK-AUDIT.md) |
 | 16 Dec · [A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses](paper/five-use.tex) | [PDF](reports/five-use-en.pdf) | [Обзор](#по-русски) | [Proof checks](BLOCK-AUDIT.md) |
 | 15 Dec · [Shorter Dicke Blocks for the Qubit Depolarizing Channel](paper/dicke.tex) | [PDF](reports/dicke-blocks-en.pdf) | [PDF](reports/dicke-blocks.pdf) · [Word](reports/dicke-blocks.docx?raw=true) | [Audit](DICKE-AUDIT.md) · [Lean](formal/Dicke.lean) · [ZIP](reports/dicke-blocks-reproducible.zip?raw=true) |
@@ -47,11 +50,21 @@ In plain terms, how much independent noise can quantum error correction tolerate
 
 The [four-use argument](reports/four-use-en.pdf) handles an exact zero by identifying 21 directions in the kernel of a correction map. An interval estimate controls the correction on the complement. This rules out a four-use improvement to the quadratic test.
 
-The [five-use argument](reports/five-use-en.pdf) uses stationarity in both the vector and the operator. It gives the upper bound 0.221702, the reduction to a five-dimensional Hermitian matrix, and an exclusion radius of 1/2300 about the known padded critical triples. The cyclic-family proof covers arbitrary complex amplitudes in the specified sectors. On six sites the search and interval checks cover individual inputs and defined families. They leave the full space open.
+The [original five-use preprint](reports/five-use-en.pdf) uses stationarity in both the vector and the operator. It gives a reduction to a five-dimensional Hermitian matrix and covers cyclic families with arbitrary complex amplitudes in the specified sectors. The upper bound has since improved twice.
+
+| Upper endpoint for q₅ | Source | Check from this directory |
+| --- | --- | --- |
+| 0.221702 | [16 December preprint](reports/five-use-en.pdf) | `python -B audit/blocks/check.py upper` |
+| 0.221570 | [16 December supplement](audit/update-20261216/) | `python -B audit/update-20261216/methods/replay.py hashes upper` |
+| **0.221557** | [19 December note](audit/update-20261219/) | `python -B audit/update-20261219/check.py hashes upper` |
+
+The [local estimates](audit/update-20261219/#local-estimates-for-a-fixed-input) bound the threshold loss between d²/40000 and d²/2. Here d measures distance to a critical triple times an arbitrary pure remainder, with local unitaries, phases and site permutations allowed. On five uses the two bounds apply for d ≤ 1/2300. On six uses they require distance at most 1/5000 to a product of **two** critical triples. The [search](audit/update-20261219/#what-happened-in-the-six-use-search) found no improvement in 240 starts. The full six-use space remains open.
+
+The [stabilizer paper](paper/stabilizer-factors.md) proves a different kind of reduction. For 3(1 − 1/√2)/4 ≤ q ≤ 3/4, one can remove any finite number of independent pure stabilizer factors of up to eight sites each, including local rotations, while preserving the optimal transition ratio for the companion channel. The transition vector can be entangled across all sites. The [one-logical-qubit calculation](audit/update-20261216/outer/) gives a sharp threshold of about 0.220033343552 for stabilizer code lengths three through six.
 
 The [technical appendices](reports/appendices-ru.pdf) include the independent-triple removal argument, the case of at most five nonzero coordinates in a local product basis on five sites, and additional families on six sites. The [appendix checks](audit/appendices/README.md) have separate platform requirements.
 
-Both papers are computer-assisted preprints by Mikita Aharodni, developed with extensive OpenAI Codex assistance. Neither has been externally peer reviewed or formalized in Lean. See the [verification guide](BLOCK-AUDIT.md) and [input files](audit/blocks/).
+Mikita Aharodni developed the four- and five-use preprints and subsequent notes with extensive OpenAI Codex assistance in derivations, search, verification and writing. These results have no external peer review or Lean formalization. See the [verification guide](BLOCK-AUDIT.md) and [input files](audit/blocks/).
 
 ## Exact threshold of the three-use quadratic test
 
@@ -142,6 +155,16 @@ python -m audit.repeats
 python audit/lean.py
 ~~~
 
+For the latest five- and six-use calculations and the stabilizer paper, use the same Python environment with the pinned numerical dependencies. Run these commands from `tasks/depolarizing-threshold/`.
+
+~~~sh
+python -m pip install -r audit/update-20261219/requirements.txt
+python -B audit/update-20261219/check.py
+python -B audit/stabilizer-factors/replay.py
+~~~
+
+The [latest replay guide](audit/update-20261219/#reproduction) identifies the exact, interval and numerical checks. The [stabilizer supplement](audit/stabilizer-factors/) gives the expected terminal markers. The [16 December supplement](audit/update-20261216/#reproduce-the-results) has its own replay steps.
+
 For the two follow-up papers install `python -m pip install -r audit/blocks/requirements.txt` and run `python -B audit/blocks/check.py four upper`. The [block audit](BLOCK-AUDIT.md) gives the full verification procedure.
 
 For the fourth preprint, follow the [Dicke verification guide](DICKE-AUDIT.md). Start with `python audit/dicke.py` for the exact length budgets, then run `python audit/edge.py --case compact` and `python audit/dicke_alternative.py` for the two spectral calculations.
@@ -206,7 +229,11 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 
 **Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. В [работе о четырёх применениях](reports/four-use-en.pdf) доказано q₄ = q₃. Для улучшения результата в рамках критерия потребуется как минимум пять применений.
 
-В [работе о пяти и шести применениях](reports/five-use-en.pdf) получена оценка **q₃ ≤ q₅ < 0,221702**. В точке q₃ исключены нарушения на расстоянии до 1/2300 от критической тройки с произвольной парой, с учётом локальных унитарных преобразований и перестановок. Проверены целые семейства с циклической симметрией и отдельные входы на пяти и шести кубитах. Равенство q₅ = q₃ и общий шестикубитный случай остаются открытыми. [Как перепроверить](BLOCK-AUDIT.md). Новые доказательства подготовлены с существенной помощью OpenAI Codex. Внешней рецензии и формализации этих работ в Lean пока нет.
+**Для пяти кубитов получена граница q₃ ≤ q₅ < 0,221557.** В [первой работе](reports/five-use-en.pdf) верхняя граница была 0,221702, в [дополнении](audit/update-20261216/) её удалось снизить до 0,221570. В [записке от 19 декабря](reports/local-bounds-ru.pdf) приведены новый сертификат и двусторонняя оценка потери порога вблизи состояний с критической тройкой. [Текст доказательства](audit/update-20261219/proof-ru.md) · [Код и данные](audit/update-20261219/) · [Проверка](audit/update-20261219/#reproduction).
+
+На шести кубитах локальная оценка действует на расстоянии до 1/5000 от произведения двух критических троек. Из 720 сохранённых точек в 16 возник отрицательный знак при вычислениях с плавающей точкой. Интервальная проверка исключила нарушение во всех 16 случаях для любого оператора. Вопросы о равенстве q₅ = q₃ и возможности q₆ > q₃ остаются открытыми.
+
+В [статье от 17 декабря](paper/stabilizer-factors.md) показано, когда можно удалить независимые стабилизаторные множители размером до восьми кубитов каждый. Вектор перехода может быть запутанным. [Проверки статьи](audit/stabilizer-factors/) охватывают 309 представителей и 60 845 ненулевых синдромов. Новые работы подготовлены с существенной помощью OpenAI Codex. Внешней рецензии и формализации этих результатов в Lean пока нет.
 
 В [приложениях на русском языке](reports/appendices-ru.pdf) разобраны удаление независимой тройки и все 201 376 наборов из пяти базисных слов на пяти кубитах. Ограничение относится к числу ненулевых координат в одном произведении локальных ортонормированных базисов. В приложениях D и E рассмотрены дополнительные семейства на шести кубитах. [Код и условия проверки](audit/appendices/README.md).
 
