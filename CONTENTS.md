@@ -6,6 +6,10 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ## Discrete mathematics
 
+### Wild number of complete graphs
+
+The [research note and finite checks](tasks/wild-number/) allow three exceptional colours on five teams and two exceptional colours for arbitrary prescribed near-one-factorizations of nine teams. The results are conditional on the team structure. [Upstream research PR](https://github.com/1337isnot1337/solved-conjectures/pull/2637).
+
 ### SubsetConnectivity and phylogenetic star covers
 
 - **Question.** How many spanning trees on the same labels are needed so that every nonempty vertex subset induces a connected subgraph in at least one tree? For a rooted phylogenetic star this is the covering number for shortest cherry-picking sequences. [Kollmann, Murakami and Suzuki, arXiv:2608.19916v2, §7](https://arxiv.org/abs/2608.19916v2)

@@ -1,0 +1,10 @@
+teams 5, circles 24, profiles 269, layouts 5832, guaranteed 144, arbitrary team involution 216
+maxima 756 936 1206 1584 1728 1368
+teams 5, circles 4, profiles 68, layouts 972, guaranteed 196, arbitrary team involution 54
+maxima 138 192 249 276 246 0
+teams 7, circles 48, profiles 5969, layouts 104976, guaranteed 5451, arbitrary team involution 10368
+maxima 16200 18252 21168 25530 31020 30672 0 0
+teams 9, circles 198, profiles 12956, layouts 3897234, guaranteed 193914, arbitrary team involution 452952
+maxima 775656 925830 1076004 946050 922188 0 0 0 0 0
+teams 11, circles 1440, profiles 2482033, layouts 255091680, guaranteed 60091680, arbitrary team involution 29486592
+maxima 34309170 37471329 38596905 44155044 52092396 53895384 0 0 0 0 0 0
