@@ -1,4 +1,32 @@
-# Rebuilding the preprint
+# Rebuilding the C11 preprints
+
+## Local bounds on five and six uses, 19 December
+
+The editable [Russian proof](../audit/update-20261219/proof-ru.md) produces a [self-contained HTML file](../audit/update-20261219/note.html) and an [A4 PDF](../reports/local-bounds-ru.pdf). The [English summary](../audit/update-20261219/) includes the mathematical verification instructions. Building the documents is optional.
+
+Run from `tasks/depolarizing-threshold/` with Node.js 24 and Google Chrome installed. The renderer uses [this stylesheet](local-bounds.css), embeds the KaTeX fonts and checks the equation count, internal links and page width at 390 and 1110 pixels. Install the rendering tools in a scratch directory to keep the verified files separate.
+
+~~~sh
+mkdir -p build/paper build/audit/update-20261219
+cp paper/local-bounds.css paper/local-bounds.mjs build/paper/
+cp audit/update-20261219/proof-ru.md build/audit/update-20261219/
+npm install --prefix build --no-save --package-lock=false marked@17.0.5 katex@0.16.22 playwright@1.62.1
+node build/paper/local-bounds.mjs build
+~~~
+
+Inspect `build/note.html` and `build/local-bounds-ru.pdf`. The reference PDF has ten pages. Browser versions, fonts and timestamps can change pagination and the PDF digest.
+
+## Stabilizer factors, 17 December
+
+The [English manuscript](stabilizer-factors.md) is in Markdown with mathematical notation. It links to [rStation paper 169](https://rstation.ai/problems/math/papers/169) and the [extracted supplement](../audit/stabilizer-factors/).
+
+## Four and five uses, 16 December
+
+The 16 December [four-use](four-use.tex) and [five-use](five-use.tex) manuscripts are standalone LaTeX sources. Run `tectonic --outdir build paper/four-use.tex` and `tectonic --outdir build paper/five-use.tex` after creating `build` in the C11 task directory. The corresponding files in `reports` use the suffix `-en.pdf`. The [verification guide](../BLOCK-AUDIT.md) is separate from typesetting.
+
+The [Russian technical appendices](appendices-ru.tex) use XeTeX, Babel with Russian hyphenation, and either Times New Roman or Liberation Serif. From the task directory, run `tectonic --outdir build paper/appendices-ru.tex`. The reference run used Tectonic 0.17.0 with Times New Roman. Font differences can change line and page breaks. The PDF in [reports](../reports/appendices-ru.pdf) has 34 pages. For each of the three manuscripts, compare the rendered equations and text. Build timestamps can change PDF hashes.
+
+## Earlier papers
 
 The editable Russian text is in [text_ru.py](text_ru.py). [report.py](report.py) creates the Word file, native footnotes, native Office Math expressions, data table and threshold figure. Run from `tasks/depolarizing-threshold/` in an environment with Python 3.12, python-docx 1.2.0, ReportLab 4.4.9, Poppler and LibreOffice.
 

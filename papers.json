@@ -25,6 +25,106 @@
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
   },
   {
+    "id": "aharodni-2026-local-bounds-depolarizing",
+    "type": "manuscript",
+    "title": "Насколько близок пятикубитный порог к трёхкубитному",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "genre": "Technical note",
+    "language": "ru",
+    "abstract": "For the unrestricted quadratic test, q₃ = q₄ ≤ q₅ < 0.221557. Near a critical triple on five uses and a pair of critical triples on six uses, the loss in threshold is bounded above and below by explicit multiples of the squared distance to the single-triple product family. Neither q₅ = q₃ nor the unrestricted capacity threshold is settled.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, local stability, interval arithmetic, computer-assisted proof",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/local-bounds-ru.pdf"
+  },
+  {
+    "id": "aharodni-2026-stabilizer-factors",
+    "type": "manuscript",
+    "title": "Removing stabilizer factors from the quadratic test for the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          17
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For 3(1 − 1/√2)/4 ≤ q ≤ 3/4, adjoining any finite number of independent pure stabilizer factors with at most eight qubits each preserves the optimal transition ratio of a companion channel. The moment check covers 60,845 nonzero syndrome labels on 309 representatives. The paper also treats a single encoded qubit in stabilizer codes of lengths three to six.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, stabilizer states, computer-assisted proof",
+    "URL": "https://rstation.ai/problems/math/papers/169"
+  },
+  {
+    "id": "aharodni-2026-four-use-depolarizing",
+    "type": "manuscript",
+    "title": "Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The four-use quadratic threshold equals the three-use threshold q₃ ≈ 0.22139222157712458 for arbitrary complex inputs and operators. The proof checks a singular certificate at the endpoint and corrects its residual on the complementary subspace. The unrestricted capacity threshold remains open.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/four-use-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-five-use-depolarizing",
+    "type": "manuscript",
+    "title": "A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For the quadratic criterion, q₃ ≤ q₅ < 0.221702. The upper bound uses two stationarity equations and an integer certificate. Further checks cover product neighbourhoods, cyclic families and finite samples on five and six uses. Whether q₅ = q₃ is open.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/five-use-en.pdf"
+  },
+  {
     "id": "aharodni-2026-dicke-blocks",
     "type": "manuscript",
     "title": "Shorter Dicke Blocks for the Qubit Depolarizing Channel",

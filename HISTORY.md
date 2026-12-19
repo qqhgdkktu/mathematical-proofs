@@ -1,5 +1,19 @@
 # Catalogue history
 
+## 2026-12-19
+
+- Tightened the five-use upper bound for the quadratic test from 0.221570 to **0.221557**. The [technical note](tasks/depolarizing-threshold/audit/update-20261219/) includes the [Russian proof](tasks/depolarizing-threshold/reports/local-bounds-ru.pdf), two exact checks, local estimates on five and six uses and the saved six-use search. The equality q₅ = q₃ and the capacity threshold remain open.
+
+## 2026-12-17
+
+- Added [Removing stabilizer factors](tasks/depolarizing-threshold/paper/stabilizer-factors.md) with its [verification package](tasks/depolarizing-threshold/audit/stabilizer-factors/) and [rStation record](https://rstation.ai/problems/math/papers/169). The argument allows an unrestricted transition vector when the base input has independent stabilizer factors of up to eight sites each.
+
+## 2026-12-16
+
+- The [first five-use supplement](tasks/depolarizing-threshold/audit/update-20261216/) lowered the upper endpoint from 0.221702 to 0.221570. It also gives a sharp threshold for a single encoded qubit in stabilizer codes of lengths three through six.
+
+- Added C11 preprints on the [four-use endpoint](tasks/depolarizing-threshold/reports/four-use-en.pdf) and the [five-use bound and six-use tests](tasks/depolarizing-threshold/reports/five-use-en.pdf), together with [replay instructions](tasks/depolarizing-threshold/BLOCK-AUDIT.md). The quadratic thresholds satisfy q₄ = q₃ ≤ q₅ < 0.221702. The general capacity threshold remains open. The [technical appendices](tasks/depolarizing-threshold/reports/appendices-ru.pdf) and [code](tasks/depolarizing-threshold/audit/appendices/README.md) cover independent triples, sparse five-site inputs and further six-site families. Both papers are computer-assisted preprints for review.
+
 ## 2026-12-15
 
 - Added [Shorter Dicke Blocks for the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf) as an unrefereed C11 preprint. At q ≤ 0.2085 a shifted Dicke input suffices for every integer M ≥ 4.2 × 10¹³⁹. The [verification record](tasks/depolarizing-threshold/DICKE-AUDIT.md) separates the fixed-input comparison, new input, two spectral checks and partial Lean formalization. The general threshold remains open.

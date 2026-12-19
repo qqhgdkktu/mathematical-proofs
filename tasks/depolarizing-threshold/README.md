@@ -1,19 +1,26 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
-**The general threshold remains open. The quadratic test on three uses now has an exact threshold for arbitrary complex inputs.** It is an algebraic number of degree 174, approximately 0.22139222157712458. The proof removes the restriction to states of definite parity. To raise the lower bound by this test one must use at least four copies of the channel.
+**For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221557.** These bounds allow arbitrary complex inputs and operators. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
-**Mikita Aharodni** · 15 December 2026 · Research notes for technical review · [По-русски](#по-русски)
+**Mikita Aharodni** · Updated 19 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
-Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4**. At about 22.1392% independent noise a positive rate is possible by the transfer in the preprints of [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
+Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4** conditional on the transfer for the lower bound. That implication relies on [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
 The proof for three uses is independent of the Gaussian transfer. It is a computer-assisted mathematical argument with two finite calculations and a partial Lean 4 formalization. No external peer review is claimed.
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 19 Dec · [Five-use bound and local stability on five and six uses](audit/update-20261219/) | [Results and checks](audit/update-20261219/) | [PDF](reports/local-bounds-ru.pdf) · [HTML](audit/update-20261219/note.html) | [Reproduction](audit/update-20261219/#reproduction) |
+| 17 Dec · [Removing stabilizer factors from the quadratic test for the qubit depolarizing channel](paper/stabilizer-factors.md) | [rStation 169](https://rstation.ai/problems/math/papers/169) | [Обзор](#по-русски) | [Replay](audit/stabilizer-factors/) |
+| 16 Dec · [Five uses and a sharp bound for one logical qubit](audit/update-20261216/) | [Supplement](audit/update-20261216/) | [Метод](audit/update-20261216/methods/README.md) | [Reproduction](audit/update-20261216/#reproduce-the-results) |
+| 16 Dec · [Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel](paper/four-use.tex) | [PDF](reports/four-use-en.pdf) | [Обзор](#по-русски) | [Proof checks](BLOCK-AUDIT.md) |
+| 16 Dec · [A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses](paper/five-use.tex) | [PDF](reports/five-use-en.pdf) | [Обзор](#по-русски) | [Proof checks](BLOCK-AUDIT.md) |
 | 15 Dec · [Shorter Dicke Blocks for the Qubit Depolarizing Channel](paper/dicke.tex) | [PDF](reports/dicke-blocks-en.pdf) | [PDF](reports/dicke-blocks.pdf) · [Word](reports/dicke-blocks.docx?raw=true) | [Audit](DICKE-AUDIT.md) · [Lean](formal/Dicke.lean) · [ZIP](reports/dicke-blocks-reproducible.zip?raw=true) |
 | 14 Dec · [The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel](paper/unrestricted.tex) | [PDF](reports/three-use-threshold-en.pdf) | [PDF](reports/three-use-threshold.pdf) · [Word](reports/three-use-threshold.docx?raw=true) | [Lean](formal/Cover.lean) · [Audit](COVER-AUDIT.md) |
 | 14 Dec · [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](paper/parity.tex) | [PDF](reports/three-use-parity-en.pdf) | [PDF](reports/three-use-parity.pdf) · [Word](reports/three-use-parity.docx?raw=true) | [Lean](formal/Transition.lean) · [Audit](PARITY-AUDIT.md) |
 | 12 Dec · [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](paper/preprint.tex) | [PDF](reports/depolarizing-threshold-en.pdf) | [PDF](reports/depolarizing-threshold.pdf) · [Word](reports/depolarizing-threshold.docx?raw=true) | [Spectral proof](notes/spectrum.md) · [Audit](AUDIT.md) |
+
+[Technical appendices in Russian](reports/appendices-ru.pdf) · [LaTeX](paper/appendices-ru.tex) · [Appendix checks](audit/appendices/README.md)
 
 [Reproduce the results](#reproduction) · [Source and document builds](paper/README.md) · [Lean statements](#lean-statements-and-scope) · [Citations](CITATION.bib)
 
@@ -39,6 +46,26 @@ In plain terms, how much independent noise can quantum error correction tolerate
 | $`1-t`$ | Weight of replacement by the maximally mixed state | $`1/3`$ |
 | $`t`$ | Bloch-vector shrinkage | $`2/3`$ |
 
+## From three uses to six
+
+The [four-use argument](reports/four-use-en.pdf) handles an exact zero by identifying 21 directions in the kernel of a correction map. An interval estimate controls the correction on the complement. This rules out a four-use improvement to the quadratic test.
+
+The [original five-use preprint](reports/five-use-en.pdf) uses stationarity in both the vector and the operator. It gives a reduction to a five-dimensional Hermitian matrix and covers cyclic families with arbitrary complex amplitudes in the specified sectors. The upper bound has since improved twice.
+
+| Upper endpoint for q₅ | Source | Check from this directory |
+| --- | --- | --- |
+| 0.221702 | [16 December preprint](reports/five-use-en.pdf) | `python -B audit/blocks/check.py upper` |
+| 0.221570 | [16 December supplement](audit/update-20261216/) | `python -B audit/update-20261216/methods/replay.py hashes upper` |
+| **0.221557** | [19 December note](audit/update-20261219/) | `python -B audit/update-20261219/check.py hashes upper` |
+
+The [local estimates](audit/update-20261219/#local-estimates-for-a-fixed-input) bound the threshold loss between d²/40000 and d²/2. Here d measures distance to a critical triple times an arbitrary pure remainder, with local unitaries, phases and site permutations allowed. On five uses the two bounds apply for d ≤ 1/2300. On six uses they require distance at most 1/5000 to a product of **two** critical triples. The [search](audit/update-20261219/#what-happened-in-the-six-use-search) found no improvement in 240 starts. The full six-use space remains open.
+
+The [stabilizer paper](paper/stabilizer-factors.md) proves a different kind of reduction. For 3(1 − 1/√2)/4 ≤ q ≤ 3/4, one can remove any finite number of independent pure stabilizer factors of up to eight sites each, including local rotations, while preserving the optimal transition ratio for the companion channel. The transition vector can be entangled across all sites. The [one-logical-qubit calculation](audit/update-20261216/outer/) gives a sharp threshold of about 0.220033343552 for stabilizer code lengths three through six.
+
+The [technical appendices](reports/appendices-ru.pdf) include the independent-triple removal argument, the case of at most five nonzero coordinates in a local product basis on five sites, and additional families on six sites. The [appendix checks](audit/appendices/README.md) have separate platform requirements.
+
+Mikita Aharodni developed the four- and five-use preprints and subsequent notes with extensive OpenAI Codex assistance in derivations, search, verification and writing. These results have no external peer review or Lean formalization. See the [verification guide](BLOCK-AUDIT.md) and [input files](audit/blocks/).
+
 ## Exact threshold of the three-use quadratic test
 
 Let Φ be the adjoint of three independent copies of the depolarizing channel. Define q₃ as the supremum of q at which some complex 8 by 8 output matrix L violates the operator inequality
@@ -47,7 +74,7 @@ Let Φ be the adjoint of three independent copies of the depolarizing channel. D
 2\Phi(L)\Phi(L)^\dagger \preceq \Phi(LL^\dagger+L^\dagger L).
 ~~~
 
-The [new preprint](reports/three-use-threshold-en.pdf) establishes two results at fixed length.
+The [three-use preprint](reports/three-use-threshold-en.pdf) establishes two results at fixed length.
 
 * **All input states.** The exact threshold q₃ equals the parity threshold computed in the [preceding note](https://github.com/qqhgdkktu/depolarizing-threshold/tree/3a7869c6a18d6b604e306536a5cefe42f381dd16). The equality ray is unique up to local unitaries, permutations and normalization. At the threshold every nonscalar equality case has a first vector proportional, in a suitable basis, to the sum of the three single-excitation words plus approximately 0.0963962977 times the all-ones word.
 * **One qubit through three uses.** For q₃ ≤ q ≤ 3/4 and any deterministic qubit encoder and decoder, the entanglement fidelity at the maximally mixed input is strictly below (1 + 3/√2)/4 ≈ 0.78033009. This upper bound is not asserted to be tight. See Proposition 4 for the equality argument.
@@ -128,6 +155,18 @@ python -m audit.repeats
 python audit/lean.py
 ~~~
 
+For the latest five- and six-use calculations and the stabilizer paper, use the same Python environment with the pinned numerical dependencies. Run these commands from `tasks/depolarizing-threshold/`.
+
+~~~sh
+python -m pip install -r audit/update-20261219/requirements.txt
+python -B audit/update-20261219/check.py
+python -B audit/stabilizer-factors/replay.py
+~~~
+
+The [latest replay guide](audit/update-20261219/#reproduction) identifies the exact, interval and numerical checks. The [stabilizer supplement](audit/stabilizer-factors/) gives the expected terminal markers. The [16 December supplement](audit/update-20261216/#reproduce-the-results) has its own replay steps.
+
+For the two follow-up papers install `python -m pip install -r audit/blocks/requirements.txt` and run `python -B audit/blocks/check.py four upper`. The [block audit](BLOCK-AUDIT.md) gives the full verification procedure.
+
 For the fourth preprint, follow the [Dicke verification guide](DICKE-AUDIT.md). Start with `python audit/dicke.py` for the exact length budgets, then run `python audit/edge.py --case compact` and `python audit/dicke_alternative.py` for the two spectral calculations.
 
 For the proof beyond the parity class, run **python audit/run_cover.py**. The option **--primary** uses only the Python standard library and a C++ compiler. The complete run adds the alternative basis and a numerical check against Kraus operators. [Cover.lean](formal/Cover.lean) checks selected scalar and geometric arguments. The programs that construct and check all matrices run outside Lean.
@@ -188,7 +227,15 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 
 Из корня [общего репозитория](../../) перейдите в каталог проекта командой `cd tasks/depolarizing-threshold`. Команды проверки приведены в [Reproduction](#reproduction).
 
-**Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. Улучшить результат в рамках критерия можно только на блоке длины от четырёх.
+**Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. В [работе о четырёх применениях](reports/four-use-en.pdf) доказано q₄ = q₃. Для улучшения результата в рамках критерия потребуется как минимум пять применений.
+
+**Для пяти кубитов получена граница q₃ ≤ q₅ < 0,221557.** В [первой работе](reports/five-use-en.pdf) верхняя граница была 0,221702, в [дополнении](audit/update-20261216/) её удалось снизить до 0,221570. В [записке от 19 декабря](reports/local-bounds-ru.pdf) приведены новый сертификат и двусторонняя оценка потери порога вблизи состояний с критической тройкой. [Текст доказательства](audit/update-20261219/proof-ru.md) · [Код и данные](audit/update-20261219/) · [Проверка](audit/update-20261219/#reproduction).
+
+На шести кубитах локальная оценка действует на расстоянии до 1/5000 от произведения двух критических троек. Из 720 сохранённых точек в 16 возник отрицательный знак при вычислениях с плавающей точкой. Интервальная проверка исключила нарушение во всех 16 случаях для любого оператора. Вопросы о равенстве q₅ = q₃ и возможности q₆ > q₃ остаются открытыми.
+
+В [статье от 17 декабря](paper/stabilizer-factors.md) показано, когда можно удалить независимые стабилизаторные множители размером до восьми кубитов каждый. Вектор перехода может быть запутанным. [Проверки статьи](audit/stabilizer-factors/) охватывают 309 представителей и 60 845 ненулевых синдромов. Новые работы подготовлены с существенной помощью OpenAI Codex. Внешней рецензии и формализации этих результатов в Lean пока нет.
+
+В [приложениях на русском языке](reports/appendices-ru.pdf) разобраны удаление независимой тройки и все 201 376 наборов из пяти базисных слов на пяти кубитах. Ограничение относится к числу ненулевых координат в одном произведении локальных ортонормированных базисов. В приложениях D и E рассмотрены дополнительные семейства на шести кубитах. [Код и условия проверки](audit/appendices/README.md).
 
 При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 проверено строгое нарушение неравенства. Вывод о положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю. Точная граница для трёх применений и оценка верности передачи одного кубита доказаны отдельно от перехода к асимптотической пропускной способности.
 
