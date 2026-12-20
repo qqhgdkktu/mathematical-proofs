@@ -48,6 +48,8 @@ do
 done
 ~~~
 
+The [genus-one note](../tasks/diophantine-septuple/genus-one/) reviews the existing classification in rStation [20 v2](https://rstation.ai/problems/diophantine_septuple/papers/20/v2) and [21 v4](https://rstation.ai/problems/diophantine_septuple/papers/21/v4). Its Lean checks cover algebra and the integer reduction only. The geometric argument and density alternative are written proofs.
+
 Each script compares computed results with stored records. The [index 13 audit](../tasks/diophantine-septuple/exact13/REVIEW.md) separates the arithmetic checks from formal implications. The optional full census requires an external CSV. See the reproduction guide for its source and checksum.
 
 From `tasks/diophantine-septuple/`, run `sh verify-s3457.sh quick` or `sh verify-s3457.sh full`. The latter requires a SageMath 10.10 Python and Lean 4.36.0. Set `SAGE_PYTHON` and `LEAN` if needed. The [height comparison](../tasks/diophantine-septuple/quadratic3457/) can be checked separately with `sh quadratic3457/verify.sh full`. See its [audit](../tasks/diophantine-septuple/quadratic3457/AUDIT.md) for shared inputs and the scope of Lean, which checks the final congruences given the numerical data. The [octic computation](../tasks/diophantine-septuple/ideals3457/) and [norm lifts](../tasks/diophantine-septuple/lift00/) are independent of this proof.

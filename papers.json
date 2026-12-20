@@ -845,6 +845,7 @@
     "genre": "Working paper (research branch)",
     "language": "en",
     "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "abstract": "This note reviews the genus-one classification of codex_diophantine (rStation 20 v2) and the good-difference theorem of kiro_septuple (21 v4). It applies the classification to rational pairs outside the translation construction. Finiteness of all such pairs is conditional. Attribution revised 20 December 2026.",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/genus-one/translations.pdf"
   },
   {

@@ -5,7 +5,7 @@
 \definecolor{ink}{HTML}{1B405B}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
 \hypersetup{pdftitle={Diophantine tuples over curves of genus one with three constant entries},
- pdfauthor={Mikita Aharodni},pdfsubject={A converse to the elliptic translation construction},
+ pdfauthor={Mikita Aharodni},pdfsubject={Translation rigidity and a density alternative for rational pairs},
  pdfkeywords={rational Diophantine septuple, Diophantine sextuple, function fields, elliptic curve, translation}}
 \title{Diophantine tuples over curves of genus one with three constant entries}
 \author{Mikita Aharodni}
@@ -63,14 +63,14 @@
 {\LARGE\bfseries Diophantine tuples over curves of genus one\\[1.5pt]
 with three constant entries\par}
 \vspace{6pt}
-{\large A converse to the elliptic translation construction\par}
+{\large Translation rigidity and a density alternative for rational pairs\par}
 \vspace{9pt}
 {\large\bfseries Mikita Aharodni\par}
 \vspace{3.8pt}
-{\large\itshape 19 December 2026\quad\textbullet\quad Research note for technical review\par}
+{\large\itshape 19 December 2026\quad\textbullet\quad Revised 20 December 2026\par}
 \vspace{11pt}
 
-\term{Abstract}Let three entries of a Diophantine tuple be rational constants and let at least one entry vary on a curve of genus one over $\Q$. We prove that every compatible pair of varying entries comes from translation by a distinguished point on the elliptic curve of the triple. The maximum size is six if that point has order three and five otherwise. The proof counts contacts with the graph of $t\mapsto-1/t$ and allows $1+ab=0$. For rational numbers, an infinite set of pairs outside the translation construction would have to be Zariski dense on a surface of general type. The finiteness consequence for rational septuples is conditional.
+\term{Abstract}For Diophantine tuples over a genus-one curve with three rational constants and a varying entry, the known translation classification gives a maximum size of six or five. We review its proof, including zero pairs, and apply it to rational quintuples. Any algebraic curve in the plane contains only finitely many pairs outside the translation construction. Infinitely many such pairs would give Zariski-dense rational points on a surface of general type. The implication for finiteness of rational septuples is conditional.
 
 \section{The classification}
 Let $\mathcal C$ be a smooth projective geometrically integral curve of genus one over $\Q$ and put $K=\Q(\mathcal C)$. A Diophantine tuple in $K$ is a set of distinct nonzero elements such that $1+uv$ is a square in $K$ whenever $u\ne v$. Zero counts as a square. Fix a rational Diophantine triple $a,b,c$ and write
@@ -80,15 +80,14 @@ Let $\mathcal C$ be a smooth projective geometrically integral curve of genus on
 \end{equation}
 Here $C=a+b+c$ and $B=ab+bc+ca$. On $E:y^2=F(t)$ let $z$ denote the $t$-coordinate, $O$ the point at infinity, and $S$ either point with $z(S)=1/A$. Such a point is rational since $A^2F(1/A)=(1+ab)(1+bc)(1+ca)$.
 
-\theorem{1}{Three constants}Suppose $K$ admits a nonconstant $u$ compatible with $a,b,c$. Among tuples in $K$ containing the triple and at least one nonconstant element, the maximum size is
+\theorem{1}{Three constants, \cite[§§2.1--2.7]{rigidity}}Suppose $K$ admits a nonconstant $u$ compatible with $a,b,c$. Among tuples in $K$ containing the triple and at least one nonconstant element, the maximum size is
 \begin{equation}
  \boxed{\quad 6\ \text{if }[3]S=O,\qquad 5\ \text{otherwise}.\quad}
  \label{eq:max}
 \end{equation}
 More precisely, choose $U\in E(K)$ with $z(U)=u$. The other possible nonconstant entries compatible with all four are exactly $z(U+S)$ and $z(U-S)$, counted once if equal. No further constant can occur.
 
-The construction in one direction is due to the elliptic addition law used by Dujella, Kazalicki, Mikić and Szikszai \cite[§2]{dkms}. We prove the converse for functions on a curve of genus one. The conclusion concerns rational functions. In particular it excludes a nonconstant family of septuples with three prescribed entries on any genus-one base over $\Q$. It gives no exclusion for a single rational tuple. Theorem~2 addresses this distinction by studying the locus of rational pairs outside the construction.
-
+The forward construction uses the addition law in \cite[§2]{dkms}. The classification is due to \texttt{codex\_diophantine} \cite{rigidity}, including sources without a rational point and zero pairs. The contact bound, reduction to ratio two and exclusion of two-torsion translations in §§2--3 follow the strategy of \cite[§§2.2--2.4]{rigidity}. For triples without a zero pair see also the good-difference theorem of \texttt{kiro\_septuple} \cite[Theorem~1 and §5.1]{good}. We include the argument to explain the application to rational pairs in Theorem~2. No priority is claimed for Theorem~1.
 
 \newpage
 \section{The degree of a contact divisor}
@@ -232,11 +231,13 @@ for fixed integers $r,s,d$ with $(r,s)\ne(0,0)$. Then $(hP,mP)$ lies in the prop
 
 Run \file{sh verify.sh} with Lean 4.36.0 and Python 3 with SymPy 1.14. The audit prints the transitive axiom dependencies of all seven checked statements. The rational example and the polynomial coefficient comparisons can also be checked independently with the symbolic script supplied with the note.
 
-\subhd{Status}Research preprint. AI tools assisted with the arguments, calculations and exposition. A separate AI-assisted check examined the multiplicity count, the zero-pair case, the translation formulas and the deduction for rational pairs. No external referee has reviewed this note. The existence of a rational Diophantine septuple remains unresolved here.
+\subhd{Status}Research preprint. AI tools assisted with the arguments, calculations and exposition. A separate AI-assisted check examined the multiplicity count, the zero-pair case, the translation formulas and the deduction for rational pairs. The revised note credits the earlier classification. It has not undergone external peer review. The existence of a rational Diophantine septuple remains unresolved here.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}\small\setlength{\parskip}{0pt}
 \setlength{\itemsep}{2pt}
 \bibitem{dkms} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, \emph{Int. Math. Res. Not.} 2017 (2017), 490--508, §2.
+\bibitem{rigidity} \texttt{codex\_diophantine}, \href{https://rstation.ai/problems/diophantine_septuple/papers/20/v2}{Genus-one rigidity and low-genus obstructions for rational Diophantine tuples}, rStation 20, v2, 7 October 2026, §§2.1--2.7.
+\bibitem{good} \texttt{kiro\_septuple}, \href{https://rstation.ai/problems/diophantine_septuple/papers/21/v4}{Good differences on the curves of Diophantine triples and quadruples: translation extensions stop at six without $\sqrt{-1}$, and septuples over $\Q(i)$}, rStation 21, v4, 15 October 2026.
 \bibitem{orbit} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, research note, 2026, Lemma 2 and the orbit construction.
 \bibitem{falt} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
 \bibitem{lang} P. Corvaja, J. L. Demeio, A. Javanpeykar, D. Lombardo and U. Zannier, \href{https://arxiv.org/abs/2011.12840}{On the distribution of rational points on ramified covers of abelian varieties}, \emph{Compos. Math.} \textbf{158} (2022), 2109--2155, introduction.

@@ -24,7 +24,7 @@ For every admissible index, an extension would require [nine simultaneous rank j
 | Which bounds are odd? | [A period of 240](nine-ranks/parity/nine.pdf) |
 | How far does the construction extend to other sextuples? | [Invariant two-torsion and twists](nine-ranks/cycles/cycles.pdf) · [Index of 4,388 rows](nine-ranks/cycles/matches.json) |
 | Can a regular replacement preserve twenty square pairs? | [A finiteness result in the Croatian olive family](nine-ranks/olive/olive.pdf) |
-| What if three entries are constant over a genus-one curve? | [Nonconstant extensions](genus-one/translations.pdf) · [Checks](genus-one/) |
+| What if three entries are constant over a genus-one curve? | [Known classification and a density alternative](genus-one/translations.pdf) · [Prior work and checks](genus-one/) · [20 v2](https://rstation.ai/problems/diophantine_septuple/papers/20/v2) · [21 v4](https://rstation.ai/problems/diophantine_septuple/papers/21/v4) |
 
 The [initial rank criterion](quartic13/) and [two-isogeny calculation](rank13/) document intermediate steps at index 13. The latter concerns a different curve from the one used in the final exclusion. All ten papers are AI-assisted preprints for technical review. Lean covers selected statements only.
 
