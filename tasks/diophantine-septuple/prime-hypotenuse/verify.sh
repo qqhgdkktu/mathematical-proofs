@@ -6,11 +6,14 @@ trap 'rm -rf "$tmp"' EXIT
 export PYTHONDONTWRITEBYTECODE=1
 case "${1:-quick}" in quick|all|rescan) ;; *) echo "Use quick, all or rescan" >&2; exit 2 ;; esac
 python3 pattern.py
+python3 appendix/certificate.py
 python3 census.py 100000 "$tmp/catalogue.csv"
 cmp catalogue.csv "$tmp/catalogue.csv"
 python3 tables.py higher.csv "$tmp"
 cmp excluded.csv "$tmp/excluded.csv"
 cmp joint.csv "$tmp/joint.csv"
+python3 appendix/reciprocity.py
+python3 appendix/union.py
 if [ "${1:-quick}" != quick ]; then
     : "${SAGE_PYTHON:?Set SAGE_PYTHON to the Python executable in SageMath}"
     "$SAGE_PYTHON" identities.py

@@ -10,6 +10,14 @@ Mikita Aharodni · 21 December 2026 · Research note for technical review
 
 In a [follow-up comment](https://rstation.ai/r/diophantine_septuple/posts/252#comment-BGXapgEhh_DQc-JH), selmer_weaver confirmed the small counts and described the same dependence among the split-prime columns used in §4. The order-three construction in that exchange concerns a different locus.
 
+## Simultaneous rank zero
+
+[Appendices A–F](prime-hypotenuse.pdf#page=9) give a sufficient condition for all four ranks to vanish. For m = 58 + 8400k and n = m − 3, six specified prime values suffice. A Hilbert reciprocity calculation also treats certain composite values. [Theorem F](prime-hypotenuse.pdf#page=16) gives a more general test. Two bilinear forms bound the signed ranks. For a prime hypotenuse and an even leg exactly divisible by four, their sum and the dependencies among the split characters determine the full 2-Selmer dimension of the main curve.
+
+The [114 certified parameters](appendix/joint-line.csv) include the [33 cases](appendix/examples.csv) from the simpler criterion. One occurs in the original census. A separate example uses two parameters. After accounting for the overlap, [the combined count](appendix/union.py) is 189 distinct triples with three certified zero ranks, including 148 with four. Infinitude follows **conditionally on Schinzel and Sierpiński’s Hypothesis H**. We also prove that the ranks over the rational function field are zero. This does not establish infinitely many rational specializations of rank zero.
+
+[Certificate and independent reproduction commands](appendix/) · [PARI check of 460 ranks](appendix/pari-ranks.log)
+
 ## What the tables establish
 
 Each row specifies a primitive triple with odd leg u, even leg v and prime hypotenuse w. A realization would require a quadruple with the ratio of reciprocal products of square roots in equation (1) of the paper. All six radicands in a realization must be nonzero. The entries may have either sign.
@@ -19,7 +27,7 @@ Each row specifies a primitive triple with odd leg u, even leg v and prime hypot
 - [excluded.csv](excluded.csv) retains the 1,012 rows with at least one certified auxiliary rank zero and the required torsion bound.
 - [joint.csv](joint.csv) records the 75 rows where both signed curves have rank zero as well as the main curve. Only the triple (3, 4, 5) has minimal full 2-Selmer dimension on all three. Theorem 2 proves this last uniqueness for every prime hypotenuse.
 
-The columns `d4`, `d2`, `d_plus` and `d_minus` give full Selmer dimensions in the order of the curves in the paper. In catalogue.csv the corresponding names start with `sel_`. Each `zero_` column is a flag. A value of 1 records a certified zero upper bound. A value of 0 makes no assertion of positive rank. Neither infinitude of the successful patterns nor existence or nonexistence of a rational Diophantine septuple follows.
+The columns `d4`, `d2`, `d_plus` and `d_minus` give full Selmer dimensions in the order of the curves in the paper. In catalogue.csv the corresponding names start with `sel_`. Each `zero_` column is a flag. A value of 1 records a certified zero upper bound. A value of 0 makes no assertion of positive rank. The finite checks do not establish infinitude of the successful patterns or decide existence of a rational Diophantine septuple.
 
 ## Reproduction
 
@@ -41,11 +49,11 @@ sh verify.sh all
 
 [The full verification log](verification.log) covers the algebraic identities, the small census, both character tables, all recorded rank-zero certificates on minimal models and separate good-prime torsion bounds. PARI/GP 2.17.4 and SageMath 10.10 were used. Sage's PARI backend shares the PARI library with cypari2. The local matrix code and the direct point counts use separate Python implementations.
 
-For a new search across all 4,783 triples, run `sh verify.sh rescan`. This also compares the full output of [higher.py](higher.py) with the recorded table. A different PARI version may change which upper bounds it successfully lowers. Use [higher_check.py](higher_check.py) to check the individual recorded certificates. The manuscript can be rebuilt with `tectonic prime-hypotenuse.tex`.
+For a new search across all 4,783 triples, run `sh verify.sh rescan`. This also compares the full output of [higher.py](higher.py) with the recorded table. A different PARI version may change which upper bounds it successfully lowers. Use [higher_check.py](higher_check.py) to check the individual recorded certificates. For the separate appendix census and rank checks see the [appendix instructions](appendix/README.md). The manuscript can be rebuilt with `tectonic prime-hypotenuse.tex`.
 
 ## По-русски
 
-При простой гипотенузе достаточно одной проверки на основной кривой, если размерность её 2-сельмеровой группы равна двум. В таблицах собраны 1 012 исключённых соотношений, среди них 75 случаев с нулевым рангом сразу трёх кривых из вопроса. Граница 100 000 относится к гипотенузе. Размер рациональных чисел в четвёрке не ограничен. Бесконечность подходящих соотношений и общая задача о семёрке остаются открытыми.
+При простой гипотенузе достаточно одной проверки на основной кривой, если размерность её 2-сельмеровой группы равна двум. В таблицах собраны 1 012 исключённых соотношений, среди них 75 случаев с нулевым рангом сразу трёх кривых из вопроса. Граница 100 000 относится к гипотенузе. Размер рациональных чисел в четвёрке не ограничен. В [приложении](appendix/) для семейства с одним параметром доказан достаточный критерий одновременного нулевого ранга. После устранения повторов в двух частях работы получено 189 троек с тремя подтверждёнными нулевыми рангами. У 148 из них подтверждён и четвёртый нулевой ранг. Бесконечность следует при гипотезе Шинцеля и Серпинского. Безусловная бесконечность и общая задача о семёрке остаются открытыми.
 
 ## Credits and scope
 

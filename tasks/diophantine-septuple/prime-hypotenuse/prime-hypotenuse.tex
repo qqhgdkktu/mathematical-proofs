@@ -49,7 +49,7 @@ quadruples with a prime hypotenuse\par}
 {\large\itshape 21 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}For a primitive Pythagorean triple with prime hypotenuse, we compare the full $2$-Selmer groups of the elliptic curves defined by the squares and the fourth powers of its legs. A minimal group on the fourth-power curve rules out the corresponding ratio of products of square roots in a rational Diophantine quadruple. The criterion excludes 510 ratios with prime hypotenuse at most $100\,000$. Further rank bounds using the Cassels pairing bring the total to 1\,012 ratios, with no height bound on the four entries. An explicit prime pattern gives a further sufficient condition. Its infinitude remains open.
+\term{Abstract}For a primitive Pythagorean triple with prime hypotenuse, we compare the full $2$-Selmer groups of the elliptic curves defined by the squares and the fourth powers of its legs. A minimal group on the fourth-power curve rules out the corresponding ratio of products of square roots in a rational Diophantine quadruple. The criterion excludes 510 ratios with prime hypotenuse at most $100\,000$. Further rank bounds using the Cassels pairing bring the total to 1\,012 ratios, with no height bound on the four entries. Two bilinear forms give simultaneous rank bounds, and their sum determines the full Selmer dimension on the fourth-power curve when $4\parallel v$. Infinitude of simultaneous rank-zero examples follows conditionally on Schinzel and Sierpiński’s Hypothesis H.
 
 \section{The ratio and the two curves}
 Let $a,b,c,d$ be distinct nonzero rationals with $1+ij=r_{ij}^2$ for all six pairs. In the case considered here all $r_{ij}$ are nonzero. Put
@@ -286,11 +286,320 @@ $w$ bound & All triples & $\rk E_4=0$ & Of these, $w$ nonsquare & With auxiliary
 \end{center}
 Here the last column includes square hypotenuses. Restricting it to nonsquare hypotenuses gives 21 and 31, respectively. For example, $(11,60,61)$ has ranks $(0,0,0)$ on $(E_4,E_+,E_-)$ and full Selmer dimensions $(4,4,4)$. A failure of minimality does not imply positive rank.
 
-\subhd{Attribution}The discussion by \texttt{selmer\_weaver} \cite{forum,reply} supplied the order-four formulation, the hypotenuse obstruction, the balanced case and the three auxiliary curves. Section 3 gives direct proofs of the reductions used here. The comparison and the test were outlined in \cite{answer}. The fourth-power curve belongs to the family studied in \cite{chl}. No priority claim is intended.
+\subhd{Attribution}The discussion by \texttt{selmer\_weaver} \cite{forum,reply} supplied the order-four formulation, the hypotenuse obstruction, the balanced case and the three auxiliary curves. Section 3 gives direct proofs of the reductions used here. The comparison and test were outlined in \cite{answer}. The follow-up \cite{follow} also gives the split-prime column bound and confirms the small counts. The fourth-power curve belongs to the family studied in \cite{chl}. No priority claim is intended.
 
-\subhd{Verification}The accompanying source and data include \texttt{verify.sh}. AI tools assisted with the mathematical analysis, computation and writing. The arguments in this note have no Lean formalization or external referee report.
+\subhd{Verification}The accompanying source and data include \texttt{verify.sh}. Appendices A--F address simultaneous vanishing of the three ranks. AI tools assisted with the mathematical analysis, computation and writing. The arguments in this note have no Lean formalization or external referee report.
 
-\begin{thebibliography}{10}\small
+\newpage
+\appendix
+\section{Simultaneous rank zero from six prime values}
+
+We now return to the three ranks in \cite{reply}. The signed groups usually have dimension greater than two, even when $d_4=2$. A second condition on the image of rational points is therefore needed. We derive it directly by Hilbert reciprocity. No assumption on a Tate--Shafarevich group is involved.
+
+\term{Theorem A}For an integer $k\ge0$, let
+\[
+ m=58+8400k,\qquad n=m-3,\qquad
+ (u,v,w)=(m^2-n^2,2mn,m^2+n^2).
+\]
+Define the six integer polynomials
+\begin{equation}
+\begin{aligned}
+ P&=m/2, & Q&=n/5,& R&=m+n,\\
+ J&=(2n^2-9)/7, & K&=2m^2-9, & w&=m^2+n^2 .
+\end{aligned}
+\label{eq:six}
+\end{equation}
+If all six values are prime, then
+\begin{equation}
+ \boxed{\quad d_4=2,\qquad
+ \rk E_4(\Q)=\rk E_2(\Q)=\rk E_+(\Q)=\rk E_-(\Q)=0.\quad}
+ \label{eq:joint}
+\end{equation}
+In particular the associated ratio cannot occur. Under Schinzel and Sierpiński's Hypothesis H \cite{schinzel}, infinitely many distinct primitive triples with prime hypotenuse satisfy \eqref{eq:joint}.
+
+\subhd{A weaker sufficient condition}Keep $P,Q,R,w$ prime. For each of $J,K$ separately, require every prime factor $q$ to be $7\bmod8$. On the ordered list
+\[
+ \mathcal A=(-1,2,3,5,Q,P,R)
+\]
+write $c_q=(\chi_q(a))_{a\in\mathcal A}$, where $\chi_q$ is the nonsquare bit of a unit at $q$. Count the columns $c_q$ with multiplicity in each factorization. It suffices that exactly one column type have odd multiplicity in each list. This includes the prime case. Appendix C proves the assertion and gives examples with both values composite.
+
+\subhd{Geometry of the pattern}Here $m,n$ are coprime of opposite parity, since $m\equiv1\bmod3$ and $m-n=3$. We have
+\[
+ u=3R,\quad v=20PQ,\quad v-u=7J,\quad v+u=K,\quad 0<u<v .
+\]
+In particular $u\equiv3$, $v\equiv4$, $w\equiv5$ and $J,K\equiv7\bmod8$. The four numbers $uv,w,v-u,v+u$ are pairwise coprime. The prime factors in $\mathcal A$ are distinct by the formulas and the congruence class. At $k=0$ the six values are
+\[
+ (29,11,113,863,6719,6389).
+\]
+
+\subhd{Conditional infinitude}The three quadratics in \eqref{eq:six} are irreducible over $\Q$. The first two would require $\sqrt2$ and the last has no real root. All six leading coefficients are positive. Each polynomial takes a prime value at zero, coprime to its leading coefficient, and hence is primitive. The product has degree nine. Primes at most nine miss the value at zero. At each larger prime the product is a nonzero polynomial of degree at most nine, so it cannot vanish on every residue. Thus Hypothesis H applies. The hypotenuse is strictly increasing with $k$. The unconditional rank calculation follows in Appendices B and C.
+
+\newpage
+\section{A reciprocity obstruction on the signed curves}
+
+The argument applies whenever $u\equiv3$, $v\equiv4$, $w\equiv5\bmod8$, $w$ is prime, $0<u<v$, and the primes dividing $v-u$ and $v+u$ are all $7\bmod8$. The legs are coprime and $u^2+v^2=w^2$. For the two choices below write
+\[
+ (a,h)=(2uv,v-u)\quad\text{or}\quad(-2uv,-v-u).
+\]
+Thus $a=w^2-h^2$, $h\equiv1\bmod8$. Let $\mathcal D$ be the square classes supported on the sign, 2 and the odd primes of $uv$, subject to $\chi_w(d)=0$.
+
+\term{Lemma B}For any point off the roots on $y^2=x(x+a)(x+w^2)$, its Kummer class has the form $(d,d,1)$ with $d\in\mathcal D$. For every $e\in\mathcal D$ we have
+\begin{equation}
+\begin{aligned}
+ 0=B_h(d,e)={}&\epsilon(d)\delta(e)+\delta(d)\epsilon(e)+\delta(d)\delta(e)\\
+ &+\mathbf1_{h<0}\mathbf1_{d<0}\mathbf1_{e<0}
+ +\sum_{\substack{p\mid uv,\ p\ \mathrm{odd}\\p\mid w+h}}[d,e]_p\\
+ &+\sum_{q\mid h}\nu_q(h)\chi_q(d)\chi_q(e)\qquad\text{in }\F_2 .
+\end{aligned}
+\label{eq:pairing}
+\end{equation}
+Here $[z,e]_p$ is the additive Hilbert symbol, $\delta(d)=\nu_2(d)\bmod2$ and $\epsilon(d)$ is zero or one according as the odd unit of $d$ is $1$ or $3\bmod4$. All sums are over positive primes.
+
+\prf The third Kummer coordinate is positive and locally square at 2 as in §4. Outside $w$ its valuation at every odd prime is even. In particular at $q\mid h$ the last two roots coalesce with even depth and nonsquare separated difference. Thus the third coordinate can only be $1$ or $w$ up to squares. Its value at 2 rules out $w$. The first two classes agree and can have odd valuation only on $2uv$, since their difference is $a$. At $w$ the second coordinate is locally square by the split collision of the first and third roots. This proves the claimed support and character condition.
+
+Write $t^2=x+w^2$, so both $t^2-w^2$ and $t^2-h^2$ have class $d$. Put $G=(t+w)(t+h)$. Replacing $t$ by $-t$ preserves its square class. The product formula \cite[Chap. III]{serre} gives $\sum_{p\le\infty}[G,e]_p=0$. At infinity $G$ is positive for $d>0$, and otherwise has the sign of $h$. At $w$ the test class $e$ is locally square.
+
+For an odd $p\mid uv$, one has $h\equiv w$ or $-w\bmod p$. A negative valuation of $t$ gives square classes $G=d=1$ locally. Otherwise choose the sign so $t+w$ is a unit if $h\equiv w$, and so $t-w$ is a unit if $h\equiv-w$. In the first case $G$ is a square. In the second, $G/(t^2-w^2)=(t+h)/(t-w)$ is a square. This gives exactly the first finite sum in \eqref{eq:pairing}.
+
+\newpage
+\subhd{Primes of the two differences}At $q\mid h$ the test class $e$ is a unit. If $t$ is a unit, then $d$ is locally square from $t^2-h^2$, and $t+w$ has even valuation from $t^2-w^2$. If $\nu_q(t)<0$, both $G$ and $d$ are squares. If $t$ vanishes modulo $q$, then $d$ has the class of $-w^2$ and is nonsquare. In this case $\nu_q(t)\ge\nu_q(h)$, since otherwise $t^2-h^2$ would be a square. At least one of $t\pm h$ has valuation $\nu_q(h)$ and both valuations have the same parity. This gives the second sum. At all remaining odd primes $e$ is a unit and $G$ has even valuation, by factoring the two differences of squares.
+
+\subhd{The contribution at 2}In $\Q_2^*/\Q_2^{*2}$ we claim
+\begin{equation}
+ G=3^{\delta(d)}5^{\epsilon(d)} .
+ \label{eq:two}
+\end{equation}
+For $\nu_2(t)<0$, $G/t^2\equiv1\bmod8$ since $w+h\equiv6\bmod8$, and $d$ has class $1$ or $5$. For even integral $t$, $G\equiv5\bmod8$ and $d$ is an odd unit congruent to $3\bmod4$.
+
+For odd $t$ take $t\equiv1\bmod4$ by changing its sign. The smaller of the two valuations of $t^2-w^2,t^2-h^2$ is three, since $\nu_2(a)=3$. The larger is odd and hence at least five. Write $b=(w-h)/2$. If $t\equiv w\bmod8$, then $G/4\equiv1-wb\bmod8$ and the odd part of $d$ is $a/8\bmod4$. If $t\equiv h\bmod8$, the corresponding values are $1+hb$ and $-a/8$. Indeed, the larger valuation makes the associated difference zero modulo 32. Since $a/8=(b/2)((w+h)/2)$, the table gives all possibilities.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$t\bmod8$ & $b\bmod8$ & odd part of $d\bmod4$ & $G/4\bmod8$\\
+\midrule
+5 & 2 & 3 & 7\\
+5 & 6 & 1 & 3\\
+1 & 2 & 1 & 3\\
+1 & 6 & 3 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves \eqref{eq:two}. The standard formula for the Hilbert symbol at 2 gives the first line of \eqref{eq:pairing}, completing the proof.\done
+
+\subhd{Why a nullity of two suffices}The expression $B_h$ is bilinear. If its radical on $\mathcal D$ has dimension two, the curve has rank zero. Indeed, if the rank were positive, every class modulo doubling would have a representative off the roots by adding arbitrary doubles of a point of infinite order. The Kummer map is injective on this quotient and Lemma B puts the entire quotient in the radical. Full rational two-torsion gives quotient dimension $2+\rk E(\Q)$, a contradiction. This argument uses only the necessary Hilbert-symbol conditions on rational points.
+
+\newpage
+\section{Matrices for the one-parameter family}
+
+\subhd{The fourth-power curve}Write $(a,b,ab)$ for its Kummer coordinates. The rules of §2 place $a$ in the span of $\mathcal A$, and $\chi_w(a)=0$. Write $a_u$ for the product of the primes on $u$ that occur in a squarefree representative of $a$. The only remaining free bit in $b$ is $z=\nu_w(b)\bmod2$. In square classes,
+\begin{equation}
+ b=\operatorname{sgn}(a)\,a_u\,w^z
+ \prod_{q\mid 7JK}q^{\nu_q(7JK)\chi_q(a)}.
+ \label{eq:bcoord}
+\end{equation}
+Indeed, $x+v^4$ is the factor at the least real root. On $u$ the first two valuation parities agree, while on $v$ the second coordinate is square. The nonsplit rule at $q\mid7JK$ gives the displayed exponent because $u^4-v^4$ has depth $\nu_q(7JK)$ there.
+
+Use $\mathcal A$ in the stated order, followed by the bit $z$. Encode a row by the sum of $2^i$ over its nonzero positions, starting at $i=0$. The rows impose $\chi_w(a)=0$, then the two unit bits for $b$ to be square at 2 (residue $1\bmod4$ and positive character of 2), then the five conditions at $3,5,Q,P,R$ in that order. On primes of $u$ the required square is $ab$ and on primes of $v$ it is $b$. The resulting rows and kernel masks are
+\[
+ (6,0,132,178,80,12,68,40),\qquad \ker=\{0,1,254,255\}.
+\]
+This bounds $d_4$ by two. Rational two-torsion gives equality. Theorem 1 now gives $d_2=2$ and excludes the ratio.
+
+\subhd{The two signed curves}The row of $\chi_w$ has mask 6 on $\mathcal A$, so take the ordered basis $(-1,6,5,Q,P,R)$ of $\mathcal D$. The odd primes of the first sum of \eqref{eq:pairing} divide $n(m+n)$ for $h=v-u$ and $n(m-n)$ for $h=-v-u$. In the same row convention the two $6\times6$ matrices are
+\begin{equation}
+ \begin{aligned}
+ B_{v-u}&:\ (0,36,10,20,40,18),\\
+ B_{-v-u}&:\ (0,60,34,18,10,6).
+ \end{aligned}
+ \label{eq:small}
+\end{equation}
+Both have rank four. Lemma B proves the two remaining rank assertions.
+
+\subhd{Constancy of the symbols}The rows can be computed at $k=0$. The modulus fixes $P,Q,R$ modulo 8 and the constant primes $3,5,7$. At the variable primes one uses $m=0$ modulo $P$, $n=0$ modulo $Q$, and $m=-n$ modulo $R$, always with $m-n=3$. Consequently all symbols between distinct linear primes are fixed. The same reductions give the residues of $w,J,K$ up to known squares and fixed constants. Reciprocity supplies the reverse symbols. No character between $J$ and $K$ is used.
+
+\newpage
+\subhd{Why the composite test works}Consider either $N=J$ or $N=K$. With multiplicities, the sum of the $c_q$ over its factors is the vector of Jacobi bits for denominator $N$. Under the condition in Appendix A it equals the single column type remaining after cancellation. That vector is fixed by the same reciprocity calculations, since $N\equiv7\bmod8$. For $J,K$ its masks are 25 and 17 respectively.
+
+Each pair of equal columns disappears from the second sum in \eqref{eq:pairing}. In \eqref{eq:bcoord} the two corresponding factors are both present or both absent. Their product is $1\bmod8$ and has positive quadratic character at each leg prime, by reciprocity and equality of the columns. Thus the rows of Appendix C stay the same. Repeated primes are counted with multiplicity, including the case $7\mid J$. This proves Theorem A and its stated extension.\done
+
+\subhd{An example off the prime pattern}For $k=2\,362\,970$ one has
+\[
+ \begin{aligned}
+ J&=47\cdot10663\cdot224610305664583,\\
+ K&=143791\cdot3377119\cdot1622657711.
+ \end{aligned}
+\]
+The respective sequences of column masks are $(25,93,93)$ and $(101,101,17)$. Thus neither of the real quadratic factors has to be prime. The prime hypotenuse in this example is $787961477899270254389$.
+
+\subhd{Counts and checks}In $0\le k<4\,000\,000$ there are 2\,282 cases with $P,Q,R,w$ prime. Of these, 77 have all factors of $JK$ congruent to $7\bmod8$. The column condition retains 33, of which 24 have both $J,K$ prime. Only $k=0$ overlaps the 75 examples in §7. The calculation does not decide the remaining parameters.
+
+The supplement contains the factorizations and recursive primality certificates. For a claimed prime $p>2$ the verifier checks a complete factorization of $p-1$ and an element of order $p-1$ modulo $p$. This forces primality by the order bound. The verifier then checks the square-class rows and both restricted matrices. A separate PARI/GP computation on minimal models returns rank interval $[0,0]$ for all four curves in each of the 33 cases, and also for the example in Appendix D.
+
+\subhd{Scope of the calculation}The formulas above obstruct rational Kummer classes by the product formula. They do not require identifying the entire Cassels--Tate pairing. The prime conditions, arithmetic of the example rows and matrix ranks can all be checked in standard Python. The local implications and the passage to the Mordell--Weil group are mathematical arguments outside the program.
+
+\newpage
+\section{A two-parameter pattern}
+
+To distinguish the linear and quadratic requirements, take
+\[
+ (m,n)\equiv(1166,621)\pmod{192099600},\quad m>n>0,\quad 0<u<v
+\]
+with $u=m^2-n^2$, $v=2mn$, $w=m^2+n^2$. The modulus is $2^4 3^4 5^2 7^2 11^2$.
+
+\term{Proposition D}Conclusion \eqref{eq:joint} holds if the following seven integers are distinct primes greater than eleven.
+\begin{equation}
+ P=m/22,\quad Q=n/27,\quad R=(m-n)/5,\quad S=m+n,
+ \quad w,\quad J=(v-u)/7,\quad K=v+u .
+ \label{eq:plane}
+\end{equation}
+At the displayed representative they are $53,23,109,1787,1745197,67751,2422087$.
+
+\prf Now $u=5RS$ and $v=4\cdot 3^3\cdot11PQ$. The legs are coprime by the congruence and distinctness. The residue conditions of Appendix B hold, and all factors of $7JK$ are again $7\bmod8$. Replace the ordered list $\mathcal A$ by
+\[
+ (-1,2,3,5,11,Q,P,R,S).
+\]
+As in §5 the symbols among $P,Q,R,S$ have only two possible tables. Indeed the four forms have pairwise determinants with prime factors among $2,3,5,11$ after denominators are cleared. Modulo any one variable prime the other three are fixed multiples of one common nonzero coordinate. Thus their three bits change together. Reciprocity then gives a common change for the four rows. For $w,J,K$ the corresponding reductions are fixed multiples of a square, since none of these quadratic forms vanishes on a linear root modulo a variable prime. Symbols at the fixed primes are constant by the modulus.
+
+Using \eqref{eq:bcoord} with $z$ last and the leg-prime rows in the order of $\mathcal A$ after $-1,2$, the two lists are
+\[
+ \begin{aligned}
+ &(394,0,904,424,966,384,132,136,894,670),\\
+ &(394,0,904,424,966,384,260,264,798,766).
+ \end{aligned}
+\]
+Both kernels have masks $0,1,1022,1023$. Row 394 has kernel basis $(-1,3,10,11,Q,P,2R,2S)$. In this basis, the signed matrices for the original and reversed symbol tables are as follows.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$B_{v-u}$ & $B_{-v-u}$\\
+\midrule
+$0,184,72,86,106,18,156,66$ & $0,108,170,150,40,86,34,12$\\
+$0,184,72,86,10,130,12,34$ & $0,108,170,150,136,6,130,92$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each matrix has rank six on eight generators. The same argument as in Appendix C gives \eqref{eq:joint}.\done
+
+\newpage
+\section{The remaining infinitude question}
+
+\subhd{Avoiding any fixed finite set of primes}For the two-parameter pattern, one can unconditionally realize the first five prime conditions of \eqref{eq:plane} while keeping $JK$ free of any prescribed finite set of prime divisors, if the four linear primes may be signed and we omit the sector conditions. To see this, enlarge the modulus by every prescribed prime $p\ge13$. Modulo such a prime the four lines and three binary quadratics exclude at most ten lines through the origin, fewer than the $p+1$ possible directions. Choose a remaining direction and apply the Chinese remainder theorem. At $2,3,5,7,11$ all seven values are units already.
+
+On this subprogression the Gaussian norm and the four linear forms satisfy the hypotheses of \cite[Theorem A]{aw}. Outside the modulus the same line count ensures local admissibility. The Euler product is positive as in §6, with the first-order deviation at unramified primes given by the nonprincipal character of $\Q(i)$. This proves the assertion. Avoidance of a fixed set does not control prime factors that grow with the parameters. In particular this argument does not prove that the two real quadratic forms have the required factorizations, nor does it impose the required sector.
+
+\subhd{The generic ranks}There is an unconditional statement over the rational function field. Take $u=T^2-1$, $v=2T$, $w=T^2+1$. Then all four curves in \eqref{eq:joint} have rank zero over $\Q(T)$.
+
+\prf The curves have three rational polynomial roots and nonconstant $j$-invariant, since their Legendre parameters are nonconstant. By the specialization criterion of Gusić and Tadić \cite[Theorem 1.1]{gt}, to check injectivity it suffices to show that each nonconstant squarefree divisor in $\Z[T]$ of any product of two root differences takes a nonsquare value at $T=58/55$. Apart from sign and 2, the possible irreducible factors are
+\[
+ T,\quad T-1,\quad T+1,\quad T^2+1,\quad T^2-2T-1,\quad T^2+2T-1.
+\]
+At the chosen value the primes $29,3,113,6389,863,6719$, respectively, each occur to odd valuation in exactly the indicated factor and to valuation zero in the others. This proves injectivity for each curve. Rescaling the specialized legs by $55^2$ gives the example $k=0$ of Theorem A, with isomorphic curves over $\Q$. The specialization has rank zero in each case.\done
+
+The generic result excludes rational sections of infinite order. It does not exclude new points in individual fibres. The unconditional existence of infinitely many rational specializations with three simultaneous zero ranks and prime hypotenuse remains open here.
+
+
+\newpage
+\section{A common space for the three descents}
+
+The two signed forms determine a third form that computes $d_4$. This gives a test without the restrictions on the prime factors of $JK$ in Appendix A.
+
+Assume only that $(u,v,w)$ is a primitive positive Pythagorean triple, with $v\equiv4\bmod8$ and $w$ prime. Then $w\equiv5$ and $u\equiv3$ or $5\bmod8$ by the usual parametrization. Define $h_+$ and $h_-$ by
+\[
+ |h_+|=|v-u|,\qquad |h_-|=v+u,\qquad h_+\equiv h_-\equiv1\bmod8 .
+\]
+Thus $w^2-h_\pm^2=\pm2uv$. Use the space $\mathcal D$ of Appendix B. It has dimension $r+1$ since $\chi_w(2)=1$. A basis consists of $-1$ and $p\,2^{\chi_w(p)}$ for the odd primes $p\mid uv$.
+
+For a set $S$ of split primes, meaning here $q\equiv1\bmod8$ dividing $v^2-u^2$, put
+\[
+ T_S=\bigcap_{q\in S}\ker(\chi_q|_{\mathcal D}),\qquad
+ f_S=|S|-\operatorname{codim}_{\mathcal D} T_S .
+\]
+Use the subscripts $+,-,0$ for the respective sets $\mathcal S_+,\mathcal S_-$ of §4 and their union. In particular $T_0=T_+\cap T_-$. Write $B_\pm$ for the right side of \eqref{eq:pairing} with $h=h_\pm$, now allowing split primes in the sum. Let $n(B,T)$ denote the nullity of the restriction to $T\times T$.
+
+\term{Theorem F}For the full Selmer dimensions and the rational ranks we have
+\begin{equation}
+ \begin{aligned}
+ d_\pm &=\dim T_\pm+f_\pm,\\
+ \rk E_\pm(\Q)&\le n(B_\pm,T_\pm)+f_\pm-2,\\
+ d_4&=n(B_++B_-,T_0)+f_0.
+ \end{aligned}
+ \label{eq:sum}
+\end{equation}
+The three restricted forms are alternating. They have the common subspace $U=\langle-1,2uv\rangle$ in their radicals.
+
+\prf We first check alternation. In $B_h(d,d)$ the terms at 2 contribute $\delta(d)$. For the last sum the Jacobi symbol with denominator $|h|$ has bit $\mathbf1_{h<0}$ on $-1$, zero on 2 and the bit of $(h/p)$ on each odd leg prime $p$, by reciprocity and $h\equiv1\bmod8$. This last bit equals $\chi_p(w)+\mathbf1_{p\mid w+h}\chi_p(-1)$. The second term cancels the diagonal Hilbert contribution at $p$. The sign contribution also cancels. What remains is precisely $\chi_w(d)=0$.
+
+\subhd{The signed curves}In the local calculation of §4 the third coordinate can be supported only on the split primes of the given sign. Indeed it is positive and square at 2, ruling out $w$. It must be square at the odd leg primes. The space of possible products $L$ of split primes satisfying these conditions has dimension $f_\pm$. The matrix of these conditions has entries $\chi_p(q)$ for odd leg primes $p$ and split primes $q$. By reciprocity and $\chi_q(-1)=\chi_q(2)=0$, it is the transpose of the evaluation matrix on the displayed basis of $\mathcal D$ after deletion of the zero column for $-1$.
+
+Every such $L$ occurs in the Selmer group. Take
+\[
+ (d,dL,L),\qquad d=2^{\chi_w(L)}.
+\]
+At $w$ the second coordinate is square. At a split prime the first coordinate is square and the other two valuation parities agree. At a nonsplit prime dividing $h$ the last two valuations are even, as required by the even collision depth. At a leg prime the third class is square, and the same holds at 2 and at infinity. These are all the local tests. The kernel of the projection to $L$ consists of $(d,d,1)$ for $d\in T_\pm$. This proves the first formula.
+
+For rational points in that kernel, repeat Lemma B with $e\in T_\pm$. At a split prime $q$ of this sign the new term is zero and $e$ is locally square, so the proof by the product formula is unchanged. The other local calculations require only $h\equiv1$ and $w\equiv5\bmod8$. Thus the kernel on rational points modulo doubles has dimension at most $n(B_\pm,T_\pm)$ if the rank is positive, by the off-root argument in Appendix B.
+
+To see the common radical directly, take $t=0$ and $t=w$ in the expression $G=(t+w)(t+h)$. These give $d=-1$ and $d=w^2-h^2$, both in $T_\pm$. At $t=0$ the local checks apply with $G=wh$. At $t=w$ use $G=2w(w+h)$. At odd leg primes with $h\equiv w$ it is square, and when $h\equiv-w$ the quotient $G/d=2w/(w-h)$ is square. At primes of $h$ both $G$ and $d$ are units and $d$ is square. At 2 the row $t\equiv5\bmod8$ in Appendix B applies with odd part $d/8$. Away from $2wuv$ the valuation of $G$ is zero. The same product formula therefore gives zero for both classes. They span $U$, of dimension two since $\nu_2(2uv)=3$.
+
+The signed rank bounds follow on subtracting two for rational two-torsion. They also hold at rank zero since the right sides are nonnegative.
+
+\subhd{The fourth-power curve}Write its three classes as $(d,b,db)$. By §2 we must have $d\in T_0$. Put $N=|v^2-u^2|$, let $d_u$ be the odd part supported on $u$ of a squarefree representative of $d$, taken positive, and write $\sigma=\mathbf1_{v>u}\mathbf1_{d<0}$. The allowed second classes have the form
+\begin{equation}
+ b=(-1)^\sigma d_u w^z
+ \prod_{\substack{q\mid N\\q\equiv7\bmod8}}q^{\nu_q(N)\chi_q(d)}
+ \prod_{q\in\mathcal S_+\cup\mathcal S_-}q^{x_q}.
+ \label{eq:second}
+\end{equation}
+The sign is forced by the least real root. All the valuation rules and the conditions at $w$ and the differences now hold. The representative is automatically $1\bmod4$. Indeed, the Jacobi bit with denominator $N$ evaluated on $d$ is $\sigma$ plus the bit of $d_u\bmod4$. To check this on the generators, $N\equiv7$ or $1\bmod8$ according as $v>u$ or $u>v$. At an odd prime on $u$ the residue of $N$ is a square times the sign of $v-u$, while on $v$ it has the opposite sign times a square. Quadratic reciprocity gives the assertion. Split primes do not contribute. Since $w\equiv5\bmod8$, exactly one $z$ makes $b$ square at 2.
+
+It remains to impose the odd leg tests. They are equivalent to the vanishing for all $e\in\mathcal D$ of
+\[
+ \sum_{p\mid uv,\ p\ \mathrm{odd}}[b,e]_p+
+ \sum_{p\mid u}[d,e]_p .
+\]
+Indeed $db$ at primes of $u$ and $b$ at odd primes of $v$ have even valuation. The chosen basis of $\mathcal D$ isolates each odd leg valuation. Applying reciprocity to the first sum gives
+\[
+ (B_++B_-)(d,e)+\sum_{q\in\mathcal S_+\cup\mathcal S_-} x_q\chi_q(e).
+\]
+Here the dyadic terms of the two forms cancel. The signs of $h_+$ and $h_-$ differ exactly when $v>u$. At the odd leg primes their residues are opposite on $u$ and equal on $v$, giving exactly the second Hilbert sum. The terms at the nonsplit primes come from \eqref{eq:second}, and $e$ is square at $w$.
+
+The span of the split characters is the annihilator of $T_0$. Hence a solution for the bits $x_q$ exists precisely for $d$ in the radical of the sum restricted to $T_0$. Each such $d$ has $2^{f_0}$ lifts, proving \eqref{eq:sum}.\done
+
+\newpage
+\subhd{A parity restriction}For the three bounds in Theorem F to certify $d_4=2$ and both signed ranks zero, all defects must vanish and all three nullities must equal two. Alternation on the quotients by $U$ then forces
+\[
+ r-1-k_+,\qquad r-1-k_-,\qquad r-1-k_+-k_-
+\]
+to be even. In particular $r$ must be odd and both split counts even. There is a further obstruction if $r=3$ and both counts are zero. On the common two-dimensional quotient there is only one nonzero alternating form over $\F_2$. If the two signed forms are nonsingular there, their sum vanishes. These restrictions apply only to this certificate. A larger nullity leaves the actual ranks undecided.
+
+\subhd{A larger sample}Return to $m=58+8400k$, $n=m-3$. Retain only the four primality tests on $P,Q,R,w$ from Appendix A. We now factor $JK$ with no preliminary restrictions. For instance, at $k=2$ we have
+\[
+ w=568\,283\,189,\qquad J=17\cdot23\cdot207\,593,
+ \qquad K=568\,384\,319 .
+\]
+The two split primes in $J$ preclude the earlier criterion. In the basis $(-1,6,5,3371,8429,33713)$ the two split characters have masks $30,6$. Thus $T_+=T_0$ has basis masks $1,6,24,32$, and $T_-=\mathcal D$. The rows on $\mathcal D$ are
+\[
+ B_+:\ (24,60,10,7,35,18),\qquad B_-:\ (0,60,34,18,10,6).
+\]
+The restricted ranks of $B_+,B_-,B_++B_-$ are $2,4,2$, respectively. Formula \eqref{eq:sum} gives full Selmer dimensions $(d_4,d_+,d_-)=(2,4,6)$ and signed rank bounds $(0,0)$. Thus all four rational ranks vanish.
+
+In $0\le k<4\,000\,000$ there are $451$ cases with $d_4=2$ among the $2\,282$ retained. In $114$ of the $451$ cases both signed rank bounds vanish. The number of distinct split primes in these $114$ cases is distributed as follows.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$k_++k_-$ & Certified cases & Of these, covered by Appendix C\\
+\midrule
+0 & 36 & 33\\
+2 & 42 & 0\\
+4 & 36 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct local image matrices for the three curves reproduce all three Selmer dimensions from Theorem F for the $2\,399$ prime hypotenuses $w\le100\,000$ with $4\parallel v$. Within this range the joint test recovers exactly the 28 rows of §7 with $d_4=2$ and three certified zero ranks.
+
+For the 114 one-parameter examples and the example of Appendix D, the supplement checks all 460 rational rank intervals on minimal models. Only $k=0$ overlaps the 75 rows of §7. Counting each primitive triple once gives $75+113+1=189$ examples with at least three certified zero ranks, including $34+113+1=148$ with all four. No density or unconditional infinitude is inferred from this computation.
+\newpage
+\begin{thebibliography}{14}\small\raggedright
 \setlength{\itemsep}{1pt}
 \bibitem{forum} \texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/289}{Quadruple-level torsion and hypotenuse-square rigidity}, rStation discussion 289, 21 December 2026.
 \bibitem{reply} \texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-J3f9zmYGHXecT63E}{Question on simultaneous ranks at order four}, rStation discussion 252, 21 December 2026.
@@ -302,5 +611,9 @@ Here the last column includes square hypotenuses. Restricting it to nonsquare hy
 \bibitem{answer} M. Aharodni, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-6AKj_pSCQNpFnilM}{Reply on the two Selmer groups}, rStation discussion 252, 21 December 2026.
 \bibitem{chl} S. Chan, J. Hanselman and W. Li, \href{https://arxiv.org/abs/1805.10709}{Ranks, $2$-Selmer groups, and Tamagawa numbers of elliptic curves with $\Z/2\Z\times\Z/8\Z$-torsion}, arXiv:1805.10709 (2018).
 \bibitem{pari} PARI/GP, \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html\#ellrank}{Elliptic curves, \texttt{ellrank}}, function reference and technical explanation.
+\bibitem{follow} \texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-BGXapgEhh_DQc-JH}{Follow-up on the counts and the split-prime columns}, rStation discussion 252, 21 December 2026, items 1--2.
+\bibitem{schinzel} A. Schinzel and W. Sierpiński, \href{https://doi.org/10.4064/aa-4-3-185-208}{Sur certaines hypothèses concernant les nombres premiers}, Acta Arith. 4 (1958), 185--208.
+\bibitem{serre} J.-P. Serre, \href{https://doi.org/10.1007/978-1-4684-9884-4}{A Course in Arithmetic}, GTM 7, Springer, 1973, Chap. III.
+\bibitem{gt} I. Gusić and P. Tadić, \href{https://arxiv.org/abs/1409.7189}{Injectivity of the specialization homomorphism of elliptic curves}, arXiv:1409.7189v2 (2014).
 \end{thebibliography}
 \end{document}

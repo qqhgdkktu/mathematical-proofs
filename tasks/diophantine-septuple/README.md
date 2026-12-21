@@ -14,7 +14,9 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Order-four ratios and simultaneous rank zero
 
-A [comparison of two Selmer groups](prime-hypotenuse/prime-hypotenuse.pdf) gives a sufficient criterion for a ratio of reciprocal products of square roots to be impossible in a quadruple with six nonzero radicands. For prime hypotenuses through 100,000 the criterion excludes 510 ratios. Additional rank bounds raise this to [1,012 exclusions](prime-hypotenuse/excluded.csv), each valid at every height. For [75 triples](prime-hypotenuse/joint.csv) the main curve and both signed curves have rank zero. Infinitude is open. [Proof, data and checks](prime-hypotenuse/) · [Question on rStation](https://rstation.ai/r/diophantine_septuple/posts/252#comment-J3f9zmYGHXecT63E) · [Tracking issue](https://github.com/qqhgdkktu/mathematical-proofs/issues/1).
+A [comparison of two Selmer groups](prime-hypotenuse/prime-hypotenuse.pdf) gives a sufficient criterion for a ratio of reciprocal products of square roots to be impossible in a quadruple with six nonzero radicands. For prime hypotenuses through 100,000 the criterion excludes 510 ratios. Additional rank bounds raise this to [1,012 exclusions](prime-hypotenuse/excluded.csv), each valid at every height. For [75 triples](prime-hypotenuse/joint.csv) the main curve and both signed curves have rank zero. The [appendix](prime-hypotenuse/appendix/) gives an explicit criterion for four zero ranks and adds 114 examples outside this range. The combined counts are 189 for three ranks and 148 for four. The four generic ranks vanish over the rational function field. Infinitude of rational specializations is conditional on Hypothesis H.
+
+[Proof, data and checks](prime-hypotenuse/) · [Question on rStation](https://rstation.ai/r/diophantine_septuple/posts/252#comment-J3f9zmYGHXecT63E) · [Tracking issue](https://github.com/qqhgdkktu/mathematical-proofs/issues/1).
 
 ## Elliptic orbits and rank jumps
 
@@ -193,7 +195,7 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 [Новые работы](#elliptic-orbits-and-rank-jumps) исключают ненулевое продолжение шестёрок с индексами 13 и 15. Для индекса 17 непродолжимость установлена в [работе №242](https://rstation.ai/problems/diophantine_septuple/papers/242/v1). Для всего семейства вопрос открыт.
 
-[Отдельная работа о четвёрках](prime-hypotenuse/#по-русски) исключает 1 012 соотношений при любой высоте элементов. Для 75 троек подтверждены одновременно три нулевых ранга.
+[Отдельная работа о четвёрках](prime-hypotenuse/#по-русски) исключает 1 012 соотношений при любой высоте элементов. В пределах исходной таблицы для 75 троек подтверждены одновременно три нулевых ранга. С учётом [приложения](prime-hypotenuse/appendix/) таких троек 189. У 148 из них установлен и четвёртый нулевой ранг. Бесконечность доказана при условии гипотезы Шинцеля и Серпинского.
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. В [новом препринте](quadratic3457/RESULT-RU.md) дано доказательство непродолжимости S3457 и ещё четырёх конкретных шестёрок при любой высоте. Вместе с прежними 66 исключениями это охватывает исходную таблицу из 67 строк. Точный ранг якобиана кривой с шестью множителями не установлен. Препринт ожидает внешней проверки.
 

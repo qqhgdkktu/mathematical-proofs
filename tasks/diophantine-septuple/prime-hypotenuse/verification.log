@@ -1,9 +1,18 @@
 basis a [-1, 3, 5, 7, 11, 17, 13, 19, 1, 1] basis b [1, 1, 5, 7, 1, 1, 13, 19, 15377, 1913]
 flip 0 rows 088 304 322 123 3c8 00c 310 203 05e 0d6 kernel [0, 508, 765, 769]
 flip 1 rows 088 304 322 123 308 0cc 320 233 05e 0d6 kernel [0, 508, 765, 769]
+Line: 33 certificates, 24 all prime, 9 additional
+Line rows [[6, 0, 132, 178, 80, 12, 68, 40], [0, 36, 10, 20, 40, 18], [0, 60, 34, 18, 10, 6]]
+Plane, flip 0 [[394, 0, 904, 424, 966, 384, 132, 136, 894, 670], [0, 184, 72, 86, 106, 18, 156, 66], [0, 108, 170, 150, 40, 86, 34, 12]]
+Plane, flip 1 [[394, 0, 904, 424, 966, 384, 260, 264, 798, 766], [0, 184, 72, 86, 10, 130, 12, 34], [0, 108, 170, 150, 136, 6, 130, 92]]
+Two-adic checks and all three nullities passed.
 100000 Counter({'prime': 4783, 'prime_s2': 2399, 'minimal': 510, 'no_sign': 508, 'max_r': 8, 'max_ab': 4, 'one_or_both': 2, 'both': 1})
 excluded 1012
 joint 75
+Small hypotenuses: Counter({'checked': 2399, 'minimal': 510, 'joint': 28})
+Line: 114 certificates by number of split primes Counter({2: 42, 0: 36, 4: 36})
+Distinct triples with certificates for three ranks: 189
+Distinct triples with certificates for four ranks: 148
 Regular branch, balanced branch and the order-eight point passed in Q(u,v)[w]/(w^2-u^2-v^2).
 10.10
 80 primitive triples, four 2-Selmer dimensions per triple matched
@@ -23,4 +32,14 @@ pairs checked 500
 All rank-zero flags confirmed on minimal models.
 Base 1460 largest reduction prime used 79
 Counter({'aux checked': 1351, 'excluded': 1012, 'CD': 657, 'no certificate': 448, 'plus': 352, 'minus': 342, 'signs': 75, 'all': 34})
-Verification passed (all).
+checked 500
+checked 1000
+checked 1500
+checked 2000
+checked 2500
+checked 3000
+checked 3500
+checked 4000
+checked 4500
+PARI [2, 17, 4] Counter({'prime': 4783, 'base': 1460, 'any auxiliary': 1012, 'CD': 657, 'CD only': 393, 'both signs': 75, 'all four': 34, 'both signs, minimal base': 28})
+Verification passed (rescan).

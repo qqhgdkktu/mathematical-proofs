@@ -52,6 +52,15 @@ sh verify.sh all
 
 The quick check uses standard Python and verifies the local computations and data filters. The full check repeats the 2,811 rank-zero bounds on minimal models and checks the auxiliary torsion bounds. The optional `sh verify.sh rescan` regenerates the rank table for 4,783 prime hypotenuses. These computations use PARI and include no Lean proof.
 
+The quick check also verifies the [appendix certificates](../tasks/diophantine-septuple/prime-hypotenuse/appendix/) and counts the union of the tables. The combined counts are 189 distinct triples with three certified rank-zero curves and 148 with four. From the same directory, run the two independent checks below to reproduce the additional scan and all 460 rank intervals.
+
+```sh
+"$SAGE_PYTHON" appendix/reproduce.py rescan
+"$SAGE_PYTHON" appendix/reproduce.py ranks
+```
+
+The first command scans 0 ≤ k < 4,000,000 and recovers 114 examples. The second includes the two-parameter example. The local arguments, specialization theorem and conditional infinitude proof are given in the paper.
+
 The [orbit papers](../tasks/diophantine-septuple/#elliptic-orbits-and-rank-jumps) share inputs. Keep their directories together. With SageMath 10.10, Python and Lean 4.36.0 configured as in the [reproduction guide](../tasks/diophantine-septuple/nine-ranks/), run the following from `tasks/diophantine-septuple/`.
 
 ~~~sh

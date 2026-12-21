@@ -1,0 +1,3 @@
+PARI [2, 17, 4]
+Census: Counter({'base': 2282, 'minimal': 451, 'joint': 114, 'residues': 77, 'prime': 24, 'composite': 9})
+Census matched byte for byte.
