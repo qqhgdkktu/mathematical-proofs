@@ -2,6 +2,8 @@
 
 ## 2026-12-21
 
+- Added the [comparison at composite hypotenuses](tasks/diophantine-septuple/composite-hypotenuses/) and reproduced the census of 15,919 triples. The combined count is 1,726 exclusions.
+
 - Added [common-palette bounds at degree 73](tasks/majority-three-coloring/OVERLAP.md), exact calculations and an 897-vertex example where two individual repairs conflict.
 - Added [a repair argument for majority choice](tasks/majority-three-coloring/) at minimum outdegree 73, with an integer certificate, a second calculation and small-case tests.
 - Added the [prime-hypotenuse preprint](tasks/diophantine-septuple/prime-hypotenuse/), including the Selmer comparison, the obstruction to simultaneous minimality, and the 1,012 exclusions. Updated the status of index 17 to reflect [rStation 242, v1](https://rstation.ai/problems/diophantine_septuple/papers/242/v1). The general septuple question remains open.

@@ -1064,5 +1064,30 @@
     "abstract": "We compare the full 2-Selmer groups of the curves defined by the squares and the fourth powers of the legs of a primitive Pythagorean triple with prime hypotenuse. The comparison and rank bounds exclude 1,012 ratios in rational Diophantine quadruples of arbitrary height. Among them are 75 cases of simultaneous rank zero on the main curve and two signed auxiliary curves. An appendix uses Hilbert reciprocity to give an explicit criterion for rank zero on four curves, verifies 114 further triples outside the census and proves that all four generic ranks vanish. Simultaneous rank zero occurs infinitely often under Schinzel and Sierpiński’s Hypothesis H. Unconditionally, a sieve on Gaussian prime ideals bounds all four ranks by 50 for infinitely many prime hypotenuses. Infinitude at rank zero remains open without additional hypotheses.",
     "keyword": "rational Diophantine quadruple, rational Diophantine septuple, Selmer group, Pythagorean triple, rank zero",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf"
+  },
+  {
+    "id": "aharodni-2026-composite-hypotenuses",
+    "type": "manuscript",
+    "title": "Selmer comparison at composite hypotenuses and an obstruction at order four",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "The comparison of two full $2$-Selmer groups at a prime hypotenuse extends to arbitrary primitive Pythagorean triples. A quadratic space records the local conditions that change. Its dimension gives a parity constraint, and an alternating form accounts for the remaining ambiguity. For a nonsquare hypotenuse with exactly two prime divisors and an even leg divisible by eight, minimality on the fourth-power curve implies minimality on the square curve. The associated ratio cannot occur in a rational Diophantine quadruple with six nonzero radicands. The two tests together exclude 714 additional ratios with composite hypotenuse at most $100\\,000$.",
+    "keyword": "rational Diophantine quadruple, rational Diophantine septuple, Selmer group, Pythagorean triple, rank zero",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/composite-hypotenuses/composite.pdf"
   }
 ]

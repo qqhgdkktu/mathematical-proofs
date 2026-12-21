@@ -1,0 +1,5 @@
+0 Counter({(True, False): 5, (False, True): 3, (True, True): 1, (False, False): 1})
+200 Counter({(False, False): 94, (False, True): 55, (True, False): 51, (True, True): 10})
+400 Counter({(False, False): 201, (False, True): 98, (True, False): 90, (True, True): 21})
+600 Counter({(False, False): 309, (False, True): 139, (True, False): 127, (True, True): 35})
+Counter({(False, False): 370, (False, True): 162, (True, False): 144, (True, True): 38})

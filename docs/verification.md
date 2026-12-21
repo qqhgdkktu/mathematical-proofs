@@ -43,6 +43,8 @@ The [height argument](../tasks/triangular-split/height/HEIGHT.md) studies a diff
 
 ## Rational Diophantine septuples
 
+The [composite comparison](../tasks/diophantine-septuple/composite-hypotenuses/) has no Lean formalization. Run `sh verify.sh` inside `tasks/diophantine-septuple/composite-hypotenuses/` with Python 3.10 or later and PARI/GP 2.17.4. This repeats the finite census, 714 composite dimension checks and 152 rank bounds on the original models. It reuses the prime tables. The general proof is in [Sections 1–3](../tasks/diophantine-septuple/composite-hypotenuses/composite.pdf).
+
 The [prime-hypotenuse note](../tasks/diophantine-septuple/prime-hypotenuse/) has a separate verifier. Run these commands from the repository root with SageMath 10.10, SymPy and PARI/GP 2.17.4 on the path. Set `SAGE_PYTHON` to the Python interpreter in that Sage environment.
 
 ```sh

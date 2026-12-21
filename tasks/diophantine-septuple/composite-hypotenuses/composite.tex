@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Selmer comparison at composite hypotenuses},
+ pdfauthor={Mikita Aharodni},pdfsubject={A Selmer comparison and a nonrealizability criterion},
+ pdfkeywords={Diophantine quadruples, local Kummer images, order four, Selmer group}}
+\title{Selmer comparison at composite hypotenuses}
+\author{Mikita Aharodni}
+\date{21 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Selmer comparison at composite hypotenuses}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Selmer comparison at composite hypotenuses\\[1.5pt]
+and an obstruction at order four\par}
+\vspace{6pt}
+{\large Rational Diophantine quadruples and local conditions at several primes\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 21 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}The comparison of two full $2$-Selmer groups at a prime hypotenuse extends to arbitrary primitive Pythagorean triples. A quadratic space records the local conditions that change. Its dimension gives a parity constraint, and an alternating form accounts for the remaining ambiguity. For a nonsquare hypotenuse with exactly two prime divisors and an even leg divisible by eight, minimality on the fourth-power curve implies minimality on the square curve. The associated ratio cannot occur in a rational Diophantine quadruple. The two tests together exclude 714 additional ratios with composite hypotenuse at most $100\,000$.
+
+\section{The comparison}
+Let $u,v,w$ be positive, $u^2+v^2=w^2$, $\gcd(u,v)=1$ and $v$ even. Put
+\[
+ E_j:\ y^2=x(x+u^j)(x+v^j),\quad
+ S_j=\Sel_2(E_j/\Q),\quad d_j=\dim_{\F_2} S_j\quad (j=2,4).
+\]
+Use the ordered factors as Kummer coordinates. The two groups thus lie in the same space of pairs of square classes. Set
+\[
+ k=\omega(w),\qquad \delta=\mathbf{1}_{4\parallel v},\qquad h=k+\delta,
+ \qquad c=\dim(S_4\cap S_2),\qquad r_j=d_j-c .
+\]
+Here $\omega$ counts distinct prime divisors. No squarefreeness is assumed.
+
+\term{Theorem 1}There is an alternating form of even rank $2t$ specified in §2, with
+\begin{equation}
+ \boxed{\quad r_4+r_2+2t=h,\qquad d_4-d_2=2r_4-h+2t.\quad}
+\end{equation}
+If $d_4=2$ and $w$ is nonsquare, then $r_4=1$ and
+\begin{equation}
+ \boxed{\quad d_2=h-2t,\qquad 2\le d_2\le h.\quad}
+\end{equation}
+In particular $h=2$ forces $d_2=2$. This includes the prime case with $4\parallel v$ from \cite{prime}, odd prime powers of odd exponent with the same dyadic condition, and the case $k=2$ with $8\mid v$.
+
+\term{Theorem 2}Suppose $w$ is nonsquare and $d_4=d_2=2$. No rational Diophantine quadruple with all six radicands nonzero realizes the ratio in §3. There is no bound on the height of its entries. The restriction on $w$ is used in the regular branch.
+
+\newpage
+\section{Changing the local conditions}
+Write $(a,b,ab)$ for the classes of the ordered factors, replacing a zero coordinate by the product of the other two. We use split descent \cite{stoll} and the local calculations of \cite[§2]{prime}. Outside $2w$ the two images agree. At an odd prime dividing a leg the separated coordinate is square. At a prime dividing $u^2-v^2$ the collision depths agree since $u^4-v^4=(u^2-v^2)w^2$. The separated differences have the same square class. Elsewhere at good odd primes the coordinates are unit classes. The real ordering agrees.
+
+Every $q\mid w$ is $1\bmod4$, since $-1$ is a square modulo $q$. The curve $E_2$ has good reduction there. On $E_4$ the two negative roots coalesce and the separated difference $-u^4$ is a square unit. Thus $E_4$ requires $a=1$ locally and allows any $b$, independently of $\nu_q(w)$. The image on $E_2$ allows arbitrary unit classes. At two both require $b=1$ if $8\mid v$. Otherwise $E_4$ requires $b=1$, while $E_2$ allows $a$ a unit class and $b\in\{1,5\}$.
+
+\subhd{The global space}Take the places above $2uv(u^2-v^2)w$ and infinity. Let $V$ be the image of pairs of rational square classes supported there in the direct sum of pairs of local square-class spaces. For additive Hilbert symbols \cite{serre} use the local quadratic form
+\[
+ Q_p(a,b)=[a,b]_p+[-1,b]_p.
+\]
+It vanishes on each Kummer image by $[-x/u^j,1+x/u^j]_p=0$, since $u^j$ is square. The root cases follow by continuity. Its polarization is the nonsingular pairing $[a,b']_p+[a',b]_p$. Each local image has half the ambient dimension by the local index of doubling. The sum of the $Q_p$ vanishes on $V$ by reciprocity. For $l$ included odd primes the signs and valuations give $\dim V=2l+4$ in dimension $4l+8$. Thus $V=V^\perp$.
+
+Let $R$ be the direct sum of the local intersections. Then $R^\perp$ is the sum of the local sums and $\dim R=\dim V-h$. It follows from $(V+R)^\perp=V\cap R^\perp$ that
+\[
+ L=(V\cap R^\perp)/(V\cap R)\quad\text{has dimension }h .
+\]
+On $R^\perp/R$, use coordinates $(e,f)$ with $e_q=\nu_q(b)\bmod2$ and $f_q$ the nonsquare bit of the unit class $a$ at $q\mid w$. When $\delta=1$ add $e_2=\nu_2(a)\bmod2$ and $f_2=\mathbf1_{b=5}$ in local square classes. The quadratic form becomes $e\cdot f$, since $[a,5]_2=\nu_2(a)\bmod2$. The axes $f=0$ and $e=0$ correspond to $E_4$ and $E_2$.
+
+\newpage
+\subhd{The alternating form}On $L$ define
+\[
+ B((e,f),(e',f'))=e\cdot f'.
+\]
+It is alternating because $e\cdot f=0$ on $L$. Its radical is the direct sum of the two intersections of $L$ with the axes. Indeed, if $(e,f)$ is in the radical, $(e,0)$ is orthogonal to $L$ for the polarization. Since $L=L^\perp$ in $R^\perp/R$, both $(e,0)$ and $(0,f)$ belong to $L$. Conversely each such vector is in the radical. The intersections have dimensions $r_4,r_2$, respectively, because $V\cap R=S_4\cap S_2$. Taking dimensions proves (1).
+
+Suppose now that $d_4=2$. On $E_4$ the root $x=-u^4$ gives a class in the intersection. Its first coordinate is negative, and its second coordinate has even valuation at every $q\mid w$ because $\nu_q(u^4-v^4)=2\nu_q(w)$. At two the first coordinate is a unit. Another point has
+\[
+ x=uv(u+w)(v+w),\qquad x+u^4=uw(v+w)(u+v),
+ \qquad x+v^4=vw(u+w)(u+v).
+\]
+The product is square. At $q\mid w$ its $e_q$ equals $\nu_q(w)\bmod2$. If $w$ is nonsquare this gives a nonzero vector. Thus $r_4=1$. Equation (2) follows from (1) and the two dimensions from rational two-torsion.\done
+
+\section{An obstruction to a quadruple}
+For distinct nonzero rationals $a,b,c,d$ assume each $1+ij$ is a nonzero rational square for $i\ne j$ among these entries. Let $A,B,C$ be the positive square roots of $(1+ab)(1+cd),(1+ac)(1+bd),(1+ad)(1+bc)$ in that order. The ratio at issue, after relabelling, is
+\begin{equation}
+ (1/A:1/B:1/C)=(u:v:w).
+\end{equation}
+Thus $(A,B,C)=\lambda(vw,uw,uv)$ for a positive rational $\lambda$. The reduction of \cite[§3]{prime} up to the two branches is purely algebraic. To recall it, set
+\[
+ W_0=(a+b+c+d)^2/4-(ab+ac+ad+bc+bd+cd)-1-abcd.
+\]
+On $Y^2=(W+A^2)(W+B^2)(W+C^2)$ both $0$ and $W_0$ are abscissae of doubles since $W_0+A^2=(a+b-c-d)^2/4$ and similarly for the other factors. The coordinate $x=(W+C^2)/\lambda^2$ gives $E_4$ up to permutation of the last two factors. The double of the point at $W=0$ has $x=0$. Hence $E_4$ has a point of order eight, and $d_4=2$ gives rank zero. Mazur's list \cite{mazur} gives $E_4(\Q)\simeq\Z/2\times\Z/8$. Thus $W_0=0$ or $-C^2$.
+
+\newpage
+\subhd{Regular branch}For $W_0=0$, the sign normalization and expansion in \cite[§3]{prime} give two nonzero squares of the form
+\[
+ vw\big[uz+vw/2\ \pm\ (v^2/2-z^2)\big],\qquad z\in\Q .
+\]
+Choose any $q\mid w$ of odd multiplicity. If $\nu_q(z)<0$, each valuation equals $\nu_q(w)+2\nu_q(z)$, which is odd. Otherwise both brackets must vanish modulo $q$. Adding them gives $z=0\bmod q$ and subtracting gives $v^2=0\bmod q$, impossible.
+
+\subhd{Balanced branch}If $W_0=-C^2$, then $a+d=b+c$. The corresponding calculation of \cite[§3]{prime} gives $T>0$ with $T(T+u^2),T(T+v^2),T(T^2+u^2v^2)$ squares. A positive odd valuation of $T$ contradicts one of the first two, and a negative odd valuation contradicts the third. Hence $T,T+u^2,T+v^2$ are squares, giving a positive abscissa in $2E_2(\Q)$.
+
+On $E_2$ the point at $x=uv$ doubles to $(0,0)$. Negative roots cannot be halved. The halves of $(0,0)$ have abscissae $\pm uv$, neither a square. Indeed a square $uv$ would make both legs squares by coprimality. To recall Fermat's descent, choose a primitive example $x^4+y^4=z^2$ of least $z$, with $y$ even. Then $x^2=r^2-s^2$, $y^2=2rs$, $z=r^2+s^2$, with $r,s$ coprime of opposite parity. Necessarily $r$ is odd since otherwise $x^2\equiv3\bmod4$. Thus $r=a_0^2,s=2b_0^2$. The primitive triple $(x,s,r)$ gives $s=2ij,r=i^2+j^2$ with coprime $i,j$, so $ij=b_0^2$ makes both squares. This gives a smaller example with hypotenuse $a_0$. Consequently there is no point of order eight. Since $d_2=2$, Mazur's list gives $\Z/2\times\Z/4$, whose only finite double has $x=0$.\done
+
+\section{A finite comparison}
+There are $15\,919$ primitive triples with $w\le100\,000$. For $w$ nonsquare and $d_4=d_2=2$ there are $1\,224$ ratios. Of these $510$ already occur in the prime census. Among the $714$ composite additions, $563$ have $k=2,\delta=0$, one has $k=1,\delta=1$ and $150$ have $h=4,t=1$. The last group illustrates why the alternating correction matters. For example $(483,2356,2405)$ gives $d_2=2$, whereas $(1133,5244,5365)$ gives $d_2=4$ despite the same $h=4,d_4=2$.
+
+For $38$ of the $714$ triples, both $E_\pm:y^2=x(x\pm2uv)(x+w^2)$ also have rank zero by PARI's \texttt{ellrank}. The first is $(63,16,65)$. A second run with the same engine on the original models gives zero upper bounds on all $152$ ranks. Including the prime examples of \cite{prime}, some beyond this cutoff, gives $227$ triples with ranks zero on $E_4,E_+,E_-$, including $186$ with rank zero also on $E_2$.
+
+\newpage
+\subhd{Checks}The enumeration uses $u=m^2-n^2$, $v=2mn$, $w=m^2+n^2$ with $m>n>0$ coprime of opposite parity. It retains all rows, including square hypotenuses. Each row has two direct Selmer computations, a calculation of the common subgroup, and the rank of the alternating form on a basis of the relaxed global space. In particular the rank of the form can be computed without subtracting the two Selmer dimensions.
+
+For the relaxed system keep the common tests away from the changed places. At each $q\mid w$ impose even valuation on $a$ alone. If $4\parallel v$, impose $b\in\{1,5\}$ at two. For a basis $z_i$ of the resulting space, form the matrix with entries $e(z_i)\cdot f(z_j)$. Its rank equals $2t$, since the kernel of passage to $L$ pairs trivially. The program checks alternation, the dimension of $L$, and (1) separately.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$k$ & $\delta$ & $h$ & $t$ & $d_2$ & Count & Least $w$\\
+\midrule
+1&1&2&0&2&511&5\\
+2&0&2&0&2&563&65\\
+2&1&3&0&3&900&85\\
+3&0&3&0&3&248&1105\\
+3&1&4&1&2&147&2405\\
+3&1&4&0&4&173&5365\\
+4&0&4&1&2&3&45305\\
+4&0&4&0&4&3&45305\\
+4&1&5&1&3&12&40885\\
+4&1&5&0&5&3&32045\\
+\bottomrule
+\end{tabular}
+
+\small Nonsquare $w\le100\,000$ with $d_4=2$. Counts are of primitive triples.
+\end{center}
+
+PARI/GP 2.17.4 independently gives the same two dimensions by \texttt{ell2cover} on minimal models for every composite addition. The published table of $1\,012$ prime exclusions \cite{prime} uses further rank bounds beyond its $510$ minimal cases. Combining disjoint lists gives $1\,726$ excluded ratios. The earlier higher-descent certificates are reused here.
+
+\subhd{Scope}The input from the order-three comparison is the global argument for changing local conditions, motivated by \cite{thread}. At order four each distinct prime dividing the hypotenuse contributes a place. This explains the alternating correction. The proof does not give infinitely many specializations of simultaneous rank zero, nor require every septuple to contain the specified ratio. AI tools assisted with this note and its checks. No external review or Lean formalization is claimed.
+
+\begin{thebibliography}{5}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{prime}M. Aharodni, \station{246/v1}{Two-descent for rational Diophantine quadruples with a prime hypotenuse}, rStation 246, 2026.
+\bibitem{stoll}M. Stoll, \href{https://arxiv.org/abs/math/0611694}{Descent on elliptic curves}, 2006.
+\bibitem{serre}J.-P. Serre, \href{https://doi.org/10.1007/978-1-4684-9884-4}{A Course in Arithmetic}, Springer, 1973, Chap. III.
+\bibitem{mazur}B. Mazur, \href{https://doi.org/10.1007/BF02684339}{Modular curves and the Eisenstein ideal}, Publ. Math. IHÉS 47 (1977).
+\bibitem{thread}\texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-O8NEEc78OMCN7l-h}{Order-three comparison}, and \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-0mDhcqCmABHhaofG}{reply}, rStation discussion 252, 2026.
+\end{thebibliography}
+\end{document}
