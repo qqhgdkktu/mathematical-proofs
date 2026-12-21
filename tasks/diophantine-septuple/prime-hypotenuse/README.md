@@ -12,9 +12,11 @@ In a [follow-up comment](https://rstation.ai/r/diophantine_septuple/posts/252#co
 
 ## Simultaneous rank zero
 
-[Appendices A–F](prime-hypotenuse.pdf#page=9) give a sufficient condition for all four ranks to vanish. For m = 58 + 8400k and n = m − 3, six specified prime values suffice. A Hilbert reciprocity calculation also treats certain composite values. [Theorem F](prime-hypotenuse.pdf#page=16) gives a more general test. Two bilinear forms bound the signed ranks. For a prime hypotenuse and an even leg exactly divisible by four, their sum and the dependencies among the split characters determine the full 2-Selmer dimension of the main curve.
+[Appendices A–G](prime-hypotenuse.pdf#page=9) give a sufficient condition for all four ranks to vanish. For m = 58 + 8400k and n = m − 3, six specified prime values suffice. A Hilbert reciprocity calculation also treats certain composite values. [Theorem F](prime-hypotenuse.pdf#page=16) gives a more general test. Two bilinear forms bound the signed ranks. For a prime hypotenuse and an even leg exactly divisible by four, their sum and the dependencies among the split characters determine the full 2-Selmer dimension of the main curve.
 
 The [114 certified parameters](appendix/joint-line.csv) include the [33 cases](appendix/examples.csv) from the simpler criterion. One occurs in the original census. A separate example uses two parameters. After accounting for the overlap, [the combined count](appendix/union.py) is 189 distinct triples with three certified zero ranks, including 148 with four. Infinitude follows **conditionally on Schinzel and Sierpiński’s Hypothesis H**. We also prove that the ranks over the rational function field are zero. This does not establish infinitely many rational specializations of rank zero.
+
+[Theorem G](prime-hypotenuse.pdf#page=19) gives an unconditional conclusion about infinitely many specializations. For all sufficiently large X, at least a constant times X/(log X)⁶ distinct prime hypotenuses in (X, 2X) have all four ranks at most 50. The sieve bounds the number of primes entering the matrices. It leaves the required nullities for rank zero undetermined.
 
 [Certificate and independent reproduction commands](appendix/) · [PARI check of 460 ranks](appendix/pari-ranks.log)
 
@@ -38,7 +40,7 @@ shasum -a 256 -c SHA256SUMS
 sh verify.sh quick
 ~~~
 
-The quick check uses only the standard library. It rebuilds the two character tables, verifies the Selmer formulas on 4,783 prime hypotenuses, regenerates the first catalogue and checks the filtered tables. It does not recompute the PARI ranks.
+The quick check uses only the standard library. It rebuilds the two character tables, verifies the Selmer formulas on 4,783 prime hypotenuses, regenerates the first catalogue checks the filtered tables and verifies the finite inequalities and direction counts in Appendix G. It does not recompute the PARI ranks.
 
 For the rank and symbolic checks, put SageMath's Python and GP on PATH. Set SAGE_PYTHON to the executable that imports Sage, SymPy and cypari2. This example assumes a Sage environment is active.
 
@@ -53,7 +55,7 @@ For a new search across all 4,783 triples, run `sh verify.sh rescan`. This also 
 
 ## По-русски
 
-При простой гипотенузе достаточно одной проверки на основной кривой, если размерность её 2-сельмеровой группы равна двум. В таблицах собраны 1 012 исключённых соотношений, среди них 75 случаев с нулевым рангом сразу трёх кривых из вопроса. Граница 100 000 относится к гипотенузе. Размер рациональных чисел в четвёрке не ограничен. В [приложении](appendix/) для семейства с одним параметром доказан достаточный критерий одновременного нулевого ранга. После устранения повторов в двух частях работы получено 189 троек с тремя подтверждёнными нулевыми рангами. У 148 из них подтверждён и четвёртый нулевой ранг. Бесконечность следует при гипотезе Шинцеля и Серпинского. Безусловная бесконечность и общая задача о семёрке остаются открытыми.
+При простой гипотенузе достаточно одной проверки на основной кривой, если размерность её 2-сельмеровой группы равна двум. В таблицах собраны 1 012 исключённых соотношений, среди них 75 случаев с нулевым рангом сразу трёх кривых из вопроса. Граница 100 000 относится к гипотенузе. Размер рациональных чисел в четвёрке не ограничен. В [приложении](appendix/) для семейства с одним параметром доказан достаточный критерий одновременного нулевого ранга. После устранения повторов в двух частях работы получено 189 троек с тремя подтверждёнными нулевыми рангами. У 148 из них подтверждён и четвёртый нулевой ранг. Бесконечность следует при гипотезе Шинцеля и Серпинского. Без дополнительных гипотез теорема G даёт бесконечно много простых гипотенуз, у которых все четыре ранга не превосходят 50. Бесконечность при нулевых рангах и общая задача о семёрке остаются открытыми.
 
 ## Credits and scope
 

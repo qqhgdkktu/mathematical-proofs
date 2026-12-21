@@ -61,6 +61,8 @@ The quick check also verifies the [appendix certificates](../tasks/diophantine-s
 
 The first command scans 0 ≤ k < 4,000,000 and recovers 114 examples. The second includes the two-parameter example. The local arguments, specialization theorem and conditional infinitude proof are given in the paper.
 
+For the unconditional bound of 50 in Appendix G, the quick check runs [sieve_checks.py](../tasks/diophantine-septuple/prime-hypotenuse/appendix/sieve_checks.py). It enumerates marked directions at 666 primes through 5,000 and verifies the rational inequalities in the sieve. The estimates for prime ideals and character sums are analytic arguments in the paper.
+
 The [orbit papers](../tasks/diophantine-septuple/#elliptic-orbits-and-rank-jumps) share inputs. Keep their directories together. With SageMath 10.10, Python and Lean 4.36.0 configured as in the [reproduction guide](../tasks/diophantine-septuple/nine-ranks/), run the following from `tasks/diophantine-septuple/`.
 
 ~~~sh

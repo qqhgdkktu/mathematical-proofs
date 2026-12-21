@@ -14,6 +14,7 @@ cmp excluded.csv "$tmp/excluded.csv"
 cmp joint.csv "$tmp/joint.csv"
 python3 appendix/reciprocity.py
 python3 appendix/union.py
+python3 appendix/sieve_checks.py
 if [ "${1:-quick}" != quick ]; then
     : "${SAGE_PYTHON:?Set SAGE_PYTHON to the Python executable in SageMath}"
     "$SAGE_PYTHON" identities.py

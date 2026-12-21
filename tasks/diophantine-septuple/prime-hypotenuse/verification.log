@@ -13,6 +13,10 @@ Small hypotenuses: Counter({'checked': 2399, 'minimal': 510, 'joint': 28})
 Line: 114 certificates by number of split primes Counter({2: 42, 0: 36, 4: 36})
 Distinct triples with certificates for three ranks: 189
 Distinct triples with certificates for four ranks: 148
+Bonferroni loss upper constant 0.016570202336545284 (rounded)
+Weighted mean upper constant 49.81107397180642 (rounded)
+Largest power away from the term X/R^(999/1000): 1499249/1500000
+Local direction counts checked at 666 primes from 7 to 5000
 Regular branch, balanced branch and the order-eight point passed in Q(u,v)[w]/(w^2-u^2-v^2).
 10.10
 80 primitive triples, four 2-Selmer dimensions per triple matched

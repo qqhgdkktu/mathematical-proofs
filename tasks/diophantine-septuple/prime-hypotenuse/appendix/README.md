@@ -1,6 +1,6 @@
 # Simultaneous rank zero on the two signed curves and the fourth-power curve
 
-Mikita Aharodni · 21 December 2026 · [Appendices A–F in the paper](../prime-hypotenuse.pdf#page=9)
+Mikita Aharodni · 21 December 2026 · [Appendices A–G in the paper](../prime-hypotenuse.pdf#page=9)
 
 For each integer k ≥ 0 take m = 58 + 8400k and n = m − 3. Define the two legs and the hypotenuse by u = m² − n², v = 2mn and w = m² + n². If
 
@@ -17,19 +17,26 @@ The argument bounds the dimension of the rational Kummer image using Hilbert rec
 
 On the same progression, the test finds [114 parameter values](joint-line.csv), including all 33 from the simpler condition. The new table allows prime divisors congruent to 1 modulo 8 in the factors J and K. The first new case is k = 2. Page 18 gives its matrices.
 
+## An unconditional bound for infinitely many specializations
+
+[Theorem G](../prime-hypotenuse.pdf#page=19) uses a sieve on Gaussian prime ideals. For all sufficiently large X it gives at least a constant times X/(log X)⁶ prime hypotenuses between X and 2X with each of the four ranks at most 50. This bound does not require Hypothesis H. Obtaining zero in place of 50 would also require control of the character matrices.
+
 ## Reproducing the results
 
-Run from this directory. The first three commands require only Python 3.10 or later, with assertions enabled.
+Run from this directory. The first four commands require only Python 3.10 or later, with assertions enabled.
 
 ~~~sh
 python3 certificate.py
 python3 reciprocity.py
 python3 union.py
+python3 sieve_checks.py
 ~~~
 
 The verifier checks complete factorizations of p − 1 and primitive-root witnesses recursively from [primes.json](primes.json). It verifies all [33 line examples](examples.csv), the two-adic residue calculation, the three nullities, the plane example and both possible symbol tables. In the CSV each * separates prime factors, including repetitions. The line parameters are unique. The first row, k = 0, already appears in the main census. The other 32 and the plane example lie outside its hypotenuse bound.
 
 The second verifier repeats the local descent on all 2,399 applicable small hypotenuses and compares it with Theorem F. It checks all 114 lines of the larger table using complete prime factorizations and the three forms. The third verifier counts distinct triples across the tables. The counts are 75 + 113 + 1 = 189 with three certified zero ranks, and 34 + 113 + 1 = 148 with four. This step compares the triples and flags. The proofs of the rank bounds are separate.
+
+The [fourth verifier](sieve_checks.py) enumerates projective directions at the 666 primes from 7 to 5,000. It checks the sieve levels, the powers in the character estimate, the inclusion-exclusion loss and the bound on the weighted mean by rational inequalities. It checks finite arithmetic only. The prime ideal and distribution estimates are mathematical arguments in Appendix G.
 
 For the next commands use the same SageMath Python with cypari2 and PARI/GP 2.17.4 as for the main census.
 

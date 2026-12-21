@@ -49,7 +49,7 @@ quadruples with a prime hypotenuse\par}
 {\large\itshape 21 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}For a primitive Pythagorean triple with prime hypotenuse, we compare the full $2$-Selmer groups of the elliptic curves defined by the squares and the fourth powers of its legs. A minimal group on the fourth-power curve rules out the corresponding ratio of products of square roots in a rational Diophantine quadruple. The criterion excludes 510 ratios with prime hypotenuse at most $100\,000$. Further rank bounds using the Cassels pairing bring the total to 1\,012 ratios, with no height bound on the four entries. Two bilinear forms give simultaneous rank bounds, and their sum determines the full Selmer dimension on the fourth-power curve when $4\parallel v$. Infinitude of simultaneous rank-zero examples follows conditionally on Schinzel and Sierpiński’s Hypothesis H.
+\term{Abstract}For a primitive Pythagorean triple with prime hypotenuse, we compare the full $2$-Selmer groups of the elliptic curves defined by the squares and the fourth powers of its legs. A minimal group on the fourth-power curve rules out the corresponding ratio of products of square roots in a rational Diophantine quadruple. The criterion excludes 510 ratios with prime hypotenuse at most $100\,000$. Further rank bounds using the Cassels pairing bring the total to 1\,012 ratios, with no height bound on the four entries. Two bilinear forms give simultaneous rank bounds, and their sum determines the full Selmer dimension on the fourth-power curve when $4\parallel v$. Simultaneous rank zero occurs infinitely often under Schinzel and Sierpiński’s Hypothesis H. Unconditionally, the four ranks are at most 50 simultaneously for infinitely many prime hypotenuses.
 
 \section{The ratio and the two curves}
 Let $a,b,c,d$ be distinct nonzero rationals with $1+ij=r_{ij}^2$ for all six pairs. In the case considered here all $r_{ij}$ are nonzero. Put
@@ -288,7 +288,7 @@ Here the last column includes square hypotenuses. Restricting it to nonsquare hy
 
 \subhd{Attribution}The discussion by \texttt{selmer\_weaver} \cite{forum,reply} supplied the order-four formulation, the hypotenuse obstruction, the balanced case and the three auxiliary curves. Section 3 gives direct proofs of the reductions used here. The comparison and test were outlined in \cite{answer}. The follow-up \cite{follow} also gives the split-prime column bound and confirms the small counts. The fourth-power curve belongs to the family studied in \cite{chl}. No priority claim is intended.
 
-\subhd{Verification}The accompanying source and data include \texttt{verify.sh}. Appendices A--F address simultaneous vanishing of the three ranks. AI tools assisted with the mathematical analysis, computation and writing. The arguments in this note have no Lean formalization or external referee report.
+\subhd{Verification}The accompanying source and data include \texttt{verify.sh}. Appendices A--G address simultaneous vanishing of the three ranks. AI tools assisted with the mathematical analysis, computation and writing. The arguments in this note have no Lean formalization or external referee report.
 
 \newpage
 \appendix
@@ -598,6 +598,130 @@ $k_++k_-$ & Certified cases & Of these, covered by Appendix C\\
 Direct local image matrices for the three curves reproduce all three Selmer dimensions from Theorem F for the $2\,399$ prime hypotenuses $w\le100\,000$ with $4\parallel v$. Within this range the joint test recovers exactly the 28 rows of §7 with $d_4=2$ and three certified zero ranks.
 
 For the 114 one-parameter examples and the example of Appendix D, the supplement checks all 460 rational rank intervals on minimal models. Only $k=0$ overlaps the 75 rows of §7. Counting each primitive triple once gives $75+113+1=189$ examples with at least three certified zero ranks, including $34+113+1=148$ with all four. No density or unconditional infinitude is inferred from this computation.
+
+\newpage
+\section{An unconditional infinite set with bounded ranks}
+
+The six-prime condition in Theorem A is sufficient for rank zero. A weaker conclusion is possible without a conjecture on primes. We keep the hypotenuse prime and bound the four ranks simultaneously. The numerical constant is chosen to simplify the estimates.
+
+\term{Theorem G}For all sufficiently large $X$, at least a constant times $X/(\log X)^6$ distinct primes $w\in(X,2X)$ occur as hypotenuses of primitive triples with $4\parallel v$ and
+\begin{equation}
+ \max_{E\in\{E_2,E_4,E_+,E_-\}}\rk E(\Q)\le 50 .
+ \label{eq:bounded}
+\end{equation}
+In fact the four full $2$-Selmer dimensions are at most $52$. The assertion is unconditional and the implied constant need not be effective. Here and below $X$ is real and the count concerns different hypotenuses, irrespective of how a triple is written.
+
+Using few bad primes to bound specialization ranks is related to the arguments of Zywina \cite{zywina} and Melistas \cite{melistas}. Here two real quadratic factors occur in addition to the norm and the linear forms. We sieve only those directions that can increase the elementary dimension bound.
+
+\subhd{The directions to remove}Write $\pi=m+in$ with prime norm $w\equiv5\bmod8$. Taking absolute values of $u=m^2-n^2$ and $v=2mn$ gives $4\parallel v$. Write $k_0=k_++k_-$, with the notation of §4. By Theorems 1 and F each full Selmer dimension is at most $r+1+k_0$. Indeed each nullity is at most $r+1$ and each defect at most $k_0$. Subtracting two for rational two-torsion bounds each rank by $r-1+k_0$. For a rational prime $p\ge7$ mark $\pi$ if
+\[
+  p\mid uv\qquad\text{or}\qquad
+  p\equiv1\bmod8\ \text{ and }\ p\mid u^2-v^2.
+\]
+Let $M(\pi)$ count distinct marking primes. Only $3,5$ are omitted from the odd leg primes, so $r-1+k_0\le 1+M(\pi)$. It suffices to find many $\pi$ with $M(\pi)\le49$.
+
+On the group of directions
+\[
+ G_p=(\Z[i]/p\Z[i])^\times/\F_p^\times
+\]
+there are $p-\chi_{-4}(p)$ elements, where $\chi_{-4}(p)=(-1/p)$ is the quadratic character. There are four leg directions, with slopes $0,\infty,\pm1$. For $p\equiv1\bmod8$ there are four further directions, the roots of $t^2\pm2t-1$. They are distinct from each other and the leg directions. None of the marked directions has zero norm modulo $p$. All are preserved as a set by multiplication by $i$. Thus the local proportion is
+\begin{equation}
+ g(p)=\frac{4+4\mathbf1_{p\equiv1\bmod8}}{p-\chi_{-4}(p)}<1.
+ \label{eq:density}
+\end{equation}
+Extend $g$ multiplicatively on squarefree integers supported on primes at least seven. By the prime number theorem in the four odd classes modulo eight,
+$\sum_{p\le t,\ p\ge7}g(p)=5\log\log t+c+o(1)$.
+
+\newpage
+\subhd{Mean distribution in directions}Fix a nonzero nonnegative smooth weight $W$ compactly supported in $(1,2)$. Sum over prime ideals $(\pi)$ in $\Z[i]$ with rational prime norm $w\equiv5\bmod8$, using weight $(\log w)W(w/X)$. Let $A_d$ be the sum for which every $p\mid d$ marks $\pi$, and $A=A_1$. We claim that $A\sim X\int W/2$ and, for $D=X^{83/500}$ and each fixed $a>0$,
+\begin{equation}
+ \sum_{d\le D}|A_d-g(d)A|\ll_{a,W} X(\log X)^{-a}.
+ \label{eq:distribution}
+\end{equation}
+Throughout this estimate the moduli are squarefree and coprime to 30. The asymptotic for $A$ follows from the prime number theorem modulo eight and the two ideals over each such prime. The choice of generator is immaterial by unit invariance. The ideal norm will be denoted by $N$.
+
+Expand the indicator in characters of $\prod_{p\mid d}G_p$. Its constant coefficient is $g(d)$ and each coefficient has modulus at most $g(d)$, since the finite Fourier coefficient is a normalized sum over the marked directions. By unit invariance, a contributing character is trivial on Gaussian units. If $q\mid d$ is the product of the primes with nontrivial local character, the induced primitive character has conductor $(q)$. Indeed at an inert prime a nontrivial character has full conductor, and at a split prime the two components are inverse nontrivial characters. The omitted factors do not affect evaluations on the prime ideals in the sum, since $w>d$. A primitive odd character at level $q$ occurs at most once for each multiple $d$.
+
+To select norm $5\bmod8$ use $(1-\eta)/2$, where $\eta((z))=(2/Nz)$ on odd norms, in Jacobi notation. For odd $Nz$, changing $z$ by a multiple of 4 preserves $Nz$ modulo 8. Thus the character is well defined modulo $(4)$ and nontrivial, for instance on $1+2i$. Odd prime ideals of degree two have norm $1\bmod8$. Thus it suffices to bound the prime sums for the primitive characters of odd conductor $(q)$ just described, and their twists by $\eta$, for $q>1$. Their conductor norms are at most $16q^2$. The full characters and twists are distinct as the underlying primitive odd characters vary.
+
+Write $S(\psi)$ for the sum of $\psi(\mathfrak p)\log N\mathfrak p\,W(N\mathfrak p/X)$ over prime ideals, with no congruence restriction. Summing over multiples of $q$ costs at most $\prod_{p\le D,\ p\ge7}(1+g(p))\ll(\log X)^5$. Consequently the left side of \eqref{eq:distribution} is at most a constant times
+\[
+ (\log X)^5 \sum_{1<q\le D}g(q)\sum_{\psi\ {\rm over}\ q}|S(\psi)|.
+\]
+For $q\le(\log X)^b$ and fixed $b$, these nonprincipal sums are $O_{b,c,W}(X(\log X)^{-c})$ for every $c$. This follows by partial summation from Kai \cite[Theorem 2.3.2]{kai} and the Siegel bound in \cite[Lemma 3.1]{khale}, taking the exponent in that bound less than $1/(4b+4)$. Only a power of $\log X$ characters occur in this range.
+
+\newpage
+\subhd{The large conductors}For $R<q\le2R$ there are $O(R^2(\log X)^C)$ characters, since $\prod_{p\mid q}|G_p|\le q\prod_{p\mid q}(1+1/p)$. Here and below $C$ denotes a fixed exponent which may increase. We use the mean-square estimate
+\begin{equation}
+ \sum_\psi\left|\sum_{N\mathfrak a\asymp L}c_{\mathfrak a}\psi(\mathfrak a)\right|^2
+ \ll (L+R^4)\sum_{\mathfrak a}|c_{\mathfrak a}|^2 .
+ \label{eq:large}
+\end{equation}
+Choose one generator $z$ per ideal. For each conductor $(f)$ expand primitive characters by Gauss sums of absolute value $|f|$ against the additive characters $\exp(2\pi i\operatorname{Re}(az/f))$. The Fourier sum vanishes at nonunits by primitivity. Multiplying the summation variable by a suitable unit modulo $f$ that fixes the additive character changes the multiplicative character. At units the Fourier values have equal modulus, giving this normalization by Parseval. Orthogonality on the units bounds the left side for this conductor by the sum of the squared additive sums over reduced $a/f$. The fractions for all conductors are separated modulo $\Z[i]$ by $\gg R^{-2}$, by cross multiplication and $|f|\le8R$. By duality, majorize the disk of generators by a nonnegative Schwartz weight $\Phi(z/H)$, $H=C_0(\sqrt L+R^2)$, with compact Fourier support and $\Phi\ge1$ near zero. Such a weight is obtained by squaring the modulus of an inverse Fourier transform. Poisson summation leaves only diagonal terms for large fixed $C_0$, each $O(H^2)$. This proves \eqref{eq:large}.
+
+We give the mean-value argument to specify the available level. Replace the prime sum by the ideal von Mangoldt sum, at cost $O(\sqrt X\log^2 X)$ per character for prime powers. Put $U=X^{1/3}$ and use the convolution identity
+\[
+ \Lambda=\mu_{\le U}*\log+\Lambda_{\le U}
+ -\mu_{\le U}*\Lambda_{\le U}*1+\mu_{>U}*1*\Lambda_{>U}
+\]
+on integral ideals, where the subscripts cut off the norm and $\log$ means log norm. This follows from $\log=1*\Lambda$ and $\mu*1$ being the identity. The term $\Lambda_{\le U}$ vanishes on the support. In the third term group the first two factors.
+
+When the first factor or grouped product has norm $l\le U$, the long variable has coefficients $1$ or log norm. Its character sum is
+$O((R\sqrt{X/l}+R^2)\log X)$ by tiling a disk by complete periods, with zero sum on each full tile, then using partial summation. For clarity, the ideal sum is one quarter of the lattice sum. Only $O(\sqrt{X/l}/R+1)$ boundary tiles of side comparable to $R$ remain, each containing $O(R^2)$ lattice points. The weight $W$ costs a bounded factor. Summing over the short factor and all characters gives
+\[
+ \ll (R^3X^{2/3}+R^4X^{1/3})(\log X)^C .
+\]
+Here the grouped coefficient is at most $\sum_{\mathfrak b\mid\mathfrak a}\Lambda(\mathfrak b)=\log N\mathfrak a$ in absolute value.
+
+\newpage
+All remaining sums have two variables of norms $\asymp L,\asymp M$ with $LM\asymp X$ and $\min(L,M)\gg X^{1/3}$. In the last term group $\mu_{>U}*1$. In each dyadic block the sums of squared coefficients are at most $L(\log X)^C$ and $M(\log X)^C$. Indeed the square of the ideal divisor count is bounded by the fourfold divisor count, whose sum has this bound by convolution and elementary lattice counting. Separate the weight by Mellin inversion on the imaginary axis. The transform is integrable and the norm twists have modulus one. Cauchy--Schwarz and \eqref{eq:large} therefore give, including the dyadic subdivisions,
+\[
+ \ll (\log X)^C \sqrt{X(L+R^4)(M+R^4)}
+ \ll (\log X)^C(X+R^2X^{5/6}+R^4X^{1/2}).
+\]
+Since $g(q)\ll q^{-1+1/1000}$, multiplication by this bound saves a fixed power of $X$ in all terms except $X/R^{999/1000}$, up to logarithms. Indeed $R\le X^{83/500}$ and the largest of the other exponents is $1499249/1500000$. For instance $R^2X^{5/6}$ contributes at most $X^{5/6+(83/500)(1001/1000)}$ apart from logarithms. For $R\ge(\log X)^b$, the term $X/R^{999/1000}$ also saves arbitrarily many powers of the logarithm on choosing $b$ large. Summing the blocks proves \eqref{eq:distribution}.
+
+\subhd{A finite inclusion-exclusion estimate}Put $z=X^{1/1250}$, $y=X^{7/50}$. First remove all marking primes $7\le p<z$. Partition them into blocks
+\[
+ [z^{2^{-j-1}},z^{2^{-j}}),\qquad j=0,1,\ldots,
+\]
+stopping before the lower endpoint drops below a large fixed constant. Sieve the remaining bounded primes exactly. By \eqref{eq:density} and the prime sum following it, in every retained block both $\sum g(p)$ and $-\sum\log(1-g(p))$ are at most $7/2$, since $5\log2<7/2$.
+
+Let $U_j,L_j$ denote inclusion-exclusion truncated after $b_j=14+2j$ and $b_j-1$ factors, respectively. By Bonferroni these bound the indicator of no marks in that block from above and below. A global upper bound is the product of $U_j$, multiplied by the exact small-prime indicator. A lower bound is obtained by subtracting, for each $j$, the same product with $U_j$ replaced by $U_j-L_j$. This follows by telescoping the difference between the upper product and the exact indicator. The upper factors are nonnegative.
+
+The moduli used have size $O(z^{32})$ since $\sum_{j\ge0}b_j2^{-j}=32$. Even after adjoining one prime below $y$ this gives $O(X^{207/1250})$, within \eqref{eq:distribution}. The coefficients are $O(1+\log\log X)$ by unique factorization. Thus the main terms are computed by independent marks with probabilities $g(p)$, with errors $O_a(X(\log X)^{-a})$ for arbitrary $a$. Indeed each monomial in distinct marking indicators has weighted sum $A_d$ with $d$ the product of its primes. Replacing $A_d$ by $Ag(d)$ throughout gives exactly $A$ times the independent expectation.
+
+\newpage
+\subhd{Counting the remaining marks}Write $U_*$ for the expectation of the upper product in the independent model, including the exact small-prime indicator. It is at least $\prod_{7\le p<z}(1-g(p))\gg(\log X)^{-5}$. The relative cost of each subtraction is bounded by
+\[
+ \frac{\mathbb E(U_j-L_j)}{\mathbb E U_j}
+ \le e^{7/2}\frac{(7/2)^{b_j}}{b_j!}.
+\]
+Indeed the numerator is the elementary symmetric sum of degree $b_j$ in the probabilities and the denominator is at least the probability of no marks. The sum of these bounds is at most
+\[
+ e^{7/2}\frac{(7/2)^{14}}{14!}
+ \left(1-\frac{(7/2)^2}{15\cdot16}\right)^{-1}<0.017 .
+\]
+Consequently the weighted mass of the surviving prime ideals is at least $(0.983+o(1))AU_*$.
+
+On a survivor the product of the distinct marking primes divides $|uv(u^2-v^2)|\le (2X)^4$. Hence
+\[
+ M(\pi)\le\frac{4\log(2X)}{\log y}+
+ \sum_{\substack{z\le p<y\\p\ {\rm marks}\ \pi}}
+ \left(1-\frac{\log p}{\log y}\right).
+\]
+For the average of the sum on the right, majorize the survivor indicator by the upper product. Each modulus in this weighted sum has a unique prime at least $z$, so \eqref{eq:distribution} still bounds the total error. The main term before division by the mass of survivors is
+\[
+ AU_*\sum_{z\le p<y}g(p)\left(1-\frac{\log p}{\log y}\right)
+ = AU_*\bigl(5(\log175-1+1/175)+o(1)\bigr)
+\]
+by partial summation. The mean of $M$ among survivors is therefore at most
+\[
+ \frac4{7/50}+\frac{5(\log175-1+1/175)}{0.983}+o(1)<49.9
+\]
+for sufficiently large $X$. By Markov's inequality at least $1-49.9/50$ of the surviving mass has $M\le49$, using integrality. There are at most two ideals per rational prime and each has weight $O(\log X)$. This proves Theorem G.\done
+
+\subhd{Scope}The preceding sieve only limits how many primes can enter the matrices. It does not impose their mutual quadratic characters or give the three required nullities. The bound in \eqref{eq:bounded} therefore leaves open the unconditional infinitude of simultaneous rank zero. The file \texttt{sieve\_checks.py} checks the numerical inequalities by rational bounds and enumerates the local directions at primes through 5\,000. The analytic estimates are proved above.
 \newpage
 \begin{thebibliography}{14}\small\raggedright
 \setlength{\itemsep}{1pt}
@@ -615,5 +739,9 @@ For the 114 one-parameter examples and the example of Appendix D, the supplement
 \bibitem{schinzel} A. Schinzel and W. Sierpiński, \href{https://doi.org/10.4064/aa-4-3-185-208}{Sur certaines hypothèses concernant les nombres premiers}, Acta Arith. 4 (1958), 185--208.
 \bibitem{serre} J.-P. Serre, \href{https://doi.org/10.1007/978-1-4684-9884-4}{A Course in Arithmetic}, GTM 7, Springer, 1973, Chap. III.
 \bibitem{gt} I. Gusić and P. Tadić, \href{https://arxiv.org/abs/1409.7189}{Injectivity of the specialization homomorphism of elliptic curves}, arXiv:1409.7189v2 (2014).
+\bibitem{zywina} D. Zywina, \href{https://arxiv.org/abs/2502.01026}{An elliptic surface with infinitely many fibers for which the rank does not jump}, arXiv:2502.01026 (2025).
+\bibitem{melistas} M. Melistas, \href{https://arxiv.org/abs/2408.02419}{Low rank specializations of elliptic surfaces}, arXiv:2408.02419 (2024).
+\bibitem{kai} W. Kai, \href{https://arxiv.org/abs/2209.11816}{Notes on Mitsui's Prime Number Theorem with Siegel zeros}, arXiv:2209.11816v3 (2026).
+\bibitem{khale} T. Khale, C. O'Kuhn, A. Panidapu, A. Sun and S. Zhang, \href{https://arxiv.org/abs/2008.09677}{A Bombieri--Vinogradov theorem for primes in short intervals and small sectors}, arXiv:2008.09677v3 (2022).
 \end{thebibliography}
 \end{document}
