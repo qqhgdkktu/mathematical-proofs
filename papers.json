@@ -1039,5 +1039,30 @@
     "language": "en",
     "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/separation.pdf"
+  },
+  {
+    "id": "aharodni-2026-prime-hypotenuse",
+    "type": "manuscript",
+    "title": "Two-descent for rational Diophantine quadruples with a prime hypotenuse",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "We compare the full 2-Selmer groups of the curves defined by the squares and the fourth powers of the legs of a primitive Pythagorean triple with prime hypotenuse. The comparison and rank bounds exclude 1,012 ratios in rational Diophantine quadruples of arbitrary height. Among them are 75 cases of simultaneous rank zero on the main curve and two signed auxiliary curves. Infinitude remains open.",
+    "keyword": "rational Diophantine quadruple, rational Diophantine septuple, Selmer group, Pythagorean triple, rank zero",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf"
   }
 ]

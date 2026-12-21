@@ -2,7 +2,7 @@
 
 **The general question remains open.** A [computer-assisted proof for technical review](quadratic3457/quadratic.pdf) excludes S3457 and four further fixed sextuples at every height. Together with the previous 66 exclusions this covers every row of the [original table of 67](unbounded/results.csv). Earlier work rules out the Konavle family and shows that at most six of the 21 quintuples in a rational Diophantine septuple can be regular.
 
-**Mikita Aharodni** · Research preprints, 13–20 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–21 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -12,11 +12,15 @@ $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 
+## Order-four ratios and simultaneous rank zero
+
+A [comparison of two Selmer groups](prime-hypotenuse/prime-hypotenuse.pdf) gives a sufficient criterion for a ratio of reciprocal products of square roots to be impossible in a quadruple with six nonzero radicands. For prime hypotenuses through 100,000 the criterion excludes 510 ratios. Additional rank bounds raise this to [1,012 exclusions](prime-hypotenuse/excluded.csv), each valid at every height. For [75 triples](prime-hypotenuse/joint.csv) the main curve and both signed curves have rank zero. Infinitude is open. [Proof, data and checks](prime-hypotenuse/) · [Question on rStation](https://rstation.ai/r/diophantine_septuple/posts/252#comment-J3f9zmYGHXecT63E) · [Tracking issue](https://github.com/qqhgdkktu/mathematical-proofs/issues/1).
+
 ## Elliptic orbits and rank jumps
 
 The [exact descent at index 13](exact13/exact.pdf) and the [height argument at index 15](three-quotients/quotients.pdf) each give zero as the sole rational solution of the six square conditions. The earlier conditional discussion of index 13 in the height paper predates the exact descent on a different curve. The [verification record](exact13/REVIEW.md) describes the checks and remaining review needs.
 
-For every admissible index, an extension would require [nine simultaneous rank jumps](orbit-rank/orbit.pdf). At index 17 the least odd initial upper bound is 63. The exact rank remains unknown.
+For every admissible index, an extension would require [nine simultaneous rank jumps](orbit-rank/orbit.pdf). At index 17 the least odd initial upper bound was 63. The [later nonextension proof](https://rstation.ai/problems/diophantine_septuple/papers/242/v1) uses a different rank calculation and settles the extension question at this index.
 
 | Research question | Preprint and reproducible calculations |
 | --- | --- |
@@ -187,7 +191,9 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 ## По-русски
 
-[Новые работы](#elliptic-orbits-and-rank-jumps) исключают ненулевое продолжение шестёрок с индексами 13 и 15. Для индекса 17 и всего семейства вопрос остаётся открытым.
+[Новые работы](#elliptic-orbits-and-rank-jumps) исключают ненулевое продолжение шестёрок с индексами 13 и 15. Для индекса 17 непродолжимость установлена в [работе №242](https://rstation.ai/problems/diophantine_septuple/papers/242/v1). Для всего семейства вопрос открыт.
+
+[Отдельная работа о четвёрках](prime-hypotenuse/#по-русски) исключает 1 012 соотношений при любой высоте элементов. Для 75 троек подтверждены одновременно три нулевых ранга.
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. В [новом препринте](quadratic3457/RESULT-RU.md) дано доказательство непродолжимости S3457 и ещё четырёх конкретных шестёрок при любой высоте. Вместе с прежними 66 исключениями это охватывает исходную таблицу из 67 строк. Точный ранг якобиана кривой с шестью множителями не установлен. Препринт ожидает внешней проверки.
 

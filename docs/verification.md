@@ -37,6 +37,17 @@ The [height argument](../tasks/triangular-split/height/HEIGHT.md) studies a diff
 
 ## Rational Diophantine septuples
 
+The [prime-hypotenuse note](../tasks/diophantine-septuple/prime-hypotenuse/) has a separate verifier. Run these commands from the repository root with SageMath 10.10, SymPy and PARI/GP 2.17.4 on the path. Set `SAGE_PYTHON` to the Python interpreter in that Sage environment.
+
+```sh
+cd tasks/diophantine-septuple/prime-hypotenuse
+shasum -a 256 -c SHA256SUMS
+sh verify.sh quick
+sh verify.sh all
+```
+
+The quick check uses standard Python and verifies the local computations and data filters. The full check repeats the 2,811 rank-zero bounds on minimal models and checks the auxiliary torsion bounds. The optional `sh verify.sh rescan` regenerates the rank table for 4,783 prime hypotenuses. These computations use PARI and include no Lean proof.
+
 The [orbit papers](../tasks/diophantine-septuple/#elliptic-orbits-and-rank-jumps) share inputs. Keep their directories together. With SageMath 10.10, Python and Lean 4.36.0 configured as in the [reproduction guide](../tasks/diophantine-septuple/nine-ranks/), run the following from `tasks/diophantine-septuple/`.
 
 ~~~sh

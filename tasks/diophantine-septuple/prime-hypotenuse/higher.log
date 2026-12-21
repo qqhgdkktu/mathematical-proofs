@@ -1,0 +1,10 @@
+checked 500
+checked 1000
+checked 1500
+checked 2000
+checked 2500
+checked 3000
+checked 3500
+checked 4000
+checked 4500
+PARI [2, 17, 4] Counter({'prime': 4783, 'base': 1460, 'any auxiliary': 1012, 'CD': 657, 'CD only': 393, 'both signs': 75, 'all four': 34, 'both signs, minimal base': 28})

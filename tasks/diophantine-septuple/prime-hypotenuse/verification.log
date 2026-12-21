@@ -1,0 +1,26 @@
+basis a [-1, 3, 5, 7, 11, 17, 13, 19, 1, 1] basis b [1, 1, 5, 7, 1, 1, 13, 19, 15377, 1913]
+flip 0 rows 088 304 322 123 3c8 00c 310 203 05e 0d6 kernel [0, 508, 765, 769]
+flip 1 rows 088 304 322 123 308 0cc 320 233 05e 0d6 kernel [0, 508, 765, 769]
+100000 Counter({'prime': 4783, 'prime_s2': 2399, 'minimal': 510, 'no_sign': 508, 'max_r': 8, 'max_ab': 4, 'one_or_both': 2, 'both': 1})
+excluded 1012
+joint 75
+Regular branch, balanced branch and the order-eight point passed in Q(u,v)[w]/(w^2-u^2-v^2).
+10.10
+80 primitive triples, four 2-Selmer dimensions per triple matched
+Template (99,34) matched
+Both signed curves at (99,34) have rank one.
+pairs checked 50
+pairs checked 100
+pairs checked 150
+pairs checked 200
+pairs checked 250
+pairs checked 300
+pairs checked 350
+pairs checked 400
+pairs checked 450
+pairs checked 500
+[2, 17, 4] 510 pairs of curves verified, all ranks [0,0], torsion [8,2] and [4,2]
+All rank-zero flags confirmed on minimal models.
+Base 1460 largest reduction prime used 79
+Counter({'aux checked': 1351, 'excluded': 1012, 'CD': 657, 'no certificate': 448, 'plus': 352, 'minus': 342, 'signs': 75, 'all': 34})
+Verification passed (all).

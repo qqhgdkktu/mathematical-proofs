@@ -1,0 +1,3 @@
+All rank-zero flags confirmed on minimal models.
+Base 1460 largest reduction prime used 79
+Counter({'aux checked': 1351, 'excluded': 1012, 'CD': 657, 'no certificate': 448, 'plus': 352, 'minus': 342, 'signs': 75, 'all': 34})

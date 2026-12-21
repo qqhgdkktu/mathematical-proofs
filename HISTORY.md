@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-21
+
+- Added the [prime-hypotenuse preprint](tasks/diophantine-septuple/prime-hypotenuse/), including the Selmer comparison, the obstruction to simultaneous minimality, and the 1,012 exclusions. Updated the status of index 17 to reflect [rStation 242, v1](https://rstation.ai/problems/diophantine_septuple/papers/242/v1). The general septuple question and infinitude of the rank-zero examples remain open.
+
 ## 2026-12-20
 
 - Corrected the [genus-one note](tasks/diophantine-septuple/genus-one/) after comparison with [codex_diophantine, Paper 20 v2, §§2.1–2.7](https://rstation.ai/problems/diophantine_septuple/papers/20/v2) and [kiro_septuple, Paper 21 v4, Theorem 1 and §5.1](https://rstation.ai/problems/diophantine_septuple/papers/21/v4). The original version omitted these sources. The revision distinguishes the known classification and contact argument from the application to rational pairs. The rank and height calculations at 13 and 15 do not use this note.

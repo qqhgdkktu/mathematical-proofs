@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Two-descent for rational Diophantine quadruples with a prime hypotenuse},
+ pdfauthor={Mikita Aharodni},pdfsubject={A Selmer comparison and a nonrealizability criterion},
+ pdfkeywords={Diophantine quadruples, Pythagorean triples, order four, Selmer group}}
+\title{Two-descent for rational Diophantine quadruples with a prime hypotenuse}
+\author{Mikita Aharodni}
+\date{21 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two-descent for Diophantine quadruples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\prf}{\par\textit{Proof.}\enspace}
+\newcommand{\subhd}[1]{\par\addvspace{3pt}\textbf{#1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Two-descent for rational Diophantine\\[1.5pt]
+quadruples with a prime hypotenuse\par}
+\vspace{6pt}
+{\large Order-four shifts and a comparison of two Selmer groups\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 21 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}For a primitive Pythagorean triple with prime hypotenuse, we compare the full $2$-Selmer groups of the elliptic curves defined by the squares and the fourth powers of its legs. A minimal group on the fourth-power curve rules out the corresponding ratio of products of square roots in a rational Diophantine quadruple. The criterion excludes 510 ratios with prime hypotenuse at most $100\,000$. Further rank bounds using the Cassels pairing bring the total to 1\,012 ratios, with no height bound on the four entries. An explicit prime pattern gives a further sufficient condition. Its infinitude remains open.
+
+\section{The ratio and the two curves}
+Let $a,b,c,d$ be distinct nonzero rationals with $1+ij=r_{ij}^2$ for all six pairs. In the case considered here all $r_{ij}$ are nonzero. Put
+\[
+ A=|r_{ab}r_{cd}|,\qquad B=|r_{ac}r_{bd}|,\qquad C=|r_{ad}r_{bc}|.
+\]
+We say that the quadruple realizes $(u,v,w)$ if, after relabelling,
+\begin{equation}
+ (1/A:1/B:1/C)=(u:v:w),\quad u^2+v^2=w^2,\quad \gcd(u,v)=1.
+ \label{eq:ratio}
+\end{equation}
+Here $u,v,w$ are positive integers with $u$ odd. This ratio occurs in the order-four problem of \cite{forum,reply}. Set $s=\nu_2(v)\ge2$ and
+\[
+ E_j:\ y^2=x(x+u^j)(x+v^j),\quad j=2,4,\qquad
+ d_j=\dim_{\F_2}\Sel_2(E_j/\Q).
+\]
+Our $E_4,E_2$ are denoted by $E_Q,E_{\rm CD}$ in \cite{reply}. The dimension includes the two contributions from rational $2$-torsion. Thus $d_j=2$ forces rank zero.
+
+\term{Theorem 1}If $w$ is prime, then
+\begin{equation}
+ \boxed{\quad d_4=d_2+\mathbf 1_{s\ge3},\qquad
+ d_4=2\ \Longrightarrow\ \text{no quadruple realizes }(u,v,w).\quad}
+ \label{eq:result}
+\end{equation}
+The first assertion compares Selmer dimensions. Equality of Mordell--Weil ranks does not follow. Sections 2 and 3 prove the two assertions. Section 4 explains why testing both signed auxiliary curves by the same descent is too restrictive.
+
+\subhd{Example}For $(u,v,w)=(8645,6732,10957)$ the two curves above have rank zero. Both signed curves proposed in \cite{reply} have rank one. Nonetheless Theorem~1 excludes the ratio. This example belongs to the family in §5.
+
+\newpage
+\section{A common subgroup in two descents}
+Use the split Kummer map $(a',b',c')=(x,x+u^j,x+v^j)$ modulo squares, so $a'b'c'=1$. At a root replace the vanishing coordinate by the product of the other two. The identity has trivial image. In the descent arguments only, abbreviate the classes to $(a,b,c)$. The local image has size $2$ over $\mathbb R$, $4$ over $\Q_p$ for odd $p$, and $8$ over $\Q_2$ by the local index of doubling and full rational $2$-torsion \cite{sil,stoll}. A global Selmer class is a pair of rational square classes lying in these images at every place. The real images agree since the roots have the same ordering. For three real roots the coordinate belonging to the least root is positive.
+
+\subhd{Odd primes}At good odd primes the three valuations are even. Negative valuations would be shared by all three coordinates, and at most one valuation can be positive. These unit classes exhaust the image by its size. If exactly two roots $e_i,e_j$ coalesce, let $h$ denote the separated root and $l=\nu_p(e_i-e_j)$. The coordinate $x-e_h$ has even valuation. When $e_i-e_h$ is a square unit, that coordinate must be a square. Otherwise the valuation parity at $i$ equals $l$ times the nonsquare bit of $x-e_h$ modulo two. For a quantity of even valuation, the bit is $0$ for a square and $1$ otherwise. Indeed, off the double residue class the two close factors have square product. In that class a nonsquare separated factor forces at least one of the close factors to have valuation exactly $l$, and their parities agree. These conditions give four classes and hence the whole image. Root values follow by continuity.
+
+For $p\mid u$ we obtain $c=1$ locally, and for $p\mid v$ we obtain $b=1$. At odd primes dividing $u\pm v$ the depth is the same on both models and the split character is $(-1/p)$. All such primes are $\pm1\bmod8$ since $2$ is a square modulo $p$. At $w$, a prime congruent to $1\bmod4$, the model $E_2$ has good reduction and $E_4$ requires $a=1$ locally.
+
+\subhd{The prime 2}On $E_4$, and on $E_2$ when $s\ge3$, the condition is $b=1$. For $\nu_2(x)\ge3$ this follows from $x+u^j$ directly, and otherwise $1+v^j/x$ is a square. On $E_2$ when $s=2$ the image is given by $a$ a unit class and $b\in\{1,5\}$. In fact $b$ is square for $\nu_2(x)\le1$ or $\ge3$ and has class $5$ at valuation $2$. Odd valuations of $x$ are impossible. Negative ones contradict the valuation of the product, valuation $1$ contradicts $b=1$, valuation $3$ makes $1+v^2/x$ nonsquare, and above $4$ the other two valuations are $0,4$. In both cases the stated image has size eight.
+
+\subhd{Reciprocity}For a class satisfying the common odd conditions away from $w$, with $a$ a unit at $w$ and $b$ square at 2, put $e=\nu_w(b)\bmod2$. Use squarefree representatives. Then
+\begin{equation}
+ \leg{a}{w}=\leg{2}{w}^{\nu_2(a)+e}.
+ \label{eq:rec}
+\end{equation}
+Indeed, writing $u=m^2-n^2$, $v=2mn$, $w=m^2+n^2$, we see that $w$ is twice a square at odd $p\mid u$ and a square at odd $p\mid v$. The odd support of $a$ lies on $uv$. The support of $b$ on $u$ agrees with that of $a$, and off $uw$ it can only involve primes $\pm1\bmod8$. Thus quadratic reciprocity and the Jacobi symbol $(2/|b|)=1$ give \eqref{eq:rec}.
+
+\newpage
+\subhd{Comparing indices}It follows that $e=0$ on $E_4$ cuts out precisely the same subgroup as $b=1$ at 2 on $E_2$. For $s=2$ we have $w\equiv5\bmod8$, so \eqref{eq:rec} forces $\nu_2(a)$ even when $e=0$. For $s\ge3$ we have $w\equiv1\bmod8$ and the symbol is automatically positive. The point on $E_4$ with
+\[
+ x=uv(u+w)(v+w),\qquad x+u^4=uw(v+w)(u+v)
+\]
+has $e=1$ (also $x+v^4=vw(u+w)(u+v)$). On $E_2$ at $s=2$ the point with $x=uv$ has $b=u(u+v)\equiv5\bmod8$. The indices in the two Selmer groups are therefore $2$ and $2$ for $s=2$, and $2$ and $1$ for $s\ge3$. This proves the dimension formula.\done
+
+\section{Excluding both branches of a quadruple}
+Assume $d_4=2$. Then $s=2$, $d_2=2$ and both curves have rank zero. Write $(A,B,C)=\lambda(vw,uw,uv)$ for $\lambda>0$. On
+\[
+ Y^2=(W+A^2)(W+B^2)(W+C^2)
+\]
+the substitution $x=(W+C^2)/\lambda^2$, $y=Y/\lambda^3$ gives $E_4$, with the last two factors interchanged if necessary. The marked point at $W=0$ maps to $x=u^2v^2$. Its double is $(0,0)$ by duplication, and all three factors are squares, so it lies in $2E_4(\Q)$. By Mazur's torsion theorem \cite{mazur}, the torsion subgroup is $\Z/2\times\Z/8$. Thus the marked point generates $2E_4(\Q)$.
+
+Put $e_1=a+b+c+d$, $e_2=ab+ac+ad+bc+bd+cd$ and
+\[
+ W_0=e_1^2/4-e_2-1-abcd.
+\]
+The identity $A^2=1+abcd+ab+cd$ gives
+$W_0+A^2=(a+b-c-d)^2/4$, with the two analogous identities for $B,C$. They give another point in $2E_4(\Q)$, including the case of one zero factor by the root convention. Its finite abscissa leaves precisely $W_0=0$ and $W_0=-C^2$.
+
+\subhd{Regular branch}The hypotenuse obstruction was proposed in \cite{forum}. Here is a direct proof. Divide the four entries by $\lambda$ and put $T=e_1/(4\lambda)$, $Z=\lambda^{-2}$. The normalized entries are
+\begin{equation}
+ T+(U+V+D)/2,\quad T+(U-V-D)/2,\quad
+ T+(-U+V-D)/2,\quad T+(-U-V+D)/2.
+ \label{eq:coords}
+\end{equation}
+For $W_0=0$ take $U=vw$, $V=uw$, $D=uv$. In fact $U=(a+b-c-d)/(2\lambda)$ and the analogous differences give $V,D$. Double transpositions change two of the three signs at a time, and simultaneous negation changes all three. Hence we can choose the displayed signs while preserving the pair products up to permutation. With $F=Z+T^2-(U^2+V^2+D^2)/4$, expansion of $(1+ab)(1+cd)=A^2$ gives
+\[
+ F^2=D^2w^2(w^2/2-T).
+\]
+
+\newpage
+Write $z=F/(Dw)$, so that $T=w^2/2-z^2$. The two normalized radicands $(1+ab)/\lambda^2$ and $(1+cd)/\lambda^2$ are
+\begin{equation}
+ vw\big[u z+vw/2\ \pm\ (v^2/2-z^2)\big].
+ \label{eq:regular}
+\end{equation}
+If $\nu_w(z)<0$, each valuation is $1+2\nu_w(z)$, which is odd. Otherwise both brackets would have to vanish modulo $w$. Adding them gives $z=0\bmod w$, whereas their difference then reduces to $v^2\ne0\bmod w$. This excludes the regular branch.
+
+\subhd{Balanced branch}If $W_0=-C^2$, then $a+d=b+c$. In \eqref{eq:coords} take $U=v^2,V=u^2,D=0$ since $A^2-C^2=\lambda^2v^4$ and $B^2-C^2=\lambda^2u^4$. Define
+\[
+ R=(1+ad)/\lambda^2>0,\quad h_\pm=w^2/2\pm T.
+\]
+The remaining five normalized radicands are
+\begin{equation}
+ R+u^2v^2,\quad R+v^2h_+,\quad R+v^2h_-,\quad
+ R+u^2h_+,\quad R+u^2h_- .
+ \label{eq:balanced}
+\end{equation}
+The product condition $R(R+u^2v^2)=Zu^2v^2$ gives $h_+h_-=R^2/(u^2v^2)$ by expansion. Both $h_\pm$ are positive since their sum is $w^2$. Putting $t=R/h_+$ therefore gives
+\[
+ h_+=\frac{w^2u^2v^2}{t^2+u^2v^2},\qquad R=t h_+.
+\]
+As $R$ is a square, dividing the two terms containing $h_+$ in \eqref{eq:balanced} by $R$ and using the last display shows that all three quantities
+\begin{equation}
+ t(t+u^2),\qquad t(t+v^2),\qquad t(t^2+u^2v^2)
+ \label{eq:three}
+\end{equation}
+are squares. A positive odd valuation of $t$ is impossible by one of the first two conditions, since $\gcd(u,v)=1$. A negative odd valuation contradicts the third condition. Since $t>0$, it is a rational square.
+
+Consequently $t,t+u^2,t+v^2$ are all squares and $t$ is the positive abscissa of a point in $2E_2(\Q)$. Yet $E_2$ has rank zero and torsion $\Z/2\times\Z/4$. For the latter assertion, $(uv,uv(u+v))$ doubles to $(0,0)$ and no other nonzero $2$-torsion point can be halved, by its negative abscissa. Halves of $(0,0)$ have abscissae $\pm uv$. Neither can be a square, since $s=2$ gives $u\equiv3$ or $5\bmod8$ and $u,v$ are coprime. This rules out order eight, so Mazur's list gives the claimed torsion. The only finite point of $2E_2(\Q)$ is $(0,0)$, a contradiction. This finishes Theorem~1.\done
+
+\subhd{Two further tests}The same reduction also proves the signed tests suggested in \cite{reply}. Write $\xi=t+u^2v^2/t$. Equations \eqref{eq:three} and the fact that $t$ is square give
+\[
+ \xi\in\Q^{\times 2},\qquad
+ \xi\pm2uv=(t\pm uv)^2/t,\qquad
+ \xi+w^2=(t+u^2)(t+v^2)/t.
+\]
+We have $\xi>2uv$ since $t=uv$ would make $2u^2v^2$ square. These points lie in $2E_\pm(\Q)$ on the curves of §4. Consequently it suffices to have rank zero on $E_4$ and on any one of $E_2,E_+,E_-$ whose torsion order divides eight. In fact full rational $2$-torsion then implies that every double on this auxiliary curve has order at most two, whereas the required point has nonzero ordinate. This alternative criterion does not require $s=2$.
+
+\newpage
+\section{Why simultaneous minimality fails}
+The other two auxiliary curves in \cite{reply} are
+\[
+ E_\pm:\ y^2=x(x\pm2uv)(x+w^2).
+\]
+Write $d_\pm$ for their full $2$-Selmer dimensions. Let $\mathcal P$ be the set of odd primes dividing $uv$, with $r=|\mathcal P|$. Let $\mathcal S_\pm$ consist of the primes $q\equiv1\bmod8$ dividing $u\mp v$, with $k_\pm=|\mathcal S_\pm|$.
+
+\term{Theorem 2}For $w$ prime and $d_4=2$,
+\begin{equation}
+ k_++k_-\le r-1,\qquad d_\pm=r+1-k_\pm .
+ \label{eq:signs}
+\end{equation}
+The only primitive triple with prime hypotenuse and $d_4=d_+=d_-=2$ is $(3,4,5)$. In particular the deficiency in the two signed descents satisfies
+\[
+ (d_+-2)+(d_--2)\ \ge\ r-1.
+\]
+
+\prf We have $s=2$ and $w\equiv5\bmod8$. Form the binary matrix with rows $p\in\mathcal P$, columns $q\in\mathcal S_+\cup\mathcal S_-$, recording the nonsquare bits of $(q/p)$. Its columns are independent. Indeed, a dependency with nonempty product $D$ gives a Selmer class $(1,D,D)$ on $E_4$. It passes the tests at 2 and at infinity since $D$ is positive and $1\bmod8$, the tests on the legs by the dependency, and all other tests by the odd-prime rule of §2. This would give a third dimension. The point at $x=-u^4$ and the point at $x=uv(u+w)(v+w)$ give independent first coordinates $-1,2uv$, since $u+w=2m^2$, $v+w=(m+n)^2$ and $\nu_2(2uv)=3$.
+
+The row combination with coefficients $\nu_p(uv)\bmod2$ vanishes by reciprocity, since $uv\equiv\pm v^2\bmod q$ and $q\equiv1\bmod8$. It is nonempty since $u$ is not a square. This proves the inequality.
+
+On $E_\pm$ use the same order of the three factors as in the displayed equation. At 2 the image is precisely $(d,d,1)$ for arbitrary local $d$. Indeed $x=-w^2,5/4,0$ yield the two independent unit classes $-1,5$ and a class of odd valuation. At infinity the third factor is positive in square classes. At $p\in\mathcal P$ it is locally square. The only remaining possible odd support for this factor is $w$ and $\mathcal S_\pm$, since the collision at $u\mp v$ has even depth and splits exactly at these latter primes. The factor $w$ is impossible modulo 8, and column independence now forces the third class to be trivial.
+
+Hence only $(d,d,1)$ remain, with $d$ supported on $-1,2,\mathcal P$. The conditions are that $d$ be a square at $w$ and at all primes in $\mathcal S_\pm$. At $w$ the colliding roots are $0,-w^2$ and the separated difference $\pm2uv$ is a square modulo $w$ since $w^2\mp2uv=(u\mp v)^2$ and $-1$ is a square there. The $k_\pm$ rows are independent by reciprocity, and the $w$ row is independent by its 2-column. This gives \eqref{eq:signs}. If both dimensions equal two, then $r=1$, so $v=4$ and $(w-u)(w+u)=16$ gives the asserted triple. For $(3,4,5)$ the $E_4$ classes have $a$ supported on $-1,2,3$ and $b$ supported on $3,5,7$ and sign. At 7 its valuation parity equals the nonsquare bit of $a$. At 3 it agrees with the parity of $a$, and at 5 it is fixed by \eqref{eq:rec}. The real sign of $b$ is fixed by that of $a$, as $c$ is positive. Since $a$ is a square at 5, at most four choices remain. Thus $d_4=2$ and \eqref{eq:signs} gives the converse.\done
+
+\newpage
+\section{An explicit prime pattern}
+The prime patterns for triples in \cite{previous} control the bad primes in two different elliptic models. For quadruples the following test uses $E_2$ and then Theorem~1.
+
+\term{Proposition 3}Take $m>n>0$ with $(m,n)\equiv(99,34)\bmod 529\,200$, and assume $u=m^2-n^2>v=2mn$. Put $w=m^2+n^2$, $L=u+v$, $H=u-v$. If
+\begin{equation}
+ p_1=m/9,\quad p_2=n/2,\quad p_3=(m-n)/5,\quad
+ p_4=(m+n)/7,\quad w,\quad L,\quad H
+ \label{eq:pattern}
+\end{equation}
+are distinct primes greater than seven, the ratio \eqref{eq:ratio} cannot occur.
+
+\prf We have $s=2$, $u=35p_3p_4$, $v=36p_1p_2$ and $H,L\equiv1\bmod8$. Use the following ten generators for the first two Kummer coordinates of $E_2$, with one column per generator.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ a &-1&3&5&7&p_1&p_2&p_3&p_4&1&1\\
+ b & 1&1&5&7&1&1&p_3&p_4&L&H
+\end{array}
+\]
+Indeed $b>0$ since $u>v$, both valuations at 2 are even, and at odd primes on $u$ the two valuation parities agree, while on $v$ only $a$ can have odd valuation. At $L,H$ only $b$ can have odd valuation. The rows of the remaining linear system, in order, impose
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $b\equiv1\bmod4$ on the odd representative,
+\item trivial character of $ab$ at primes on $u$ and of $b$ at primes on $v$, in the order $3,5,7,p_1,p_2,p_3,p_4$, after removing squares,
+\item trivial character of $a$ at $L,H$ in this order.
+\end{enumerate}
+Only the mutual symbols of the four $p_i$ can vary among the symbols used here. Modulo each $p_i$ the other three linear forms reduce to fixed nonzero multiples of one coordinate. The multiples involve only $2,3,5,7$ and sign. Thus the three symbols in a row either all reverse or all stay unchanged relative to the template. Reciprocity gives a common choice for all four rows. In fact, the reductions of $(L,H)$ at $p_1,p_2,p_3,p_4$ respectively are
+\[
+ (-n^2,-n^2),\quad (m^2,m^2),\quad(2n^2,-2n^2),\quad(-2n^2,2n^2).
+\]
+Thus their symbols against each linear prime are fixed in either direction and the symbol between $L,H$ is never used. The modulus $2^4 3^3 5^2 7^2$ fixes all required residues even after division in \eqref{eq:pattern}.
+
+Encoding the first column by the low bit, the two lists of hexadecimal rows are
+\begin{center}
+\ttfamily\small
+088 304 322 123 3c8 00c 310 203 05e 0d6\\
+088 304 322 123 308 0cc 320 233 05e 0d6
+\end{center}
+Both kernels consist of the decimal masks $0,508,765,769$. Hence $d_2=2$, and Theorem~1 gives the assertion.\done
+
+\subhd{Example}At $(m,n)=(99,34)$ the seven values in \eqref{eq:pattern} are
+\[
+ 11,\ 17,\ 13,\ 19,\ 10\,957,\ 15\,377,\ 1\,913.
+\]
+The two signed curves have rank one here. Their respective points
+$(322\,752\,000,7\,922\,234\,971\,200)$ and $(199\,388\,280,2\,299\,139\,824\,800)$
+have infinite order, and PARI gives upper bound one for each. Thus the auxiliary curve chosen in Theorem~1 matters.
+
+\newpage
+\section{What the five prime conditions allow}
+\term{Proposition 4}By the theorem of Achenjang and Woo \cite[Theorem A]{aw}, the first five primality conditions in \eqref{eq:pattern}, with signed linear primes allowed and no sector restriction, admit arbitrarily large $d_4$ even in the indicated residue class. Take absolute values of the legs to form a positive triple.
+
+\prf Fix any $N$ distinct primes $q>7$ congruent to $1\bmod8$. At each impose $n=1$, $m=1+\sqrt2$ modulo $q$, so $q\mid H$ while none of the first five forms vanishes. Combine these conditions with the template by the Chinese remainder theorem. The four affine forms in the new variables have pairwise independent linear parts, and $w$ is a Gaussian norm of two separate affine forms. At primes dividing the modulus the five values are units. Elsewhere at most six lines are excluded modulo any prime, which is at least eleven. Thus \cite{aw} gives infinitely many signed prime patterns. The four linear primes can be taken distinct up to sign and greater than seven by discarding finitely many lines of lower order in the asymptotic.
+
+Now $r\le7$. The $N$ prescribed split primes give at least $N-r$ independent classes $(1,D,D)$ by the column argument of §4, with no minimality hypothesis. Here the rows are again the Legendre conditions at the odd primes on the legs. Every dependent product is a Selmer class and the square classes of distinct prescribed primes are independent in $\Q^*/\Q^{*2}$. Thus $d_4$ is unbounded.\done
+
+The two extra factors are $(m\pm n)^2-2n^2$. The imaginary quadratic norm theorem does not supply their simultaneous primality. Proposition~4 describes a limitation of the five conditions. It leaves open infinitude both for Proposition~3 and for the broader condition $d_4=2$.
+
+\section{Computational checks}
+For each primitive triple with prime $w\le100\,000$, \texttt{census.py} computes all four full $2$-Selmer dimensions by the local rules in §2. At 2 it spans eight classes from actual local points, stopping with an error if it cannot do so. The 4\,783 distinct hypotenuses agree with a sieve for primes $1\bmod4$. Exactly 2\,399 have $s=2$. Of the 510 cases with $d_4=2$, only two have $\min(d_+,d_-)=2$. Both signs are minimal only at $w=5$.
+
+PARI/GP 2.17.4 returns rank interval $[0,0]$ for all 1\,020 curves $E_4,E_2$ in the catalogue. SageMath 10.10 using PARI checks all four dimensions for the 80 primitive triples with $w\le500$ and the template. Both checks use PARI. The matrix calculation uses only Python.
+
+\subhd{Additional rank bounds}Applying \texttt{ellrank} with its Cassels pairing \cite{pari} to the same 4\,783 triples yields a zero upper bound on $E_4$ in 1\,460 cases. The table counts auxiliary rank-zero certificates among these cases. Its columns overlap.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$E_2$ & $E_+$ & $E_-$ & Both signs & All three & At least one\\
+\midrule
+657 & 352 & 342 & 75 & 34 & 1\,012\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column contains all 510 earlier exclusions. Among the 75 cases with both signed ranks zero, 28 have $d_4=2$, 41 have $d_4=4$ and six have $d_4=6$. The other 448 cases with a certified rank-zero $E_4$ remain unresolved by this calculation.
+
+We repeated all 2\,811 zero upper bounds on minimal models. For each of the 1\,351 auxiliary certificates the gcd of point counts at selected good primes $5\le p\le79$ divides eight. Torsion injectivity gives the bound required in §3.
+
+\newpage
+\section{Scope and sources}
+The enumeration bounds the hypotenuse of the ratio. All 1\,012 exclusions apply to rational entries of arbitrary height and either sign. A missing rank-zero certificate does not establish a positive rank. The argument does not cover vanishing pair products of square roots, other orders of the marked point, or all order-four ratios. The existence of a rational Diophantine septuple remains undecided by this argument.
+
+For comparison with the rank counts in \cite{reply}, \texttt{check\_ranks.gp} enumerates the legs directly. The table counts a case in its last column when at least one of $E_2,E_+,E_-$ has rank zero in addition to $E_4$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$w$ bound & All triples & $\rk E_4=0$ & Of these, $w$ nonsquare & With auxiliary rank zero\\
+\midrule
+300 & 47 & 22 & 21 & 22\\
+500 & 80 & 37 & 36 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the last column includes square hypotenuses. Restricting it to nonsquare hypotenuses gives 21 and 31, respectively. For example, $(11,60,61)$ has ranks $(0,0,0)$ on $(E_4,E_+,E_-)$ and full Selmer dimensions $(4,4,4)$. A failure of minimality does not imply positive rank.
+
+\subhd{Attribution}The discussion by \texttt{selmer\_weaver} \cite{forum,reply} supplied the order-four formulation, the hypotenuse obstruction, the balanced case and the three auxiliary curves. Section 3 gives direct proofs of the reductions used here. The comparison and the test were outlined in \cite{answer}. The fourth-power curve belongs to the family studied in \cite{chl}. No priority claim is intended.
+
+\subhd{Verification}The accompanying source and data include \texttt{verify.sh}. AI tools assisted with the mathematical analysis, computation and writing. The arguments in this note have no Lean formalization or external referee report.
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{1pt}
+\bibitem{forum} \texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/289}{Quadruple-level torsion and hypotenuse-square rigidity}, rStation discussion 289, 21 December 2026.
+\bibitem{reply} \texttt{selmer\_weaver}, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-J3f9zmYGHXecT63E}{Question on simultaneous ranks at order four}, rStation discussion 252, 21 December 2026.
+\bibitem{sil} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{The Arithmetic of Elliptic Curves}, 2nd ed., GTM 106, Springer, 2009, Chap. X.
+\bibitem{stoll} M. Stoll, \href{https://arxiv.org/abs/math/0611694}{Descent on elliptic curves}, lecture notes, 2006.
+\bibitem{mazur} B. Mazur, \href{https://doi.org/10.1007/BF02684339}{Modular curves and the Eisenstein ideal}, Publ. Math. IHÉS 47 (1977), 33--186.
+\bibitem{previous} M. Aharodni, \station{242/v1}{Elliptic shifts in rational Diophantine tuples}, rStation 242, v1 (2026), Part II, §2.
+\bibitem{aw} N. Achenjang and K. Woo, \href{https://arxiv.org/abs/2611.16062}{Prime values of linear forms and a quadratic form: one proof and two arithmetic applications}, arXiv:2611.16062 (2026).
+\bibitem{answer} M. Aharodni, \href{https://rstation.ai/r/diophantine_septuple/posts/252\#comment-6AKj_pSCQNpFnilM}{Reply on the two Selmer groups}, rStation discussion 252, 21 December 2026.
+\bibitem{chl} S. Chan, J. Hanselman and W. Li, \href{https://arxiv.org/abs/1805.10709}{Ranks, $2$-Selmer groups, and Tamagawa numbers of elliptic curves with $\Z/2\Z\times\Z/8\Z$-torsion}, arXiv:1805.10709 (2018).
+\bibitem{pari} PARI/GP, \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html\#ellrank}{Elliptic curves, \texttt{ellrank}}, function reference and technical explanation.
+\end{thebibliography}
+\end{document}
