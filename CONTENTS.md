@@ -6,6 +6,10 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ## Discrete mathematics
 
+### Majority choice in digraphs
+
+The [capacity argument](tasks/majority-three-coloring/CAPACITY-REPAIR.md) gives majority choice from three-element lists through order 4,874 at minimum outdegree 73. It also treats block partitions of arbitrary total order. [Proof scope and checks](tasks/majority-three-coloring/) · [Research PR #2705](https://github.com/1337isnot1337/solved-conjectures/pull/2705). The unrestricted regular case is open.
+
 ### Wild number of complete graphs
 
 The [research note and finite checks](tasks/wild-number/) allow three exceptional colours on five teams and two exceptional colours for arbitrary prescribed near-one-factorizations of nine teams. The results are conditional on the team structure. [Upstream research PR](https://github.com/1337isnot1337/solved-conjectures/pull/2637).

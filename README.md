@@ -18,6 +18,7 @@ Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated wi
 
 The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) holds working papers and candidate arguments.
 
+- **[Majority choice in digraphs](tasks/majority-three-coloring/).** Minimum outdegree 73 suffices through order 4,874, even for lists of three colors. The unrestricted 73-regular question remains open.
 - **Order-four ratios in rational Diophantine quadruples.** A [comparison of two Selmer groups](tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf) and [rank calculations](tasks/diophantine-septuple/prime-hypotenuse/) exclude 1,012 ratios at all heights. There are 75 examples of simultaneous rank zero on the main curve and both signed curves. Infinitude is open.
 - **[Wild number of complete graphs](tasks/wild-number/).** Three-point teams give sufficient conditions at orders 15, 21, 22, 27, 28, 33 and 34. All seven unrestricted cases remain open.
 - **Triangular pairs with split prime factors.** For almost all primes in each of the classes 1 and 7 modulo 8, the proposed proof forces every third entry to be divisible by the square of the parameter. This excludes a fourth entry by the two-entry obstruction. The [height argument](tasks/triangular-split/height/) bounds the number of parameters admitting an extension and gives a computer-assisted exclusion for all 999 odd parameters from 3 to 1999. ⬜ No Lean formalization. [Divisibility argument and checks](tasks/triangular-split/)

@@ -9,6 +9,10 @@
 
 Record proof scope, formalization, reproducibility, independent mathematical review, and external peer review separately. A finite check covers its documented range. A conditional Lean theorem retains its stated hypotheses.
 
+## Majority choice in digraphs
+
+Run `python3 -I -B tasks/majority-three-coloring/check_capacity_repair.py` from the repository root. The [reproduction guide](../tasks/majority-three-coloring/#reproduction) gives the expected 3,911 comparisons, a second implementation and exhaustive tests on selected small systems. The [proof](../tasks/majority-three-coloring/CAPACITY-REPAIR.md) has no Lean formalization or independent mathematical review.
+
 ## SubsetConnectivity
 
 From the repository root, run `sh tasks/tree-covers/check.sh python` with Python 3.10 or later. To build the formal proofs, run `sh tasks/tree-covers/check.sh lean` with the pinned Lean toolchain. The [problem page](../tasks/tree-covers/) documents the compiler requirements and separate finite search.
