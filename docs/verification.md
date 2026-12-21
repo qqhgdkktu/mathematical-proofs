@@ -13,6 +13,8 @@ Record proof scope, formalization, reproducibility, independent mathematical rev
 
 Run `python3 -I -B tasks/majority-three-coloring/check_capacity_repair.py` from the repository root. The [reproduction guide](../tasks/majority-three-coloring/#reproduction) gives the expected 3,911 comparisons, a second implementation and exhaustive tests on selected small systems. The [proof](../tasks/majority-three-coloring/CAPACITY-REPAIR.md) has no Lean formalization or independent mathematical review.
 
+For the [arbitrary-order results](../tasks/majority-three-coloring/OVERLAP.md), follow the [five Python checks](../tasks/majority-three-coloring/OVERLAP.md#reproducible-checks-and-scope). These reproduce the probability bounds, a repair obstruction and small examples. The written arguments await independent review.
+
 ## SubsetConnectivity
 
 From the repository root, run `sh tasks/tree-covers/check.sh python` with Python 3.10 or later. To build the formal proofs, run `sh tasks/tree-covers/check.sh lean` with the pinned Lean toolchain. The [problem page](../tasks/tree-covers/) documents the compiler requirements and separate finite search.

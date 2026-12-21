@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+- Added [common-palette bounds at degree 73](tasks/majority-three-coloring/OVERLAP.md), exact calculations and an 897-vertex example where two individual repairs conflict.
 - Added [a repair argument for majority choice](tasks/majority-three-coloring/) at minimum outdegree 73, with an integer certificate, a second calculation and small-case tests.
 - Added the [prime-hypotenuse preprint](tasks/diophantine-septuple/prime-hypotenuse/), including the Selmer comparison, the obstruction to simultaneous minimality, and the 1,012 exclusions. Updated the status of index 17 to reflect [rStation 242, v1](https://rstation.ai/problems/diophantine_septuple/papers/242/v1). The general septuple question remains open.
 - Extended the same paper with [Appendices A–F](tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf#page=9). Hilbert reciprocity gives a sufficient criterion for four ranks to vanish. The proof of infinitude uses Hypothesis H. The generic rank calculation is unconditional. The [new data](tasks/diophantine-septuple/prime-hypotenuse/appendix/) include a four-million-parameter scan and 460 checks on minimal models.

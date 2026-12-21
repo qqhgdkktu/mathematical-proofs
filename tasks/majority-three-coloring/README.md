@@ -8,6 +8,12 @@ Research by Mikita Aharodni with OpenAI Codex assisting in the argument, impleme
 
 The argument starts with independent random colors. Each vertex that fails has two alternatives. The slack at predecessors determines an order in which the initially failing vertices can change colors without creating a new violation. The probability estimate handles overlapping neighborhoods.
 
+## Regular degree 73 at arbitrary order
+
+The [second proof](OVERLAP.md) uses three common colors. It gives at least 2.9434^n valid colorings if every pair has at most four common successors or if every pair of closed outgoing neighborhoods intersects in at most five vertices. A separate bound of 1.8^n applies if a single partition into blocks of size at most three puts each outgoing neighborhood in at most 47 blocks. Without either type of restriction, the proof gives a starting coloring permitting any one violation to be repaired individually.
+
+Run the [five standard-library scripts](OVERLAP.md#reproducible-checks-and-scope) with Python 3.9 or later from this directory. The normalized bounds are below 0.905 and 0.932. The second calculation checks all 36 ordered terms for each cap. The block calculation checks 341 profiles. The tests cover 360,452 small colorings and all nine assignments to the two bad vertices of the 897-vertex example.
+
 ## Reproduction
 
 Run in this directory with assertions enabled. All inputs are generated internally. The local runs used CPython 3.14.2 and only the standard library.

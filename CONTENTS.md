@@ -8,7 +8,7 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ### Majority choice in digraphs
 
-The [capacity argument](tasks/majority-three-coloring/CAPACITY-REPAIR.md) gives majority choice from three-element lists through order 4,874 at minimum outdegree 73. It also treats block partitions of arbitrary total order. [Proof scope and checks](tasks/majority-three-coloring/) · [Research PR #2705](https://github.com/1337isnot1337/solved-conjectures/pull/2705). The unrestricted regular case is open.
+The [capacity argument](tasks/majority-three-coloring/CAPACITY-REPAIR.md) gives majority choice from three-element lists through order 4,874 at minimum outdegree 73. It also treats block partitions of arbitrary total order. [Proof scope and checks](tasks/majority-three-coloring/) · [Research PR #2705](https://github.com/1337isnot1337/solved-conjectures/pull/2705). [Degree 73 at arbitrary order](tasks/majority-three-coloring/OVERLAP.md) covers a common palette under intersection or grouping conditions. The unrestricted regular case is open.
 
 ### Wild number of complete graphs
 
