@@ -1,5 +1,7 @@
 # Verification guide
 
+[Prime divisors and the seventh element of a rational Diophantine tuple](../prime-signs/) · 22 December 2026 · Unrefereed preprint. Run `python3 fetch_inputs.py`, then `sh run.sh` and `sh run-shared.sh` in the package. Python and GMP agree on both samples. Lean 4.36 checks selected identities and finite witnesses.
+
 | Mark | Lean coverage |
 | --- | --- |
 | ✅ | Lean verifies the complete stated result. |
