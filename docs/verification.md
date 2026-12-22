@@ -41,6 +41,7 @@ python -B audit/blocks/check.py four upper
 
 | Calculation | Expected output and scope |
 | --- | --- |
+| [22 December note](../tasks/depolarizing-threshold/audit/update-20261222/) | From its directory run `python -B five/check.py` for the exact global bound and `python -B branch/verify.py` for the three interval covers. Section 5 lists the additional checks needed for the local results. [Logs](../tasks/depolarizing-threshold/audit/update-20261222/logs/) |
 | [20 December note](../tasks/depolarizing-threshold/audit/update-20261220/) | `PASS 55377/250000 blocks 105 pieces 280 max 558` and `Matching residual and multiplier` verify the five-use certificate. `ALL NORMAL BLOCKS PASS 10 96 2095` covers the local estimate. The exterior search is numerical. [Full log](../tasks/depolarizing-threshold/audit/update-20261220/logs/replay.txt) |
 | [19 December note](../tasks/depolarizing-threshold/audit/update-20261219/) | `BOTH EXACT CHECKS PASS` for q₅ < 0.221557, `LOCAL FIVE MARGINS PASS` and `DIRECT CHECK PASS` for the local calculations. Review the [argument in Russian](../tasks/depolarizing-threshold/reports/local-bounds-ru.pdf) for the analytical steps. |
 | [Six-use search](../tasks/depolarizing-threshold/audit/update-20261219/six/) | `NUMERICAL REPLAY PASS` covers 720 saved records. `ALL NEGATIVE FLOAT SCORES EXCLUDED 16` confirms interval exclusion at q₃ for the 16 inputs with a negative floating-point score. No global exclusion follows. |

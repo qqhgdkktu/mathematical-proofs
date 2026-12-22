@@ -1,0 +1,63 @@
+q = 2214941/10000000 p = 55373519/250000000 variance loss <= 9.95885027990586e-07 reserve 4.1149720094139615e-09
+uniform deletion checks PASS, 1/(5K) = 0.07634016055243911
+single-price obstruction: cap <= 0.0025334724222836158 uniform transfer needs >= 0.004218887208903109
+R(q3) upper 0.5010567013825497
+q 2214941/10000000 read 1.02
+stationarity terms 105 sector 5
+multiplier SHA256 49a020b7db30415bceaa18853576a302f3bdea2f8b4aa8a9f76dcda3ad80e0d8
+subtracted full norm coefficient 1/10000000000
+transposed (2, 3, 4) denominator bits 418
+transposed (2,) denominator bits 418
+transposed (3, 4) denominator bits 418
+P exact SHA256 50adf034b1a01f6079c9ad50b9e0795b3d118f89b69437cb1a2329d08777b509
+computed P 431 bits 43.71
+00000 1547 ok 20 sec 54.35
+00001 1243 ok 40 sec 60.53
+00002 313 ok 60 sec 60.78
+00011 998 ok 80 sec 64.63
+00012 251 ok 90 sec 64.89
+00022 63 ok 100 sec 64.9
+00111 802 ok 120 sec 67.11
+00112 202 ok 140 sec 67.2
+00122 51 ok 150 sec 67.21
+00222 13 ok 160 sec 67.21
+01111 647 ok 180 sec 68.53
+01112 164 ok 190 sec 68.62
+01122 42 ok 200 sec 68.63
+01222 11 ok 205 sec 68.63
+02222 3 ok 210 sec 68.63
+11111 527 ok 230 sec 69.47
+11112 136 ok 250 sec 69.52
+11122 36 ok 260 sec 69.52
+11222 10 ok 270 sec 69.52
+12222 3 ok 275 sec 69.53
+22222 1 ok 280 sec 69.53
+PASS 2214941/10000000 blocks 105 pieces 280 max 558 sec 69.53
+
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+direct W-dependent swap sums PASS multiplier
+direct W-dependent swap sums PASS target
+integer tensor power, two orderings PASS 175590 53.6
+integer tensor power, two orderings PASS 175590 55.7
+integer tensor power, two orderings PASS 175590 57.1
+integer tensor power, two orderings PASS 175590 64.0
+integer tensor power, two orderings PASS 175590 67.7
+integer tensor power, two orderings PASS 175590 69.1
+integer tensor power, two orderings PASS 175590 75.9
+integer tensor power, two orderings PASS 175590 78.0
+Full transpose after compression PASS
+multiplier SHA256 49a020b7db30415bceaa18853576a302f3bdea2f8b4aa8a9f76dcda3ad80e0d8
+integer tensor power, two orderings PASS 175590 99.2
+transposed (2, 3, 4) denominator bits 418
+integer tensor power, two orderings PASS 175590 109.7
+transposed (2,) denominator bits 418
+integer tensor power, two orderings PASS 175590 119.4
+transposed (3, 4) denominator bits 418
+integer tensor power, two orderings PASS 175590 121.9
+integer tensor power, two orderings PASS 175590 123.7
+integer tensor power, two orderings PASS 175590 130.0
+P exact SHA256 50adf034b1a01f6079c9ad50b9e0795b3d118f89b69437cb1a2329d08777b509
+
+Exact certificate and alternate contractions agree

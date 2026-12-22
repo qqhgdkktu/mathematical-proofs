@@ -1,0 +1,6 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+triple kernel dimension 2 including scalar, conditional on the stationary identities
+g [0.85500 +/- 3e-10] delta [0.0048000 +/- 1e-12] closed cover 20 leaves 1/8 1/4 3/8 1/2 5/8 11/16 3/4 13/16 27/32 7/8 29/32 59/64 15/16 61/64 31/32 125/128 63/64 127/128 255/256 1
+g [0.94500 +/- 3e-10] delta [0.0017000 +/- 1e-12] closed cover 13 leaves 1/8 1/4 3/8 1/2 5/8 3/4 13/16 7/8 29/32 15/16 31/32 63/64 1
+g [0.98000 +/- 3e-10] delta [0.00055000 +/- 1e-13] closed cover 13 leaves 1/8 1/4 3/8 1/2 5/8 3/4 13/16 7/8 29/32 15/16 31/32 63/64 1
+PASS 28 by 28 complex form, all three continuous covers

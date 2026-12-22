@@ -1,0 +1,38 @@
+gradient err 1.7489146589277915e-10
+0 random [(np.float64(0.00145983399), np.float64(0.2976595)), (np.float64(0.00145694488), np.float64(0.3013812)), (np.float64(0.00145694488), np.float64(0.3013812)), (np.float64(0.00145694488), np.float64(0.3013813))] 0.4
+1 branches [(np.float64(0.00324234061), np.float64(0.2433394)), (np.float64(0.00324234061), np.float64(0.2433394)), (np.float64(0.00324234061), np.float64(0.2433394)), (np.float64(0.00324234061), np.float64(0.2433394))] 0.6
+2 dicke [(np.float64(0.0019730202), np.float64(0.4749077)), (np.float64(0.00194328485), np.float64(0.4979628)), (np.float64(0.00194328482), np.float64(0.497983)), (np.float64(0.00194328482), np.float64(0.4979831))] 1.1
+3 exchanges [(np.float64(0.00144525476), np.float64(0.3284269)), (np.float64(0.00144524628), np.float64(0.3287239)), (np.float64(0.00144524628), np.float64(0.328724)), (np.float64(0.00144524628), np.float64(0.328724))] 1.5
+4 random [(np.float64(0.00115216985), np.float64(0.2784077)), (np.float64(0.00114645625), np.float64(0.2815724)), (np.float64(0.00114645624), np.float64(0.2815728)), (np.float64(0.00114645624), np.float64(0.2815728))] 1.9
+5 branches [(np.float64(0.00262100217), np.float64(0.2235016)), (np.float64(0.00091011215), np.float64(0.0880672)), (np.float64(0.00022634543), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 2.6
+6 dicke [(np.float64(0.00147961731), np.float64(0.3026538)), (np.float64(0.00145694488), np.float64(0.3013807)), (np.float64(0.00145694488), np.float64(0.3013813)), (np.float64(0.00145694488), np.float64(0.3013813))] 3.1
+7 exchanges [(np.float64(0.00114682451), np.float64(0.2810215)), (np.float64(0.00114645624), np.float64(0.2815728)), (np.float64(0.00114645624), np.float64(0.2815728)), (np.float64(0.00114645624), np.float64(0.2815729))] 3.5
+8 random [(np.float64(0.0011508421), np.float64(0.280124)), (np.float64(0.00114645624), np.float64(0.2815719)), (np.float64(0.00114645624), np.float64(0.2815724)), (np.float64(0.00114645624), np.float64(0.2815724))] 4.0
+9 branches [(np.float64(0.00274764941), np.float64(0.2263993)), (np.float64(0.00091655137), np.float64(0.0881027)), (np.float64(0.00022646654), np.float64(0.0241902)), (np.float64(0.0), np.float64(0.0))] 4.7
+10 dicke [(np.float64(0.00262212782), np.float64(0.2235832)), (np.float64(0.0009101163), np.float64(0.0880675)), (np.float64(0.00022634561), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 5.3
+11 exchanges [(np.float64(0.0013248541), np.float64(0.3586979)), (np.float64(0.00132354946), np.float64(0.3604728)), (np.float64(0.00132354946), np.float64(0.3604728)), (np.float64(0.00132354946), np.float64(0.3604729))] 5.7
+12 random [(np.float64(0.00115397306), np.float64(0.2803227)), (np.float64(0.00114645625), np.float64(0.2815723)), (np.float64(0.00114645624), np.float64(0.281573)), (np.float64(0.00114645624), np.float64(0.281573))] 6.2
+13 branches [(np.float64(0.00262187894), np.float64(0.2235742)), (np.float64(0.00091010956), np.float64(0.0880669)), (np.float64(0.00022634485), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 6.9
+14 dicke [(np.float64(0.00199123927), np.float64(0.4642936)), (np.float64(0.00194328833), np.float64(0.497802)), (np.float64(0.00194328482), np.float64(0.4979833)), (np.float64(0.00194328482), np.float64(0.4979833))] 7.4
+15 exchanges [(np.float64(0.00115415474), np.float64(0.2804203)), (np.float64(0.00114645625), np.float64(0.2815725)), (np.float64(0.00114645624), np.float64(0.2815731)), (np.float64(0.00114645624), np.float64(0.2815731))] 7.8
+16 random [(np.float64(0.00134617715), np.float64(0.4428412)), (np.float64(0.00134617677), np.float64(0.4429102)), (np.float64(0.00134617677), np.float64(0.4429102)), (np.float64(0.00134617677), np.float64(0.4429102))] 8.2
+17 branches [(np.float64(0.00262192028), np.float64(0.2235227)), (np.float64(0.00091012606), np.float64(0.0880683)), (np.float64(0.0002263456), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 8.8
+18 dicke [(np.float64(0.00323772881), np.float64(0.2408241)), (np.float64(0.00150224332), np.float64(0.2407073)), (np.float64(0.00114645686), np.float64(0.2815339)), (np.float64(0.00114645624), np.float64(0.2815729))] 9.5
+19 exchanges [(np.float64(0.00145694518), np.float64(0.3013079)), (np.float64(0.00145694488), np.float64(0.3013814)), (np.float64(0.00145694488), np.float64(0.3013814)), (np.float64(0.00145694488), np.float64(0.3013814))] 9.8
+20 random [(np.float64(0.00159763699), np.float64(0.3111818)), (np.float64(0.00114645627), np.float64(0.2815595)), (np.float64(0.00114645624), np.float64(0.281573)), (np.float64(0.00114645624), np.float64(0.281573))] 10.3
+21 branches [(np.float64(0.00262092795), np.float64(0.2235267)), (np.float64(0.00091011101), np.float64(0.0880671)), (np.float64(0.0002263453), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 10.8
+22 dicke [(np.float64(0.00195218803), np.float64(0.4818989)), (np.float64(0.00194328483), np.float64(0.4979805)), (np.float64(0.00194328482), np.float64(0.4979825)), (np.float64(0.00194328482), np.float64(0.4979825))] 11.3
+23 exchanges [(np.float64(0.00134617697), np.float64(0.4428777)), (np.float64(0.00134617677), np.float64(0.4429102)), (np.float64(0.00134617677), np.float64(0.4429102)), (np.float64(0.00134617677), np.float64(0.4429102))] 11.6
+24 random [(np.float64(0.00147647426), np.float64(0.3072371)), (np.float64(0.0014452463), np.float64(0.3287026)), (np.float64(0.00144524628), np.float64(0.3287239)), (np.float64(0.00144524628), np.float64(0.3287239))] 12.0
+25 branches [(np.float64(0.00262092356), np.float64(0.2235255)), (np.float64(0.00091011197), np.float64(0.0880672)), (np.float64(0.00022634552), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 12.5
+26 dicke [(np.float64(0.00123102308), np.float64(0.2640034)), (np.float64(0.00114645625), np.float64(0.28157)), (np.float64(0.00114645624), np.float64(0.2815727)), (np.float64(0.00114645624), np.float64(0.2815727))] 12.9
+27 exchanges [(np.float64(0.00324234061), np.float64(0.3464994)), (np.float64(0.00324234061), np.float64(0.3464994)), (np.float64(0.00324234061), np.float64(0.3464994)), (np.float64(0.00324234061), np.float64(0.3464994))] 13.1
+28 random [(np.float64(0.00124346311), np.float64(0.2718918)), (np.float64(0.00114645625), np.float64(0.2815654)), (np.float64(0.00114645624), np.float64(0.2815731)), (np.float64(0.00114645624), np.float64(0.2815731))] 13.5
+29 branches [(np.float64(0.00262103935), np.float64(0.2235254)), (np.float64(0.00091011066), np.float64(0.088067)), (np.float64(0.00022634518), np.float64(0.024188)), (np.float64(0.0), np.float64(0.0))] 14.0
+30 dicke [(np.float64(0.0014651663), np.float64(0.295925)), (np.float64(0.00145694488), np.float64(0.3013812)), (np.float64(0.00145694488), np.float64(0.3013813)), (np.float64(0.00145694488), np.float64(0.3013813))] 14.3
+31 exchanges [(np.float64(0.00145729401), np.float64(0.2996423)), (np.float64(0.00145694488), np.float64(0.3013808)), (np.float64(0.00145694488), np.float64(0.3013809)), (np.float64(0.00145694488), np.float64(0.3013809))] 14.7
+min tail mass 0 count 128 best gap 2.220446049250313e-16
+min tail mass 0.001 count 120 best gap 0.00022634485282263528
+min tail mass 0.02 count 120 best gap 0.00022634485282263528
+min tail mass 0.08 count 112 best gap 0.0009101095623999522
+min tail mass 0.2 count 104 best gap 0.0011464562446437676

@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-22
+
+- Added the [four- and five-use preprint](tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf) and the [C11 follow-up](tasks/depolarizing-threshold/audit/update-20261222/) with q₅ < 0.221494076 and local stability at six uses. Both are unrefereed. The exact capacity threshold remains open.
+
 ## 2026-12-20
 
 - Lowered the C11 five-use quadratic upper bound from 0.221557 to **0.221508**. The [technical note](tasks/depolarizing-threshold/audit/update-20261220/) includes a four-copy exclusion test, [integer checks](tasks/depolarizing-threshold/audit/update-20261220/logs/replay.txt) and a [certificate rebuild](tasks/depolarizing-threshold/audit/update-20261220/logs/rebuilt.txt). The result leaves both five-use equality and the capacity threshold open. External review is pending.
