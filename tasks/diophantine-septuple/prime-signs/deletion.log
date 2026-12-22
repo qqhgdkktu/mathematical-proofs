@@ -1,0 +1,13 @@
+Pair classes per deletion [(1, 9632), (2, 6483), (4, 6284), (7, 1021), (8, 2632), (11, 9), (12, 258), (15, 9)]
+Deletions without a collision per row [(0, 4380), (1, 7), (2, 1)]
+Minimum per row [(1, 4154), (2, 222), (4, 12)]
+Collision-free removals (one-based)
+S0480 [5, 6]
+S0807 [5]
+S0904 [6]
+S2186 [4]
+S2464 [3]
+S3155 [3]
+S3461 [3]
+S3718 [2]
+First rows of each type [(0, 'S0000'), (1, 'S0807'), (2, 'S0480'), (3, None), (4, None), (5, None), (6, None)]

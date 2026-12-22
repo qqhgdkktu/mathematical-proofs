@@ -1,5 +1,7 @@
 # Catalogue history
 
+[Prime divisors and the seventh element of a rational Diophantine tuple](tasks/diophantine-septuple/prime-signs/) · 22 December 2026 · Unrefereed preprint. For 443 specified sextuples a seventh element requires at least six distinct primes in its reduced numerator. The general question remains open.
+
 ## 2026-12-20
 
 - Lowered the C11 five-use quadratic upper bound from 0.221557 to **0.221508**. The [technical note](tasks/depolarizing-threshold/audit/update-20261220/) includes a four-copy exclusion test, [integer checks](tasks/depolarizing-threshold/audit/update-20261220/logs/replay.txt) and a [certificate rebuild](tasks/depolarizing-threshold/audit/update-20261220/logs/rebuilt.txt). The result leaves both five-use equality and the capacity threshold open. External review is pending.

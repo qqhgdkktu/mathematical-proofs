@@ -1,0 +1,24 @@
+Selection reproduced. Small q, small spread, original study, union, mixed signs
+304 385 72 443 218
+Rows, equations, Python survivors, GMP survivors, repetitions
+443 1237664684 1351018 92229319 20
+Known sixth elements recovered by number of distinct numerator primes {0: 194, 1: 233, 2: 15, 3: 1}
+Planted star 1 5 zero root True
+Planted star -1 4 zero root True
+Planted star 8 7 zero root False
+Planted star -8 9 zero root False
+Planted star 45 32 zero root False
+Planted star 9240 79 zero root False
+Planted star -15015 526 zero root False
+All checks passed.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SeptupleSigns.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.homDiscriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.parity_constants' does not depend on any axioms
+'SeptupleSigns.heavy_words' depends on axioms: [propext]
+'SeptupleSigns.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.numerical' does not depend on any axioms
+GMP cross-check reproduced.
