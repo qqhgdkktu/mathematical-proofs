@@ -1,0 +1,7 @@
+/census/*.csv
+/flynn/
+/sup/
+__pycache__/
+*.olean
+*.aux
+*.out

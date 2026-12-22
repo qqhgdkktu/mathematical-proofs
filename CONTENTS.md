@@ -49,6 +49,8 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ### Rational Diophantine septuples
 
+- [Two genus-two quotients and the extension of rational Diophantine sextuples](tasks/diophantine-septuple/p253-audit/paired-heights.pdf), 22 December 2026. Seventeen further fixed sextuples. [Code and checks](tasks/diophantine-septuple/p253-audit/).
+
 - **Question.** Does a rational Diophantine 7-tuple exist? A D(1)-septuple consists of seven distinct nonzero rational numbers such that the product of any two, plus one, is a rational square. All 21 pairs must qualify. Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
 - **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. A [working note](tasks/diophantine-septuple/affine/) excludes six more, bringing the total to 72. The general problem and the case S3457 remain open.
 - **S3457.** The [new sieve](tasks/diophantine-septuple/torsion3457/orbits.pdf) forces more than $10^{10446}$ decimal digits in the numerator of any seventh entry. Its existence would force the 83-adic logarithmic dimension of the genus-49 Jacobian to be 49. The proven lower bound is 48. [Source and checks](tasks/diophantine-septuple/torsion3457/) · [Русское изложение](tasks/diophantine-septuple/torsion3457/RESULT-RU.md)

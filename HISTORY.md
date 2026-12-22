@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-22
+
+- Added [two genus-two quotients and the extension of rational Diophantine sextuples](tasks/diophantine-septuple/p253-audit/). The author audits 23 exclusions in rStation 253 and proves 17 further cases with no height bound on the proposed extension. The general question remains open.
+
 ## 2026-12-20
 
 - Lowered the C11 five-use quadratic upper bound from 0.221557 to **0.221508**. The [technical note](tasks/depolarizing-threshold/audit/update-20261220/) includes a four-copy exclusion test, [integer checks](tasks/depolarizing-threshold/audit/update-20261220/logs/replay.txt) and a [certificate rebuild](tasks/depolarizing-threshold/audit/update-20261220/logs/rebuilt.txt). The result leaves both five-use equality and the capacity threshold open. External review is pending.

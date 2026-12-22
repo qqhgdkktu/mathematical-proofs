@@ -14,6 +14,8 @@ Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated wi
 
 ## Research in progress
 
+**Seventeen further sextuple exclusions.** The [preprint and verification package](tasks/diophantine-septuple/p253-audit/) audit 23 exclusions in rStation 253 and prove 17 further cases. The result accounts for 40 of 72 selected sextuples.
+
 The following notes give partial results. The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) tracks work in progress.
 
 - **Triangular pairs with split prime factors.** For almost all primes in each of the classes 1 and 7 modulo 8, the proposed proof forces every third entry to be divisible by the square of the parameter. This excludes a fourth entry by the two-entry obstruction. ⬜ Written argument and exact examples. [Proof and checks](tasks/triangular-split/)

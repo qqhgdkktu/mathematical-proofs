@@ -4,6 +4,8 @@
 
 **Mikita Aharodni** · Research preprints, 13–14 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
+**22 December 2026.** [The audit of rStation 253 and 17 further sextuple exclusions](p253-audit/) accounts for 40 of 72 selected sextuples. The proof compares quadratic heights on two genus-two Jacobians in fourteen cases. [PDF](p253-audit/paired-heights.pdf) · [Cases](p253-audit/cases.csv).
+
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
 $$

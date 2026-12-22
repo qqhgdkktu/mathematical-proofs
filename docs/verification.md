@@ -71,6 +71,8 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+- [Audit of rStation 253 and 17 further sextuple exclusions](../tasks/diophantine-septuple/p253-audit/). Run `python3 fetch_inputs.py`, `python3 verify_tables.py` and `sh run.sh` in the package. Two Lean files check the final modular implications.
+
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.
 
 ```sh

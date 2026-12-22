@@ -1,0 +1,4 @@
+depth implications: support 14 borderline [19, 59]
+S3892 p=47 ord(P)=6 logs ((5, 15), (24, 3)) 44 inverse column (38, 45)
+heights after verifying corrections [24, 31, 38, 25, 0, 17] multipliers [216, 216, 54, 12, 6, 24]
+global J 25 global E 0 local J 12 local E 21 local J-2E 17 difference 8
