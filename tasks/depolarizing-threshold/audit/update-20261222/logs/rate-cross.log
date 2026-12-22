@@ -1,0 +1,4 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+sign 1 verified normal coefficient >= 0.0048, order 10
+sign -1 verified normal coefficient >= 0.0048, order 7
+20 normal tests max absolute error 2.38162919941054e-10 noise derivative error 1.1405787425644576e-10

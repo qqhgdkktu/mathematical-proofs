@@ -1,0 +1,16 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+Gram columns 4096 270 sec 0.949
+Gram formed sec 3.477
+Schur on the 64 vectors smallest eigenvalue estimate 0.0074071745185586985
+Schur on the 64 vectors certified margin after congruence [1.000000 +/- 3e-12] for bound [0.007000000 +/- 1e-14] sec 3.493
+Schur on the 206 columns smallest eigenvalue estimate 4.8423907391393706e-05
+Schur on the 206 columns certified margin after congruence [1.000000 +/- 3e-12] for bound [1.000000e-6 +/- 3e-17] sec 3.943
+radius [0.000200000000 +/- 3e-17] remaining HS coefficient [5.071760705e-6 +/- 4.35e-16]
+PASS sec 3.944
+size of the local defect smallest eigenvalue estimate 0.06416643834351562
+size of the local defect certified margin after congruence [1.000000 +/- 3e-12] for bound [0.01000000 +/- 3e-13] sec 3.948
+slope [1.714898844765 +/- 4.28e-13] drift less than [0.023049216 +/- 3e-14] reserves [7.97375094e-7 +/- 1.59e-16] [5.24999979e-5 +/- 1e-18]
+RATE CHECK PASS sec 3.948
+columns 64+206 max errors 8.326672684688674e-17 2.645453300864631e-16
+48 mixed tests (Schur, inverse, quartic) max errors [7.81625395e-14 8.81041903e-16 1.84748050e-16]
+DIRECT CHECK PASS
