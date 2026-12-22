@@ -1,0 +1,2 @@
+GMP for LLL True
+S2897 failed ValueError [('retry.py', 30, 'run'), ('matrix.py', 258, 'compute_pairing_matrix'), ('matrix.py', 162, 'compute_left_class_pairing'), ('local.py', 995, 'evaluate_real_place'), ('local.py', 995, '<genexpr>'), ('ctx_iv.py', 141, '__gt__'), ('ctx_iv.py', 135, '_compare'), ('libmpi.py', 49, 'mpi_gt'), ('libmpi.py', 40, 'mpi_lt')]

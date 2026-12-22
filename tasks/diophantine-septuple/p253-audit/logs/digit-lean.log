@@ -1,0 +1,6 @@
+'Septuple.S0045.fermatQuotient' does not depend on any axioms
+'Septuple.S0045.curvature' does not depend on any axioms
+'Septuple.S0045.survivingPairs' does not depend on any axioms
+'Septuple.S0045.quadraticDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Septuple.S0045.quadraticDigit (t c : Nat) (ht : t ∈ T) (hc : c ∈ C) (h : (30 * t + 42 * t * t + 119 * c) % 137 = 0) :
+  t = 0 ∧ c = 0

@@ -1,0 +1,5 @@
+mpmath 1.3.0
+GMP for LLL False
+S2897 RANK_ONE identical_except_environment True summary_differences []
+GMP for LLL True
+S0247 RANK_ONE identical_except_environment True summary_differences []

@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Two genus-two quotients and the extension of rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Seventeen further cases in the low-height census of rStation 253},
+ pdfkeywords={Diophantine septuple, quadratic heights, Mordell-Weil sieve, Cassels-Tate pairing}}
+\title{Two genus-two quotients and the extension of rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{22 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two genus-two quotients and a common parameter}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.4pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\par\addvspace{5pt}\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/41c591cca883efe2699a0cd7dc29cea73a000734/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\sol}{\mathcal X}
+\newcommand{\codeurl}{https://github.com/qqhgdkktu/mathematical-proofs/tree/41c591cca883efe2699a0cd7dc29cea73a000734/tasks/diophantine-septuple}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Two genus-two quotients and the extension\\[1.5pt]
+of rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large Seventeen further cases in the low-height census of rStation 253\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 22 December 2026 \enspace\textbullet\enspace Research note for technical review\par}
+\vspace{9pt}
+\textbf{Abstract.}
+A rational extension of a Diophantine sextuple determines points on six genus-two curves obtained by omitting one factor at a time. We compare quadratic heights on two of their Jacobians, both of rank two. The comparison eliminates a common denominator term and leaves a finite set of correction vectors. The same vector must satisfy congruences at several primes. This excludes a nonzero extension in fourteen cases. A torsion base point on an elliptic quotient gives a fifteenth case. Two further cases follow from rank-one certificates. We also check the twenty-three cases in \cite{p253} and identify a discrepancy in the support counts.
+
+\section{Statement and scope}
+Let $T=(t_1,\ldots,t_6)$ consist of distinct nonzero rationals with $1+t_it_j$ a rational square for $i<j$. Put $\mathcal S=\{a^2:a\in\Q\}$ and
+$\sol(T)=\{x\in\Q:1+t_ix\in\mathcal S\text{ for all }i\}$.
+Negative entries and zero square roots are allowed. The value $x=0$ is always possible and never gives a septuple.
+
+\theorem{1}{Finite list}Let $\mathcal L$ comprise the fourteen rows in Table~\ref{tab:main} together with S3389, S3892 and S4106, with the entries ordered as in \file{cases.csv}. Then
+\begin{equation}
+ \boxed{\quad \sol(T)=\{0\}\quad\text{for every }T\in\mathcal L.\quad}
+ \label{eq:main}
+\end{equation}
+The same conclusion holds for the twenty-three rows of Table~1 in \cite{p253}. There is no bound on the height of the seventh number in either assertion.
+
+\term{Population}The census \cite{p109} has 4,388 rows. We retain the 1,729 complete rows with reported upper bound three for the six-factor Jacobian. Among them 110 satisfy $H(T)\le60{,}000$, where $H$ is the largest absolute numerator or positive denominator of a reduced entry. Following \cite{p253}, we set aside its 38 prior-work rows. The remaining 72 split as
+\[
+ 72=23+2+1+14+32 .
+\]
+The last 32 remain undecided here. We use the 38 exclusions for selection only. This calculation for fixed sextuples leaves the general existence problem for rational Diophantine septuples open.
+
+\term{Choice of quotients}Among the $49\binom63+49\binom64=1,715$ elliptic presentations from the residual rows, 1,714 have rank at least two. This explains the choice of two higher-dimensional quotients. The exceptional elliptic presentation is treated in Section~\ref{sec:ell}.
+
+\newpage
+\section{Rank certificates}
+Write $C_I:y^2=\prod_{i\in I}(1+t_i x)$. For odd $|I|$ use $u=x$. For even $|I|$ choose $j\in I$, write $u=x/(1+t_jx)$ and divide $y$ by $(1+t_jx)^{|I|/2}$. The resulting odd-degree polynomial has coefficients $t_i-t_j$ in its linear factors. For either model let $a_i$ be these coefficients, or $t_i$ in odd degree, and $A=\prod a_i$. Scaling $u$ by $A$ gives roots $-A/a_i$ and a square leading scale. Translation and rational square scaling give an integral monic model.
+
+\term{Rank screen}For each of the 1,714 presentations take the points above zero and above omitted entries when defined. At two good primes $q$ we find a common odd prime $r\ne q$ dividing $\#E(\F_q)$ exactly once. Project by $\#E(\F_q)/r$ and express the marked images in the group of order $r$. Two nonproportional rows certify two independent images modulo $r$. Another reduction prime distinct from $r$, of order prime to $r$, excludes rational $r$-torsion. This proves the 1,714 lower bounds. The single exception has rank one by Section~\ref{sec:ell}.
+
+On each of the 294 five-factor curves use the points at zero and the omitted entry, with positive ordinates, and subtract infinity to obtain $D_0,D_1$. For a good $p$ with $p\nmid N=\#J(\F_p)$ compute $ND_i$ modulo $p^2$ in the formal group. In the basis $dx/y,x\,dx/y$ the matrix
+\begin{equation}
+ M=p^{-1}(\Log D_0,\Log D_1)\bmod p
+ \label{eq:matrix}
+\end{equation}
+is invertible at a witness prime for every curve. This proves rank at least two. The computation translates a regular auxiliary divisor by $ND_i$, differentiates its Mumford polynomial modulo $p^2$, and divides the tangent by $N$. The full algorithm is in \file{fullcurve/directions.py}.
+
+\term{Upper bounds}For a split monic quintic use the first four squareclasses $w-w_i$ of a point. At a root replace the zero component by the derivative. The norm condition fixes the last component. We compute the intersection of global signed $S$-unit classes and local images, with $S$ containing 2 and all root-difference primes \cite{sch,stoll}. The witnesses span dimensions $2,6,4$ at the real, dyadic and odd places, respectively. These are the full local dimensions by the index of multiplication by two. The elliptic calculation uses two coordinates with dimensions $1,3,2$. Every dimension check is exact.
+
+Twelve quintics have upper bound two immediately, including eight in Table~\ref{tab:main} and the one in Section~\ref{sec:ell}. For the other twenty in the table the 2-Selmer dimension is eight. In each, a nonzero Cassels--Tate value gives a rank drop of at least two, hence $8-4-2=2$ as upper bound. Indeed rational classes pair trivially and the pairing is alternating since the curve has a rational Weierstrass point. To use the sextic implementation for a quintic, substitute $x=e/(1+e)$ and multiply the square by $(1+e)^6$. The six entries become $(1+t_i)_{i\in I},1$.
+
+\term{Verification}The checker reconstructs each covering from the matrix pencil and checks its Selmer class \cite{fy}. A numerator $L$ and the covering involution $\iota$ satisfy $L\,\iota L=kq^2$ on the surface. The two factors have no common divisorial component by an exact homogeneous ideal test. The squareclass of $k$ identifies the resulting divisor class by its Weil character. The norm-character proof, support criterion and local lifting bounds are given in \file{ct-audit/AUDIT.md}, Sections 2--4. One negative pairing entry suffices in each rank-two application.
+
+\newpage
+\section{The rank-one audit}
+For the 23 original rows and for S4106 and S3389, the six-factor Jacobian has 2-Selmer dimension seven. Two good reductions bound the torsion order by 16, attained by the branch classes. The class over zero is independent of them modulo two. A nonzero residual pairing therefore proves rank exactly one. This argument uses no conjectural finiteness of a Tate--Shafarevich group.
+
+\term{Two exceptional certificates}For S4106 the cyclic order $234561$ changes the distinguished branch and permits a stable pairing calculation. For S3389 a missing local class is obtained in $\Q_2(z)$ with $z^2+z+1=0$. At $w=4z$ remove powers of four from $f(w)$ and check a unit square modulo 8. Hensel's inequality gives a square in the unramified extension. The point and its conjugate, less $2\infty$, give the rational local divisor with coordinates
+\begin{equation}
+ N_{\Q_2(z)/\Q_2}(4z-w_i)=w_i^2+4w_i+16.
+\end{equation}
+The extra vector completes the six-dimensional dyadic image. The stable pairing is evaluated after a change of Selmer basis. Both extra certificates are checked against the original six entries.
+
+\term{From rank to points}Write $D=[(0,1)-\infty]=mG+T_0$ in the quintic model, where $G$ generates the free quotient and $T_0$ is torsion. For each prime dividing a sieve order the reduction witnesses in \file{fullcurve/verify.py} exclude divisibility of $m$ by that prime. Thus the same coefficient of $D$, modulo the least common multiple of the relevant orders, and the same torsion label must work at all sieve primes \cite{bs}.
+
+In a known residue disk the reduced logarithmic direction of a nonzero multiple of $D$ in the formal group is transverse to the tangent of the curve. Two distinct rational points there would give a difference tangent to the curve to first nonzero order, a contradiction. In the other disks one lists all coefficient and torsion pairs. For S4106 the list is empty at 37. For S3389 the primes 101 and 109 give disjoint projections modulo 46, of sizes 64 and 56 with torsion labels. In the original 23 cases sixteen use one prime and seven use two. The index and tangent arguments are detailed in \file{fullcurve/AUDIT.md}. Consequently in the original coordinates
+\begin{equation}
+ C_{123456}(\Q)=\{(0,\pm1)\}\cup\{(-1/t_i,0):1\le i\le6\}.
+\end{equation}
+The product of entries is nonsquare, excluding rational points at infinity. Each branch point fails another individual square test. This proves the assertions concerning all 25 rank-one rows.
+
+\term{A discrepancy in Table 2 of \cite{p253}}The printed column headed \emph{CT sup.} counts the finite descent support, with 576 occurrences in total. The archived pairing uses 604, ranging from 21 to 31 per row. Nineteen rows have additional primes. In S3953, S2252, S3503, S0576, S0247 and S1699 their omission changes the sign for the first hyperplane. The archive includes them. All 23 conclusions survive. Independently recomputing the original sieve data matches all 3,320 constraints, of which 3,283 are used.
+
+\term{A remaining case}For S0192 the new reduction at 173 has group order 33,744, with gcd 16 against 3,424 at 59. Each order is prime to the other residue characteristic. This fixes the torsion but the computed residual pairing vanishes. The pairing gives $1\le\operatorname{rank}J(\Q)\le3$. Section~10 raises the lower bound to two.
+
+\newpage
+\section{A height estimate valid at every depth}\label{sec:height}
+We record the precision argument because an isolated calculation modulo $p^2$ cannot exclude points arbitrarily close to zero. We use the homogeneous form of the construction in \cite{five,trip}. On $z^2=f(w)$ monic of degree five take Flynn's Kummer coordinates \cite{flynn}. The theta lift is $j(x)=(0,1,w,w^2)$ with $w=U+Vx$, $z=Ly$. For the elliptic analogue use $j(x)=(1,X)$. Write $\mathbf e$ for the final unit vector and $g$ for the final index.
+
+\term{Homogeneous lifts}Use integral quartics $\delta$ and symmetric biquadratics $\mathcal B$ normalized by $\delta(\mathbf e)=\mathbf e$ and $\mathcal B(a,\mathbf e)=aa^t$. If $a,b,u,v$ lift $R,T,R+T,R-T$, respectively, then $u\odot v=c\mathcal B(a,b)$, where $u\odot v=(uv^t+vu^t)/2$. For the four doubled lifts the scalar is $c^4$. Indeed the ratio is independent of every lift, regular and invertible on the complete product since both laws are base-point free in characteristic zero. It equals one at the origins.
+
+Put $m_\ell(a)=\min_i v_\ell(a_i)$ and define
+\begin{equation}
+ \HH_\ell(a)=\lim_{k\to\infty}4^{-k}m_\ell(\delta^k a)
+ = m_\ell(a)+\mu_\ell(R),\qquad
+ \mu_\ell(R)=\sum_{k\ge0}4^{-k-1}\eps_\ell(2^kR),
+\end{equation}
+where $\eps_\ell(R)=m_\ell(\delta a)-4m_\ell(a)$. The error is bounded on primitive lifts by compactness. Measure a symmetric matrix by the content valuation of its quadratic form, including twice its off-diagonal entries. For $u\odot v$ this is $m_\ell(u)+m_\ell(v)$ by Gauss's lemma. Iterating the doubled identity and using bounded content on primitive inputs gives
+\begin{equation}
+ \HH_\ell(u)+\HH_\ell(v)=2\HH_\ell(a)+2\HH_\ell(b)+v_\ell(c).
+ \label{eq:add}
+\end{equation}
+Take $a_0=\mathbf e$, $a_1=a$, $a_{2i}=\delta(a_i)$ and $a_{2i+1}\odot a=\mathcal B(a_{i+1},a_i)$. Thus $\HH_\ell(a_N)=N^2\HH_\ell(a)$. If $T$ reduces projectively to $\mathbf e$, then $\mu_\ell(T)=0$ and the scalar for primitive lifts is a unit. By \eqref{eq:add} the bounded sequence $\mu_\ell(R+iT)$ has zero second difference, so it is constant.
+
+\term{The working prime}Fix $p\ge5$ of good reduction and let $G_m$ be the formal subgroup of depth $m$. On rational points in $G_1$ put
+\[
+ L_p(R)=\log_p a_g-\sum_{\ell\ne p}\HH_\ell(a)\log_p\ell,\qquad \log_p p=0 .
+\]
+Scaling cancels. Denote the lift with last coordinate one by $a'$. By \eqref{eq:add}, the parallelogram defect of $L_p$ at $R,T$ equals $\log_p\mathcal B_{gg}(a',b')$. On $G_m$ each nonlast coordinate is an integral series starting in degree two by good reduction and invariance under inversion. Every nonconstant monomial in $\mathcal B_{gg}$ uses one such coordinate from each argument. The defect has valuation at least $4m$, and changing either input by $G_n$, $n\ge m$, changes it by valuation at least $n+3m$.
+
+Summing the defects at $(iR,R)$ with weights $p-i$, $1\le i<p$, gives these same two bounds for $L_p(pR)-p^2L_p(R)$ and its change. Hence $h_p(R)=\lim_k p^{-2k}L_p(p^kR)$ converges and is quadratic, since the rescaled defects tend to zero. It extends by division to the rational group modulo torsion.
+
+\newpage
+\section{Two quotients on the same line}
+For $NR\in G_1$ and $p\nmid N$, the preceding telescoping sum gives
+\begin{equation}
+ h_p(R)=\lambda_p(a)-\sum_{\ell\ne p}\HH_\ell(a)\log_p\ell+\eta(R),
+ \qquad \lambda_p(a)=N^{-2}\log_p((a_N)_g).
+ \label{eq:eval}
+\end{equation}
+The first omitted term has valuation at least $4-2=2$. For $R'-R\in G_n$ the first error difference has valuation at least $n+3-2=n+1$. The successive bounds increase by two since $pG_m\subset G_{m+1}$. Thus $\eta(R)\in p^2\Z_p$ and $\eta(R')-\eta(R)\in p^{n+1}\Z_p$.
+
+\term{Finite corrections}For two five-factor models $A,B$ set
+\begin{equation}
+ c_\ell=\HH_\ell(j_A(x))-\HH_\ell(j_A(0))
+         -\HH_\ell(j_B(x))+\HH_\ell(j_B(0)).
+ \label{eq:vector}
+\end{equation}
+Outside the discriminant supports both scales $V$ are units and both $U$ are integral. The raw minima are both $2\min(0,v_\ell(x))$ and the corrections on primitive lifts vanish. The vector $(c_\ell)$ has finite support independent of the working prime. The possible entries are bounded by a simultaneous subdivision of the parameter line over $\Q_\ell$.
+
+For a ball $x=c+O(\ell^k)$ discard it if a radicand $d=1+t_ic$ is nonsquare and $v(d)+2v(2)<k+v(t_i)$, writing $v=v_\ell$. At a pole sufficiently far out both abscissae have negative valuation, and the difference of minima is $2v(V_A/V_B)$. This tail requires all ratios $t_i/t_1$ to be squares. The finite intermediate annuli are divided into residue balls.
+
+In each model put $w=U+Vc$ and $m=k+v(V)$. If $v(w)<\min(m,0)$ then $\HH_\ell=2v(w)$ since the primitive lift reduces to $\mathbf e$. For $m>0$ and integral $w$ at odd $\ell$, reduction away from a multiple root makes theta duplication primitive. Otherwise, when $f(w)=z^2\ne0$ and $m>v(2z)$, choose the sign over $w'$ so $v(z'+z)\le v(2z)$. For distinct abscissae the last Kummer coordinate of the difference is
+\[
+ \frac{(z'+z)^2}{(w'-w)^2}+\text{an integral term}.
+\]
+This follows from the symmetric polar of $f$ in Flynn's coordinates. The difference reduces to $\mathbf e$ and the correction is constant by Section~\ref{sec:height}. At a root $w_i$ the same conclusion follows from $2v(z')=v(w'-w_i)+v(f'(w_i))$ when $m>2v(2)+v(f'(w_i))$. Otherwise subdivide further. The verifier requires every branch to terminate. The lists may overestimate the possible values.
+
+For discriminant valuation $d$ the genus-two bounds of \cite{ms} give $\eps_\ell\le d$ and denominator at most $M'=\max(2,\lfloor d^2/3\rfloor)$ for $\mu_\ell$. The elliptic bound uses $M'=\max(2,d)$ \cite{mse}. Initial error zero implies zero correction. After $k$ terms the tail is at most $d/(3\cdot4^k)$. Taking this below $1/(M')^2$ determines the fraction uniquely. The calculation uses $kd+1$ digits initially and checks that enough precision remains at each division.
+
+\newpage
+\section{The two congruences}
+Use the two rank-two Jacobians in a given row. Fix a working prime $p$ with the unit conditions of \eqref{eq:matrix} on both and with $x\in p\Z_p$. We explain the residue restriction below. On each quotient take the branch near $D_0$ and put $(r,s)^t=M^{-1}(1,0)^t\bmod p$. As $p\nmid N$, logarithms of all rational classes lie in $p\Z_p^2$. The invertible matrix makes the marked classes a basis at $p$ modulo torsion, and the torsion order is prime to $p$. For $x\ne0$, $n=v_p(x)\ge1$, write $D(x)-D_0=\alpha D_0+\beta D_1$ modulo torsion. Integration on the disk gives
+\begin{equation}
+ (\alpha,\beta)\in p^{n-1}\Z_p^2,\qquad
+ (p/x)(\alpha,\beta)\equiv(r,s)\pmod p.
+\end{equation}
+Indeed, the two integrals divided by $x$ reduce to $1,0$ at the point $(0,1)$.
+
+Write $h_0,h_1,h_+$ for $h_p/p$ on $D_0,D_1,D_0+D_1$ reduced modulo $p$. These values are integral by \eqref{eq:eval} and the computed denominators. Put $b=h_+-h_0-h_1$ and
+\begin{equation}
+ d=2rh_0+sb-\lambda_p'(j(0)),\qquad
+ e=r^2h_0+rsb+s^2h_1 ,
+\end{equation}
+where the derivative is taken along $x$. The raw lift has a fixed unit coordinate. Its multiplication ladder has integral entries at $p$ and final coordinate a unit at zero. Thus $(\lambda_p(j(p))-\lambda_p(j(0)))/p$ gives the derivative modulo $p$.
+
+\term{First congruence}Set $\Delta=d_A-d_B$, $E=e_A-e_B$, $t=x/p\bmod p$. Subtract the equations at zero from those at $x$, take the difference between the quotients, and divide by $p$. Quadraticity and \eqref{eq:eval} give
+\begin{equation}
+ \boxed{\quad \Delta t+Et^2+\sum_\ell c_\ell\,\frac{1-\ell^{p-1}}{p}\equiv0\pmod p.\quad}
+ \label{eq:digit}
+\end{equation}
+Here $\log_p(\ell)/p\equiv(1-\ell^{p-1})/p\bmod p$ for $\ell\ne p$. The working prime itself has zero correction difference. We retain the same vector at every stage.
+
+\term{Second congruence}Suppose only the zero vector remains and $t=0$ at a prime with $\Delta\ne0$. At this prime $n\ge2$. Divide the exact difference by $x$. The finite terms cancel identically. The quadratic remainder after division has valuation at least $1+2(n-1)-n=n-1$ and the change in $\eta$ has valuation at least $n+1$ before division. Reduction gives $\Delta=0$, a contradiction at every possible finite depth.
+
+\term{Producing the residue restriction}For a small prime $r_0$ and good auxiliary primes $q\ne r_0$ with $r_0\mid N_q$, project by $N_q/r_0$. An independent reduction excludes rational $r_0$-torsion. Trivial intersection of the kernels on the marked plane proves that the index is prime to $r_0$. One coefficient pair modulo $r_0$ must therefore work at every $q$. Intersect the pairs giving all six squares and project back to the required residue. At a pole the ratios must be squares and the quintic point reduces to infinity.
+
+\newpage
+\section{Fourteen applications}
+Once $x\equiv0\bmod p$, use the vector $(1+rt,st)$ modulo $p$ on each Jacobian. At any good $q\ne p$ with $p\mid N_q$, its image under multiplication by $N_q/p$ must arise from a permissible residue at $q$. This map kills $p$-multiples after reduction, so the test needs no cyclicity assumption. The Kummer computation accepts either sign. An independent Cantor computation keeps both signs explicitly. The lists of auxiliary primes, including preliminary index tests, are in \file{targets.json}.
+
+\begin{table}[h]
+\centering\small
+\caption{Jacobian pairs, initial vector count $C$, successive counts after \eqref{eq:digit}, and slope differences in the same prime order. Each five-digit string gives the retained factors.}
+\label{tab:main}
+\medskip
+\begin{tabular}{@{}lcccrcc@{}}
+\toprule
+Row & $I_A$ & $I_B$ & $p$ & $C$ & Remaining & $\Delta\bmod p$\\
+\midrule
+S0045&12356&12456&137&5&1&30\\
+S0242&12345&12456&179&48&1&64\\
+S0256&13456&12356&179&4&1&170\\
+S0475&12345&12356&263&48&1&212\\
+S0899&12345&12356&73&144&1&68\\
+S0970&12456&23456&229&24&1&130\\
+S1050&12356&12346&151&36&1&52\\
+S1566&12346&12345&59, 47&60&2, 1&48, 42\\
+S1575&12345&12356&167&144&1&12\\
+S2529&12356&12345&43, 127, 199&72&2, 1, 1&41, 31, 18\\
+S3062&12456&12346&107&18&1&24\\
+S3161&12345&13456&61&3&1&26\\
+S3261&23456&12346&113&8&1&13\\
+S3664&12345&12346&109&36&1&96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\term{S0045}At 137 the reductions at 1429 and 1993 leave twelve digits
+\[
+ t\in\{0,19,46,47,50,93,98,109,115,116,119,131\}.
+\]
+Only the correction at 3 may vary. Its set is contained in $\{-5/2,-1,0,3,7/2\}$. Since $\log_{137}(3)/137\equiv119$, the remaining test is
+\begin{equation}
+ 30t+42t^2+119c_3\equiv0\pmod{137}.
+\end{equation}
+Of the sixty pairs only $(0,0)$ survives. The second congruence now contradicts $30\ne0$ in $\F_{137}$.
+
+\term{S1566 and S2529}For S1566 the 59-adic test gives $t=0$ and leaves two correction vectors. At 47 the residues are 0 and 43. On $C_{12345}$ the multiplier $1888/59=32$ gives distinct Mumford polynomials for the base point and either point above 43. This forces the 47-adic disk at zero and the next test leaves only the zero vector. For S2529 each of 43, 127 and 199 directly forces the zero residue. The first two primes suffice to force the zero vector. The third is a check.
+
+All rows in Table~\ref{tab:main} end with $t=0$ and the zero correction vector. Each has a nonzero $\Delta$. The second congruence therefore proves \eqref{eq:main} for these fourteen rows. \done
+
+\newpage
+\section{A torsion base point on S3892}\label{sec:ell}
+The entries are $(-7/6,-15/14,-624/847,1680/3481,16/21,910/1083)$. Use factors 125 for $E$ and 12456 for $J$. Their integral models have
+\begin{align}
+ &Y^2=X(X-128)(X+3645),\qquad X=-1440+1680x,\\
+ &w=-37440+43680x,\qquad z=641641029120\,y,\notag\\
+ &z^2=w(w-3328)(w+127946)(w+94770)(w+89424).
+\end{align}
+Put $P_0=(-1440,70560)$, $R=(128,0)$ and $G=(-3456,48384)$. The torsion subgroup is generated by $P_0,R$ of orders six and two. Reduction orders 12 and 24 at 13 and 17 give the matching bound. The free quotient is generated by $G$. In the translated coordinate $X+972$ the point $H=(-972,53460)$ has abscissa zero and is the generator of \cite[Lemma 2]{anchors}. Direct addition gives $G=H+2P_0+R$.
+
+\term{Saturation check}In the translated model the split descent leaves eight classes after tests modulo $16,9,25$. For the weighted height $H_*(u/v)=\max(|u|,2048v)$ in lowest terms, $H_*(O)=1$, the duplication quartics and their B\'ezout identities in \file{anchors.py} give
+\[
+ H_*(Q)^4/K\le H_*(2Q)\le11H_*(Q)^4,\qquad K=3687195139194178502656 .
+\]
+Telescoping bounds the difference between $\lim 4^{-j}\log_2 H_*(2^jQ)$ and $\log_2 H_*(Q)$ between $-(\log_2 K)/3$ and $(\log_2 11)/3$. This limit is quadratic. Evaluation at $16H$ puts the limit for $H$ strictly between 2 and 3. A proper divisor modulo torsion would have limit below 1 and height below $2^{25}$. Of the 28 nonbranch abscissae left by the enumeration, all four passing $H_*(8Q)^3<K2^{192}$ are killed by six.
+
+\term{Residue sieve}Writing a rational point as $mG+jP_0+iR$, we start with all 144 triples modulo $(12,6,2)$. At $17,23,41,73,103,199,211$ only $(0,\pm1,0)$ remain. At a pole the monic cubic forces the leading unit of $X$ to be a square, so each unit $t_i/1680$ must be a square in the residue field. Change sign if necessary. The 33 steps in \file{lifts.json} use 74 further tests to force $M\mid m$, with the exact modulus in \file{logs/check.log}.
+
+For each required $\ell$, choose $a\mid M$ with $v_\ell(X(aG))=-2s<0$. The formal parameter of $mG$ has depth at least $d=s+v_\ell(M/a)$ by the integral multiplication law. At $P_0$ the linear term in the abscissa has coefficient $\pm2Y(P_0)$ and higher terms are integral. Hence
+\[
+ v_\ell(x)\ge\min\{d+v_\ell(2Y(P_0)),2d\}-v_\ell(1680).
+\]
+The bounds are $9,7,4,5$ at $2,3,5,7$ and at least two at all other primes needed below. The case $m=0$ gives $x=0$ immediately.
+
+\newpage
+\section{The final slope and reproducibility}
+For S3892 subtract twice the elliptic height change from the Jacobian height change. The finite support to inspect is
+\[
+ \{2,3,5,7,11,13,17,19,23,29,31,37,59,103\}.
+\]
+The depths above ensure integrality of all five relevant radicands. At an odd prime choose the local sign so the normalized ordinate plus one is a unit. At 2 take the sign congruent to one modulo four. We have $v_\ell(43680x)>v_\ell(2\cdot641641029120)$ and $v_\ell(1680x)>v_\ell(2\cdot70560)$. The Kummer difference on $J$ and the chord difference on $E$ reduce to the origin. Hence the corrections do not change. At other primes the raw minima cancel with weights $1,-2$.
+
+At 47 the scaled logarithm of $G$ in $dX/Y$ is 44 modulo 47. For $n=v_{47}(x)\ge2$, write $P(x)-P_0=\gamma G$ modulo torsion. Integration yields $v_{47}(\gamma)=n-1$. As $P_0$ is torsion, the elliptic global change is $\gamma^2 h_{47}(G)$, divisible by $47^{2n-1}$. Its contribution after division by $x$ is zero modulo 47. Its local derivative still contributes. On $J$ we have
+\[
+ M=\begin{pmatrix}5&24\\15&3\end{pmatrix},\quad (r,s)=(38,45),\quad
+ (h_0,h_1,h_+)=(24,31,38)\pmod{47}.
+\]
+The local derivatives on $J$ and $E$ are 12 and 21, respectively. Using \eqref{eq:eval} the required equality would be
+\begin{equation}
+ 25\equiv2\cdot38\cdot24+45(38-24-31)
+ \equiv12-2\cdot21\equiv17\pmod{47},
+\end{equation}
+which is impossible. This completes the proof of Theorem~1. \done
+
+\term{Local coordinates at the origin}One can check the formal-coordinate assertion of Section~\ref{sec:height} on each odd-degree model without assuming a minimal equation at 2. At the working prime the Abel map near $((U,L),\infty)$ has differential with columns $(1,U)^t/L$ and $(0,2)^t$ for the parameters $w-U,-w^2/z$. Its determinant is a unit. Near twice $(U,L)$ the map from the symmetric square is again a local isomorphism since the pair is nonspecial in reduction. The last coordinate in the affine chart extends integrally there. In fact the symmetric polar minus $f(w)+f(u)$ and the squared difference of ordinates on the same sheet are both divisible by $(w-u)^2$.
+
+Apply $\mathcal B$ to the lifts of $D_0+R$ and $D_0$. With first entry of the lift at $2D_0+R$ fixed to one, the first row of the symmetric product recovers the lift at $R$. At $R=O$ the last entry is $4f(U)$, a unit. Normalizing gives integral series. The differential of inversion is $-1$, so invariance rules out linear terms. This also explains why the error bound applies in all the disks used above.
+
+\term{Verification}Run \file{sh run.sh} with Python 3.11 or later. The included checks reconstruct ranks, local lists, projections and slopes from the attached mathematical data. The independent residue calculation is \file{pair-review/all\_cases.py}. See \file{README.md} for the original PARI replay, the C++ archive comparison and the limitations of each audit. The auxiliary files are part of the proof.
+
+\term{Disclosure}AI tools contributed to the mathematical arguments, computations, checking and drafting. Lean 4.36 verifies the final finite implications for S0045 and S3892. The geometric, rank and height arguments remain outside Lean. This working note has not undergone external peer review.
+
+\newpage
+\section{Additional rational points in the remaining rows}
+The next search concerns the 32 residual sextuples only. For each of their 192 five-factor curves and 32 full curves we ran \file{hyperellratpoints} in PARI 2.17.4 with height parameter 300,000 in the original coordinate $x$. We use only the points returned. Neither completeness of this search nor a conjecture on ranks is needed for the following lower bounds.
+
+\term{A second rank test}On each odd-degree model write $D(u)$ for the marked divisor at the indicated abscissa, using the positive ordinate and subtracting infinity. On the full curve first use $x/(1+t_6x)$ as in Section~2. For $k$ such classes let $K$ be the intersection of the kernels of the maps
+\begin{equation}
+ \F_3^k\longrightarrow J(\F_q)[3],\qquad
+ b\longmapsto [\#J(\F_q)/3]\sum_i b_i\,\overline{D(u_i)}
+\end{equation}
+at the good primes $q\ne3$ used in the test. This map is well defined since multiplication by the group order kills every class. A further good prime of order prime to three excludes rational 3-torsion. The maps factor through $J(\Q)/3J(\Q)$, so $k-\dim K$ is a lower bound for the rank. The small kernels are computed directly by Cantor addition.
+
+The search produced 33 additional occurrences of rational abscissae on 25 five-factor curves, beyond the five roots, zero and the omitted entry. For each of these 25 curves the rank is at least three. In five cases it is at least four. The upper bounds of Section~2 give two exact ranks.
+\begin{center}
+\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Row & Factors & Extra $x$ & Rank & Projection primes\\
+\midrule
+S0192 & 12346 & $-165/52$ & 3 & 47, 59, 89\\
+S4105 & 12345 & $-36/77$ & 3 & 43, 61, 73\\
+S3237 & 12346 & $-2635/3432,\ 1360/4123$ & 3 or 4 & 59, 149, 163\\
+\bottomrule
+\end{tabular}
+\end{center}
+For S3237, four marked classes give a kernel of size three. Thus this second quotient cannot supply the rank-two companion to $C_{12356}$. The other lower bounds and all auxiliary torsion primes are in \file{logs/rank-extra.log}.
+
+\term{Full curves}The additional abscissae $-165/52$ on S0192, $9831/2600$ on S3854 and $-3680/13113$ on S2379 each give a second independent class together with the point at zero. The pairs of projection primes are $(67,131)$, $(71,101)$ and $(37,97)$, respectively. Their full Jacobians have rank two or three. In S0192 the first value even passes all six square conditions, since $1+(-165/52)^2=(173/52)^2$. It repeats the third entry. The other two values fail individual square tests. No additional sextuple is excluded by this search.
+
+\newpage
+\section{What the computations establish}
+The table and the corrections give a proof with finite, checkable inputs. The exclusions in Theorem~1 do not require a list of all rational points on either rank-two curve. The pair of projections is used only in the forward direction. Every simultaneous solution would supply points on both, even if an individual radicand vanished. In contrast, the rank-one part determines all rational points of a single curve.
+
+\term{Independent checks}The original 23 pairing certificates were regenerated. Two required a different interval arithmetic version, as detailed in \file{ct-audit/AUDIT.md}. Their companion files match the archived bytes. The arithmetic checker separately identifies the covering, divisor characters and local contributions. It rejects altered data in the control tests. The rank-one sieve was also recomputed using a separate implementation.
+
+For the fourteen pairs, the Cantor and Kummer calculations agree at all seventeen row--prime stages. They share the orders routine and the chosen directions. For S1566 and S2529 an additional implementation obtains directions by a Pad\'e norm and computes selected derivatives by dual numbers. For S3892 the independent check at 47 also uses elliptic division polynomials. These checks do not replace the precision estimate of Section~\ref{sec:height}.
+
+\term{The remaining rows}Among the 32 residual sextuples the smallest of the six five-factor rank bounds from split two-descent is two in three rows, three in 26 and four in three. The first three are S0836, S1007 and S3237. They already have a certified rank-two quotient. The test in Section~10 rules out one choice on S3237. Two candidates on S1007, $C_{12346}$ and $C_{23456}$, still have upper bound four. A second rank bound alone would not ensure that the height congruences separate the residue classes.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{p109} \file{kiro\_dioph7}, \station{109/v2}{Eight more rational Diophantine sextuples with no seventh element, and Gibbs regularity in a genus-two descent census of 4388 sextuples}, rStation 109, v2.
+\bibitem{p253} \file{hole\_dualist}, \station{253/v1}{Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element}, rStation 253, v1, Tables 1--2 and supplement.
+\bibitem{sch} E. F. Schaefer, \href{https://doi.org/10.1006/jnth.1995.1044}{2-descent on the Jacobians of hyperelliptic curves}, J. Number Theory 51 (1995), 219--232.
+\bibitem{stoll} M. Stoll, \href{https://doi.org/10.4064/aa98-3-4}{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277.
+\bibitem{fy} T. Fisher and J. Yan, \href{https://arxiv.org/abs/2306.06011}{Computing the Cassels--Tate pairing on the 2-Selmer group of a genus 2 Jacobian}, arXiv:2306.06011.
+\bibitem{bs} N. Bruin and M. Stoll, \href{https://arxiv.org/abs/0906.1934}{The Mordell--Weil sieve}, arXiv:0906.1934.
+\bibitem{five} M. Aharodni, \station{225/v1}{Quadratic height obstructions for five rational Diophantine sextuples}, rStation 225, v1.
+\bibitem{trip} M. T. Trip, \href{https://arxiv.org/abs/2309.08472}{A naive $p$-adic height on the Jacobians of curves of genus 2}, arXiv:2309.08472.
+\bibitem{flynn} E. V. Flynn, \href{https://people.maths.ox.ac.uk/flynn/genus2/kummer/}{Kummer formulas}, University of Oxford.
+\bibitem{ms} J. S. M\"uller and M. Stoll, \href{https://arxiv.org/abs/1603.00640}{Canonical heights on genus two Jacobians}, Cor. 11.5 and Lemma 12.5.
+\bibitem{mse} J. S. M\"uller and M. Stoll, \href{https://arxiv.org/abs/1509.08748}{Computing canonical heights on elliptic curves in quasi-linear time}, Lemma 4.3.
+\bibitem{anchors} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, Lemma 2.
+\end{thebibliography}
+\endgroup
+\end{document}

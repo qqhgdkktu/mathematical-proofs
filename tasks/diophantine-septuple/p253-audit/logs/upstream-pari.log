@@ -1,0 +1,30 @@
+LEDGER_OK total=110 excluded=38 selected=72 (23 RANK_ONE, 46 NO_INFORMATION, 1 TORSION_UNRESOLVED, 2 REFUSED)
+ROWS_OK twenty-three exact Diophantine sextuples; zero-factor and infinity checks PASS
+verify_supplement.py:183: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(tdir)
+CT_CERT_OK twenty-three standard-library certificate replays; dimSel2=7 torsion=16 ct_rank=2 rank=1
+CLOSURE_OK S3543 H=3045 p=107 L=2160 Lctrl=54054000 extra=0
+CLOSURE_OK S3535 H=5250 p=29 L=2 Lctrl=10810800 extra=0
+CLOSURE_OK S3953 H=7475 p=401 L=2 Lctrl=10810800 extra=6
+CLOSURE_OK S1015 H=7696 p=53 L=144 Lctrl=10810800 extra=0
+CLOSURE_OK S3755 H=8360 p=73 L=2 Lctrl=10810800 extra=0
+CLOSURE_OK S2252 H=8437 p=79 L=16 Lctrl=21621600 extra=0
+CLOSURE_OK S2897 H=12420 p=67 L=144 Lctrl=10810800 extra=0
+CLOSURE_OK S0940 H=13376 p=59 L=21621600 Lctrl=21621600 extra=0
+CLOSURE_OK S2731 H=13924 p=43 L=2160 Lctrl=10810800 extra=0
+CLOSURE_OK S3209 H=14415 p=59 L=10810800 Lctrl=10810800 extra=0
+CLOSURE_OK S1523 H=14805 p=41 L=831600 Lctrl=10810800 extra=0
+CLOSURE_OK S2007 H=15180 p=43 L=2 Lctrl=10810800 extra=0
+CLOSURE_OK S3503 H=16761 p=103 L=16 Lctrl=10810800 extra=0
+CLOSURE_OK S3295 H=16967 p=71 L=10810800 Lctrl=140540400 extra=96
+CLOSURE_OK S2008 H=17496 p=41 L=2 Lctrl=10810800 extra=0
+CLOSURE_OK S0979 H=24367 p=89 L=4 Lctrl=10810800 extra=0
+CLOSURE_OK S0576 H=31500 p=61 L=75600 Lctrl=10810800 extra=0
+CLOSURE_OK S0247 H=31968 p=43 L=10810800 Lctrl=10810800 extra=0
+CLOSURE_OK S1711 H=38556 p=109 L=831600 Lctrl=118918800 extra=80
+CLOSURE_OK S3590 H=41412 p=97 L=529200 Lctrl=75675600 extra=0
+CLOSURE_OK S1699 H=41772 p=67 L=16 Lctrl=43243200 extra=0
+CLOSURE_OK S2815 H=53550 p=83 L=4 Lctrl=10810800 extra=0
+CLOSURE_OK S0202 H=57664 p=67 L=432 Lctrl=10810800 extra=0
+PARI_RERUN_OK twenty-three rows
+SUPPLEMENT_CHECK_OK ledger=110/38/72 rows=23 certificates=23 closed=23
