@@ -1,0 +1,14 @@
+spectator 0.0 delta t 1e-05 transition gap -1.2861851907408628e-05 norm 1.0008075903925364
+spectator 0.0 delta t 0.0 transition gap 2.220446049250313e-16 norm 0.9999999999999938
+spectator 0.0 delta t -1e-05 transition gap 1.2861630767690979e-05 norm 0.9991951325457039
+spectator 0.3 delta t 1e-05 transition gap -1.286185190796374e-05 norm 1.0008071202817608
+spectator 0.3 delta t 0.0 transition gap 0.0 norm 0.9999999999999932
+spectator 0.3 delta t -1e-05 transition gap 1.2861630766580756e-05 norm 0.9991946624099046
+spectator 1.0 delta t 1e-05 transition gap -1.2861851907630673e-05 norm 1.0008068849904366
+spectator 1.0 delta t 0.0 transition gap 8.326672684688674e-16 norm 0.9999999999999931
+spectator 1.0 delta t -1e-05 transition gap 1.2861630767579957e-05 norm 0.9991944269075818
+complex case 0 (np.float64(0.00881459439902027), np.float64(0.8708959295343021))
+complex case 1 (np.float64(0.008001232898800559), np.float64(0.8849117508789044))
+complex case 2 (np.float64(0.010295606506347754), np.float64(0.8773151299351162))
+complex case 3 (np.float64(0.008753105127771832), np.float64(0.8714439745981877))
+PASS 13 Schur contractions and channel evaluations

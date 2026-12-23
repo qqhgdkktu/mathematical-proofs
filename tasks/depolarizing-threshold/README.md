@@ -10,6 +10,8 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 23 Dec · Exact degree-two threshold on five qubits | [Proof](audit/degree-two/PROOF.md) | [Russian PDF](reports/c11-degree-two-ru.pdf) · [Details](audit/degree-two/) | [Checks](audit/degree-two/logs/replay.log) |
+| 23 Dec · Three necessary Pauli weights | [Summary](#operator-weights) | [Russian PDF](reports/c11-pauli-weights-ru.pdf) · [Details](audit/pauli-weights/) | [Checks](audit/pauli-weights/logs/) |
 | 23 Dec · All 15 cuts and the five-use upper bound | [Summary](#uniform-radii) | [Russian PDF](reports/c11-radius-ru.pdf) · [Proof](audit/update-20261223/) | [Checks](audit/update-20261223/logs/) |
 | 23 Dec · Product inputs and multiple critical triples | [Summary](#uniform-radii) | [Russian PDF](reports/c11-products-ru.pdf) · [Proof](audit/update-20261223/basis/) | [Checks](audit/update-20261223/basis/logs/) |
 | 22 Dec · Five-use variance and stability of two triples | [Summary](#local-stability) | [Russian PDF](reports/c11-branches-ru.pdf) · [Proof](audit/update-20261222/) | [Checks](audit/update-20261222/logs/) |
@@ -66,6 +68,14 @@ The [original five-use preprint](reports/five-use-en.pdf) uses stationarity in b
 | 0.221494076 | [22 December note](audit/update-20261222/) | `python -B audit/update-20261222/five/check.py` and the variance comparison |
 | 0.221494056 | [23 December, product estimates](audit/update-20261223/basis/) | `python -B audit/update-20261223/replay.py basis` and the variance comparison |
 | 0.22149396 | [23 December, direct certificate](audit/update-20261223/) | `python -B audit/update-20261223/replay.py five` |
+
+### Operator weights
+
+The [degree-two proof](audit/degree-two/PROOF.md) allows unrestricted complex pure inputs on five qubits and all simultaneous one-site and two-site terms in the operator. The threshold is exactly q₁ = 3(1 − 1/√2)/4 ≈ 0.219669914110089. At q₁ a nonscalar operator gives equality for a given input if and only if that input factors across some bipartition. The proof bounds the contribution from every pair using the impurity of its input marginal.
+
+The [Pauli weight note](audit/pauli-weights/) allows **every** operator weight. Subtract the scalar part and normalize the Hilbert–Schmidt norm to one. At q₃ every pair of input and nonscalar operator with a nonpositive quadratic form must have squared mass above 45% in weight one, 4.1% in weight two and 2.05% in weight three, simultaneously. The six-use tests in this note cover 144 fixed inputs only. The degree-two theorem supersedes the earlier numerical bracket in Section 4 of that note.
+
+OpenAI Codex contributed to the proofs, search, code, verification and writing. Both research notes are available for technical review. Neither has external peer review or a Lean formalization. See the [verification commands](../../docs/verification.md#degree-two-and-necessary-pauli-weights).
 
 ### Uniform radii
 
@@ -258,6 +268,10 @@ The [audit driver](audit/lean.py) checks the coverage of all 72 named theorems, 
 Artificial intelligence assisted the derivation, implementation, checks and writing. No peer review or priority is claimed. [Audit scope](AUDIT.md) and [document build](paper/README.md) are included. See the [BibTeX entry](CITATION.bib), [citation metadata](CITATION.cff) and [file digests](SHA256SUMS). The [original archived computation and preprints](https://github.com/qqhgdkktu/depolarizing-threshold/tree/ed970b2983c2821b191a800a50ff1f408cdfde5d) identify the exact revision used for the December 12 spectral results.
 
 ## По-русски
+
+**[Операторы степени до двух](reports/c11-degree-two-ru.pdf).** Для произвольного пятикубитного входа и всех одно- и двухкубитных слагаемых одновременно получен точный порог 3(1 − 1/√2)/4. Равенство с нескалярным оператором на границе возможно ровно для произведений хотя бы по одному из 15 разрезов.
+
+**[Три обязательных веса Паули](reports/c11-pauli-weights-ru.pdf).** Для произвольной степени и неположительной формы при q₃ установлены необходимые доли весов 1, 2 и 3. После удаления скалярной части они строго больше 45%, 4,1% и 2,05% квадрата нормы Гильберта–Шмидта. Обе работы подготовлены при существенном участии OpenAI Codex и ожидают независимой проверки.
 
 Из корня [общего репозитория](../../) перейдите в каталог проекта командой `cd tasks/depolarizing-threshold`. Команды проверки приведены в [Reproduction](#reproduction).
 

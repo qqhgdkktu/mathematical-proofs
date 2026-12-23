@@ -1,0 +1,32 @@
+PASS signatures rebuilt from the prior two archives {'rays.npz': 'd1e6c4070cca129c28fb0cc3aa88b85612f5e348dd429cf64bcbede96bd9aa54', 'lifts.npz': '86dcc8143921660124d6fa8abfebfa104d5c8c9f0be234ed55a8c5536c92bccf'}
+tilted minimum lower bound 8.404002848482688e-10 maximum 0.09469836806606084
+tilted 0 72
+tilted 1e-6 70
+tilted 1e-4 69
+tilted 1e-3 67
+tilted 1e-2 55
+tilted 5e-2 7
+released minimum lower bound 8.0730564240036e-12 maximum 0.11327074409799283
+released 0 72
+released 1e-6 67
+released 1e-4 64
+released 1e-3 60
+released 1e-2 48
+released 5e-2 2
+combined minimum lower bound 8.0730564240036e-12 maximum 0.11327074409799283
+combined 0 144
+combined 1e-6 137
+combined 1e-4 133
+combined 1e-3 127
+combined 1e-2 103
+combined 5e-2 9
+separated from prior and each other 1e-4 116 [103, 132, 54, 102, 85, 60, 96, 110, 115, 27, 30, 57, 137, 89, 114, 68, 134, 98, 139, 62, 26, 104, 56, 91, 39, 38, 19, 32, 35, 53, 3, 90, 136, 18, 126, 69, 105, 63, 99, 42, 106, 135, 58, 29, 93, 130, 22, 64, 140, 75, 94, 73, 66, 5, 100, 24, 25, 20, 34, 143, 92, 138, 33, 125, 49, 28, 70, 95, 101, 142, 83, 21, 81, 121, 67, 0, 6, 8, 12, 11, 59, 76, 17, 55, 128, 112, 51, 40, 129, 123, 15, 118, 122, 50, 52, 131, 36, 61, 48, 120, 133, 107, 46, 71, 65, 127, 88, 16, 23, 141, 41, 109, 108, 111, 117, 97]
+separated from prior and each other 1e-3 103 [103, 132, 54, 102, 85, 60, 96, 110, 115, 27, 30, 57, 137, 89, 114, 68, 134, 98, 139, 62, 26, 104, 56, 91, 39, 19, 32, 35, 53, 3, 90, 136, 18, 126, 69, 105, 63, 99, 42, 106, 135, 58, 29, 93, 130, 22, 64, 140, 75, 73, 66, 5, 24, 25, 20, 34, 143, 92, 138, 33, 125, 49, 28, 95, 101, 142, 83, 21, 81, 121, 67, 0, 6, 8, 12, 11, 59, 76, 17, 55, 128, 112, 51, 40, 129, 123, 118, 122, 52, 131, 36, 61, 48, 120, 133, 107, 46, 65, 127, 88, 23, 141, 41]
+separated from prior and each other 1e-2 56 [103, 132, 54, 85, 60, 96, 110, 115, 30, 57, 137, 89, 114, 68, 139, 91, 39, 19, 35, 53, 3, 90, 136, 69, 105, 42, 29, 93, 140, 66, 5, 20, 138, 33, 125, 49, 95, 101, 83, 81, 121, 67, 0, 6, 8, 12, 11, 59, 76, 17, 55, 128, 112, 51, 40, 129]
+separated from prior and each other 5e-2 4 [103, 54, 60, 110]
+distance 0.001 far 66 also LU distinct by .01 48 tight cases in far 2 tight cases near product 37
+distance 0.01 far 61 also LU distinct by .01 46 tight cases in far 0 tight cases near product 39
+distance 0.1 far 50 also LU distinct by .01 36 tight cases in far 0 tight cases near product 39
+distance 0.25 far 46 also LU distinct by .01 32 tight cases in far 0 tight cases near product 39
+distance 0.5 far 10 also LU distinct by .01 0 tight cases in far 0 tight cases near product 39
+PASS 144 exact distinct signatures versus 414 prior records

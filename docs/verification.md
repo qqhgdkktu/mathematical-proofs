@@ -23,7 +23,22 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
-### Reproduce the latest results
+### Degree two and necessary Pauli weights
+
+Run the following commands from the repository root with CPython 3.12. Keep assertions enabled. Both directories use the same pinned packages. The second verification also needs C++17 with `__int128` support.
+
+~~~sh
+cd tasks/depolarizing-threshold
+python -m pip install -r audit/degree-two/requirements.txt
+python -B audit/degree-two/replay.py
+python -B audit/pauli-weights/replay.py quick five degree six diversity
+~~~
+
+The [endpoint proof](../tasks/depolarizing-threshold/audit/degree-two/PROOF.md) permits arbitrary pure inputs and restricts the operator to Pauli degree at most two. Expect `PASS degree-two endpoint and pair stability checks`. The two implementations share the spin basis and FLINT. They check 9,046 coefficients and agree on the ranks of the four positive matrices. The pair estimate also uses nine polynomial coefficient matrices of order 27. The [optional rebuild](../tasks/depolarizing-threshold/audit/degree-two/rebuild.py) uses a C++17 compiler and a temporary directory.
+
+For the [Pauli weight note](../tasks/depolarizing-threshold/audit/pauli-weights/), `five` verifies six certificates and compares two exact contractions. The earlier finite precision bound on the degree-two threshold in `degree` is superseded by the endpoint proof. The six-use part only tests 144 specified inputs. The `logs` mode compares stored logs without verifying the certificates again. Neither note has been formalized in Lean or independently peer reviewed.
+
+### Reproduce the earlier bounds
 
 From the repository root, use CPython 3.12 with assertions enabled and a C++17 compiler named `c++` with `__int128` support. Install the pinned dependencies once. All five replay commands below run offline.
 
