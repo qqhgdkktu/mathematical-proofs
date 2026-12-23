@@ -1,0 +1,59 @@
+q 5537349/25000000 read 1.17
+stationarity terms 105 sector 5
+multiplier SHA256 9acffda817cb1b61fea15170807fa1c28fded858c4acb173c1c0297d087abc09
+subtracted full norm coefficient 1/10000000000
+transposed (2, 3, 4) denominator bits 412
+transposed (2,) denominator bits 412
+transposed (3, 4) denominator bits 412
+P exact SHA256 fbacce75f83d219d4b439c795b9d3906354c02e60a57ba3709978ea6af32d249
+computed P 425 bits 53.37
+00000 1547 ok 20 sec 69.07
+00001 1243 ok 40 sec 78.22
+00002 313 ok 60 sec 78.54
+00011 998 ok 80 sec 82.92
+00012 251 ok 90 sec 83.21
+00022 63 ok 100 sec 83.22
+00111 802 ok 120 sec 85.6
+00112 202 ok 140 sec 85.7
+00122 51 ok 150 sec 85.71
+00222 13 ok 160 sec 85.72
+01111 647 ok 180 sec 87.16
+01112 164 ok 190 sec 87.27
+01122 42 ok 200 sec 87.28
+01222 11 ok 205 sec 87.28
+02222 3 ok 210 sec 87.28
+11111 527 ok 230 sec 88.15
+11112 136 ok 250 sec 88.19
+11122 36 ok 260 sec 88.2
+11222 10 ok 270 sec 88.2
+12222 3 ok 275 sec 88.2
+22222 1 ok 280 sec 88.2
+PASS 5537349/25000000 blocks 105 pieces 280 max 558 sec 88.2
+
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+direct W-dependent swap sums PASS multiplier
+direct W-dependent swap sums PASS target
+integer tensor power, two orderings PASS 175590 66.1
+integer tensor power, two orderings PASS 175590 69.0
+integer tensor power, two orderings PASS 175590 70.7
+integer tensor power, two orderings PASS 175590 78.7
+integer tensor power, two orderings PASS 175590 83.7
+integer tensor power, two orderings PASS 175590 85.5
+integer tensor power, two orderings PASS 175590 95.7
+integer tensor power, two orderings PASS 175590 98.0
+Full transpose after compression PASS
+multiplier SHA256 9acffda817cb1b61fea15170807fa1c28fded858c4acb173c1c0297d087abc09
+integer tensor power, two orderings PASS 175590 119.3
+transposed (2, 3, 4) denominator bits 412
+integer tensor power, two orderings PASS 175590 130.1
+transposed (2,) denominator bits 412
+integer tensor power, two orderings PASS 175590 142.0
+transposed (3, 4) denominator bits 412
+integer tensor power, two orderings PASS 175590 145.2
+integer tensor power, two orderings PASS 175590 147.5
+integer tensor power, two orderings PASS 175590 155.7
+P exact SHA256 fbacce75f83d219d4b439c795b9d3906354c02e60a57ba3709978ea6af32d249
+
+Exact certificate and alternate contractions agree

@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-23
+
+- Added [two C11 research notes](tasks/depolarizing-threshold/audit/update-20261223/). The direct certificate gives q₅ < 0.22149396 for the quadratic test. A separate argument excludes neighbourhoods of all 15 product cuts. The notes also give an obstruction to tests based only on averaged three-copy input moments and interval checks for 414 six-use records. Five-use equality and the capacity threshold remain open.
+
 ## 2026-12-22
 
 - Added the [four- and five-use preprint](tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf) and the [C11 follow-up](tasks/depolarizing-threshold/audit/update-20261222/) with q₅ < 0.221494076 and local stability at six uses. Both are unrefereed. The exact capacity threshold remains open.
