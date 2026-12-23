@@ -14,6 +14,10 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[Two extensions of a quadruple and a fully irregular Diophantine sextuple](n5/)** · 24 December 2026 · [PDF](n5/n5.pdf) · [LaTeX](n5/n5.tex) · [По-русски](n5/#по-русски)
+
+Of the 60 ways to mark a triple and one further entry in a fixed sextuple from N5, exactly four allow two new nonzero numbers extending the four entries and forming a regular quintuple with the triple. Each pair is unique up to order. Propositions 4 and 6 treat arbitrary rational Diophantine septuples with a varying parameter. The extension problem for this sextuple remains open. The [classification](n5/rigidity.py) has a second [SageMath check](n5/audit/notes.txt). Lean verifies auxiliary identities. This preprint has not undergone external peer review.
+
 **[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.
 
 [Paper](mixed3457/mixed.pdf) · [LaTeX](mixed3457/mixed.tex) · [Audit](mixed3457/AUDIT.md) · [Lean 4](mixed3457/Mixed.lean) · [Run record](mixed3457/logs/full.txt) · [Reproduction archive](mixed3457/Mixed-reproduction.zip?raw=1) · [По-русски](mixed3457/RESULT-RU.md) · [Word](mixed3457/Mixed-RU.docx?raw=1)

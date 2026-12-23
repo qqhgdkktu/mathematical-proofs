@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-24
+
+- Added the [N5 research preprint](tasks/diophantine-septuple/n5/) and reproducible classification of all 60 choices of a triple and fourth entry. The 54 parity exclusions and six genus-two arguments have a separate AI-assisted SageMath check. The unrestricted Diophantine septuple question in [issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) remains open.
+
 ## 2026-12-23
 
 - Added the [exact degree-two threshold and equality cases](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) and [necessary Pauli weights at q₃](tasks/depolarizing-threshold/audit/pauli-weights/) for C11. The two notes include integer certificate checks. The six-use interval checks in the second note cover 144 fixed inputs. The general five-use bounds are unchanged.

@@ -1,0 +1,46 @@
+54 parity obstructions, 4 nonzero witnesses and 2 zero-boundary controls.
+Excluded quadruples: 1236 1246 1256 1346 1356 1456 2345 2346 2356 2456 3456
+Admitting quadruples: 1234 1235 1245 1345
+Six altered parity certificates rejected.
+135 2 266 31 01235 7 17 3 6 12 13
+135 4 210 26 02356 7 59 16 26 33 2
+234 1 245 31 01346 7 47 40 21 44 23
+235 1 252 31 01235 6 71 24 51 67 47
+245 1 245 25 01234 7 101 24 31 42 24
+345 1 210 26 03456 7 53 12 28 29 12
+Six one-dimensional affine systems, six rank-one Jacobians, six unique pairs.
+0 [8, 8]
+-171988/263835 [8, 8]
+All parity certificates regenerated.
+3 30
+4 40
+5 30
+6 12
+111 [(1, 1), (2, 29), (3, 39), (4, 30), (6, 12)]
+N5 displacement and toy controls passed.
+65 quotient equations and independent torsion bounds checked. Rank requires --pari.
+169 models, 88 marked configurations and all torsion tests verified. Use --pari for ranks.
+All four-cycles and all 12,348 complete families covered.
+'Midpoints.conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.noRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.crossDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.extraDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.regularFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Midpoints.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quotient and isogenous curve checks passed.
+213961734 17040186 178737 902032384
+20 213961734 17040186 178737 487097487360 0
+20 213961734 17040186 178737 876775477248 0
+All four-cycles and all 12,348 complete families covered.
+four 105 2399901425088 159713810496 2713 0 9.50823
+k11 121 16843281235392 608389484928 5285 0 97.953
+Both divisor screens agree, zero survivors.
+Non-degeneracy verified for 120 choices. All 180 torsion and 480 leading-coefficient candidates fail every old entry.

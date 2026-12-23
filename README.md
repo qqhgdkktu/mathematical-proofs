@@ -18,6 +18,7 @@ The following notes give partial results. The [research branch](https://github.c
 
 - **Triangular pairs with split prime factors.** For almost all primes in each of the classes 1 and 7 modulo 8, the proposed proof forces every third entry to be divisible by the square of the parameter. This excludes a fourth entry by the two-entry obstruction. ⬜ Written argument and exact examples. [Proof and checks](tasks/triangular-split/)
 - **Gyárfás–Lehel tree packing.** A proposed construction packs a caterpillar with paths of all smaller orders when the spine has at least two vertices and each carries at least one leaf. The general tree packing conjecture remains open. ⬜ No Lean formalization. [Argument and finite checks](tasks/gyarfas-lehel/)
+- **Two extensions of a quadruple.** The [N5 preprint](tasks/diophantine-septuple/n5/n5.pdf) classifies all 60 marked regularity cases. Four admit nonzero pairs, each unique up to order. The [checks](tasks/diophantine-septuple/n5/) include an independent SageMath implementation. The seventh-entry problem for the fixed sextuple remains open.
 - **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. A [further descent](tasks/diophantine-septuple/mixed3457/) finds a vanishing Cassels–Tate pairing and an eight-Selmer group of order 8192. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
 ## English papers
@@ -57,6 +58,7 @@ Titles link to the papers in PDF or Markdown. The TeX links give the source as p
 
 | Paper | Source |
 | --- | --- |
+| [Two extensions of a quadruple and a fully irregular Diophantine sextuple](tasks/diophantine-septuple/n5/n5.pdf) | [TeX](tasks/diophantine-septuple/n5/n5.tex) · [Verification](tasks/diophantine-septuple/n5/) |
 | [An Antipodal Quintuple and Restrictions on Rational Diophantine Septuples](tasks/diophantine-septuple/general/antipodal.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/general/antipodal.tex) |
 | [Four-Cycles and Irregular Extensions in Rational Diophantine Septuples](tasks/diophantine-septuple/irregular/four-cycles.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/irregular/four-cycles.tex) |
 | [Regular Quintuples in Rational Diophantine Septuples](tasks/diophantine-septuple/theta/regular-quintuples.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/theta/regular-quintuples.tex) |
