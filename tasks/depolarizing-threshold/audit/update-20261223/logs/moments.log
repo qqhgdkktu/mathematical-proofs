@@ -1,0 +1,9 @@
+PASS 105 cuts, tail > 0.00073. PASS 7776 words, 252 orbits, all 7 coefficients. Independent rows [0, 1, 6, 7, 15, 22, 27]
+weight [0.89872980085 +/- 1.58e-12]
+weight [0.01284290838 +/- 1.40e-12]
+weight [0.08079646745 +/- 7.32e-12]
+weight [0.00223195923 +/- 7.69e-12]
+weight [0.004623291145 +/- 5.97e-13]
+weight [6.5346912e-7 +/- 6.37e-15]
+weight [0.0007749194835 +/- 7.88e-14]
+PASS strict weights, normalization as polynomial, corruption check
