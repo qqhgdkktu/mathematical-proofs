@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- Added the [exact degree-two threshold and equality cases](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) and [necessary Pauli weights at q₃](tasks/depolarizing-threshold/audit/pauli-weights/) for C11. The two notes include integer certificate checks. The six-use interval checks in the second note cover 144 fixed inputs. The general five-use bounds are unchanged.
+
 - Added [two C11 research notes](tasks/depolarizing-threshold/audit/update-20261223/). The direct certificate gives q₅ < 0.22149396 for the quadratic test. A separate argument excludes neighbourhoods of all 15 product cuts. The notes also give an obstruction to tests based only on averaged three-copy input moments and interval checks for 414 six-use records. Five-use equality and the capacity threshold remain open.
 
 ## 2026-12-22
