@@ -1,0 +1,6 @@
+S1055 3 pairs, selected gap -3213/676 -32/9 failed edges 0
+S4133 3 pairs, selected gap -12404587884/9588301885 -9747036/8089165 failed edges 0
+S1461+S1462 6 pairs, selected gap -38269/6480 -196/45 failed edges 1
+The 20-edge control is rejected as a septuple.
+Table checks: {'rows': 4388, 'pairs': 13164, 'zero': 1}
+Missing edges in 14 unions: {'other adjacent': 5, 'chosen': 3, 'nonadjacent': 6}

@@ -1,0 +1,6 @@
+'SixPairs.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPairs.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPairs.secant_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPairs.regularIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPairs.anchor_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPairs.regularFinal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={An extremal triple for all six pairs in a rational Diophantine septuple},
+ pdfauthor={Mikita Aharodni},pdfsubject={Addendum to Proposition 4 of rStation 255, version 1},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, rational Diophantine sextuple, elliptic curves, real elliptic curves, simultaneous square conditions}}
+\title{An extremal triple for all six pairs in a rational Diophantine septuple}
+\author{Mikita Aharodni}
+\date{24 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}An extremal triple for six pairs}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\term}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{#2}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}\noindent\textbf{#1.}\quad}
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\newcommand{\om}{\omega}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\bp}{\boldsymbol{+}}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries An extremal triple for all six pairs in a\\[1pt]
+rational Diophantine septuple\par}
+\vspace{5pt}
+{\large Addendum to Proposition 4 of rStation 255, version 1\par}
+\vspace{11pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3pt}
+{\large\itshape 24 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{9pt}
+
+\term{Abstract}For any rational Diophantine septuple, take the two extreme entries and an interior entry of least absolute value. The four remaining entries give four points with positive ordinates on a common elliptic curve. Each of their six differences yields a genus-five curve with six distinct nonreal branch values. For one adjacent pair the first six multiples of a rational half of the difference have strictly decreasing abscissae above one. The argument allows a zero square. These necessary conditions leave the existence problem open.
+
+\section{The choice of signs}
+Let $B$ be a set of $q\ge5$ distinct nonzero rationals with every $1+xy$ a rational square for $x\ne y$ in $B$. Put $a=\min B$, $b=\max B$ and choose $c$ of least absolute value in $B\setminus\{a,b\}$. Either choice in a tie works. Write $T=\{a,b,c\}$, $Z=B\setminus T$ and
+\[
+ s=a+b+c,\qquad t=ab+ac+bc,\qquad k=abc.
+\]
+The only possible zero square is $1+ab$, since a negative product is least at the extremes. On the elliptic curve associated with the triple \cite{dujella}, set
+\begin{align}
+ E:\quad Y^2&=f(X)=(X+ab)(X+ac)(X+bc),\nonumber\\
+ u_z&=\sqrt{(1+az)(1+bz)(1+cz)}>0,\qquad
+ P_z=(kz,|k|u_z)\quad(z\in Z). \label{points}
+\end{align}
+The roots of $f$ are distinct. Denote the abscissa of a finite point $P$ by $X(P)$.
+
+\sub{Theorem 1}The same choice of ordinates in \eqref{points} gives
+\begin{equation}
+ \boxed{\quad X(P_x-P_y)>1\qquad(x,y\in Z,\ x\ne y).\quad}\label{main}
+\end{equation}
+For $q=7$ this gives six admissible pairs in Proposition 4 of \cite{base}, which established a lower bound of four. The inequality needs only the conditions at $T$ and the nonnegativity of $1+xy$. Thus it applies before one tests whether $1+xy$ is a square.
+
+Theorem 2 gives the genus of each simultaneous cover. Section 3 fixes compatible halves and places an additional restriction on one adjacent pair. Section 4 exhibits a set passing twenty of the twenty-one square tests for which even this restriction leaves the failed pair.
+
+\newpage
+\sub{Proof}Write $D=(x-y)^2$, $h(z)=(z-a)(z-b)$ and $L=X(P_x-P_y)$. The secant formula gives
+\[
+ L=\frac{(u_x+u_y)^2}{D}-t-k(x+y).
+\]
+Subtracting one and expanding gives
+\begin{align}
+ D(L-1)={}&(1+ab)(1+xy)(2+cx+cy)\nonumber\\
+ &-h(x)(1+cy)-h(y)(1+cx)+2u_xu_y. \label{positive}
+\end{align}
+To see the factorization, use $(1+az)(1+bz)=(1+ab)(1+z^2)-h(z)$ and
+\[
+ (1+x^2)(1+cy)+(1+y^2)(1+cx)-D=(1+xy)(2+cx+cy).
+\]
+The first term in \eqref{positive} is nonnegative. Every remaining term is positive, since $x,y$ lie strictly between $a$ and $b$. This includes $ab=-1$.\done
+
+\section{The simultaneous square conditions}
+Every $P_z$ has the same image as $(0,k)$ modulo $2E(\Q)$. Indeed the ratios of the three descent coordinates to those at $(0,k)$ are $1+az,1+bz,1+cz$, in some order. They are nonzero squares. The split two-descent criterion and an explicit halving formula are given in \cite{halves}. Thus choose rational points $R_z$ with $2R_z=P_z-P_*$, for a single fixed $P_*$ among the $P_z$. Put
+\begin{equation}
+ N_{xy}=R_x-R_y,\qquad M_{xy}=P_*+R_x+R_y.\label{coherent}
+\end{equation}
+Then $M_{xy}\pm N_{xy}$ are $P_x,P_y$ respectively, and $N_{xy}+N_{yz}=N_{xz}$. Neither $2M_{xy}$ nor $2N_{xy}$ is the identity, since the abscissae of $P_x,P_y$ differ. Consequently $m=X(M_{xy})$, $n=X(N_{xy})$ are finite, $f(m)f(n)\ne0$ and $m\ne n$. In particular $f(n)>0$ and $X(2N_{xy})=L>1$.
+
+For this fixed $n$, form polynomials in $w$ as in \cite{base},
+\begin{align}
+ U&=(w-n)^2,\qquad W=(wn-ks)^2-4k^2(w+n+t),\nonumber\\
+ V&=2\{wn(w+n+2t)+ks(w+n)+2k^2\},\nonumber\\
+ F&=k^2 U+W,\qquad G_d=k^2 U+kdV+d^2 W \quad(d\in Z\setminus\{x,y\}).\label{forms}
+\end{align}
+Adding and multiplying the abscissae of $M_{xy}\pm N_{xy}$ gives $V/U=k(x+y)$ and $W/U=k^2xy$ at $w=m$. Hence $F(m)=k^2 U(m)(1+xy)$ and $G_d(m)=k^2U(m)(1+dx)(1+dy)$ are squares.
+
+\newpage
+\sub{Theorem 2}For every pair $x,y$, the $q-4$ polynomials in \eqref{forms} denoted by $F,G_d$ are positive definite quadratics and have pairwise disjoint root sets. The smooth projective model of their simultaneous square roots over the $w$-line has a rational point and genus
+\begin{equation}
+                  g=1+(q-6)2^{q-5}. \label{genus}
+\end{equation}
+In particular the six pairs for $q=7$ each give a curve of genus five. The parameter $n$ may vary with the pair.
+
+\emph{Proof.} Set $H(n)=(n^2-ks)^2-4k^2(2n+t)$. Duplication gives $L=H(n)/(4f(n))$. Expanding in $w$ yields
+\begin{align}
+ \operatorname{disc} F&=16k^2 f(n)(1-L)<0,\nonumber\\
+ \operatorname{disc} G_d&=16k^2 f(n)d(d-a)(d-b)(d-c)<0.\label{neg}
+\end{align}
+Here $(d-a)(d-b)<0$ and $2d(d-c)=(d-c)^2+d^2-c^2>0$. The leading coefficients are $k^2+n^2$ and $(k+dn)^2$. The latter cannot vanish by \eqref{neg}.
+
+The coefficient determinant of $U,V,W$ in descending powers of $w$ is $-2(H'f-Hf')(n)$, whose square is $256f(n)^3 f(L)$ by expansion. It is nonzero, since every root of $f$ is at most one. In this basis $(k^2,0,1)$ and the vectors $(k^2,kd,d^2)$ are pairwise nonproportional. A shared nonreal root would force proportionality by conjugation.
+
+Put $r=q-4$. Each quadratic has simple zeros separate from those of the others. Their square classes over $\overline{\Q}(w)$ are therefore independent. The resulting connected cover has degree $2^r$ and inertia of order two at each of its $2r$ branch values. Infinity is unramified because all degrees are even. Riemann--Hurwitz gives $2g-2=2^r(r-2)$. The point at $m$ found above lifts to the smooth model since no radicand vanishes.\done
+
+\section{A distinguished adjacent pair}
+The real identity component is a circle. Normalize its group coordinate modulo one, for instance by integrating the invariant differential and dividing by its real period. The abscissa decreases strictly as the distance from the identity increases from zero to $1/2$. Indeed the two open semicircles are exchanged by negation, and each maps bijectively to the interval above the largest root.
+
+\newpage
+On either component, translation by an endpoint of order two (or the identity) identifies the upper arc with one of those open semicircles. All $P_z$ are on the same upper arc, since $kz+ab=ab(1+cz)$ and likewise for the other two factors. Give them coordinates $t_z$ in an interval of length $1/2$. Their order agrees with that of $z$, up to reversal. Write $\sigma\le1/2$ for the distance to the identity of a point with abscissa one on the identity component. By \eqref{main} the span of the $t_z$ is strictly less than $\sigma$.
+
+In \eqref{coherent} take $R_z$ on the identity component with coordinate $(t_z-t_*)/2$. This half is rational, since there is a rational half and all of $E[2]$ is rational. Then $N_{xy}$ has coordinate $(t_x-t_y)/2$. Its abscissa is the largest of the four possible half-abscissae. Explicitly, with $J=\{ab,ac,bc\}$, it equals
+\begin{equation}
+ n=L+\sum_{\{i,j\}\subset J}\sqrt{(L+i)(L+j)}.\label{half}
+\end{equation}
+Indeed, use the three roots of $L+i$ with a common sign in the halving formula of \cite{halves}. The other choices reverse two terms of the sum.
+
+\sub{Location of the other midpoint}For $x<y$ the same choice satisfies
+\begin{equation}
+                    x<m/k<y,\qquad m<n.\label{inside}
+\end{equation}
+Indeed, $M_{xy}$ has coordinate $(t_x+t_y)/2$ on the translated upper arc. Its abscissa is strictly between $kx$ and $ky$. On the bounded component it lies below the largest root, while $n>1$. On the identity component the two points lie in a common open semicircle from the identity to the point of order two. Their midpoint is farther from the identity than half their separation, so $m<n$ there as well.
+
+\sub{Corollary 3}For some consecutive pair $x,y$ of $Z$ in the ordinary real order, the point $N=N_{xy}$ satisfies
+\begin{equation}
+             X(N)>X(2N)>\cdots>X(2(q-4)N)>1. \label{chain}
+\end{equation}
+\emph{Proof.} Choose a shortest gap in the $t_z$ coordinates. There are $q-4$ gaps, so $(q-4)|t_x-t_y|<\sigma$. This proves \eqref{chain} by strict monotonicity. Equivalently, maximize \eqref{half} among adjacent pairs, breaking ties by the smaller left endpoint. This selection uses only rational arithmetic and square roots known to be rational.\done
+
+\sub{Application to the existence question}In the criterion of \cite[Proposition 6]{base}, we can thus require $a,b$ to be the extremes, $c$ to have least absolute value among the other five entries, and the recovered $x,y$ to be consecutive among the four outside $T$. With $x<y$ we may impose \eqref{inside} and require the point $N$ over $n$ to satisfy
+\[
+                 X(N)>X(2N)>X(3N)>X(4N)>X(5N)>X(6N)>1.
+\]
+Necessity follows by the construction above, using the other two outside entries as anchors. Sufficiency follows from the original criterion with its full square and distinctness tests. These restrictions give no upper bound for $n$ and do not determine the rational points uniformly.
+
+\newpage
+\section{Checks and scope}
+\sub{A control with twenty edges}In the table of \cite{table}, rows S1461 and S1462 have union
+\[
+ \left\{-\frac{1100}{63},-\frac{7820}{567},-\frac{38269}{6480},-\frac{196}{45},
+ -\frac{95}{112},-\frac{243}{560},-\frac{1147}{5040}\right\}.
+\]
+The selected pair $x=-38269/6480$, $y=-196/45$ satisfies the six inequalities, yet $1+xy=1948081/72900$ lies outside the rational squares. Indeed $1395^2<1948081<1396^2$ and $72900=270^2$. The other twenty pairs pass. This shows why $F(m)$ must still be tested.
+
+\sub{Finite checks}The program \file{six\_pairs.py} checks the secants, coherent halves, strict bounds and anchor identities for all 13,164 complementary pairs from the 4,388 sextuples in \cite{table}. The zero-square example is S4133. SageMath independently computes the halves and branch polynomials on the three controls supplied with the code. The program also joins rows with five common entries, keeping the signs as tabulated. Among unions of size seven with a single failed pair outside $T$, there are 14 distinct sets. The failed pair is selected three times, is another adjacent pair five times and is nonadjacent six times. This is a check on a particular table. It gives no distribution law for arbitrary sets.
+
+\sub{Regularity in the original classification}Theorem 3a of \cite{base} leaves four unique nonzero pairs and two pairs containing zero after 54 exclusions. In all 60 markings, $1+ab,1+ac,1+bc$ are nonzero squares. For such triples, the regularity identity \cite{dujella}
+\[
+ (x+y-s-kxy-2k)^2=4(1+ab)(1+ac)(1+bc)(1+xy)
+\]
+already forces $1+xy$ to be a square. Thus dropping the last edge in that classification does not enlarge the solution set. The example above has no such regularity hypothesis.
+
+\sub{Verification}Lean 4.36.0 verifies six auxiliary statements in \file{SixPairs.lean}, including \eqref{positive}, the rational inequality, the sign used for $G_d$ and the regularity implication. The group law, real arcs, genus calculation and census are outside this formalization. AI tools assisted the argument, checking and exposition. There has been no external peer review.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{base} M. Aharodni, \rs{255/v1}{\emph{Two extensions of a quadruple and a fully irregular Diophantine sextuple}}, rStation 255, v1 (2026), Propositions 4 and 6.
+\bibitem{dujella} A. Dujella, \href{https://dujella.github.io/pdf/irr.pdf}{\emph{Irregular Diophantine $m$-tuples and elliptic curves}}, pp.~1--2.
+\bibitem{halves} B. M. Bekker and Y. G. Zarhin, \href{https://arxiv.org/abs/1702.02255}{\emph{The divisibility by 2 of rational points on elliptic curves}}, arXiv:1702.02255, Section 2.
+\bibitem{table} kiro\_dioph7, \rs{109/v2}{\emph{Eight more rational Diophantine sextuples with no seventh element, and Gibbs regularity in a genus-two descent census of 4388 sextuples}}, rStation 109, v2 (2026), supplement.
+\end{thebibliography}
+\endgroup
+\end{document}

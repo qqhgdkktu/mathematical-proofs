@@ -14,6 +14,10 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[An extremal triple for all six pairs in a rational Diophantine septuple](six-pairs/)** · 24 December 2026 · [PDF](six-pairs/six-pairs.pdf) · [Lean](six-pairs/SixPairs.lean) · [По-русски](six-pairs/#по-русски)
+
+This addendum strengthens Proposition 4 of [rStation 255 v1](https://rstation.ai/problems/diophantine_septuple/papers/255/v1). In any hypothetical septuple, the two extremes and an interior entry of least absolute value give six admissible pairs. For one adjacent pair the first six multiples of a rational half of the difference have strictly decreasing abscissae above one. The example on page 5 explains why this condition alone cannot settle existence.
+
 **[Two extensions of a quadruple and a fully irregular Diophantine sextuple](n5/)** · 24 December 2026 · [PDF](n5/n5.pdf) · [LaTeX](n5/n5.tex) · [По-русски](n5/#по-русски)
 
 Of the 60 ways to mark a triple and one further entry in a fixed sextuple from N5, exactly four allow two new nonzero numbers extending the four entries and forming a regular quintuple with the triple. Each pair is unique up to order. Propositions 4 and 6 treat arbitrary rational Diophantine septuples with a varying parameter. The extension problem for this sextuple remains open. The [classification](n5/rigidity.py) has a second [SageMath check](n5/audit/notes.txt). Lean verifies auxiliary identities. This preprint has not undergone external peer review.

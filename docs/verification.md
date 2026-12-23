@@ -88,6 +88,8 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+For the [addendum to Proposition 4](../tasks/diophantine-septuple/six-pairs/), enter `tasks/diophantine-septuple/six-pairs/` and run `shasum -a 256 -c SHA256SUMS`, `python3 -B six_pairs.py` and `lean SixPairs.lean`. The [six auxiliary statements](../tasks/diophantine-septuple/six-pairs/lean.log) include the central secant inequality. The geometry is a written proof. See the [reproduction instructions](../tasks/diophantine-septuple/six-pairs/#verification) for the optional 4,388-row check and three SageMath controls.
+
 For the [N5 preprint](../tasks/diophantine-septuple/n5/), enter `tasks/diophantine-septuple/n5/` and run `shasum -a 256 -c SHA256SUMS` and `sh run.sh cover` with Python 3.10 or later. These commands suffice for the 60 marked cases. The full `sh run.sh all` additionally uses C++20 with GMP, cypari2 and Lean 4.36.0. The [recorded run](../tasks/diophantine-septuple/n5/checks.log) includes the four-cycle and complete-array checks, both numerator screens and the audit of fourteen auxiliary Lean statements. A [separate SageMath implementation](../tasks/diophantine-septuple/n5/audit/notes.txt) checks the marked cases. The full proof has no external peer review.
 
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.
