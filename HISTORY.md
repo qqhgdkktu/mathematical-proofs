@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Extended the [interior-pair criterion](tasks/diophantine-septuple/interior-pairs/) across all 35 triples. The preprint includes the six-pair argument, two secant identities, the separation test and a direct count checked by Lean.
 - Added the [extremal triple argument](tasks/diophantine-septuple/six-pairs/) following [rStation 255 v1](https://rstation.ai/problems/diophantine_septuple/papers/255/v1). The six-pair result is a separate addendum. The archive of the original paper remains unchanged.
 - Added the [N5 research preprint](tasks/diophantine-septuple/n5/) and reproducible classification of all 60 choices of a triple and fourth entry. The 54 parity exclusions and six genus-two arguments have a separate AI-assisted SageMath check. The unrestricted Diophantine septuple question in [issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) remains open.
 

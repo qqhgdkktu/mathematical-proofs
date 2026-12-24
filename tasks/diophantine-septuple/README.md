@@ -14,6 +14,10 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[Interior pairs in rational Diophantine septuples](interior-pairs/)** · 24 December 2026 · [PDF](interior-pairs/interior-pairs.pdf) · [Order test](interior-pairs/orders.py) · [Lean](interior-pairs/Orders.lean) · [По-русски](interior-pairs/#по-русски)
+
+For each of 35 triples one can choose six pairs outside it. In a hypothetical septuple at least 53 of the resulting 210 markings give genus-five curves with rational points. The count concerns choices of entries. The curves need not be distinct up to isomorphism. The proof includes the argument of the short note below and extends it by using zero as an additional cut.
+
 **[An extremal triple for all six pairs in a rational Diophantine septuple](six-pairs/)** · 24 December 2026 · [PDF](six-pairs/six-pairs.pdf) · [Lean](six-pairs/SixPairs.lean) · [По-русски](six-pairs/#по-русски)
 
 This addendum strengthens Proposition 4 of [rStation 255 v1](https://rstation.ai/problems/diophantine_septuple/papers/255/v1). In any hypothetical septuple, the two extremes and an interior entry of least absolute value give six admissible pairs. For one adjacent pair the first six multiples of a rational half of the difference have strictly decreasing abscissae above one. The example on page 5 explains why this condition alone cannot settle existence.
