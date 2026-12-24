@@ -1,0 +1,13 @@
+'Interior.noCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.secant_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.anchor_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.sameSide_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.sameSide_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.zero' does not depend on any axioms
+'Orders.one' does not depend on any axioms
+'Orders.two' does not depend on any axioms
+'Orders.three' does not depend on any axioms

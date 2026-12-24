@@ -1,5 +1,12 @@
 # Catalogue history
 
+## 2026-12-24
+
+- Verified that every interior marking has genus five for any septuple extending one of 4,388 rows. The [calculation](tasks/diophantine-septuple/interior-catalogue/) follows [paper 256 v1](https://rstation.ai/problems/diophantine_septuple/papers/256/v1) and is outside its automated review.
+- Extended the [interior-pair criterion](tasks/diophantine-septuple/interior-pairs/) across all 35 triples. The preprint includes the six-pair argument, two secant identities, the separation test and a direct count checked by Lean.
+- Added the [extremal triple argument](tasks/diophantine-septuple/six-pairs/) following [rStation 255 v1](https://rstation.ai/problems/diophantine_septuple/papers/255/v1). The six-pair result is a separate addendum. The archive of the original paper remains unchanged.
+- Added the [N5 research preprint](tasks/diophantine-septuple/n5/) and reproducible classification of all 60 choices of a triple and fourth entry. The 54 parity exclusions and six genus-two arguments have a separate AI-assisted SageMath check. The unrestricted Diophantine septuple question in [issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) remains open.
+
 ## 2026-12-23
 
 - Added the [exact degree-two threshold and equality cases](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) and [necessary Pauli weights at q₃](tasks/depolarizing-threshold/audit/pauli-weights/) for C11. The two notes include integer certificate checks. The six-use interval checks in the second note cover 144 fixed inputs. The general five-use bounds are unchanged.
