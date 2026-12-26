@@ -1,0 +1,68 @@
+\paragraph{Proposition (two triples).}
+For each of the $4\,388$ rows of \texttt{sextuples.csv}, write the six entries
+in increasing order as $t_0,\ldots,t_5$. Suppose $z\in\mathbb Q$ and
+$F_j=1+t_jz\ne0$ for every $j$. If the indices can be partitioned into two
+triples on each of which $[F_j]\in\mathbb Q^\times/\mathbb Q^{\times2}$
+is constant, then the two classes coincide. In particular, if the factors in
+one triple are squares, then all six are squares.
+
+\paragraph{Proof.}
+Write $t_j=c_j/d_j$ in lowest terms with $d_j>0$, and put $r_j=-1/t_j$.
+For a partition $A\sqcup B$ with $0\in A$, let $D$ be the signed squarefree
+integer representing the ratio of the two classes. If $D<0$, the signs of
+the $F_j$ change exactly once in the given order, so $B=\{3,4,5\}$.
+We exclude $D\ne1$ by a finite computation at primes independent of the height of $z$.
+
+\emph{Possible prime divisors.}
+At each prime $p\mid D$ the positions with $v_p(F_j)$ odd form exactly
+$A$ or $B$. Outside the primes dividing
+\[
+  \prod_j |c_jd_j|\prod_{i<j}|c_id_j-c_jd_i|,
+\]
+the coefficients are units and the six roots are distinct modulo $p$.
+Thus either $z$ is integral and at most one valuation is odd, or all six
+valuations agree. It suffices to treat the primes in this product.
+
+We express the individual absolute numerators, denominators and determinants
+in the product above as products of powers of pairwise coprime integers $q>1$
+by repeated gcd splitting. For any $p\mid q$ and $e=v_p(q)$, the valuations
+$v_p(t_j)$ and $v_p(r_i-r_j)$ for $i\ne j$ are $e$ times the corresponding
+exponents of $q$, denoted by $a_j$ and $b_{ij}$. Put $b_{ii}=+\infty$.
+Choose $i$ maximizing $h=v_p(z-r_i)$. Then
+\[
+ v_p(F_j)= e a_j+\min\{h,e b_{ij}\}.
+\]
+At equality of the two arguments, cancellation to higher valuation
+would contradict maximality. For fixed $i$, the indices with $e b_{ij}\ge h$
+form one of the nested sets cut out by the distinct finite values of $b_{ij}$,
+or the singleton $\{i\}$. For each set we allow both parities of $e$ and
+of $h$ independently. We retain $q$ for a partition only when the odd positions
+can form one of its blocks.
+
+Only retained $q$ need factoring. Trial division and certificates of
+multiplicative order verify the resulting list of $559$ primes.
+For each partition we enumerate signed squarefree products of the allowed
+primes, observing the sign rule and omitting~$1$.
+This gives $112\,111$ candidates across $43\,880$ partitions.
+
+\emph{Local test.}
+For each prime $p\le113$, a candidate with $D$ square in $\mathbb Q_p$
+passes automatically. Otherwise we require exactly two local classes, on
+the specified triples, with ratio $[D]$. To test this, choose a closest root
+as before and write $z=r_i+p^h u$, $u\in\mathbb Z_p^\times$. Take $L=3$
+for $p=2$ and $L=1$ otherwise. For each distinct level
+$w=v_p(r_i-r_j)$, $j\ne i$, sample the integers from $w-L-1$ to $w+L+1$.
+These suffice. On each interval at distance at least $L$ from all levels
+the leading unit of each difference $z-r_j$ modulo $p^L$ comes from the
+term of smaller valuation. Hence only the parity of $h$ matters there,
+and each parity occurring is represented. At a level the two terms may tie,
+but for a closest root they cannot cancel to higher valuation.
+Thus units modulo $p^L$ suffice. For odd $p$ away from a level one
+representative of each unit square class suffices. For each sample $N/M$,
+the integers $(Nc_j+Md_j)d_j$ give the desired ratios of square classes.
+We skip samples with a zero factor.
+
+After primes through $109$, the only remaining candidate is row S4238,
+$B=\{1,2,5\}$, $D=10697$. The test at $113$ excludes it.
+The programs and data for these checks are \texttt{triples.py}
+and \texttt{triple-primes.json}.\hfill$\square$

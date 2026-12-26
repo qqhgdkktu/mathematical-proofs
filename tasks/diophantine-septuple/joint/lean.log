@@ -1,0 +1,55 @@
+Joint.left_identity (l a b z h : Rat) :
+  J l z a b h = (l - z) * Phi l a b z h + 2 * (1 + a * z) * (1 + b * z) * (1 + l * h)
+Joint.right_identity (l a b z h : Rat) :
+  J h z a b l = (h - z) * Phi l a b z h + 2 * (1 + a * z) * (1 + b * z) * (1 + l * h)
+Joint.left_pos (l a b z h : Rat) (hlz : l < z) (hp : Phi l a b z h < 0) (ha : 0 < 1 + a * z) (hb : 0 < 1 + b * z)
+  (he : 0 ≤ 1 + l * h) : 0 < J l z a b h
+Joint.right_pos (l a b z h : Rat) (hzh : z < h) (hp : 0 < Phi l a b z h) (ha : 0 < 1 + a * z) (hb : 0 < 1 + b * z)
+  (he : 0 ≤ 1 + l * h) : 0 < J h z a b l
+Joint.slope_identity (l a b h : Rat) : 1 + (2 + l * h) * a * b = (1 + l * h) ^ 2 + (2 + l * h) * (a * b - l * h)
+Joint.slope_pos (l a b h : Rat) (he : 0 ≤ 1 + l * h) (hab : l * h < a * b) : 0 < 1 + (2 + l * h) * a * b
+Joint.phi_strict_mono (l a b h z w : Rat) (he : 0 ≤ 1 + l * h) (hab : l * h < a * b) (hzw : z < w) :
+  Phi l a b z h < Phi l a b w h
+Joint.slope_at_a (l a b h : Rat) :
+  1 + (2 + l * h) * a * b + a * (l + h - a - b) = (1 + l * h) * (1 + a * b) + (a - l) * (h - a)
+Joint.discriminant (l a b z h : Rat) :
+  J l z a b h ^ 2 - 4 * f l a b h * f z a b h =
+    (l - z) ^ 2 * (Phi l a b z h ^ 2 - 4 * (1 + l * h) * (1 + a * b) * (1 + a * z) * (1 + b * z))
+Joint.R_expansion (l a b z h w : Rat) :
+  R l a b w h = R l a b z h + Rprime l a b z h * (w - z) + (1 - l * h * a * b) ^ 2 * (w - z) ^ 2
+Joint.D_a_pos (l a b h : Rat) (hla : l < a) (hah : a < h) (he : 0 ≤ 1 + l * h) (hab : 0 ≤ 1 + a * b) : 0 < D l a b h a
+Joint.D_b_pos (l a b h : Rat) (hlb : l < b) (hbh : b < h) (he : 0 ≤ 1 + l * h) (hab : 0 ≤ 1 + a * b) : 0 < D l a b h b
+Joint.Rprime_identity (l a b z h : Rat) :
+  (1 + a * z) * (1 + b * z) * Rprime l a b z h =
+    Phi l a b z h * (D l a b h a * (1 + b * z) + D l a b h b * (1 + a * z)) + R l a b z h * (a + b + 2 * a * b * z)
+Joint.Rprime_at_root (l a b z h : Rat) (hr : R l a b z h = 0) :
+  (1 + a * z) * (1 + b * z) * Rprime l a b z h = Phi l a b z h * (D l a b h a * (1 + b * z) + D l a b h b * (1 + a * z))
+Joint.R_at_phi_zero (l a b z h : Rat) (hp : Phi l a b z h = 0) (he : 0 ≤ 1 + l * h) (hab : 0 ≤ 1 + a * b)
+  (ha : 0 ≤ 1 + a * z) (hb : 0 ≤ 1 + b * z) : R l a b z h ≤ 0
+Joint.R_neg_at_phi_zero (l a b z h : Rat) (hp : Phi l a b z h = 0) (he : 0 < 1 + l * h) (hab : 0 < 1 + a * b)
+  (ha : 0 < 1 + a * z) (hb : 0 < 1 + b * z) : R l a b z h < 0
+Joint.Rprime_sign_at_root (l a b z h : Rat) (hr : R l a b z h = 0) (hla : l < a) (hah : a < h) (hlb : l < b)
+  (hbh : b < h) (he : 0 ≤ 1 + l * h) (hab : 0 ≤ 1 + a * b) (ha : 0 < 1 + a * z) (hb : 0 < 1 + b * z) :
+  (Rprime l a b z h < 0 ↔ Phi l a b z h < 0) ∧ (0 < Rprime l a b z h ↔ 0 < Phi l a b z h)
+'Joint.left_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.right_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.left_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.right_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.phi_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.slope_at_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.R_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.D_a_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.D_b_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Rprime_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Rprime_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.R_at_phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.R_neg_at_phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Rprime_sign_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.two_roots (l a b h r s : Rat) (hla : l < a) (hah : a < h) (hlb : l < b) (hbh : b < h) (he : 0 ≤ 1 + l * h)
+  (hab : 0 < 1 + a * b) (har : 0 < 1 + a * r) (hbr : 0 < 1 + b * r) (has : 0 < 1 + a * s) (hbs : 0 < 1 + b * s)
+  (hrs : r < s) (hr : R l a b r h = 0) (hs : R l a b s h = 0) : Phi l a b r h < 0 ∧ 0 < Phi l a b s h
+'Joint.nonneg_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

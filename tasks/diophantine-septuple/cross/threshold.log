@@ -1,0 +1,5 @@
+All 877 partitions checked, both fixed-zero cases. Every score above 114 covered by the list of 46 curves.
+877 partitions, maximum for support at most four: {False: 114, True: 114}
+S3573 11305/17882 passes 114 groups, all six new edges fail
+factors 6241/5150016 22801/572224 17161/80469 877969/724221 746321/572224 1006846/724221
+first four factors times 8941 6241/576 22801/64 17161/9 877969/81

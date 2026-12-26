@@ -1,0 +1,20 @@
+\paragraph{Choice of places.}
+For the $112\,111$ candidates produced by the support and sign rules in
+\texttt{triples.py}, the smallest sufficient subset of the primes up to
+$113$ has size $19$. One such subset is
+\[
+  2,3,5,7,11,13,17,19,23,29,31,37,41,43,67,89,97,101,113.
+\]
+The file \texttt{minimum.py} verifies that every candidate fails at one
+of these primes. For the converse, the $43$ candidates in \texttt{lower.csv}
+are checked against the initial list. For each, the program recomputes
+the subset of the $30$ primes at which it fails. A set of testing primes
+must meet every member of this family $\mathcal F$. Its minimum size
+is computed by $m(\varnothing)=0$ and, for any $S\in\mathcal F$,
+\[
+  m(\mathcal F)=1+\min_{p\in S}m(\{T\in\mathcal F:p\notin T\}).
+\]
+Indeed, at least one $p\in S$ must be chosen, and all sets containing
+that $p$ are then met. The result is $19$ already for this subfamily.
+This minimum is specific to the stated list of candidates, local tests
+and range of primes.

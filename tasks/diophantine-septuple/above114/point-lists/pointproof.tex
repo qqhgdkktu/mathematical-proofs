@@ -1,0 +1,105 @@
+\section{Five further point lists on the sextic quotient}
+
+For each of S4131, S3601, S0489, S1434 and S2941 in the catalogue of
+rStation 109 v2, put $B=\{r_1,\ldots,r_6\}$ in its recorded order.
+On the smooth projective curve
+\[
+ C_B:\quad y^2=\prod_{i=1}^6(1+r_i z)
+\]
+the full list of rational points is
+\[
+ (0,\pm1),\qquad (-1/r_i,0)\quad(1\le i\le6).
+\]
+We use the rank upper bounds of hole\_dualist, rStation 263 v1, Sections
+4.2--4.3 and Appendix A. That paper gives rank certificates, leaving
+the point lists open. Its supplement was replayed, and the five inputs
+were matched against the catalogue. The rank step uses the covering
+constructions of that work and rStation 222 v2, Section 5. The verifier
+checks the recorded identities without reconstructing the geometry.
+No finiteness hypothesis on the Tate--Shafarevich group is needed.
+
+\paragraph{Proof.}
+Set $a=r_6$, $d_i=r_i-a$ for $i\le5$, and $c=\prod_{i=1}^5 d_i$.
+The change $w=cz/(1+az)$, $U=c^2y/(1+az)^3$ gives
+\[
+ U^2=f(w)=\prod_{i=1}^5(w-W_i),\qquad W_i=-c/d_i.
+\]
+Write $J$ for the Jacobian, $D=[(0,c^2)-\infty]$ and
+$T_i=[(W_i,0)-\infty]$. The sixteen elements of $J[2]$ are zero,
+the five $T_i$ and their ten pairwise sums. All primes below are odd
+primes of good reduction, with the eight known points distinct modulo
+the first prime $p$ of each row. Write $N_q=\#J(\mathbf F_q)$ and
+$o_q=\operatorname{ord}(D\bmod q)$. In each row the gcd of the listed
+$N_q$ is 16. Reduction is injective on torsion at an odd good prime
+by the formal logarithm. Thus $J(\mathbf Q)_{\rm tors}=J[2]$.
+The checks in \texttt{five.py} count points over $\mathbf F_q$ and
+$\mathbf F_{q^2}$ and use $N_q=(n_1^2+n_2)/2-q$, from the symmetric
+square and its unique exceptional projective line.
+
+The split Kummer coordinates of $D$ are $(-W_i)_i$ and those of $T_j$
+are $(W_j-W_i)_{i\ne j}$ with $f'(W_j)$ at $i=j$.
+Each $D+T$ with $T\in J[2]$ has a nonsquare coordinate. Hence $D$
+has infinite order and its index modulo torsion is odd. Together with
+the rank bound this gives $J(\mathbf Q)=\mathbf Z G\oplus J[2]$,
+$D=mG+T_0$. For each odd prime $\ell$ dividing any $N_q$ used in the
+sieve, some listed prime $v$ has $\ell\mid o_v$ and
+$\ell\nmid N_v/o_v$. Thus $\ell\nmid m$, since otherwise the
+$\ell$-part of the order of $D$ would be strictly smaller.
+Consequently every rational class reduces simultaneously at all
+sieve primes as $nD+T$, with one integer $n$ and one $T\in J[2]$.
+Indeed choose $n$ by inverting $m$ modulo the lcm of the group orders
+and absorb the torsion difference into $T$.
+
+\begin{center}\small
+\begin{tabular}{cclll}
+Row & $p$ & Other sieve primes & Extra primes & Surviving pairs \\
+\hline
+S4131 & 41  & --- & 29,73 & 0 \\
+S3601 & 61  & 173 & 107 & $24,0$ \\
+S0489 & 107 & 313 & 43,67 & $8,0$ \\
+S1434 & 223 & 127,53,73 & 307 & $8,4,2,0$ \\
+S2941 & 71  & 139,127 & 101 & $36,6,0$
+\end{tabular}
+\end{center}
+
+At $p$ enumerate all $(n\bmod o_p,T)$ for which $nD+T$ is the class
+$[P-\infty]$ of a point outside the eight known reductions. For each
+other sieve prime $q$, perform the same enumeration using every point of
+$C_B(\mathbf F_q)$. Keep a pair at $p$ only when some pair at $q$ has
+the same $T$ and congruent coefficient modulo $\gcd(o_p,o_q)$.
+The last column counts pairs initially and after each intersection.
+The empty final set leaves only the eight known discs.
+
+For uniqueness in those discs, use $o_pD$ in the first formal quotient
+of $J(\mathbf Q_p)$, with cotangent basis $dw/U,w\,dw/U$.
+The vector $(L,H)$ obtained by dividing the logarithm by $p$ and reducing
+modulo $p$ is as follows:
+\[
+\begin{array}{c|rrrrr}
+ &\mathrm{S4131}&\mathrm{S3601}&\mathrm{S0489}&\mathrm{S1434}&\mathrm{S2941}\\
+o_p&8&128&66&108&160\\
+L&36&36&89&113&67\\
+H&9&49&2&100&39
+\end{array}
+\]
+Here only arithmetic modulo $p^2$ is necessary. Start in the symmetric
+square at two points $(x_j,y_j)$ with distinct finite abscissae and
+unit ordinates. Translate their class by $D$ exactly $o_p$ times using
+interpolation. At each step, for a monic quadratic $u$ and a linear
+representative $v$, take $l=v+(c^2-v(0))u/u(0)$,
+$u'=(f-l^2)/(wu)$ and $v'=-l\bmod u'$. Use a chart only if every
+$u(0)$ is a unit. The final quadratic has roots $x_j+p e_j$ modulo
+$p^2$. The differential of the Abel map gives
+\[
+ (L,H)=\sum_{j=1}^2(e_j/y_j)(1,x_j)\pmod p.
+\]
+Three choices of the starting divisor agree in each case.
+In all five rows $L H\prod_i(H-LW_i)\ne0\bmod p$.
+Since the rank is one, the logarithm of every rational class lies on
+the line of $\log(o_pD)$. A primitive annihilator therefore reduces
+to $(H-Lw)\,dw/U$ up to scalar. This has no zero at any known
+reduction, including infinity. In a local parameter based at a known
+point, its integral has unit linear coefficient. For a nonzero parameter
+in $p\mathbf Z_p$ every higher term has strictly greater valuation,
+since $j-1>v_p(j)$ for $j\ge2$ and odd $p$. No second rational point
+is possible in the same disc. This proves the lists.

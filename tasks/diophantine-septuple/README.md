@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–14 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–26 December 2026 · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,29 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Covers and heights
+
+**Mikita Aharodni · 26 December 2026** · [Reproduction and verification](../../docs/verification.md#four-notes-of-26-december-2026) · [По-русски](#по-русски)
+
+Choose a pair of entries $x,y$ and two unused entries $d,e$ from the other five. Each of the 210 possible markings asks whether the following three numbers are rational squares.
+
+$$
+1+xy,\qquad (1+xd)(1+yd),\qquad (1+xe)(1+ye).
+$$
+
+The papers count markings in two ways. One count records how often the associated curve has genus five. The other counts the groups of tests passed by a candidate seventh entry.
+
+| Research note | Result | Sources and checks |
+| --- | --- | --- |
+| [Seven midpoint covers](joint/joint.pdf) | Five fixed markings and two switches recover all 21 square conditions, including a possible zero. For a septuple, each chosen cover has genus five and a rational point. | [TeX](joint/joint.tex) · [Code](joint/) · [Recovery in Lean](joint/Recovery.lean) |
+| [Pair coverage and positive rank](cross/cross.pdf) | Every pair of a hypothetical septuple admits a genus-five marking with a positive-rank genus-one quotient. At least 123 markings have genus five. For any fixed sextuple, only finitely many candidates pass more than 114 groups. Infinitely many pass exactly 114 while failing all six new pairs. | [TeX](cross/cross.tex) · [Code](cross/) · [Lean](cross/Cross.lean) |
+| [Genus-two covers above the 114 threshold](above114/above114.pdf) | The candidates above the threshold lie in the images of 21 genus-two curves. The images can include extra points. A separate argument on a different curve gives [126 complete point lists](above114/point-lists/SOURCES.md), including 71 earlier lists. | [TeX](above114/above114.tex) · [Code](above114/) · [Lean](above114/code/Maps.lean) |
+| [A height gap for three sextuples](height-gap/height-gap.pdf) | For S0836, S1007 and S3237, respectively, any nonzero solution in lowest terms would have more than 10¹¹¹, 10⁹⁸ and 10¹⁴⁹ decimal digits in the absolute numerator. There is no restriction on the denominator. | [TeX](height-gap/height-gap.tex) · [Code](height-gap/) |
+
+The 4,388 rows used for the finite counts come from [rStation 109 v2](https://rstation.ai/problems/diophantine_septuple/papers/109/v2). They form a sample of rational Diophantine sextuples. The proof of finiteness applies to every fixed sextuple and gives no effective list of all candidates. The three height bounds leave the corresponding extension questions open. For these three rows, the [appendix](height-gap/supplements/fourier.md) also forces at least 249 distinct primes among the reduced numerators of the seventh entry and its differences from the six fixed entries, taken together.
+
+The four notes are unrefereed. AI tools assisted with the arguments, code and exposition. Lean checks auxiliary statements in the first three papers. The height argument has no Lean formalization.
 
 ## Research in progress
 
@@ -124,6 +147,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**26 декабря 2026 года.** [Семь разметок](joint/#по-русски) позволяют восстановить все 21 условие. Для каждой фиксированной шестёрки лишь конечное число кандидатов проходит [больше 114 групп проверок](cross/#по-русски). Все такие кандидаты лежат в образах [21 кривой рода 2](above114/#по-русски). В [отдельной работе](height-gap/) для S0836, S1007 и S3237 получены нижние границы числа цифр в числителе возможного продолжения. Вопрос о продолжении каждой из этих трёх шестёрок остаётся открытым.
 
 Русские изложения и дополнительные материалы сгруппированы по темам.
 

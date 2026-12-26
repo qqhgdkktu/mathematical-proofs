@@ -673,5 +673,105 @@
     "abstract": "For the genus-two Jacobian of the rational Diophantine sextuple S3457, a mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192 and the rational rank remains between one and three. An extension of the sextuple is neither exhibited nor excluded.",
     "keyword": "rational Diophantine septuple, S3457, genus two, Cassels–Tate pairing, 8-Selmer group",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-joint",
+    "type": "manuscript",
+    "title": "Seven midpoint covers for a rational Diophantine septuple",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "abstract": "Five fixed markings and two choices recover all 21 pair conditions on seven distinct nonzero rationals with nonnegative radicands. For a Diophantine septuple the seven associated midpoint covers have genus five and a rational point. The covers depend on the entries.",
+    "keyword": "rational Diophantine septuple, midpoint covers, regular quintuples, genus five, simultaneous square conditions",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/joint/joint.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-cross",
+    "type": "manuscript",
+    "title": "Pair coverage and positive rank in the Diophantine septuple problem",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "abstract": "Every pair of a hypothetical septuple admits a genus-five marking with a positive-rank genus-one quotient. At least 123 of 210 markings have genus five. For any fixed sextuple, only finitely many candidates pass more than 114 groups of tests. Infinitely many pass exactly 114 while failing all six new pairs.",
+    "keyword": "rational Diophantine septuple, elliptic curves, positive rank, genus five, Faltings theorem",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/cross/cross.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-above114",
+    "type": "manuscript",
+    "title": "Genus-two covers above the 114 threshold in the rational Diophantine septuple problem",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "abstract": "For each fixed sextuple, 21 genus-two curves cover all candidates that pass more than 114 groups of tests, including zeros of individual factors. The images can contain extra points. A separate descent treats 4,388 sextuples. On a different sextic quotient, 71 earlier point lists and 55 calculations using rank bounds account for 126 rows.",
+    "keyword": "rational Diophantine septuple, genus two, square classes, Jacobian rank, rational points",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/above114/above114.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-height-gap",
+    "type": "manuscript",
+    "title": "A height gap for extensions of three rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "abstract": "For S0836, S1007 and S3237, a nonzero solution of all six square conditions would require more than 10¹¹¹, 10⁹⁸ and 10¹⁴⁹ decimal digits in its reduced numerator, respectively. A Mordell–Weil sieve and a height argument on one rank-two Jacobian per row give the bounds without any denominator restriction. Existence for each of the three rows remains open.",
+    "keyword": "rational Diophantine septuple, rational Diophantine sextuple, Mordell–Weil sieve, canonical height, S0836, S1007, S3237",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/height-gap/height-gap.pdf"
   }
 ]

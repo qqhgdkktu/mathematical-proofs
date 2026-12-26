@@ -1,0 +1,9 @@
+rows 4388 forced reciprocals {'failed_3': 37, 'failed_4': 142, 'failed_5': 26147, 'repeated': 2}
+existing S4133 -6713/4820 4820/6713
+x=1 d=6 z=e {'degree_0': 4}
+x=1 d=6 z=y {'degree_1': 4, 'failed_3': 4, 'outside': 4, 'roots': 4}
+x=1 d=6 z=T {'degree_9': 12, 'excluded': 12, 'failed_6': 48, 'outside': 48, 'roots': 60}
+x=6 d=1 z=e {'degree_0': 4}
+x=6 d=1 z=y {'degree_1': 4, 'failed_3': 4, 'outside': 4, 'roots': 4}
+x=6 d=1 z=T {'degree_9': 12, 'excluded': 12, 'failed_6': 48, 'outside': 48, 'roots': 60}
+PASS: no new zero edge; no tripling collision on the existing zero edge.
