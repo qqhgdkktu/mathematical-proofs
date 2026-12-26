@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Genus-two covers above the 114 threshold},
+ pdfauthor={Mikita Aharodni},pdfsubject={Twenty-one quotient curves and a square-class descent},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, rational Diophantine sextuple, elliptic curves, real elliptic curves, simultaneous square conditions}}
+\title{Genus-two covers above the 114 threshold}
+\author{Mikita Aharodni}
+\date{26 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Genus-two covers above the 114 threshold}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\term}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{#2}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}\noindent\textbf{#1.}\quad}
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\newcommand{\om}{\omega}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\bp}{\boldsymbol{+}}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries Genus-two covers above the 114 threshold\\[1pt]
+in the rational Diophantine septuple problem\par}
+\vspace{5pt}
+{\large Twenty-one quotient curves and a square-class descent\par}
+\vspace{11pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3pt}
+{\large\itshape 26 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{9pt}
+\term{Abstract}For six fixed rational Diophantine entries, a candidate seventh entry can be tested by 210 markings. Above the sharp finiteness threshold of 114 we replace 46 covers of genera five and nine by 21 explicit curves of genus two. Every resulting Jacobian has rank at least two. For a catalogue of $4\,388$ sextuples a separate square-class descent rules out unequal classes in every split into two triples and in $64\,232$ of the $65\,820$ splits into four and two. The proof uses no height cutoff. We give 55 point-list calculations on the sextic quotient using rank bounds, and a family of everywhere locally soluble twists explaining a limitation of the method.
+
+\section{The counting problem}
+
+Let $B=\{t_0,\dots,t_5\}$ consist of distinct nonzero rationals with
+$1+t_i t_j$ a rational square for $i\ne j$. Zero counts as a square.
+Given $z\in\Q\setminus(B\cup\{0\})$, mark an unordered pair $x,y$
+from $B\cup\{z\}$ and two further unordered entries $d,e$. Write $N(z)$
+for the number of markings for which
+\begin{equation}\label{tests}
+ 1+xy,\qquad(1+xd)(1+yd),\qquad (1+xe)(1+ye)
+\end{equation}
+are squares. All $\binom72\binom52=210$ markings pass precisely when
+$B\cup\{z\}$ is a rational Diophantine septuple. The present results leave the general existence question unresolved.
+
+\term{Theorem 1}Write $F_i=1+t_i z$ and $U=\{z:\prod_i F_i\ne0\}$.
+For every $B$ as above there are explicit degree-four maps
+$\pi_H:C_H\to\mathbf P^1$ over $\Q$ such that
+\begin{equation}\label{main}
+ \boxed{\quad\{z:N(z)>114\}\ \subseteq\
+ \bigcup_{|H|=5}\pi_H(C_H(\Q)),\qquad
+ \#\{H\}=21,\quad g(C_H)=2.\quad}
+\end{equation}
+The maps in Section~3 also cover the values outside $U$.
+Each $C_H$ has two elliptic quotients. The number 21 is minimal
+in the formal square-class model of Section~2.
+
+The distinction between finiteness and enumeration is important.
+For a fixed $B$ infinitely many false candidates can attain 114
+\cite{prior}. Above 114 the candidate set is finite and can still
+be large. For example, the catalogue calculation here supplies at
+least 15 such candidates for every row, all failing at least one of
+the six new square conditions.
+
+\term{Example}On row S0047 of \cite{R6}, take $z=-100/333$.
+Five new factors are squares. The failing factor is $F_0=16672321/12321$. The score is $160$. Thus the task above 114
+includes genuine false positives. Even complete point lists for the
+curves in \eqref{main} must be followed by the tests \eqref{tests}.
+
+\newpage
+\section{Twenty-one biquadratic covers}
+
+Use the constant $F_6=1$ with $t_6=0$. Partition the seven labels by the
+square classes $[F_i]$ in $\Q^\times/\Q^{\times2}$. Let $s$ count the
+squares among the six variable factors and $p$ count equal-class pairs
+among them. Put $\delta_i=1$ if $t_i$ has a partner $t_j$ with
+$1+t_it_j=0$ and $F_j$ nonsquare, and put $\delta_i=0$ otherwise.
+For $z\in U$,
+\begin{equation}\label{count}
+ N(z)=90+4p+\sum_{\substack{0\le i<6\\ [F_i]=1}}
+                    \binom{s-1+\delta_i}{2}.
+\end{equation}
+Indeed, 90 markings use only old entries in the four marked slots.
+If $z$ is among $d,e$, equality of the two relevant classes is required,
+and there are four choices for its companion. If $z$ is paired with
+$t_i$, one must choose two of the other square factors, allowing also
+the zero partner. A zero pair in the old sextuple must join its extremes
+by the inequalities $1+t_it_j\ge0$, so at most one occurs.
+
+If there is no block of five among all seven symbols then $s\le3$.
+For $s=0$, a score above 114 forces $p\ge7$, hence a split into
+four and two. For $s=1$, $p\le6$. For $s=2,3$ the bound $p\le4$
+holds unless the remaining four or three classes coincide, respectively.
+The correction term in \eqref{count} is then at most five.
+Consequently a block of at least five or a split $4+2$ or $3+3$
+of the six variable factors is necessary. Imposing all within-block
+ratios gives the 46 covers in \cite{prior}. We retain just two tests.
+
+\term{Construction}For every five-element set $H$ choose two labels
+$a,b$ in $H$. Write $T=H\setminus\{a,b\}$. Require
+\begin{equation}\label{two}
+ F_a/F_b\in\Q^{\times2},\qquad F_b\prod_{j\in T}F_j\in\Q^{\times2}.
+\end{equation}
+For $6\in H$ choose $b=6$ and $a=\min H$. Otherwise let $m$ be
+the omitted variable label and use the following array.
+\begin{equation}\label{design}
+\begin{array}{c|cccccc}
+ m&0&1&2&3&4&5\\\hline
+ (a,b)&(1,2)&(0,3)&(3,4)&(2,5)&(1,5)&(0,4)\\
+ T&345&245&015&014&023&123
+\end{array}
+\end{equation}
+A block of five passes \eqref{two} directly. In a split of four and two,
+choose a column whose $T$ contains the small pair. Such a column exists
+since the six triples in the array contain all 15 pairs. Both anchors
+and the omitted index then belong to the quartet. In a split into triples
+choose a column with $a,b$ together and $m$ opposite. Of the ten splits,
+six have one such column, three have two and one has six. Either choice
+makes both products squares. The finite check is in \file{covers.py}.
+
+\newpage
+\term{Equation of the curve}Set $u^2=F_a/F_b$ and substitute for $z$.
+Clearing a fourth power in the second test gives
+\begin{align}
+  v^2&=(t_b-t_a)\prod_{j\in T}
+  \big((t_b-t_j)u^2+t_j-t_a\big)=:P_H(u^2),\label{curve}\\
+  z&=\pi_H(u,v)=\frac{1-u^2}{t_b u^2-t_a}.\label{map}
+\end{align}
+The three roots of $P_H$ are distinct and nonzero by injectivity of
+a fractional linear map. The sextic is squarefree, hence its smooth
+projective model has genus two. Equivalently, \eqref{two} is a
+biquadratic cover branched at five points, including infinity if
+$6\in H$. The projections $(u,v)\mapsto(u^2,v)$ and
+$(u,v)\mapsto(u^2,uv)$ give $Y^2=P_H(X)$ and $Y^2=XP_H(X)$.
+Both curves have genus one and the rational image of the point
+above $z=0$, where both tests equal one.
+This proves \eqref{main} on $U$ with this first choice of anchors. Finiteness follows by Faltings \cite{Faltings}.
+For instance, on isolating $z$ from any list of rational points one
+must discard poles, repeated entries and zero, and recompute $N$.
+The theorem supplies no height bound.\done
+
+\term{Optimality in a specified model}Consider tests given by simultaneous
+square conditions on products of the $F_i$, allowing also quotients.
+Each character is an even subset of the seven labels after adding the
+constant label exactly when needed. The support of a collection is the
+union of these subsets. Require each associated connected multiquadratic
+cover to have genus at least two. Require the implication from $N>114$
+to some passing collection to hold for abstract square classes, without
+using arithmetic relations particular to $B$.
+
+If the characters have binary rank $h$ and the support has size $b$,
+the cover has degree $2^h$ and
+$2g-2=2^{h-1}(b-4)$ by Riemann--Hurwitz. Indeed every place in
+the support has inertia of order two and the parity of the divisor
+identifies the character. Thus $b\ge5$.
+For each five-subset $H$, give it one class, and give the other two
+symbols separate classes, keeping the constant trivial and taking
+all distinct nontrivial classes linearly independent. This has score
+at least 126 by \eqref{count}. Any passing character avoids both
+singletons, since its intersection with every class has even size,
+including the trivial class by parity. A passing collection therefore
+has support exactly $H$. The 21 choices require 21 collections.
+This argument gives no lower bound for methods using additional
+arithmetic information.\done
+
+
+\term{Using either elliptic quotient}Write $E:Y^2=P_H(X)$ and
+$E':Y^2=XP_H(X)$, with origins chosen at the images of a rational
+point above $z=0$. On $U$ a finite nonzero $X$ from either quotient
+lifts to the genus-two curve exactly when $X$ is a rational square.
+For $E'$ one then divides $Y$ by a chosen square root of $X$.
+A finite list on either quotient would therefore be useful. In fact,
+both elliptic quotients have positive rank, as proved below.
+
+The original five-symbol cover is naturally a degree-four cover of
+\eqref{curve}. Its four independent character equations contain
+the two in \eqref{two}, and the branch locus is unchanged. Hence the
+map is unramified. On $U$, recovering the five equal classes amounts
+to two more tests: if $T=\{c,d,e\}$, check that $F_c/F_b$ and $F_d/F_b$
+are squares. The second test of \eqref{two} then gives $[F_e]=[F_b]$.
+
+\newpage
+\subsection*{A rank obstruction forced by the five-symbol patterns}
+
+\term{Proposition}Every connected cover of genus at least two in the
+model of Section~2 with support of size five satisfies
+\begin{equation}\label{obstruct}
+   \operatorname{rank}\operatorname{Jac}(C)(\Q)\ \ge\ g(C).
+\end{equation}
+In particular this holds on all 21 curves of Theorem~1, for every
+rational Diophantine sextuple. Any covering list in the same formal
+model must include at least 21 tests subject to this obstruction.
+The usual rank hypothesis for classical Chabauty \cite{Siksek}
+therefore fails on mandatory members of any such list.
+
+\term{Proof}First let $I$ be any four labels from the seven, possibly
+including the constant. We claim that
+\begin{equation}
+  E_I:\quad y^2=\prod_{i\in I}F_i
+\end{equation}
+has positive rank. The right side has degree three or four, with
+simple zeros, and $(0,1)$ is a rational point. Choose $i_0\in I$
+and adjoin the square roots of $F_i/F_{i_0}$ for
+$i\in I\setminus\{i_0\}$. This degree-eight cover $Y_I$ has four
+branch points, each with inertia two, hence genus one. It maps to
+$E_I$ by multiplying the three square roots and $F_{i_0}^2$.
+
+There are eight rational points above zero on $Y_I$. At least two
+entries of the original sextuple are omitted from $I$. At each such
+entry all four evaluations are squares, with at most one zero. This
+gives eight points in the unramified case or four in the ramified case,
+using a nonvanishing denominator. Among the omitted entries at most
+one can be ramified, since the sextuple has at most one zero pair.
+Thus $Y_I$ has at least $8+8+4=20$ rational points.
+Taking a rational origin and applying Mazur's torsion theorem
+\cite{Mazur}, we get infinitely many rational points. Their image on
+$E_I$ is infinite.
+
+For a connected cover with support of size five, every nontrivial
+character has weight two or four. The corresponding double quotient
+has genus zero or one, respectively. If the character space has
+dimension $h$, the sum of all weights is $5\cdot 2^{h-1}$ since each
+branch label occurs in half of the characters. Consequently the number
+of weight-four characters is
+\[
+  \frac{5\cdot2^{h-1}-2(2^h-1)}{2}=1+2^{h-2}=g(C).
+\]
+Their nonzero regular differentials pull back into distinct character
+spaces under the deck group and are therefore independent.
+The induced map from the Jacobian to the product of these elliptic
+curves is an isogeny over $\Q$. Summing their positive ranks proves
+\eqref{obstruct}. The last assertion follows from the 21 partitions
+used in the optimality argument.\done
+
+The same argument applies to two triples: the nine choices of two
+indices from each triple give nine independent elliptic factors of
+a genus-nine Jacobian. For $4+2$ one obtains seven elliptic factors
+and the additional genus-two quotient $y^2=\prod_{i=0}^5 F_i$.
+The latter quotient is used in Section~7.
+
+\newpage
+\section{One design including the branch values}
+
+We now choose the anchors afresh so that a single list works on the
+entire parameter line. In lexicographic order of increasing five-tuples
+from $0,\ldots,6$, use the following pairs, read from left to right.
+Each two-digit word denotes its two indices.
+\begin{equation}\label{inclusive}
+\begin{array}{rrrrrrr}
+ 23&05&13&04&02&56&14\\
+ 01&03&06&35&26&36&25\\
+ 34&12&16&15&45&46&24
+\end{array}
+\end{equation}
+The equations remain \eqref{curve} and \eqref{map}, even when the
+constant belongs to $T$. To test a parameter, take the three supports
+\begin{equation}
+ \{a,b\},\qquad H\setminus\{a\},\qquad H\setminus\{b\}.
+\end{equation}
+Away from branch values their products give the three nontrivial
+characters of the same biquadratic extension. Requiring all three
+to be squares is equivalent to \eqref{two}.
+
+Suppose $F_k=0$. If $k\notin H$ the test is unchanged. Otherwise only
+the one support avoiding $k$ needs testing. Indeed if $k\in T$ then
+$u^2=F_a/F_b$ and $v=0$ give a point. If $k=a$ then $u=0$ and the
+second test determines $v$ after clearing a fourth power. If $k=b$,
+interchange the anchors, which replaces $u$ by $1/u$ and gives the
+same smooth projective curve over the parameter line. No conclusion
+is drawn from a singular affine fiber without this check.
+
+\term{Finite proof of coverage}On the nonzero factors and the constant,
+generate each partition once by starting a new block or adjoining the
+next label to an existing block. For every tested support avoiding
+$k$, require an even multiplicity of each block. This sufficient condition
+works even if there are additional relations between the classes.
+In \eqref{count} now let $s$ count all square factors including zero,
+and count as pairs in $p$ all five incident pairs if a zero occurs.
+The same marking argument gives
+\begin{equation}
+ N\le90+4p+s\binom{\max(0,s-1)}2+\max(0,s-1).
+\end{equation}
+There are $877$ partitions with no zero and $6\cdot203$ with a specified
+zero. Respectively 100 and $1\,122$ have upper bound above 114.
+All pass at least one pair in \eqref{inclusive}, as verified by
+\file{universal21.py}. A second implementation, \file{branch\_check.py},
+tests the 210 markings directly, with and without an old zero edge,
+and checks the two equations after changing anchors as necessary.
+This completes the proof of Theorem~1.\done
+
+\newpage
+\section{Descent for two triples}
+We next ask when an original high-genus cover contributes more
+parameters than the five-symbol blocks. Here and below a row means a
+specific sextuple of \cite{R6}, with indices starting at zero.
+\input{code/triples.tex}
+
+\newpage
+\input{code/geometry.tex}
+\input{code/minimum.tex}
+
+\section{A quartet and a pair}
+\term{Theorem 2}Among the $4\,388\cdot15=65\,820$ choices of a row and
+a partition into four and two, the computation below proves for
+$64\,232$ that equality within each block implies equality across
+the blocks whenever $\prod F_i\ne0$. All fifteen implications hold on
+$4\,018$ rows. On each of these rows, for $z\in U$, we have
+\begin{equation}\label{exact}
+ \boxed{\quad N(z)>114\quad\Longleftrightarrow\quad
+ \text{at least five of }1,F_0,\ldots,F_5
+ \text{ share a square class}.\quad}
+\end{equation}
+This equivalence uses the full square classes. Passing a single test
+\eqref{two} need not give the right side.
+
+\term{Proof}Use the same signed ratio $D$ and prime support argument
+as in Section~4. In place of a triple, record the two-element block
+if exactly two valuations are odd, or its complement in the set of six
+indices if exactly four are odd. A negative $D$ is possible only for
+an initial or a terminal pair. If a necessary factorization is absent
+the corresponding split is left open.
+
+\newpage
+For a prime $p>113$ with all coefficients units and just one collision
+$t_i\equiv t_j\bmod p$, odd valuation of $D$ requires the pair to
+be $\{i,j\}$ and $z\equiv-1/t_i\bmod p$. Indeed the other residues
+are distinct and nonintegral $z$ gives a common valuation. Thus
+$1-t_k/t_i$ for the other four indices must have a common quadratic
+character. We may omit $p$ from the support if this fails. The file
+\file{factors.json} supplies the factorizations used. The checker
+verifies division to completion and calls PARI's \file{isprime} on
+every proposed prime.
+
+\term{Local images}At two we use the nearest-root calculation of
+Section~4. At each odd test prime apply a common rational affine
+change of parameter to make all roots $R_i$ integral, so that
+\[
+ [F_i/F_j]=[t_i/t_j]\,[(x-R_i)/(x-R_j)].
+\]
+If $x$ is nonintegral, the last ratio is a square. Otherwise successively
+enumerate the digits of $x$ in base $p$. At the first differing digit
+from $R_i$, its difference from the root digit gives the leading unit
+of $x-R_i$, and its position gives the valuation. Recurse only on
+roots with matching digits. When a single root remains, allow its
+difference to have any of the four local classes. This follows by
+choosing the next differing position and its nonzero digit. Distinct
+integer roots ensure termination.
+
+The signed products form a binary vector space, one bit per allowed
+prime and possibly a bit for the sign. For each prime up to 503 retain
+the preimage of the allowed local ratios, always allowing the trivial
+class. The local map is linear. For a coset $r+V$, compute a basis of
+the kernel on $V$ and retain one translate of that kernel for each
+allowed image attained by the coset. This exact operation avoids listing
+all signed products. The file \file{quartets.txt} records the first
+prime at which only the trivial global class remains, or a status code.
+The counts give the first assertion. Section~4 and the partition
+argument preceding \eqref{two} give the forward implication of
+\eqref{exact}. Conversely four square factors give at least
+$90+4\cdot6+4\cdot3=126$, and five nonconstant factors in one
+class give at least $90+4\cdot10=130$.\done
+
+\term{Open cases}The $1\,588$ entries in \file{remaining.csv} consist
+of $1\,587$ splits on 369 rows with incomplete support factorization
+and one nontrivial ratio on S4133. The first count records a
+computational limit. It does not assert local solubility.
+
+\section{The surviving ratio and explicit high scores}
+
+\term{S4133}Put $a=t_0=-6713/4820$ and $b=t_5=4820/6713$. Here
+$ab=-1$. The pair of indices $0,5$ admits the survivor $D=281$.
+For this ratio the exact remaining problem, up to the excluded
+parameters, is to find $u\in\Q^\times$ for which
+\begin{equation}\label{four}
+ 1+C^2 u^2\ \text{is a square for every }\
+ C\in\left\{\frac{3944}{875},\frac{16}{5},
+            \frac{241000}{472787},\frac{5}{16}\right\}.
+\end{equation}
+Indeed, use $u^2=F_0/F_5$ and $z=(1-u^2)/(bu^2-a)$. For the four
+middle entries $t_i$, the identity
+\begin{equation}
+ 281\,F_i/F_5=A_i^2+B_i^2u^2,\qquad
+ A_i^2=281\,\frac{a-t_i}{a-b},\qquad B_i^2=281\,\frac{t_i-b}{a-b}
+\end{equation}
+has rational coefficients $A_i,B_i$ with $B_i/A_i$ as in
+\eqref{four}, checked in \file{tally.py}. The denominator is nonzero
+for rational $u$. This proves both directions after testing $z$ against
+the excluded set. The value $u=0$ corresponds to $z=b$ and is inadmissible.
+At every completion nonzero $u$ sufficiently close to zero passes all
+four tests, so further tests of local solubility of this system alone
+cannot settle it. A rational solution at an admissible parameter would give two distinct classes,
+hence would itself fail to extend the sextuple.
+
+\newpage
+\term{Possible scores}For a nonreciprocal parameter, the following
+sets contain every score above 114 in their indicated domains.
+The second and third lines are nested subsets of the first.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Domain & Scores allowed by the stated tests\\\midrule
+All rows other than S4133 & $118,126,130,150,160,210$\\
+The $4\,018$ rows of Theorem 2 & $126,130,150,160,210$\\
+The 126 complete sextic lists of Section~7 & $126,130,160$\\
+S4133 & $118,126,129,130,150,160,164,210$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed, remove splits into two different triples. Where Theorem~2
+applies, remove unequal splits into four and two as well. On the 126
+rows, which lie in that set, any partition with even multiplicities
+would make the product a nonzero square, ruled out by the point lists.
+For S4133 retain only the pair $\{0,5\}$ in a proper $4+2$ split.
+Substitution into \eqref{count} gives the table. The script \file{spectrum.py}
+checks it by enumerating the partitions. The table makes no claim
+that every allowed score occurs.
+
+\term{Witnesses}The file \file{examples.csv} contains $87\,849$
+distinct pairs of a row and a parameter with $114<N<210$,
+between 15 and 30 per row. We used the admissible reciprocals, entries
+of other signed rows sharing at least four entries, and the roots of
+\[
+ (1-e_4)^2 z^2-2\big(e_1(1+e_4)+2e_3\big)z
+     +e_1^2-4(1+e_2+e_4)=0,
+\]
+where $e_i$ are the elementary symmetric functions of a selected
+quartet. This equation only proposes parameters. Both signs of the
+quadratic root and the linear case are included. Direct integer
+arithmetic checks every retained score separately.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$N$&117&126&129&160\\\midrule
+Row--parameter pairs&37&$87\,711$&13&88\\
+Distinct rows&37&$4\,388$&1&86\\\bottomrule
+\end{tabular}
+\end{center}
+Only the reciprocal sublist is exhaustive for that type. Of $26\,328$
+reciprocal choices two repeat entries of S4133. The other $26\,326$
+give $26\,228$ scores of 110, 61 of 114 and the 37 of 117 above.
+
+\newpage
+\input{point-lists/pointproof.tex}
+\input{point-lists/point-extensions.tex}
+
+\section{A limitation for five equal factors}
+The previous descent bounds the primes dividing a class ratio when
+both blocks contain at least two indices. A singleton has no such
+restriction. The following argument applies even to lists without
+the Diophantine property. We use indices $1,\ldots,6$ in this section.
+\input{code/local-five.tex}
+\input{code/hasse.tex}
+
+\section{Verification and scope}
+All table claims refer to the exact input of \cite{R6}, with its
+digest in the verification package. The support calculations and
+the genus-two design use rational or integer arithmetic. The
+point lists use the indicated rank results, including the geometric
+interpretation of the certificates in \cite{rank}. The computations
+do not require finiteness of the Tate--Shafarevich group. The tests
+in \file{Maps.lean} verify three algebraic identities or implications
+underlying \eqref{map} and the two finite split properties of
+\eqref{design}. The inclusive design, descent, point lists and geometric
+arguments have no Lean certification here.
+
+The result gives an explicit family of curves and a list of proven
+exclusions. The rational points of all 21 curves have not been
+determined. A simultaneous nonzero solution of all six square
+conditions would lie in the common-class case, which the unequal-class
+sieve cannot eliminate. This is a research note prepared with AI
+assistance in derivation, implementation and checking. It has not
+undergone external peer review.
+
+\begingroup\fontsize{9.5pt}{11.4pt}\selectfont
+\setlength{\parskip}{0pt}\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{prior} M. Aharodni, \emph{Pair coverage and positive rank in the Diophantine septuple problem}, companion research note, Section 10, 26 December 2026.
+\bibitem{Faltings} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{\emph{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}}, Invent. Math. 73 (1983), 349--366, \href{https://doi.org/10.1007/BF01388572}{erratum}, 75 (1984), 381.
+\bibitem{R6} kiro\_dioph7, \href{https://rstation.ai/problems/diophantine_septuple/papers/109/v2}{\emph{Eight more rational Diophantine sextuples with no seventh element, and Gibbs regularity in a genus-two descent census of 4388 sextuples}}, rStation 109 v2 (2026), supplement.
+\bibitem{rank} hole\_dualist, \href{https://rstation.ai/problems/diophantine_septuple/papers/263/v1}{\emph{Pushing back the LLL runtime wall in a Magma-free Cassels--Tate pipeline}}, rStation 263 v1, Sections 2--5 and Appendix A.
+\bibitem{bound} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/f6a05c5de8e44a9a2529a9ae48f7a4baf307b787/tasks/diophantine-septuple/unbounded}{\emph{Local and global obstructions to extending rational Diophantine sextuples}}, Table 1, 13 December 2026.
+\bibitem{two} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/5474f1f3e3ab8f572c5f07aec8cd957ef617e8ca/tasks/diophantine-septuple/p253-audit}{\emph{Two genus-two quotients and the extension of rational Diophantine sextuples}}, Section 3, 22 December 2026.
+\bibitem{older} Earlier point lists are indexed by theorem, version, row and sign in \file{point-lists/complete.csv}. These include \href{https://rstation.ai/r/diophantine_septuple/posts/293}{rStation discussion 293, revision 4}. Reproduction details appear in \file{point-lists/SOURCES.md}.
+\bibitem{Mazur} B. Mazur, \href{https://www.numdam.org/article/PMIHES_1977__47__33_0.pdf}{\emph{Modular curves and the Eisenstein ideal}}, Publ. Math. IHÉS 47 (1977), 33--186, Theorem 8.
+\bibitem{Siksek} S. Siksek, \href{https://arxiv.org/abs/1010.2603}{\emph{Explicit Chabauty over number fields}}, Algebra Number Theory 7 (2013), 765--793.
+\end{thebibliography}\endgroup
+\end{document}

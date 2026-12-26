@@ -1,6 +1,25 @@
 # Catalogue history
 
-[Prime divisors and the seventh element of a rational Diophantine tuple](tasks/diophantine-septuple/prime-signs/) · 22 December 2026 · Unrefereed preprint. For 443 specified sextuples a seventh element requires at least six distinct primes in its reduced numerator. The general question remains open.
+## 2026-12-26
+
+- Added the [three-word preprint](tasks/depolarizing-threshold/reports/three-words-en.pdf) and [reproducible checks](tasks/depolarizing-threshold/audit/three-words/). Goel’s W-state threshold is optimal within this support class at lengths 3–8. The accompanying Russian note includes 144 six-use tests. The unrestricted five- and six-use questions remain open.
+- Added four research notes on rational Diophantine septuples. [Seven marked covers](tasks/diophantine-septuple/joint/) recover the pair conditions. [Pair coverage](tasks/diophantine-septuple/cross/) gives the sharp finiteness threshold of 114. [Genus-two covers](tasks/diophantine-septuple/above114/) describe candidates above it. A [height argument](tasks/diophantine-septuple/height-gap/) gives necessary conditions for three fixed sextuples. The [verification guide](docs/verification.md#four-notes-of-26-december-2026) records the checks and limits. [Issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) remains open.
+- Updated [C11](tasks/depolarizing-threshold/#five-local-filters) with the strict five-use bound 0.221493956, simultaneous local derivatives and 68 six-use checks. The capacity question remains open.
+- Corrected the [degree-two estimate](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) following [feedback on C11](https://openquantumproblems.com/p/C11). Restoring the missing triplet Gram factors gives 1/250000. The original 1/240000 is unproved. The threshold and the equality cases are unchanged.
+
+## 2026-12-23
+
+- Added the [exact degree-two threshold and equality cases](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) and [necessary Pauli weights at q₃](tasks/depolarizing-threshold/audit/pauli-weights/) for C11. The two notes include integer certificate checks. The six-use interval checks in the second note cover 144 fixed inputs. The general five-use bounds are unchanged.
+
+- Added [two C11 research notes](tasks/depolarizing-threshold/audit/update-20261223/). The direct certificate gives q₅ < 0.22149396 for the quadratic test. A separate argument excludes neighbourhoods of all 15 product cuts. The notes also give an obstruction to tests based only on averaged three-copy input moments and interval checks for 414 six-use records. Five-use equality and the capacity threshold remain open.
+
+## 2026-12-22
+
+- [Prime divisors and the seventh element of a rational Diophantine tuple](tasks/diophantine-septuple/prime-signs/) · 22 December 2026 · Unrefereed preprint. For 443 specified sextuples a seventh element requires at least six distinct primes in its reduced numerator. The general question remains open.
+
+- Added [two genus-two quotients and the extension of rational Diophantine sextuples](tasks/diophantine-septuple/p253-audit/). The author audits 23 exclusions in rStation 253 and proves 17 further cases with no height bound on the proposed extension. The general question remains open.
+
+- Added the [four- and five-use preprint](tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf) and the [C11 follow-up](tasks/depolarizing-threshold/audit/update-20261222/) with q₅ < 0.221494076 and local stability at six uses. Both are unrefereed. The exact capacity threshold remains open.
 
 ## 2026-12-20
 

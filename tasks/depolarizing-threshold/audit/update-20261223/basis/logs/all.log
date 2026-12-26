@@ -1,0 +1,48 @@
+gradient 0 0 3.317229503238539e-10
+gradient 0 1 1.581373793306702e-11
+gradient 0 2 3.5763682657438386e-10
+gradient 0 3 2.855692281681022e-10
+0 random [(np.float64(0.0015015418), np.float64(0.256199)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+gradient 1 0 2.397877382764868e-11
+gradient 1 1 2.209432969018472e-10
+gradient 1 2 2.3663887681966104e-10
+gradient 1 3 1.1284591321683536e-10
+1 overlap [(np.float64(0.0014569708), np.float64(0.298686)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+2 permuted critical [(np.float64(0.0014959958), np.float64(0.172023)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+3 weighted graph [(np.float64(0.0020398917), np.float64(0.169123)), (np.float64(0.0009060978), np.float64(0.08614)), (np.float64(0.0002132257), np.float64(0.022837)), (np.float64(0.000152803), np.float64(0.016545)), (np.float64(0.0), np.float64(0.0))]
+4 random [(np.float64(0.0018467095), np.float64(0.169691)), (np.float64(0.0008755673), np.float64(0.085227)), (np.float64(0.0002324227), np.float64(0.022839)), (np.float64(0.0001535285), np.float64(0.016531)), (np.float64(0.0), np.float64(0.0))]
+5 overlap [(np.float64(0.0019487567), np.float64(0.379228)), (np.float64(0.0019720269), np.float64(0.395465)), (np.float64(0.0019720269), np.float64(0.395465)), (np.float64(0.0019432848), np.float64(0.38911)), (np.float64(0.0019432848), np.float64(0.38911))]
+6 permuted critical [(np.float64(0.0014569456), np.float64(0.298411)), (np.float64(0.0014590539), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+7 weighted graph [(np.float64(0.0020124418), np.float64(0.170615)), (np.float64(0.0009005077), np.float64(0.08722)), (np.float64(0.0002132018), np.float64(0.022836)), (np.float64(0.0001528031), np.float64(0.016545)), (np.float64(0.0), np.float64(0.0))]
+8 random [(np.float64(0.0014960165), np.float64(0.172037)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+9 overlap [(np.float64(0.0018327553), np.float64(0.177005)), (np.float64(0.0014458125), np.float64(0.329952)), (np.float64(0.0014458125), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+10 permuted critical [(np.float64(0.0015157034), np.float64(0.172018)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+11 weighted graph [(np.float64(0.0018789941), np.float64(0.169579)), (np.float64(0.0008757254), np.float64(0.085227)), (np.float64(0.0002173468), np.float64(0.022816)), (np.float64(0.0001528431), np.float64(0.016547)), (np.float64(0.0), np.float64(0.0))]
+12 random [(np.float64(0.001509084), np.float64(0.172115)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+13 overlap [(np.float64(0.0015308227), np.float64(0.217285)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+14 permuted critical [(np.float64(0.0014963076), np.float64(0.172129)), (np.float64(0.0014458125), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+15 weighted graph [(np.float64(0.0014569525), np.float64(0.298557)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+16 random [(np.float64(0.001456945), np.float64(0.298498)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+17 overlap [(np.float64(0.0019955663), np.float64(0.175516)), (np.float64(0.0014590612), np.float64(0.303682)), (np.float64(0.0014590537), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+18 permuted critical [(np.float64(0.0014452463), np.float64(0.328718)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+19 weighted graph [(np.float64(0.0019531164), np.float64(0.17083)), (np.float64(0.0008759587), np.float64(0.085231)), (np.float64(0.000232399), np.float64(0.022838)), (np.float64(0.0001558725), np.float64(0.01653)), (np.float64(0.0), np.float64(0.0))]
+20 random [(np.float64(0.0014569455), np.float64(0.298521)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+21 overlap [(np.float64(0.0017980212), np.float64(0.17624)), (np.float64(0.0014590194), np.float64(0.302909)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+22 permuted critical [(np.float64(0.0015156926), np.float64(0.17202)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+23 weighted graph [(np.float64(0.0020180179), np.float64(0.169681)), (np.float64(0.0009059708), np.float64(0.085527)), (np.float64(0.000218609), np.float64(0.022874)), (np.float64(0.0001528146), np.float64(0.016546)), (np.float64(0.0), np.float64(0.0))]
+24 random [(np.float64(0.0022191862), np.float64(0.180014)), (np.float64(0.0014678614), np.float64(0.301236)), (np.float64(0.0014590537), np.float64(0.303703)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298517))]
+25 overlap [(np.float64(0.0014959939), np.float64(0.172041)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+26 permuted critical [(np.float64(0.001496212), np.float64(0.171993)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+27 weighted graph [(np.float64(0.0016062824), np.float64(0.175554)), (np.float64(0.0014590553), np.float64(0.303696)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+28 random [(np.float64(0.0014967807), np.float64(0.17214)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+29 overlap [(np.float64(0.0014964217), np.float64(0.172027)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014458124), np.float64(0.329957)), (np.float64(0.0014452463), np.float64(0.328724)), (np.float64(0.0014452463), np.float64(0.328724))]
+30 permuted critical [(np.float64(0.001456955), np.float64(0.298585)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298516)), (np.float64(0.0014569449), np.float64(0.298516))]
+31 weighted graph [(np.float64(0.0014571925), np.float64(0.297836)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014590538), np.float64(0.303704)), (np.float64(0.0014569449), np.float64(0.298517)), (np.float64(0.0014569449), np.float64(0.298517))]
+160 correlated endpoints. Maximum discrepancy 1.8318679906315083e-15
+mass >= 0.0 count 160 min gap 1.27675647831893e-15
+mass >= 0.01 count 154 min gap 0.00015280298485575994
+mass >= 0.02 count 148 min gap 0.00021320178306794002
+mass >= 0.05 count 142 min gap 0.000875567326882376
+mass >= 0.1 count 136 min gap 0.0014452462823517087
+Of these at .02 with single-site tail < .001 0
+minimum all 1.27675647831893e-15 negative beyond tolerance 0

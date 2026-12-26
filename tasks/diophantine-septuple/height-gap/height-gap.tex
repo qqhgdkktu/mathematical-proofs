@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A height gap for extensions of three rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Signs in the Mordell--Weil sieve and a division argument},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, rational Diophantine sextuple, canonical heights, Mordell-Weil sieve, simultaneous square conditions}}
+\title{A height gap for extensions of three rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{26 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A height gap for three sextuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\term}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{#2}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}\noindent\textbf{#1.}\quad}
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\newcommand{\om}{\omega}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\bp}{\boldsymbol{+}}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries A height gap for extensions of three rational\\[1pt]
+Diophantine sextuples\par}
+\vspace{5pt}
+{\large Signs in the Mordell--Weil sieve and a division argument\par}
+\vspace{11pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3pt}
+{\large\itshape 26 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{9pt}
+\term{Abstract}For each of three rational Diophantine sextuples, a nonzero common extension would have a reduced numerator with more than $10^{98}$ decimal digits. The proof uses a single genus-two Jacobian of rank two for each sextuple. A graph identifies signs across different reductions. This makes the difference of two rational divisor classes divisible by a large integer. A second use of the same reductions bounds the canonical height of the quotient from below. The estimates leave the existence of an extension at arbitrary height open.
+
+\section{The three cases}
+A rational Diophantine sextuple consists of six distinct nonzero rationals $t_i$ such that $1+t_it_j$ is a rational square for $i\ne j$. We allow zero squares and either sign. We ask for $x=n/d\ne0$ in lowest terms, $d>0$, such that all six $1+t_ix$ are squares. We need not assume $x\ne t_i$ for the bound below.
+
+\term{Theorem 1}For the rows in Table~1, in the order shown, every such $x$ satisfies
+\begin{equation}
+ \boxed{\quad\log_{10}|n|>10^e,\qquad e=111,\ 98,\ 149,\quad\text{respectively}.\quad}
+\end{equation}
+There is no restriction on $d$. For example, the first bound concerns the number of digits of $|n|$, even if the fraction is very small in absolute value.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Row&$t_1$&$t_2$&$t_3$&$t_4$&$t_5$&$t_6$\\\midrule
+S0836&$-\frac{16800}{209}$&$-\frac{893}{220}$&$-\frac{957}{380}$&$-\frac{1632}{1045}$&$-\frac{57}{55}$&$-\frac{77}{380}$\\[6pt]
+S1007&$-\frac{10647}{200}$&$-\frac{20213}{1638}$&$-\frac{31133}{18200}$&$-\frac{875}{936}$&$-\frac{4329}{5600}$&$-\frac{256}{819}$\\[6pt]
+S3237&$-\frac{110}{51}$&$-\frac{168}{85}$&$-\frac{4161}{2720}$&$-\frac{24552}{44965}$&$\frac{680}{1587}$&$\frac{221}{480}$\\\bottomrule
+\end{tabular}\\[4pt]
+Table 1. Three rows of the sample in \cite{p253}, in increasing order within each row.
+\end{center}
+
+\term{Context}The earlier paired-height calculation \cite{paired} treated other rows in the same sample by comparing heights on two quotients. The present argument requires only one quotient of rank two. Its conclusion is weaker than nonexistence. An independent sign estimate for general sextuples is given in the appendix.
+\newpage
+\section{One quotient and its local images}
+Use $I=12356,12456,12356$, respectively, with indices as in Table~1. Write $t_*$ for the omitted entry. On the smooth projective curve and its Jacobian
+\begin{equation}
+ C:\quad y^2=\prod_{i\in I}(1+t_i x),\qquad J=\operatorname{Jac}(C),
+\end{equation}
+let $A,B$ be the classes of the points over $0,t_*$ with positive ordinate, based at the unique point at infinity. Each of the six-square solutions gives a class $P$ by the same embedding, with either choice of ordinate. Fix that choice throughout the argument. In particular $P\ne\pm A$ when $x\ne0$, by injectivity of the degree-one Abel--Jacobi map.
+
+\term{Rank bound}All five roots are rational. After scaling $x$ by the product of the five slopes, translating one root to zero and scaling by a rational square, we obtain an integral monic model with roots $r_i$. The split two-descent \cite{stoll} uses the five classes $X-r_i$ modulo squares, whose product is trivial. At a root the zero coordinate is replaced by the product of the other four. Global classes need only $-1$, 2 and the primes dividing the root differences.
+
+For reproducibility, \file{split\_rank.py} builds the localization of these classes and the local images generated by explicit point or divisor witnesses. The latter have dimensions $2,6,4$ at the real, dyadic and odd places, respectively. These dimensions follow from the full rational two-torsion and the local multiplication-by-two index. If the global ambient dimension is $a$, the direct sum of the local spaces has dimension $2a$. For the three rows the two localized spans together have dimension $2a-6$. Thus the Selmer dimension is at most six. Subtracting the four dimensions of rational two-torsion gives rank at most two. The independent reductions below give the reverse inequality.
+
+\term{Finite projections}At the good odd primes $q\le2500$ used here all six slopes are distinct units. Let $N_q=\#J(\F_q)$. For an odd prime $p\ne q$ dividing $N_q$ exactly once, reduction followed by multiplication by $N_q/p$ induces
+\begin{equation}
+ J(\Q)/pJ(\Q)\longrightarrow J(\F_q)[p]\simeq\F_p.
+\end{equation}
+Identify the target by a nonzero image of $A$ or $B$ and record their coordinates $v,w$. At each initial $p$ two such rows have nonzero determinant modulo $p$. A good reduction in characteristic different from $p$ of order prime to $p$ excludes rational $p$-torsion. Consequently $A,B$ form a basis modulo $p$, without requiring that they generate $J(\Q)$.
+
+\term{Possible abscissae}Start with every residue satisfying all six square tests, including zeros. Include infinity when all $t_i$ have the same quadratic character. This is necessary at a pole by taking the ratios $(1+t_ix)/(1+t_1x)$. The class of infinity is zero. At an affine abscissa $u$ record one projected value $d_{pq}(u)$ and allow both signs.
+\newpage
+\section{From separate projections to one sign}
+Write $(a_p,b_p)$ for the coordinates of $P$ in the basis $A,B$ modulo $p$. Keep coefficient pairs and abscissae only if they have mutual support in each constraint
+\begin{equation}
+ v a_p+w b_p=\pm d_{pq}(u)\pmod p.
+\end{equation}
+Each deletion preserves every rational solution. This is the usual sieve principle \cite{sieve}. It is safe to forget the correlation of the signs at this stage.
+
+\term{The first local digit}When the only remaining abscissa at $p$ is zero and $p\nmid N_p$, use the formal logarithm in the basis $dx/y,x\,dx/y$. Let $H_p$ have columns $\log(N_p A)/p$ and $\log(N_p B)/p$ reduced modulo $p$. A nonzero determinant proves the basis property directly, since the map factors through $J(\Q)/pJ(\Q)$ and good reduction excludes rational $p$-torsion. If $P$ reduces to $\tau_p A$, $\tau_p\in\{1,-1\}$, integration in this disc gives
+\begin{equation}
+ (a_p,b_p)=\tau_p\big((1,0)+j(r_p,k_p)\big),\quad
+ j=x/p\bmod p,\qquad H_p\binom{r_p}{k_p}=\binom{N_p}{0}.
+\end{equation}
+Indeed, on the positive branch the integrals starting at zero are $x,0$ modulo $p^2$, since $l-v_p(l)\ge2$ for $l\ge2$ at odd $p$. Negating the point negates both coordinates. The logarithm calculation uses translated degree-two divisors as in \cite{paired}. Impose these lines only after the zero disc has been established. Apply (4) also at the newly justified moduli. Repetition gives Table~2.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Row & Orders & Maps & Images & Lines & $q\mid n$ & $q^2\mid n$\\\midrule
+S0836 &344&455&9\,089&43&105&15\\
+S1007 &335&461&9\,602&29&108&10\\
+S3237 &339&478&9\,201&49&126&17\\\bottomrule
+\end{tabular}\\[3pt]
+Table 2. A square is counted when the only surviving digit in (5) is zero.
+\end{center}
+
+\term{The graph}The left vertices are those $p$ with just $(1,0),(-1,0)$ left. Write $P\equiv\sigma_p A$ modulo $pJ(\Q)$. The right vertices are primes $q$ forced to the zero disc, where $P$ reduces to $\tau_q A$. Treat the two copies of a prime as distinct. Join $p$ to $q$ if (3) has $v\ne0$. Then $\sigma_p v=\tau_q v$ in $\F_p$, so the two signs agree. Also join the two copies of $p$ if (5) holds and $k_p\ne0$. Here $b_p=0$ forces $j=0$, with the same conclusion. Thus all signs in one connected component agree, even if the individual lifts used to compute (4) were chosen arbitrarily.
+\newpage
+\section{Dividing a rational class}
+Take the component containing the smallest left vertex. Write $\mathcal P,\mathcal Q$ for its left and right primes and $\sigma$ for its common sign. All left vertices occur in this component. Remove a subset $E$ of left primes \emph{after} determining the signs. Put
+\begin{equation}
+ m=\prod_{p\in\mathcal P\setminus E}p,\qquad
+ \mathcal R=\{q\in\mathcal Q:\gcd(m,N_q)=1\},\qquad Z=\prod_{q\in\mathcal R}q.
+\end{equation}
+By the Chinese remainder theorem in the abelian group $J(\Q)$,
+\begin{equation}
+ P-\sigma A=mD\quad\text{for some }D\in J(\Q)\setminus\{0\}.
+\end{equation}
+Indeed, for coprime integers $a,b$ and any abelian group $G$ one has $aG\cap bG=abG$ by Bézout's identity. At every $q\in\mathcal R$ the left hand side of (7) reduces to zero. As multiplication by $m$ is invertible on $J(\F_q)$, $D$ itself reduces to zero. This is the reason for omitting some primes in (6). The resulting $m$ is smaller, but we control the height of the point left after division.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrlrr@{}}\toprule
+Row&$\#\mathcal P$&$\#\mathcal Q$&$E$&$\#\mathcal R$&$Z$\\\midrule
+S0836&32&103&$3,7,11$&7&55612515701806741\\
+S1007&29&105&$3,5,13,29$&8&78014985097590812630503\\
+S3237&40&126&$3,41$&5&11930648506153633\\\bottomrule
+\end{tabular}\\[4pt]
+Table 3. Connected signs and the primes retained for reduction after division.
+\end{center}
+
+\term{Kummer coordinates}Write $t_i=u_i/v_i$ in lowest terms with $v_i>0$. For $c$ the positive squarefree part of $\prod_{i\in I}v_i$, take the isomorphic model
+\begin{equation}
+ Y^2=f(X)=c\prod_{i\in I}(v_i+u_i X)=\sum_{j=0}^5 f_j X^j.
+\end{equation}
+The change of ordinate is by a rational constant which is a unit at all primes used in Table~3. Use the Kummer coordinates of \cite{flynn}. The origin maps to $(0:0:0:1)$, and the class of a single point based at infinity maps to $(0:1:X:f_5 X^2)$, as follows by letting the second point tend to infinity.
+
+\term{Local consequence}Let $(z_1:z_2:z_3:z_4)$ be primitive integral Kummer coordinates for $D$. At good odd $q\in\mathcal R$ the Kummer map extends over $\Z_q$. Each function $z_i/z_4$, $i\le3$, vanishes at the origin and is invariant under negation. Its differential there is its own negative, so it has no linear term in integral formal coordinates. Consequently $Z^2$ divides all three $z_i$. At least one of them is nonzero since $D\ne0$.
+\newpage
+\section{A projective height certificate}
+All logarithms of heights in this section are to base ten. For a rational projective vector $z$ let $H(z)$ be the maximum absolute coordinate in a primitive integral representative. Write $h=\log H$ and let $\delta$ be the four integral Kummer duplication quartics. The canonical height in this normalization is
+\begin{equation}
+ \widehat h(U)=\lim_{j\to\infty}4^{-j}h\big(\kappa(2^j U)\big),
+\end{equation}
+where $\kappa$ is the Kummer map. It is a nonnegative quadratic form on $J(\Q)$ modulo torsion \cite{ms}. The maximum sum of absolute coefficients of a duplication quartic is below $10^{81}$ in each row. Telescoping gives $\widehat h(U)\le h(\kappa(U))+27$.
+
+\term{A lower estimate}We use the ten quadratic forms from the splitting into two cubics, as in \cite[Sections 16--17]{ms}. Write $\nu(z)$ for the ten monomials of degree two. For this calculation the script verifies polynomial identities
+\begin{equation}
+ Q_i(z)^2=L_i(\delta(z))\pmod{K(z)},\qquad (Q_i)_i=T\nu(z),\qquad 1\le i\le10,
+\end{equation}
+where $K$ defines the Kummer quartic, $T$ is invertible and the linear forms $L_i$ have integral coefficients and last coefficient one. Section 6 gives a recipe for these identities.
+
+Let $L$ be the largest absolute row sum of the $L_i$. Take $V$ to be $T^{-1}$ multiplied by a common denominator. If the monomial of row $j$ has exponent $a_j$ in $z_4$, put
+\begin{equation}
+ M=\max_j\left\lceil L^{-a_j}\sum_i|V_{ji}|\right\rceil,\qquad
+ H_*(z)=\max(|z_1|,|z_2|,|z_3|,|z_4|/L)
+\end{equation}
+using primitive coordinates. Set $h_*=\log H_*$. For $w=(Q_i(z))_i$ in projective space,
+\[
+ H_*(z)^2\le M H(w),\qquad
+ H(w)^2=H((w_i^2)_i)\le 2L H_*(\delta(z)).
+\]
+Indeed the primitive monomial vector is obtained by dividing the integral image of a primitive representative of $w$ under $V$ by its common factor. The second inequality follows by applying $L_i$ to primitive coordinates of $\delta(z)$. The last coefficient is one, so the fourth coordinate contributes at most $L H_*(\delta(z))$.
+
+Since $h-h_*$ is bounded, the limit in (9) is unchanged with $h_*$. Telescoping the last two inequalities, and using the divisibility in Section 4, gives
+\begin{equation}
+ \widehat h(D)\ge h_*(\kappa(D))-\tfrac13\log(2L M^2)
+ \ge 2\log Z-\tfrac13\log(2L M^2)>5.
+\end{equation}
+The final comparison is the integer test $Z^6>10^{15}\cdot 2L M^2$ in all three rows.
+\newpage
+\section{Completion of the proof and verification}
+The class $A$ has Kummer height zero, and $|f_5|<10^{21}$. In the coordinates of Section 4 the naive height of $P$ is at most $2h(x)+21$, where $h(x)=\log\max(|n|,d)$. The parallelogram law and (7), (12) now yield
+\begin{equation}
+ 5m^2<\widehat h(P-\sigma A)\le2\widehat h(P)+2\widehat h(A)\le 4h(x)+150.
+\end{equation}
+Take any one slope $u/v$ in lowest terms, $v>0$. The square condition implies $vd=b r^2$ and $vd+un=b s^2$ with the same positive squarefree integer $b$, $r>0$ and $s\ge0$. This also holds if the second integer is zero. Since $n\ne0$, one has $|un|=b|s^2-r^2|\ge b r$. Thus $d\le u^2n^2/v$, and $|u|<10^5$ gives $h(x)\le 2\log|n|+10$. The script checks
+\begin{equation}
+ 5m^2>8\cdot10^e+190
+\end{equation}
+using the integers in (6). Equations (13) and (14) prove Theorem 1.\done
+
+\term{Reconstructing (10)}On the chart $z_1=1$ write $(z_2,z_3,z_4)=(s,t,w)$. Put
+\[
+ U=s^2-4t,\quad H_0=2f_0+f_1s+2f_2t+f_3st+2f_4t^2+f_5st^2 .
+\]
+For the six factors $a+bX$ of the binary sextic in (8), including the factor $c$ at infinity, set $G=\prod(a^2+a b\,s+b^2t)$. Then
+$K=Uw^2-2H_0w+(H_0^2-4G)/U$. Split the six factors into two triples, forming cubics $g,h$ on the affine chart. In each of the ten cases put
+\[
+ (\alpha,\beta,\gamma)=-(g_2h_0+g_0h_2,\ g_3h_0+g_0h_3,\ g_3h_1+g_1h_3),
+ \qquad L_i=(-\alpha,-\beta,-\gamma,1).
+\]
+Here subscripts on $g,h$ denote coefficients in increasing order. Comparing coefficients in $w$ determines a monic quadratic in $w$ whose square differs from $L_i(\delta)$ by a scalar multiple of $K$. The script checks the full identity and total degree before homogenizing. It inverts the coefficient matrix over $\Q$.
+
+\term{Audit}The companion files give all orders, images and signed components. We recomputed 1,018 orders by counting over $\F_q$ and $\F_{q^2}$, replayed 27,892 residue images, and checked 121 logarithmic matrices with a different auxiliary translate. The checks share the earlier group arithmetic. Counting uses $\#J(\F_q)=(\#C(\F_q)^2+\#C(\F_{q^2}))/2-q$ from the symmetric square.
+\appendix
+\newpage
+\section{Quadratic character bounds and seven rational centres}
+This appendix is independent of the Jacobian calculations. The notation starts afresh. We bound prime factors at all seven centres, including the original six entries.
+Let $4\le n\le6$. For distinct nonzero rationals $t_1,\ldots,t_n$, suppose that
+$z\in\mathbb Q^\times$ and $1+t_i z=y_i^2$ with $y_i\in\mathbb Q_{\ge0}$.
+Write $t_i=c b_i/q$ with $c,q$ positive integers and $(b_i)$ a primitive integral vector. Put
+\[
+ w=\frac{cz}{4q}=\frac{A}{R^2},\qquad \gcd(A,R)=1,\quad R>0,
+\]
+\[
+ H=\max(|A|,R^2),\quad B=\max_i|b_i|,\quad K\ge64(B+1),\quad h=\log_K H .
+\]
+Here and below $\mathcal H(x)$ denotes the maximum of the absolute numerator and positive denominator of a reduced rational number $x$.
+
+The denominator of $4w$ is a square. At a prime dividing that denominator, choose a unit $b_i$ by primitivity. The valuation of $1+4b_iw$ is then the negative of the denominator exponent and must be even. If the reduced numerator of $4w$ is even, its denominator is odd. Using an odd $b_i$, the square of a 2-adic unit is $1\bmod8$, so this numerator is divisible by 8. Dividing $4w$ by 4 therefore preserves the square-denominator property in all cases. Also $R y_i$ is integral.
+
+For each $p^e\parallel |A|$ let $s(p)\in\{\pm1\}^n$ be the sign vector such that
+\[
+ y_i=s_i(p)(1+4b_iw)^{1/2}
+\]
+in $\mathbb Q_p$, where the series has constant coefficient one. Its coefficient in degree $j\ge1$ is $2(-1)^{j-1}b_i^j\operatorname{Cat}_{j-1}$, with $\operatorname{Cat}_k=\binom{2k}k/(k+1)$. The series is integral and converges at $w$ for $p\mid A$. It is $1\bmod p$ for odd $p$ and $1\bmod4$ for $p=2$. These congruences distinguish its two signs even at 2. A zero $y_i$ precludes any prime divisor of $A$.
+
+Give $p^e$ to $s(p)$ and give $H/|A|$ to the all-positive sign vector. Let $M_s$ be the product assigned to $s$, with empty product one. Then $\prod_s M_s=H$.
+
+
+\textbf{Theorem A.1.} Suppose $h\ge256$. For every $s$,
+\[
+ \left|\log_K M_s-\frac{h}{2^n}\right|
+ \le L_n\sqrt h+C_n,\qquad
+ L_n=\frac{N_1/\sqrt2+N_2}{2^{n-1}},\quad
+ C_n=\frac{(9/8)N_0+(33/64)(N_1+N_2)}{2^{n-1}},
+ \tag{A1}
+\]
+where $N_g=\binom n{2g+1}+\binom n{2g+2}$, treating out-of-range binomial coefficients as zero. In particular
+\[
+ \left|\log_K M_s-\frac h{64}\right|
+ \le \frac{35/\sqrt2+7}{32}\sqrt h+\frac{1449}{1024}
+ <\sqrt h+\frac32\qquad(n=6).
+ \tag{A2}
+\]
+The following sufficient integer thresholds on $h$ include the hypothesis $h\ge256$. Each column gives a strict bound simultaneously for all sign vectors.
+
+\begin{center}\small
+\begin{tabular}{@{}ccrrr@{}}\toprule
+$n$ & $(N_0,N_1,N_2)$ & $M_s>1$ & $M_s>K$ & $M_s>K^2$\\\midrule
+4 & $(10,5,0)$ &256&256&256\\
+5 & $(15,15,1)$ &636&694&750\\
+6 & $(21,35,7)$ &4212&4336&4459\\\bottomrule
+\end{tabular}\end{center}
+
+For example, $h\ge4212$ for six roots implies at least 63 distinct prime divisors of $A$. The all-positive label could receive only the real weight. The first six-root threshold uses the exact constants in (A2). Replacing $1449/1024$ by $3/2$ while retaining the exact coefficient of $\sqrt h$ gives the weaker sufficient threshold 4222.
+
+\newpage
+\subsection{The two sheets of each character}
+
+For nonempty $S\subseteq\{1,\ldots,n\}$ define $\chi_S(s)=\prod_{i\in S}s_i$ and
+\[
+ M_{S,\sigma}=\prod_{\chi_S(s)=\sigma}M_s,\qquad
+ f(x)=\prod_{i\in S}(1+4b_ix),\qquad Y^2=f(x).
+\]
+Take the smooth projective model $C$ of this last equation. The function $x$ induces a double cover $\pi$ of the projective line, with $\deg f$ distinct finite branch values and an extra branch value at infinity for odd degree. Riemann–Hurwitz gives $g=\lfloor(|S|-1)/2\rfloor$. Write $D_\infty=\pi^*(\infty)$, $P=(w,\prod_{i\in S}y_i)$, $Q=(0,\sigma)$ and $Q'=(0,-\sigma)$. Then $Q+Q'\sim D_\infty$. The point $P$ is distinct from both $Q$ and $Q'$. The argument includes a finite branch point $P$.
+
+\textbf{Choice of a divisor.} Assume $g=1$ or $2$. Put $m=2d-g$ and $D_d=dD_\infty-mQ$, of degree $g$. Among any $g+1$ consecutive integers $d$, there is one for which $\ell(D_d)=1$ and the unique effective divisor in $|D_d|$ avoids $P$.
+
+Indeed Riemann–Roch gives $\ell(D_d)\ge1$ and $D_{d+1}-D_d\sim Q'-Q$. In genus one each class has a unique effective representative. The representatives cannot both equal $P$ at two consecutive indices, as distinct points on a curve of positive genus cannot be linearly equivalent.
+
+In genus two, $\ell(D_d)=1$ except for the canonical class, which has dimension two by Riemann–Roch. The canonical class equals the fibre class $D_\infty$ because the latter has degree two and has at least two independent sections. Its complete linear system consists precisely of fibres. If one of the three classes is canonical, an adjacent class within the three is represented by $2Q$ or $2Q'$. These divisors are noncanonical since $Q,Q'$ are unramified, and avoid $P$. Otherwise, if all three effective representatives contain $P$, write them as $P+T_j$. Consecutive representatives give
+\[
+ T_{j+1}+Q\sim T_j+Q'.
+\]
+If the divisors are equal, $T_j=Q$ and $T_{j+1}=Q'$. If distinct, both belong to the canonical class, hence both are fibres, giving exactly the same conclusion. This is impossible for two consecutive transitions. The argument may be made over an algebraic closure, and the linear systems used below are defined over $\mathbb Q$.
+
+Let $t=\sqrt{2gh}$. Choose $g+1$ consecutive values of $d$ whose $m$ values are centred as close to $t$ as possible. Their midpoint is at distance at most one from $t$. The preceding argument gives a good $m$ with $|m-t|\le g+1$ and $m\ge16$ since $h\ge256$.
+
+\textbf{Integral sections.} A basis of $L(dD_\infty)$ consists of
+\[
+ x^j\ (0\le j\le d),\qquad x^jY\ (0\le j\le d-g-1).
+\]
+The pole orders give membership, $1$ and $Y$ are independent over $\mathbb Q(x)$, and the count $m+1$ agrees with Riemann–Roch. In these columns impose vanishing to order at least $m$ at $Q$, using the first $m$ Taylor coefficients at zero with $Y=\sigma f^{1/2}$. The resulting integral matrix has rank $m$ because $\ell(D_d)=1$. Its signed maximal minors give a nonzero section $F$ with $F(P)\ne0$.
+
+For a column with exponent $j$, the coefficient in row $i$ (starting at zero) vanishes for $i<j$ and otherwise has absolute value at most $(24B)^{i-j}$. Indeed each individual series has coefficient of degree $k$ at most $(4B)^k$ in magnitude, and there are at most $6^k$ weak compositions of $k$ into at most six parts. In the minor deleting this column, every nonzero determinant term has total exponent
+\[
+ a+j,\qquad
+ a=\frac{m(m-1)}2-\frac{d(d+1)}2-\frac{(d-g-1)(d-g)}2
+   =\frac{m^2-2m-g(g+2)}4 .
+\]
+The coefficient attached to that column in $F$ is thus at most $m!(24B)^{a+j}$ in magnitude.
+
+\newpage
+Put $W(x)=\max(1,K|x|)$. For complex $x$ on either sheet,
+\[
+ |Y|\le(17/16)^3 W(x)^{g+1}<2W(x)^{g+1},
+ \qquad |F(x,Y)|\le 2(m+1)m!(24B)^a W(x)^d\le K^a W(x)^d .
+ \tag{A3}
+\]
+For the first inequality use $1+4B|x|\le(17/16)W(x)$. For the last, $2(m+1)m!\le2^{(m^2-2m-8)/4}\le2^a$ for $m\ge16$. At $m=16$ this is a direct integer comparison. In the induction step the two sides of the first comparison grow by factors $m+2$ and $2^{(2m-1)/4}$ respectively, with the latter larger for all $m\ge16$. Also $48B\le K$.
+
+\textbf{Local and real estimates.} Write $U$ for the product of the finite weights contributing to $M_{S,\sigma}$ and $V$ for its real factor (one if absent). The integer $I=R^{2d}F(P)$ is nonzero. Its integrality follows from $Ry_i\in\mathbb Z$ and $2j+|S|\le2d$ for each term $x^jY$. At primes contributing to $U$ the chosen Taylor series agrees with the point, and $p\nmid R$. Its first $m$ coefficients vanish, hence $U^m\mid I$.
+
+When $\sigma=-1$, $V=1$ and (A3) implies $|F(P)|\le K^{a+m}\max(1,|w|)^d$ since $m\ge d$. When $\sigma=1$, $V^{-1}=\min(1,|w|)$. For $|w|\ge1/K$ one has
+\[
+ W(w)^d\le K^m\max(1,|w|)^d\min(1,|w|)^m .
+\]
+For $|w|<1/K$, the analytic branch through $(0,1)$ is defined on a neighbourhood of the closed disk of radius $1/K$ and agrees with the nonnegative real root on its real diameter. Apply the maximum modulus principle to $F/x^m$ on this branch, using (A3) on the boundary. In both signs we obtain
+\[
+ M_{S,\sigma}^{\,m}=(UV)^m\le H^d K^{a+m}.
+\]
+Consequently,
+\[
+ \log_K M_{S,\sigma}-\frac h2
+ \le \frac{gh}{2m}+\frac m4+\frac12-\frac{g(g+2)}{4m}
+ =\frac t2+\frac12+\frac{(m-t)^2-g(g+2)}{4m}
+ \le\sqrt{\frac{gh}{2}}+\frac{33}{64}.
+ \tag{A4}
+\]
+The same upper bound for the other sign gives a two-sided estimate because $M_{S,+}M_{S,-}=H$.
+
+\textbf{Genus zero.} Write $f(x)=(1+4u x)(1+4v x)$ with $u\ne v$, allowing $v=0$ in degree one. Take $F=\sigma Y-1-2(u+v)x$ with $d=1,m=2$. Its norm to the $x$-line is $4(u-v)^2 x^2$, so $F(P)\ne0$, and $F$ has order two at $Q$. The bound $|F|\le3 W(x)$ follows from the triangle inequality. The same divisibility and disk argument yields $M_{S,\sigma}^2\le3K^2 H$, hence
+\[
+ \left|\log_K M_{S,\sigma}-\frac h2\right|\le1+\frac{\log_K 3}{2}\le\frac98 .
+ \tag{A5}
+\]
+The final numerical inequality uses $K\ge81$.
+
+\textbf{Inversion.} Orthogonality of the sign characters gives
+\[
+ \log_K M_s-\frac{h}{2^n}
+ =2^{1-n}\sum_{S\ne\varnothing}\chi_S(s)
+     \left(\log_K M_{S,+}-\frac h2\right).
+\]
+Counting the sets of each genus and using (A4) and (A5) proves (A1). For $e=0,1,2$ the sufficient strict inequality in the table is $h/2^n>L_n\sqrt h+C_n+e$. It holds above the larger root in $\sqrt h$. The accompanying integer checks certify each stated threshold, with the floor $h\ge256$.
+
+\newpage
+\subsection{Using the fifteen original pair conditions}
+
+Suppose now that $t_1,\ldots,t_6$ are a rational Diophantine sextuple, so every $1+t_i t_j$ for $i\ne j$ is a rational square, possibly zero. Let $z$ extend it, with $z$ nonzero and distinct from all six entries. Define $a_0=0$ and $a_j=t_j$ for $1\le j\le6$. Write $a_j=p_j/q_j$ in lowest terms, $q_j>0$, and let $T=\max(2,\mathcal H(t_1),\ldots,\mathcal H(t_6))$.
+
+\textbf{Theorem A.2.} If
+\[
+ \mathcal H(z)\ \ge\ (128T^6)^{4460},
+ \tag{A6}
+\]
+then the union of the prime divisors of the seven reduced numerators of $z-a_j$ contains at least \textbf{249} distinct primes when all fifteen old radicands are nonzero and at least \textbf{217} if one is zero. Each counted prime can be assigned a unique centre at which $z$ is strictly closer than the separation from every other centre in the corresponding $p$-adic metric.
+
+\textbf{Proof.} At centre $a_j$ take $i\in\{1,\ldots,6\}$ with $i\ne j$ and $1+t_i a_j\ne0$. For each such $i$,
+\[
+ 1+\lambda_{ij}(z-a_j)=\frac{1+t_i z}{1+t_i a_j},
+ \qquad
+ \lambda_{ij}=\frac{t_i}{1+t_i a_j}=\frac{p_i q_j}{q_i q_j+p_i p_j}.
+ \tag{A7}
+\]
+The right side is a rational square by the hypotheses. The slopes are distinct and nonzero since the fractional linear transformation is injective off its pole. A pair with product $-1$ must consist of the least and greatest entries of the sextuple. Indeed a more negative or more positive extreme would make the product less than $-1$. There is therefore at most one such pair. The number $n_j$ of retained slopes is six at zero and five at each other centre except that the two endpoints of a zero pair have four each.
+
+For precision define $Q_j=\prod_i|q_i q_j+p_i p_j|$ over the retained indices. Let $c_j$ be the positive gcd of the integers $Q_j\lambda_{ij}$ and put $b_{ij}=Q_j\lambda_{ij}/c_j$. Define
+\[
+ w_j=\frac{c_j(z-a_j)}{4Q_j},\qquad
+ D_j=c_j\prod_{0\le k\le6,\ k\ne j}|p_jq_k-p_kq_j|.
+ \tag{A8}
+\]
+The single-centre theorem applies to these primitive slopes and $z-a_j$. In fact it suffices to check, centre by centre, that
+\[
+ h_j=\log_{K_j}\mathcal H(w_j)\ge256,\qquad
+ \frac{h_j}{2^{n_j}}-L_{n_j}\sqrt{h_j}-C_{n_j}>\log_{K_j}D_j,\qquad
+ K_j\ge64(1+\max_i|b_{ij}|).
+ \tag{A9}
+\]
+For each label other than all positive, the finite product of assigned prime powers is then larger than $D_j$. It contains some prime $p$ with
+\[
+ v_p(w_j)>v_p(D_j).
+\]
+Equation (A8) implies $v_p(z-a_j)>0$ and $v_p(z-a_j)>v_p(a_j-a_k)$ for every $k\ne j$, since $v_p(4Q_j)\ge0$ and the other determinants are nonzero integers. This proves divisibility of the reduced numerator. Two different labels at one centre receive disjoint sets of primes. For different centres $j,k$, the ultrametric inequality forbids both $v_p(z-a_j)$ and $v_p(z-a_k)$ from exceeding $v_p(a_j-a_k)$. Thus the primes can all be chosen distinct. The count is $63+6\cdot31=249$ or $63+4\cdot31+2\cdot15=217$.
+
+To see that (A6) suffices for (A9), put $K_*=128T^6$ and use $K_0=K_*$ and $K_j=K_*^2$ for $j>0$. At zero, $Q_0,c_0,\max_i|b_{i0}|\le T^6$ and $D_0\le T^{12}\le K_0^2$. At each other centre, $Q_j,c_j,\max_i|b_{ij}|\le(2T^2)^5$, and $D_j\le(2T^2)^{11}\le K_j^2$. These bounds follow directly from the products in (A7) and (A8) and imply the required sizes of $K_j$. Since $\mathcal H(uv)\le\mathcal H(u)\mathcal H(v)$ and $\mathcal H(u+v)\le2\mathcal H(u)\mathcal H(v)$,
+\[
+ \mathcal H(z)\le4T^6\mathcal H(w_0)\le K_0\mathcal H(w_0),\qquad
+ \mathcal H(z)\le8T(2T^2)^5\mathcal H(w_j)\le K_j\mathcal H(w_j)\quad(j>0).
+\]
+Now $h_0\ge4459$ and $h_j\ge2229$ for $j>0$, so the last column of the table applies. This proves the theorem.
+
+\newpage
+\section*{Consequences and limits}
+For the three rows in Table~1 the largest entry height is at most $44\,965$. Thus Theorem~1 places every nonzero solution above the threshold in (A6). Such a solution is distinct from all six entries, and all fifteen original radicands are positive. In particular at least 249 distinct primes divide the product of the seven nonzero reduced numerators of $x$ and $x-t_i$ taken together. To obtain an exclusion one would still need to rule out solutions of large height with this many prime divisors. No such upper bound follows from the present argument.
+
+The auxiliary search over irreducible quadratic polynomials with coefficients of absolute value at most 1,300 considered two coordinates on each of four curves. It found no additional degree-two points in those boxes. It neither determines the rank of the second quotient $12346$ for S0836 nor enters the proof. In a separate finite graph search, all 44 sets passing exactly twenty of the twenty-one square tests found by joining two sextuples along a quintuple were already represented in the starting catalogue. The search did not produce a septuple.
+
+\term{Reproducibility}The archive includes the proof scripts, the projection records and the exact rank and height comparisons. The commands in the accompanying README distinguish validation of recorded data from discovery. The general estimates in the appendix have a written proof. The finite-field tests of the linear systems check selected examples.
+
+\term{Review status}AI tools assisted with mathematical development, computation and exposition. Separate AI-assisted checks reconstructed the sign components and verified the polynomial identities. These results have not undergone external peer review or formal verification in Lean.
+
+\begin{thebibliography}{9}\small
+\bibitem{p253} \texttt{hole\_dualist}, \rs{253/v1}{\emph{Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element}}, rStation 253, v1. The identifiers in Table~1 refer to the sample.
+\bibitem{paired} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/5474f1f3e3ab8f572c5f07aec8cd957ef617e8ca/tasks/diophantine-septuple/p253-audit}{\emph{Two genus-two quotients and the extension of rational Diophantine sextuples}}, research note, 22 December 2026.
+\bibitem{stoll} M. Stoll, \href{https://doi.org/10.4064/aa98-3-4}{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277.
+\bibitem{sieve} N. Bruin and M. Stoll, \href{https://arxiv.org/abs/0906.1934}{The Mordell--Weil sieve}, LMS J. Comput. Math. 13 (2010), 272--306.
+\bibitem{flynn} E. V. Flynn, \href{https://people.maths.ox.ac.uk/flynn/genus2/kummer/}{Kummer surface formula files}, duplication law for the Jacobian of a genus-two curve.
+\bibitem{ms} J. S. M\"uller and M. Stoll, \href{https://arxiv.org/abs/1603.00640}{Canonical heights on genus two Jacobians}, Algebra Number Theory 10 (2016), 2153--2234.
+\end{thebibliography}
+\end{document}

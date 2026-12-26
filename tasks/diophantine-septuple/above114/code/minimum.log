@@ -1,0 +1,5 @@
+primes tested for optimality 30 largest 113
+upper bound 19 (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 67, 89, 97, 101, 113)
+initial and survivors [112111, 29755, 13390, 5961, 2805, 1376, 812, 450, 241, 166, 116, 65, 48, 35, 21, 14, 11, 5, 1, 0]
+witnesses 43 minimum for witnesses 19
+minimum for full list 19

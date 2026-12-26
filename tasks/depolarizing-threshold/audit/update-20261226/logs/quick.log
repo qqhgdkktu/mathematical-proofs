@@ -1,0 +1,42 @@
+Running relative.py
+PASS 7 exact blocks, 95 leading minors. Ratio < 25030631/50000000
+PASS stronger trial rejected for this fixed multiplier
+
+Running pencil/localz.py 5
+PASS H and prime 1009 t 467
+v [ 238 1001  154  221  828  788  590  986  731  801  654  521  265  927
+  186  100  793  777  966   97  600  703   76  462  364  737  353   49
+   28  266  451  509]
+step 0 0.022
+degrees 2044 2046 gcd 0 0
+digest 2da7716f251563a22427e627be176429e4d0cd5b03e97a9dfb032fe9082b4657
+PASS 5 1.901
+
+Running filter/local_filter.py
+Complex phases and Schur convexity: 10 random pairs PASS
+0 eigenvalues of local gradient: [-0.00215517  0.00215517]
+1 eigenvalues of local gradient: [-0.00106778  0.00106778]
+2 eigenvalues of local gradient: [-0.00106778  0.00106778]
+3-qubit numerical crossing q 0.2207 r 0.5600926880280898 gap 0.00011874003663542819 d-a -0.002155174450224149 derivative -0.0021551744512326625
+PASS
+
+Running filter/controls.py
+PASS independent 5-site Pauli characters, both operator orders and joint slope bound (numerical)
+
+Running six/check.py
+PASS 4 Pauli signs and rational 1/18 bound
+PASS 12 full matrix controls on rational witness formulas and marginal signs
+PASS all 256 stage scores and modes, 64 final signatures distinct vs 916, 16 near products
+PASS 68 log records; replay certify_walk.py for proof
+
+Running six/marginal.py
+4 221409/1000000 0 161/20000 Bernstein min/max 0.00012171276474807716 0.00023723562875359932
+4 221409/1000000 759/100000 161/20000 Bernstein min/max -0.00012205711851853924 -6.525535676380918e-06
+5 2213937/10000000 0 23/10000 Bernstein min/max 1.0259956938771203e-05 2.0408968710794623e-05
+5 2213937/10000000 7/3125 23/10000 Bernstein min/max -1.0261809146181653e-05 -1.1273293603600594e-07
+6 11069617/50000000 0 67/100000 Bernstein min/max 8.843089271994991e-07 1.6967675323677588e-06
+6 11069617/50000000 33/50000 67/100000 Bernstein min/max -8.76523092340836e-07 -6.406404475034686e-08
+PASS opposite strict signs with identical proper marginals on all three intervals
+
+PASS matching multiplier and remainder
+PASS quick

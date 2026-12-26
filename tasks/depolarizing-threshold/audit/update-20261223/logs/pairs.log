@@ -1,0 +1,3 @@
+PASS dimension 4 shifted False Bernstein intervals by sector [257]
+PASS dimension 4 shifted True Bernstein intervals by sector [25]
+PASS dimension 16 shifted False Bernstein intervals by sector [18, 3, 3, 3]

@@ -1,0 +1,7 @@
+roots 4 genera (10, 5, 0) constant 885/512 thresholds (256, 256, 256)
+roots 5 genera (15, 15, 1) constant 201/128 thresholds (636, 694, 750)
+roots 6 genera (21, 35, 7) constant 1449/1024 thresholds (4212, 4336, 4459)
+character inversion checked on 4, 5, 6 roots
+finite-field jet tests {'windows': 2842, 'branch': 276, 'canonical': 26, 'base': 352, 'double base': 60}
+integral minors, section values and local signs checked for both signs of A
+translated square identities checked, including the case of one zero pair

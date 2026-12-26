@@ -1,0 +1,10 @@
+1246 6714 recovered 21 edges without division by q17
+1246 6713 recovered 21 edges without division by q17
+1256 6714 recovered 21 edges without division by q17
+1256 6713 recovered 21 edges without division by q17
+four polynomial identities on 5^5 interpolation grid points
+S2725/S2726 failed edge q12 = 4084054408729/3878532421201
+(total, failed) for interior, old, new, chosen seven: [(66, 0), (53, 0), (144, 24), (7, 1)]
+double-root control and 56 sets with q17 zero verified
+both enumerations agree in 14 cases
+all four selection branches exercised; reflection and invalid inputs checked

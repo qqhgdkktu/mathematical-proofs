@@ -1,0 +1,85 @@
+Self-test passed.
+Cap 0 leaves 7250 pairs 15817 certified 13553 depth 15 mass 3932160/262144
+Band 1 leaves 7050 pairs 15295 certified 13114 depth 14 mass 3932160/262144
+Band 2 leaves 5363 pairs 11919 certified 10205 depth 13 mass 3932160/262144
+Band 3 leaves 4433 pairs 10111 certified 8645 depth 11 mass 3932160/262144
+Band 4 leaves 3839 pairs 8947 certified 7643 depth 11 mass 3932160/262144
+Band 5 leaves 3477 pairs 8282 certified 7069 depth 11 mass 3932160/262144
+Band 6 leaves 3322 pairs 7888 certified 6734 depth 11 mass 3932160/262144
+Band 7 leaves 3418 pairs 8041 certified 6867 depth 10 mass 3932160/262144
+Band 8 leaves 3436 pairs 8082 certified 6902 depth 10 mass 3932160/262144
+Band 9 leaves 3436 pairs 8081 certified 6901 depth 10 mass 3932160/262144
+Band 10 leaves 3316 pairs 7846 certified 6698 depth 10 mass 3932160/262144
+Band 11 leaves 2808 pairs 6763 certified 5768 depth 10 mass 3932160/262144
+180 nodes. leaves 51148 pairs 117072 certified 100099 depth 15 mass 47185920/262144
+>>> radius/parity.py
+PASS parity 0 leaves 45 depth 8 distinct tests 140 full volume
+PASS parity 1 leaves 12168 depth 49 distinct tests 22878 full volume
+>>> radius/pairs.py
+PASS dimension 4 shifted False Bernstein intervals by sector [257]
+PASS dimension 4 shifted True Bernstein intervals by sector [25]
+PASS dimension 16 shifted False Bernstein intervals by sector [18, 3, 3, 3]
+>>> radius/constants.py
+PASS triple bounds 2.4e-10, 3e-5, 9e-7
+PASS operator complement, one plus three, one plus four, two plus three
+PASS shifted pair implication and variance bounds
+PASS four-site bound 169/1000000000000000000000
+PASS mixed triple and stationary operator bounds
+cut 1 4 radius 177/1000000000000 tail 31329/1000000000000000000000000 determinant reserve 0.00924976829046722
+cut 2 3 radius 61/100000000 tail 3721/10000000000000000 determinant reserve 0.008569566374735625
+cut 1 4 radius 89/500000000000 tail 7921/250000000000000000000000 determinant reserve -0.0019765813680231886
+cut 2 3 radius 31/50000000 tail 961/2500000000000000 determinant reserve -0.022407594495204165
+PASS common radius 1.77e-10 with negative controls on the chosen lower estimate
+>>> radius/cross.py
+PASS 60 splits, four tails, maximum discrepancy 7.076311083754595e-17 wrong conjugation 0.13947740648971782
+>>> radius/weighted.py
+PASS 64 weighted product tests, 256 Fourier coefficients, max reconstruction discrepancy 2.3919377300260635e-17
+Sample maximum ratio to the coarse upper bound 0.00037056346631381327
+DONE radius
+>>> global/moments.py
+PASS 105 cuts, tail > 0.00073. PASS 7776 words, 252 orbits, all 7 coefficients. Independent rows [0, 1, 6, 7, 15, 22, 27]
+weight [0.89872980085 +/- 1.58e-12]
+weight [0.01284290838 +/- 1.40e-12]
+weight [0.08079646745 +/- 7.32e-12]
+weight [0.00223195923 +/- 7.69e-12]
+weight [0.004623291145 +/- 5.97e-13]
+weight [6.5346912e-7 +/- 6.37e-15]
+weight [0.0007749194835 +/- 7.88e-14]
+PASS strict weights, normalization as polynomial, corruption check
+>>> global/strict.py
+PASS ray 1 R < .49997, all W
+PASS ray 2 R < .49997, all W
+PASS ray 3 R < .49997, all W
+PASS ray 4 R < .49997, all W
+PASS ray 5 R < .49997, all W
+PASS ray 6 R < .49997, all W
+PASS ray 7 R < .49997, all W
+DONE moments
+>>> six/seek.py --check
+PASS 288 endpoints, max error 2.9976021664879227e-15
+stage 0 proxy >= 0 96 lowest gap 0.0004770576591919262
+stage 0 proxy >= 0.001 96 lowest gap 0.0004770576591919262
+stage 0 proxy >= 0.02 96 lowest gap 0.0004770576591919262
+stage 0 proxy >= 0.1 93 lowest gap 0.0011466279862826223
+stage 0 min gap 0.0004770576591919262 under 1e-10 0
+stage 1 proxy >= 0 96 lowest gap -6.661338147750939e-16
+stage 1 proxy >= 0.001 93 lowest gap 0.0011466784176667466
+stage 1 proxy >= 0.02 93 lowest gap 0.0011466784176667466
+stage 1 proxy >= 0.1 93 lowest gap 0.0011466784176667466
+stage 1 min gap -6.661338147750939e-16 under 1e-10 3
+stage 2 proxy >= 0 96 lowest gap -6.661338147750939e-16
+stage 2 proxy >= 0.001 91 lowest gap 0.0011464562446465987
+stage 2 proxy >= 0.02 91 lowest gap 0.0011464562446465987
+stage 2 proxy >= 0.1 91 lowest gap 0.0011464562446465987
+stage 2 min gap -6.661338147750939e-16 under 1e-10 4
+all cuts tail >= 0.01 106 lowest gap 0.0006130224131918327
+all cuts tail >= 0.02 104 lowest gap 0.0006130224131918327
+all cuts tail >= 0.05 100 lowest gap 0.0014452462823512091
+gap quantiles [-6.66133815e-16  1.14651635e-03  1.34617677e-03  1.44963904e-03
+  1.48123474e-03  3.24234061e-03  1.33109286e-02]
+>>> six/lift.py --check
+PASS 126 endpoints. Initial, restricted, unrestricted
+minima [1.60108838e-04 3.18998322e-05 9.27036226e-15] counts below 1e-10 [ 0  0 17]
+minima [2.66234100e-04 1.10729107e-05 2.18713936e-14] counts below 1e-10 [ 0  0 19]
+DONE six
+All requested commands completed.

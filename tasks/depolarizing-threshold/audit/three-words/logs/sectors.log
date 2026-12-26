@@ -1,0 +1,7 @@
+PASS n, representatives 3 6
+PASS n, representatives 4 14
+PASS n, representatives 5 32
+PASS n, representatives 6 72
+PASS n, representatives 7 118
+PASS n, representatives 8 202
+PASS every compressed basis, 443 ordinary log entries + 1 critical sector
