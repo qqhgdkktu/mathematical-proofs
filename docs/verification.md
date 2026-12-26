@@ -23,7 +23,21 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Five local filters and the five-use endpoint
+
+Run from the root with CPython 3.12, assertions enabled, and C++17 with 128-bit integer support.
+
+~~~sh
+cd tasks/depolarizing-threshold/audit/update-20261226
+python -m pip install -r requirements.txt
+python -B replay.py full
+~~~
+
+Expect `PASS full`. The [proof](../tasks/depolarizing-threshold/audit/update-20261226/) separates the numerical search from the checks. The two polynomial calculations give a square-free denominator of degree 2046. They establish genericity only. The five-use certificate at 55373489/250000000 uses 105 blocks split into 280 pieces. The two contractions share the spin basis. The relative comparison checks 95 leading minors. The 68 six-use interval checks apply only to the stored rays. The example with correlated errors concerns a different channel.
+
 ### Degree two and necessary Pauli weights
+
+**26 December correction.** The current replay checks the triplet Gram factors against a direct physical embedding and gives a local factor of 12/25, hence 1/250000 in the stability estimate. The original discovery log in `logs/rebuild.log` predates the correction. Use the revised `logs/replay.log` for the bound.
 
 Run the following commands from the repository root with CPython 3.12. Keep assertions enabled. Both directories use the same pinned packages. The second verification also needs C++17 with `__int128` support.
 

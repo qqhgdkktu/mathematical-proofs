@@ -1,5 +1,10 @@
 # Catalogue history
 
+## 2026-12-26
+
+- Updated [C11](tasks/depolarizing-threshold/#five-local-filters) with the strict five-use bound 0.221493956, simultaneous local derivatives and 68 six-use checks. The capacity question remains open.
+- Corrected the [degree-two estimate](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) following [feedback on C11](https://openquantumproblems.com/p/C11). Restoring the missing triplet Gram factors gives 1/250000. The original 1/240000 is unproved. The threshold and the equality cases are unchanged.
+
 ## 2026-12-23
 
 - Added the [exact degree-two threshold and equality cases](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) and [necessary Pauli weights at q₃](tasks/depolarizing-threshold/audit/pauli-weights/) for C11. The two notes include integer certificate checks. The six-use interval checks in the second note cover 144 fixed inputs. The general five-use bounds are unchanged.
