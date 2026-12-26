@@ -1,8 +1,8 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
-**For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.22149396.** These bounds allow arbitrary complex inputs and operators. The [23 December note](audit/update-20261223/) gives the latest bound. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
+**For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221493956.** These bounds allow arbitrary complex inputs and operators. The [26 December note](audit/update-20261226/) gives the latest bound. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
-**Mikita Aharodni** · Updated 23 December 2026 · Research notes for technical review · [По-русски](#по-русски)
+**Mikita Aharodni** · Updated 26 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
 Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4** conditional on the transfer for the lower bound. That implication relies on [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
@@ -10,7 +10,8 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
-| 23 Dec · Exact degree-two threshold on five qubits | [Proof](audit/degree-two/PROOF.md) | [Russian PDF](reports/c11-degree-two-ru.pdf) · [Details](audit/degree-two/) | [Checks](audit/degree-two/logs/replay.log) |
+| 26 Dec · Five local filters and an improved upper bound | [Summary](#five-local-filters) | [Russian PDF](reports/c11-filters-ru.pdf) · [Proof](audit/update-20261226/) | [Checks](audit/update-20261226/replay.py) |
+| 23 Dec, revised 26 Dec · Exact degree-two threshold on five qubits | [Proof](audit/degree-two/PROOF.md) | [Russian PDF](reports/c11-degree-two-ru.pdf) · [Details](audit/degree-two/) | [Checks](audit/degree-two/logs/replay.log) |
 | 23 Dec · Three necessary Pauli weights | [Summary](#operator-weights) | [Russian PDF](reports/c11-pauli-weights-ru.pdf) · [Details](audit/pauli-weights/) | [Checks](audit/pauli-weights/logs/) |
 | 23 Dec · All 15 cuts and the five-use upper bound | [Summary](#uniform-radii) | [Russian PDF](reports/c11-radius-ru.pdf) · [Proof](audit/update-20261223/) | [Checks](audit/update-20261223/logs/) |
 | 23 Dec · Product inputs and multiple critical triples | [Summary](#uniform-radii) | [Russian PDF](reports/c11-products-ru.pdf) · [Proof](audit/update-20261223/basis/) | [Checks](audit/update-20261223/basis/logs/) |
@@ -68,8 +69,21 @@ The [original five-use preprint](reports/five-use-en.pdf) uses stationarity in b
 | 0.221494076 | [22 December note](audit/update-20261222/) | `python -B audit/update-20261222/five/check.py` and the variance comparison |
 | 0.221494056 | [23 December, product estimates](audit/update-20261223/basis/) | `python -B audit/update-20261223/replay.py basis` and the variance comparison |
 | 0.22149396 | [23 December, direct certificate](audit/update-20261223/) | `python -B audit/update-20261223/replay.py five` |
+| 0.221493956 | [26 December, direct certificate](audit/update-20261226/) | `python -B audit/update-20261226/replay.py five` |
+
+### Five local filters
+
+For arbitrary complex inputs and operators, the new three-copy certificate gives **q₅ < 55373489/250000000**. This reduces the previous upper bound by 0.000000004. At q₃ the ratio of the squared norm of Φ(W)u to the expectation of Φ(W†W + WW†) is strictly below 0.50061262 for nonzero u and W. A violation requires a value above 1/2.
+
+A separate determinant argument gives a necessary condition for q₅ > q₃. Fix one local rank-one projector on each site in advance. There must be a common boundary input with a one-dimensional kernel after removing scalars, and all five derivatives of the form along these filters must be nonzero there. A joint Gram bound controls their size but still allows all five to be nonzero.
+
+At six uses the interval check rules out a violation on 68 stored rays for all operators. A sign reversal is possible with correlated Pauli errors having the same proper marginals as independent noise. This does not improve the independent channel threshold.
+
+[Proof and data](audit/update-20261226/) · [Verification guide](../../docs/verification.md#five-local-filters-and-the-five-use-endpoint) · [Russian PDF](reports/c11-filters-ru.pdf). OpenAI Codex contributed extensively to the argument, programs, checks and text. This update has no Lean formalization or independent peer review.
 
 ### Operator weights
+
+**Correction of 26 December.** Following [the C11 review](https://openquantumproblems.com/p/C11), the revised [pair check](audit/degree-two/rigidity.py) restores the triplet Gram factors. The stability constant is now 1/250000. The earlier 1/240000 is unproved.
 
 The [degree-two proof](audit/degree-two/PROOF.md) allows unrestricted complex pure inputs on five qubits and all simultaneous one-site and two-site terms in the operator. The threshold is exactly q₁ = 3(1 − 1/√2)/4 ≈ 0.219669914110089. At q₁ a nonscalar operator gives equality for a given input if and only if that input factors across some bipartition. The proof bounds the contribution from every pair using the impurity of its input marginal.
 
@@ -277,7 +291,9 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 
 **Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. В [работе о четырёх применениях](reports/four-use-en.pdf) доказано q₄ = q₃. Для улучшения результата в рамках критерия потребуется как минимум пять применений.
 
-**Для пяти кубитов получена граница q₃ ≤ q₅ < 0,22149396.** [Оценки на произведениях](reports/c11-products-ru.pdf) и [единый радиус для всех 15 разрезов](reports/c11-radius-ru.pdf) получены при существенном участии OpenAI Codex. Достаточный радиус равен 1,77 × 10⁻¹⁰ для всех разрезов и 6,1 × 10⁻⁷ для разрезов 2 + 3. На шести кубитах проверены 414 записей. Равенство q₅ = q₃ и возможность улучшения на шести кубитах остаются открытыми. [Доказательства, код и журналы](audit/update-20261223/). Внешней рецензии и формализации новых выводов в Lean нет.
+**Для пяти кубитов получена граница q₃ ≤ q₅ < 0,221493956.** [Заметка от 26 декабря](reports/c11-filters-ru.pdf) содержит условие на пять производных. [Код и данные](audit/update-20261226/) включают точную проверку сертификата и интервальные проверки 68 шестикубитных входов. В [уточнённой работе о степени до двух](reports/c11-degree-two-ru.pdf) исправлена константа устойчивости. Теперь она равна 1/250000.
+
+**Результаты 23 декабря.** [Оценки на произведениях](reports/c11-products-ru.pdf) и [единый радиус для всех 15 разрезов](reports/c11-radius-ru.pdf) получены при существенном участии OpenAI Codex. Достаточный радиус равен 1,77 × 10⁻¹⁰ для всех разрезов и 6,1 × 10⁻⁷ для разрезов 2 + 3. На шести кубитах проверены 414 записей. Равенство q₅ = q₃ и возможность улучшения на шести кубитах остаются открытыми. [Доказательства, код и журналы](audit/update-20261223/). Внешней рецензии и формализации новых выводов в Lean нет.
 
 [Оценка от 22 декабря](audit/update-20261222/). [Записка от 20 декабря](audit/update-20261220/) уточняет прежнюю границу 0,221557 и даёт способ исключить окрестности точек равенства. В [первой работе](reports/five-use-en.pdf) верхняя граница была 0,221702, в [дополнении](audit/update-20261216/) её удалось снизить до 0,221570. В [записке от 19 декабря](reports/local-bounds-ru.pdf) приведены новый сертификат и двусторонняя оценка потери порога вблизи состояний с критической тройкой. [Текст доказательства](audit/update-20261219/proof-ru.md) · [Код и данные](audit/update-20261219/) · [Проверка](audit/update-20261219/#reproduction).
 
