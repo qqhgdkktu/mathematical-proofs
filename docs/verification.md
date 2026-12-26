@@ -9,6 +9,12 @@
 
 Record proof scope, formalization, reproducibility, independent mathematical review, and external peer review separately. A finite check covers its documented range. A conditional Lean theorem retains its stated hypotheses.
 
+## Bibliography and paper links
+
+From the repository root, run `python3 scripts/check_catalogue.py`. The [offline check](../scripts/check_catalogue.py) looks for duplicate identifiers, titles and PDF URLs, missing metadata, missing local papers and entries absent from the [front page](../README.md). With a local copy of the research branch, add `--research-ref origin/research` to check its PDF paths too. The script does not fetch external files or verify the arguments in them.
+
+The December 26 catalogue review also downloaded and compared 75 distinct PDFs by SHA-256. Those files included all 73 manuscripts in the [author’s bibliography](https://mikitaaharodni.com/research/papers.json) at the time and two additional working papers on prime and composite hypotenuses. See the [plain-text guide](../llms.txt) for direct links to the problem pages and notes.
+
 ## SubsetConnectivity
 
 From the repository root, run `sh tasks/tree-covers/check.sh python` with Python 3.10 or later. To build the formal proofs, run `sh tasks/tree-covers/check.sh lean` with the pinned Lean toolchain. The [problem page](../tasks/tree-covers/) documents the compiler requirements and separate finite search.

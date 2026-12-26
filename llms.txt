@@ -1,0 +1,35 @@
+# Mathematical Proofs by Mikita Aharodni
+
+> Mathematical preprints, partial results and reproducible checks. Mikita Aharodni (Nikita Ogorodniy, Никита Огородний, ORCID 0009-0004-6635-1169) curates this collection with OpenAI Codex. The original problem, the scope of each claim and the verification record are linked below.
+
+## Find and cite a manuscript
+
+- [Bibliography in CSL-JSON](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) — one record per manuscript, including title, author, issued date, language, keywords, abstract, archive and direct PDF URL.
+- [Problem catalogue](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/CONTENTS.md) — original questions, supporting material, related work and shorter notes outside the bibliography.
+- [Title index](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/README.md) — papers grouped by subject, working papers and Russian editions.
+- [Verification guide](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/docs/verification.md) — scope of Lean proofs, independent checks and reproduction commands.
+- [Collection citation](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/CITATION.cff) · [Author's publication list](https://mikitaaharodni.com/research/index.md)
+
+Use the manuscript title, author, date and PDF URL for individual citations. Archive labels distinguish the main collection, work on the research branch and related papers hosted on the author’s site. Earlier bounds may have been improved. Check the current problem page, corrections and original sources before quoting a result.
+
+## Main problem pages
+
+- [SubsetConnectivity and shortest cherry-picking sequences on a phylogenetic star](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/README.md)
+- [Gyárfás–Lehel tree packing with caterpillars and paths](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/gyarfas-lehel/README.md)
+- [Open Quantum Problems C11, quantum capacity of the qubit depolarizing channel](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/README.md) — the quadratic test and the unrestricted capacity question have different scopes.
+- [Rational Diophantine septuples, Konavle and S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/README.md) — the general existence problem remains open.
+- [Triangular pairs with split prime factors](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/triangular-split/README.md)
+
+## Work in progress
+
+- [Diophantine sextuples, elliptic orbits, rank jumps and descent](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/README.md) · [Correction to a local calculation for S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/global3457/CORRECTION.md)
+- [Strong edge coloring and the Erdős–Nešetřil conjecture](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/erdos-nesetril/README.md)
+- [Majority three-coloring of digraphs](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/majority-three-coloring/README.md)
+- [Wild number of complete graphs](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/wild-number/README.md)
+- [Height estimates for triangular pairs](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/triangular-split/height/README.md)
+
+## Related manuscripts
+
+- [Removable matchings in cubic graphs, Chu–Fujita Problem 5.2](https://github.com/qqhgdkktu/cubic-matching)
+- [Catenary compartmental models and structural identifiability](https://github.com/qqhgdkktu/catenary-identifiability)
+- [Additional Diophantine preprints and English summaries](https://mikitaaharodni.com/research/diophantine-septuple/index.md)

@@ -1,8 +1,12 @@
-# Mathematical Proofs
+# Mathematical Proofs by Mikita Aharodni
 
-Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated with **OpenAI Codex**. Each problem page links the original question to a written argument, computational checks and the precise scope of formal verification in Lean 4. These preprints are unrefereed.
+[Browse by problem](CONTENTS.md) · [English papers](#english-papers) · [Working notes](#research-in-progress) · [Research branch papers](#research-branch-papers) · [Related papers](#related-papers) · [Russian editions](#russian-editions)
 
-[Research catalogue](CONTENTS.md) · [English papers](#english-papers) · [Verification guide](docs/verification.md) · [Research in progress](#research-in-progress) · [CSL-JSON](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json)
+This collection brings together mathematical preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/) and reproducible checks developed with **OpenAI Codex**. The preprints are unrefereed. The [verification guide](docs/verification.md) distinguishes written proofs, finite computations and Lean 4 results.
+
+**Find a paper.** Search the [bibliography](papers.json) by title, keyword or abstract. [Download CSL-JSON](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) for citation software or follow the [plain-text guide](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/llms.txt) for direct access without JavaScript.
+
+**Author.** [ORCID 0009-0004-6635-1169](https://orcid.org/0009-0004-6635-1169) · [Google Scholar](https://scholar.google.com/citations?user=u-lpaV0AAAAJ) · Also known as Nikita Ogorodniy (Никита Огородний).
 
 ## Results
 
@@ -26,6 +30,15 @@ The following notes give partial results. The [research branch](https://github.c
 - **Two extensions of a quadruple.** The [N5 preprint](tasks/diophantine-septuple/n5/n5.pdf) classifies all 60 marked regularity cases. Four admit nonzero pairs, each unique up to order. The [checks](tasks/diophantine-septuple/n5/) include an independent SageMath implementation. The seventh-entry problem for the fixed sextuple remains open.
 - **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. A [further descent](tasks/diophantine-septuple/mixed3457/) finds a vanishing Cassels–Tate pairing and an eight-Selmer group of order 8192. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
+### Other open problems
+
+These notes on the research branch give partial or conditional results. Each link opens the statement and the limits of the argument.
+
+- [Strong edge coloring and the Erdős–Nešetřil conjecture](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/erdos-nesetril/README.md) · Selected edges in degree five and bounds in degrees seven through fifteen.
+- [Majority three-coloring of digraphs](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/majority-three-coloring/README.md) · List coloring for minimum outdegree 73 through order 4,874.
+- [Wild number of complete graphs](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/wild-number/README.md) · Conditional bounds from three-point teams.
+- [How often can a triangular pair extend?](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/triangular-split/height/README.md) · Height estimates and a finite check for the first 999 odd parameters.
+
 ## English papers
 
 Titles link to the papers in PDF or Markdown. The TeX links give the source as plain text. The [catalogue](CONTENTS.md) links to the original questions, Russian editions and verification records.
@@ -35,7 +48,9 @@ Titles link to the papers in PDF or Markdown. The TeX links give the source as p
 | Paper | Source |
 | --- | --- |
 | [The Minimum Number of Trees Covering Every Vertex Subset](tasks/tree-covers/docs/tree-covers-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.tex) |
-| [Removing stabilizer factors from the quadratic test for the qubit depolarizing channel](tasks/depolarizing-threshold/paper/stabilizer-factors.md) | [rStation](https://rstation.ai/problems/math/papers/169) · [Verification](tasks/depolarizing-threshold/audit/stabilizer-factors/) |
+| [Sharp three-word thresholds for the quadratic test of the qubit depolarizing channel](tasks/depolarizing-threshold/reports/three-words-en.pdf) | [TeX](tasks/depolarizing-threshold/paper/three-words.tex) · [Verification](tasks/depolarizing-threshold/audit/three-words/README.md) |
+| [Quadratic thresholds for four and five uses of the qubit depolarizing channel](tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf) | [TeX](tasks/depolarizing-threshold/audit/update-20261221/main.tex) · [Verification](tasks/depolarizing-threshold/audit/update-20261221/anc/README.txt) |
+| [Removing stabilizer factors from the quadratic test for the qubit depolarizing channel](tasks/depolarizing-threshold/paper/stabilizer-factors.md) | [PDF](https://mikitaaharodni.com/papers/depolarizing-threshold/2026-12-17/stabilizer-factors.pdf) · [rStation](https://rstation.ai/problems/math/papers/169) · [Verification](tasks/depolarizing-threshold/audit/stabilizer-factors/) |
 | [Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/four-use-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/paper/four-use.tex) · [Verification](tasks/depolarizing-threshold/BLOCK-AUDIT.md) |
 | [A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses](tasks/depolarizing-threshold/reports/five-use-en.pdf) · [Updated bound and local estimates](tasks/depolarizing-threshold/audit/update-20261219/) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/paper/five-use.tex) · [Verification](tasks/depolarizing-threshold/BLOCK-AUDIT.md) |
 | [Shorter Dicke Blocks for the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/paper/dicke.tex) · [Opening section](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/paper/dicke-results.tex) |
@@ -90,8 +105,102 @@ Titles link to the papers in PDF or Markdown. The TeX links give the source as p
 | [Torsion and elliptic orbits for the rational Diophantine sextuple S3457](tasks/diophantine-septuple/torsion3457/orbits.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/torsion3457/orbits.tex) |
 | [An eight-descent on the genus-two Jacobian of S3457](tasks/diophantine-septuple/mixed3457/mixed.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.tex) |
 
+## Research branch papers
+
+These working papers have their own [research notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/README.md). The existence of a rational Diophantine septuple remains open. For S3457, read the [correction to the ramified local calculation](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/global3457/CORRECTION.md) with the global pairing paper.
+
+<details>
+<summary><strong>Diophantine quadruples, fixed triples and height bounds</strong></summary>
+
+| Working paper (PDF) | Scope and checks |
+| --- | --- |
+| [Two-descent for rational Diophantine quadruples with a prime hypotenuse](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/prime-hypotenuse/README.md) |
+| [Selmer comparison at composite hypotenuses and an obstruction at order four](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/composite-hypotenuses/composite.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/composite-hypotenuses/README.md) |
+| [Denominator primes in a family of rational Diophantine sextuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/density3457/density.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/density3457/README.md) |
+| [Rational Diophantine septuples through a fixed triple](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/fixed-triple/triple.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/fixed-triple/README.md) |
+| [Quadratic height obstructions for five rational Diophantine sextuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quadratic3457/quadratic.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/quadratic3457/README.md) |
+| [A height criterion for rational sextuples and three genus-two quotients](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/three-quotients/quotients.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/three-quotients/README.md) |
+| [Diophantine tuples over curves of genus one with three constant entries](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/genus-one/translations.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/genus-one/README.md) |
+
+</details>
+
+<details>
+<summary><strong>Elliptic orbits, rank jumps and the Croatian olive family</strong></summary>
+
+| Working paper (PDF) | Scope and checks |
+| --- | --- |
+| [A rank condition for extending rational Diophantine sextuples in an elliptic orbit](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quartic13/quartic.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/quartic13/README.md) |
+| [A two-isogeny descent for the orbit of 13P over a biquadratic field](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/rank13/rank.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/rank13/README.md) |
+| [Nonextendibility of a rational Diophantine sextuple from the orbit of 13P](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/exact13/exact.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/exact13/README.md) |
+| [Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/orbit-rank/orbit.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/orbit-rank/README.md) |
+| [Invariant two-torsion and twists for rational Diophantine sextuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/cycles/cycles.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/nine-ranks/README.md) |
+| [Regular replacements in the Croatian olive family of rational almost septuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/olive/olive.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/nine-ranks/README.md) |
+| [Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/parity/nine.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/nine-ranks/README.md) |
+| [Nine isogeny classes in a family of rational Diophantine sextuples](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/separation.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/nine-ranks/README.md) |
+
+</details>
+
+<details>
+<summary><strong>S3457 · Divisor classes, norm equations and descent</strong></summary>
+
+| Working paper (PDF) | Scope and checks |
+| --- | --- |
+| [Explicit norm lifts in seven degree-32 fields for the Diophantine sextuple S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/tower3457/norms.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/tower3457/README.md) |
+| [A global Cassels–Tate pairing and the 16-Selmer group of the Jacobian attached to S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/global3457/pairing.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/global3457/README.md) |
+| [Relative covers and a norm obstruction for the next descent on S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/lift3457/lift.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/lift3457/README.md) |
+| [Quadratic fields of rational divisor classes on the S3457 Jacobian](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/divisor3457/fields.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/divisor3457/README.md) |
+| [Local signs and quadratic divisors for the Diophantine sextuple S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/sign3457/signals.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/sign3457/README.md) |
+| [Degree-512 fields and norm equations for the Diophantine sextuple S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/upper3457/fields.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/upper3457/README.md) |
+| [Octic norm classes for the Diophantine sextuple S3457](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ideals3457/ideals.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/ideals3457/README.md) |
+| [Successive norm lifts for S3457 by prescribed prime ideals](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ray3457/ray.pdf) | [Notes](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/ray3457/README.md) |
+
+</details>
+
+## Related papers
+
+These manuscripts are hosted on the [author’s website](https://mikitaaharodni.com/research/#papers). The source repositories and the papers provide their own verification records.
+
+### Removable matchings in cubic graphs
+
+- [Removable matchings in 3-connected cubic graphs](https://mikitaaharodni.com/papers/cubic-matching/2026-12-15/cubic-matching-en.pdf) · [Chu–Fujita Problem 5.2, proof and Lean coverage](https://github.com/qqhgdkktu/cubic-matching)
+
+### Rational Diophantine tuples
+
+- [Nonextendibility of a rational Diophantine sextuple from the orbit of 17P](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-21/exact17.pdf)
+- [Nonextension at indices 13 and 15 and simultaneous rank jumps in an orbit of rational Diophantine sextuples](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-20/orbit-nonextension.pdf)
+- [Prime patterns and forbidden products for rational Diophantine triples](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-21/products-search.pdf)
+- [Overlapping rational Diophantine triples with shifts of orders three and four](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-20/overlapping-triples.pdf)
+
+### Structural identifiability of catenary compartmental models
+
+Which measurements determine the rates in a chain of compartments? The series studies local identifiability, positive solutions and the choice of a third observation in mathematical pharmacokinetics.
+
+- [Two Outputs in a Catenary Compartmental Model](https://mikitaaharodni.com/papers/catenary-identifiability/two-output-catenary-identifiability.pdf) · [Source and Lean proof](https://github.com/qqhgdkktu/catenary-identifiability)
+- [Positive regular fibers of a catenary compartmental model with two outputs](https://mikitaaharodni.com/papers/catenary-identifiability/positive-multiplicity.pdf)
+- [Choosing a third observation in a catenary compartmental model (Russian PDF)](https://mikitaaharodni.com/papers/catenary-identifiability/third-observation-ru.pdf)
+
+## Russian editions
+
+The bibliography preserves the original titles and languages. These English labels link directly to Russian notes on the qubit depolarizing channel (C11).
+
+<details>
+<summary><strong>Five qubits · Local estimates, Pauli weights and product inputs</strong></summary>
+
+- [Five local filters and an improved five-use bound](tasks/depolarizing-threshold/reports/c11-filters-ru.pdf)
+- [The exact degree-two threshold on five qubits](tasks/depolarizing-threshold/reports/c11-degree-two-ru.pdf)
+- [Three necessary Pauli weights](tasks/depolarizing-threshold/reports/c11-pauli-weights-ru.pdf)
+- [Uniform radii for all 15 cuts](tasks/depolarizing-threshold/reports/c11-radius-ru.pdf)
+- [Product inputs and multiple critical triples](tasks/depolarizing-threshold/reports/c11-products-ru.pdf)
+- [Five-use variance and stability of two triples](tasks/depolarizing-threshold/reports/c11-branches-ru.pdf)
+- [Excluding neighbourhoods of equality states](https://mikitaaharodni.com/papers/depolarizing-threshold/2026-12-20/five-qubits.pdf)
+- [Local bounds for the five-qubit threshold](tasks/depolarizing-threshold/reports/local-bounds-ru.pdf)
+
+</details>
+
+For translations and technical appendices, see [quantum information](tasks/depolarizing-threshold/README.md), [Diophantine septuples](tasks/diophantine-septuple/README.md#по-русски) and [tree covers](tasks/tree-covers/README.md).
+
 ## Citation and review
 
-The [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) gives the author, date, abstract and direct PDF link for each English paper. Cite the individual paper and the original problem source. For computations, include the commit you checked. For the collection, use [CITATION.cff](CITATION.cff).
+The [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) lists the author, date, archive, language, keywords, abstract and PDF for each indexed manuscript. Additional arguments and computational notes appear in the [problem catalogue](CONTENTS.md). Cite the individual paper and the original problem source. For computations, include the commit you checked. For the collection, use [CITATION.cff](CITATION.cff).
 
 [Report a proof gap or suggest a problem](https://github.com/qqhgdkktu/mathematical-proofs/issues) · [Publication rules](AGENTS.md) · [History](HISTORY.md)

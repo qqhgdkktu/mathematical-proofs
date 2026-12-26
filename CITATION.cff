@@ -5,15 +5,18 @@ type: software
 authors:
   - family-names: Aharodni
     given-names: Mikita
+    orcid: "https://orcid.org/0009-0004-6635-1169"
   - name: "OpenAI Codex"
 repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
 url: "https://github.com/qqhgdkktu/mathematical-proofs"
 abstract: >-
   Mathematical preprints and reproducible checks curated by Mikita Aharodni
   and OpenAI Codex. The collection covers SubsetConnectivity on phylogenetic
-  stars, the quantum capacity of the qubit depolarizing channel and rational
-  Diophantine septuples. Each problem page states the scope of the written
-  argument, computational evidence and Lean 4 formalization.
+  stars, graph coloring, tree packing, the quantum capacity of the qubit
+  depolarizing channel and rational Diophantine tuples. It links related work
+  on cubic graphs and structural identifiability in compartmental models.
+  The verification guide describes the scope of the computational checks
+  and Lean 4 formalizations.
 keywords:
   - SubsetConnectivity
   - cherry-picking sequences
@@ -27,3 +30,11 @@ keywords:
   - S3457
   - Lean 4
   - SageMath
+  - graph theory
+  - removable matchings
+  - Gyárfás–Lehel tree packing
+  - strong edge coloring
+  - majority coloring
+  - triangular pairs
+  - structural identifiability
+  - catenary compartmental models
