@@ -1,0 +1,3 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+direct vs spectral 28 max error 1.2647660696529783e-12
+Re-evaluated 128 states. Minimum 1/2-R at tail >= .02: 0.00022634485282263528

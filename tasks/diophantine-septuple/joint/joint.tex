@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Seven midpoint covers for a rational Diophantine septuple},
+ pdfauthor={Mikita Aharodni},pdfsubject={Recovery of the twenty-one square conditions},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, rational Diophantine sextuple, elliptic curves, real elliptic curves, simultaneous square conditions}}
+\title{Seven midpoint covers for a rational Diophantine septuple}
+\author{Mikita Aharodni}
+\date{26 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Seven midpoint covers}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\term}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{#2}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}\noindent\textbf{#1.}\quad}
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\newcommand{\om}{\omega}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\bp}{\boldsymbol{+}}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries Seven midpoint covers for a rational\\[1pt]
+Diophantine septuple\par}
+\vspace{5pt}
+{\large Recovery of the twenty-one square conditions\par}
+\vspace{11pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3pt}
+{\large\itshape 26 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{9pt}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\marking}[2]{#1\!\mid\!#2}
+\newcommand{\cc}{\mathcal C}
+\term{Abstract}Five fixed markings and two choices between pairs of markings recover all the square conditions on seven rational numbers. The choices use the regularity of two quintuples. For a Diophantine septuple each of the seven associated covers has genus five and a rational point. A separate finite argument gives at least 120 genus-five markings among 210. The covers depend on the entries. Existence of a septuple remains open.
+
+\section{Seven groups of three tests}
+
+Let $u_1<\cdots<u_7$ be nonzero rationals with $q_{ij}=1+u_i u_j\ge0$ for $i\ne j$. Can all 21 values $q_{ij}$ be rational squares simultaneously? This problem remains open \cite{R1}. Only $q_{17}$ can vanish, by strict order. After simultaneous negation and reordering if necessary, take $u_5>0$.
+
+Write $\marking{xy}{de}$ for a pair of indices $x<y$ and two unused indices $d<e$. The three remaining entries form the triple $T$. Write $S$ for the five entries outside $d,e$. With $e_i$ the elementary symmetric sums on $S$, define
+\begin{equation}
+ R(S)=(e_1-e_5)^2-4(1+e_2+e_4).
+\end{equation}
+Call $S$ regular if $R(S)=0$. Strings of digits denote sets of indices.
+
+\term{Theorem 1}Use the following seven markings. In each of the last two rows take the first option when the indicated condition holds and the second otherwise.
+\begin{equation}
+\boxed{\begin{gathered}
+\marking{46}{25},\quad\marking{25}{47},\quad\marking{36}{25},\quad
+\marking{34}{17},\quad\marking{35}{17},\\
+\marking{12}{46}\ \text{if }R(12357)\ne0,\quad\marking{12}{56}\ \text{otherwise},\\
+\marking{67}{14}\ \text{if }R(23567)\ne0,\quad\marking{67}{13}\ \text{otherwise}.
+\end{gathered}}\label{choice}
+\end{equation}
+Then all $q_{ij}$ are squares if and only if for each selected marking the three numbers
+\begin{equation}
+ q_{xy},\qquad q_{xd}q_{yd},\qquad q_{xe}q_{ye}\label{tests}
+\end{equation}
+are squares. If so, each selected marking gives a midpoint cover of genus five with a rational point, for every rational choice of the half in Section~4.
+
+The two choices secure the genus. Recovery alone works for any of the four combinations. The earlier order test \cite{R7} guarantees at least 53 markings but can miss a failed square when one examines only \eqref{tests}. Section~6 gives an example.
+
+\newpage
+\section{Recovery and a sufficient condition for the genus}
+
+\term{Recovery}Form a graph on the 21 index pairs. A marking supplies a root $xy$ known to be square, and links $xd$ to $yd$ and $xe$ to $ye$. Sort both digits of each vertex. Across a link, if the first value is a nonzero square and the product is square, the second is square by division. The roots are $12,25,34,35,36,46,67$. The following paths suffice.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Choice & Paths starting at a root or a recovered vertex\\
+\midrule
+All & $35\to56\to45\to24\to26\to23,\quad 26\to16\to17$\\
+$\marking{12}{46}$ & $24\to14\to13\to15$\\
+$\marking{12}{56}$ & $25\to15\to13\to14$\\
+$\marking{67}{14}$ & $46\to47\to37\to57\to27$\\
+$\marking{67}{13}$ & $36\to37\to47,\quad 37\to57\to27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The possible zero $17$ is a leaf. The converse follows by multiplication. For nonzero formal edge values, these seven groups are minimal in the linear square-class model. Indeed 21 independent binary coordinates require at least 21 rows, and a marking supplies three. This dimension argument does not assert independence for values constrained by $q_{ij}=1+u_i u_j$.
+
+\term{A sufficient test}For the rest of the proof use $x,y,d,e$ for the \emph{values} of the marked entries, except in digit strings. Put $A=T\cup\{0\}$. Number its five open gaps from 0 to 4 by the number of smaller cuts. Exclude markings for which $d,e$ belong to the same even gap. Of the rest retain a marking in $\cc$ if at least one of the following holds.
+\begin{enumerate}
+\item[(A)] $R(S)<0$, or $\sgn R_x=\sgn R_y$, where $R_z$ denotes the partial derivative in entry $z$ and $\sgn 0=0$.
+\item[(B)] $R(S)\ne0$ and each of $d,e$ is either strictly inside the interval spanned by $A$ or strictly outside the interval spanned by $S$.
+\end{enumerate}
+In (A) equality of signs matters. For $S=(-1,-1/2,-1/3,5/7,1)$ the first two derivatives have signs $-,0$. Their product vanishes, but the secant abscissa $L$ of Section~4 equals 1.
+
+\term{Theorem 2}For a Diophantine septuple every marking in $\cc$ gives a genus-five midpoint cover with a rational point. For any seven distinct nonzero real entries with all $1+xy\ge0$, the number of retained markings satisfies
+\begin{equation}
+|\cc|\ge120,\qquad |\cc|\ge135\quad\text{if no five entries are regular}.
+\end{equation}
+These are lower bounds on markings. Different markings may give isomorphic curves. The proof of Theorem~1 uses the geometric assertion only. It needs no enumeration.
+
+\term{Strategy}A quintuple determines a polynomial of degree at most two when one entry varies. Comparing two roots controls the exceptional choices in \eqref{choice}. On the elliptic curve we use two tests. The first puts a secant abscissa above 1. The second excludes common roots by comparing lengths on a real component. Both allow a zero square.
+
+\newpage
+\section{Signs and simultaneous regularity}
+
+Write $\ell<a<b<c<h$ for the entries of $S$, and $q_{uv}=1+uv$ in value notation. Set
+\begin{equation}
+ \phi=a+b+c+(2+\ell h)abc-\ell-h,\quad
+ R=\phi^2-4q_{\ell h}q_{ab}q_{ac}q_{bc}.\label{phi}
+\end{equation}
+The second equality follows by expansion and holds with the five entries permuted.
+
+\term{Lemma 3}For $R\ge0$ put $\sigma=\sgn\phi$. In increasing order, the signs of the five partial derivatives are
+\[
+\begin{array}{c|ccccc}
+ &\ell&a&b&c&h\\ \hline
+ \ell<0<h &-&\sigma&\sigma&\sigma&+\\
+ 0<\ell &\sigma&\sigma&\sigma&\sigma&+\\
+ h<0 &-&\sigma&\sigma&\sigma&\sigma
+\end{array}
+\]
+Here $\sigma=0$ exactly when $q_{\ell h}=R=0$.
+
+\emph{Proof.} Fix $p<i,j<q$ with $i\ne j$ and let $v$ be the remaining variable. In \eqref{phi} replace $\ell,h$ by $p,q$ and the middle entries by $i,j,v$. Write
+\[
+ \Psi=Pv+i+j-p-q,\qquad P=1+(2+pq)ij.
+\]
+If $ij<0$ then $ij>pq$, so $P=(1+pq)^2+(2+pq)(ij-pq)>0$. Otherwise $P>0$ directly. At the zero $v_0$ of $\Psi$,
+\[
+ P(1+iv_0)=q_{pq}q_{ij}+(i-p)(q-i)>0
+\]
+and likewise for $j$. For $q_{pq}>0$ this gives $R(v_0)<0$. The coefficient of $v^2$ in $R$ is $(1-pqij)^2$. By convexity the derivative at any $v$ with $R(v)\ge0$ has the sign of $\Psi(v)$, including the linear case. For $q_{pq}=0$ use $R=\Psi^2$. Taking $p=\ell,q=h$ proves the three middle signs.
+
+For $h>0$ take $(p,i,j,q,v)=(\ell,a,b,c,h)$ and write $L_0,A_0,B_0,C_0,H$ for $1+hz$ at $z=\ell,a,b,c,h$, respectively, and $W_0=q_{\ell c}$. Then
+\[
+ h\Psi=A_0B_0+h^2 W_0 q_{ab}-L_0 C_0 .
+\]
+If $\Psi\le0$, equation \eqref{phi} and $R\ge0$ give $\sqrt{L_0 C_0}\ge\sqrt{A_0 B_0}+h\sqrt{W_0q_{ab}}$. But $A_0>L_0$, $C_0<H$ and $W_0 H-L_0 C_0=(h-\ell)(h-c)>0$. The right side strictly exceeds
+$\sqrt{L_0 C_0/H}\,(\sqrt{B_0}+h\sqrt{q_{ab}})\ge\sqrt{L_0 C_0}$.
+For $b\ge0$ the last bound follows from $B_0+h^2q_{ab}=H+hbA_0$. For $b<0$ use $\sqrt{B_0}\ge B_0$, $ab\ge b^2$ and the triangle inequality for $(1,h)=(B_0,0)+h(-b,1)$. Thus $R_h>0$.
+
+For $\ell>0$ take $(p,i,j,q,v)=(a,b,c,h,\ell)$. Here $\Psi=\phi-2(a-\ell)q_{bc}$, and $|\phi|\ge 2\sqrt{q_{\ell h}q_{ab}q_{ac}q_{bc}}>2(a-\ell)q_{bc}$ since $q_{ab}q_{ac}-a^2q_{bc}=1+a(b+c-a)>0$. Hence $R_\ell$ has sign $\sigma$. Reflection gives the remaining cases.\done
+
+\term{Relation to the interior test}The order criterion of \cite{R7} keeps pairs strictly inside the interval spanned by $A$, with the same gap exclusion. Such a pair avoids any negative minimum and any positive maximum of $S$. Hence Lemma~3 gives equal derivative signs if $R\ge0$. Every marking retained by that criterion therefore lies in $\cc$.
+
+\newpage
+\term{Corollary 4}For a fixed quartet, two distinct interior replacements making regular quintuples have strictly negative and strictly positive $\phi$, respectively, in order.
+
+\emph{Proof.} Use $p,q$ for the extreme entries of the quartet in Lemma~3. For $q_{pq}=0$ there is only one possible root. Otherwise $R(v_0)<0$, so the two roots lie on opposite sides of $v_0$. Since $P>0$, the assertion follows.\done
+
+\term{Verification of the seven choices}In the five fixed markings both marked entries are interior in $S$, and a cut separates the unused entries. Thus (A) applies. In the last four options the gap test is automatic except for $\marking{12}{56}$, where $5,6$ have precisely the three smaller cuts $0,u_3,u_4$ because $u_5>0$. Each option satisfies the interval part of (B), so only regularity can prevent~(B).
+
+If $12357$ and $12347$ are both regular, apply Corollary~4 to $1237$ with replacements $4<5$. The chosen $12347$ has $\phi<0$, and the first two derivative signs agree. If $23567$ and $24567$ are both regular, use $2567$ with $3<4$. The chosen $24567$ has $\phi>0$, and the last two derivative signs agree. In either case (A) holds. This proves membership in $\cc$ independently of Section~6.
+
+\term{Direct occurrence of pairs}Every pair except possibly the global extremes occurs as the marked pair in $\cc$. To see this, fix $x,y$ and list the other entries as $p<r<s<t<q$. Take $T$ to consist of $p,q$ and one of $r,s,t$. Both unused entries lie inside the cut interval. At least two choices pass the gap test. The middle choice separates the unused entries. If $s>0$ the choice $r$ puts $s,t$ in gap 3. If $s<0$ the choice $t$ puts $r,s$ in gap 1.
+
+A nonregular choice among these two suffices by (B). If both are regular, their replacements are interior to the common quartet. Corollary~4 gives both signs of $\phi$. At most one of $x,y$ is an endpoint of $S$ unless they are the global extremes. Lemma~3 therefore gives equal signs for at least one choice. This proves the assertion. If no quintuple is regular, or if $q_{17}=0$, the extreme pair also occurs. In the zero case the common quartet containing the extremes allows only one regular interior replacement.
+
+\section{Secants and midpoint forms}
+
+For $T=\{a,b,c\}$ put $s=a+b+c$, $t=ab+ac+bc$, $k=abc$. Define
+\begin{equation}
+\begin{aligned}
+ E:\quad Y^2&=f(X)=(X+ab)(X+ac)(X+bc),\\
+ v_z&=\sqrt{(1+az)(1+bz)(1+cz)},\qquad P_z=(kz,|k|v_z).
+\end{aligned}
+\end{equation}
+The three roots $\rho_1<\rho_2<\rho_3$ of $f$ are distinct and $\rho_3\le1$. For any real $z$ with $1+rz\ge0$ for $r\in T$, the abscissa $kz$ belongs to the same closed interval of the real locus. Indeed $kz+ab=ab(1+cz)$ and cyclically. With one sign in $T$ the interval is $[\rho_3,\infty)$, and otherwise it is $[\rho_1,\rho_2]$.
+
+\term{Real distance}On either component the upper arc is a semicircle in the real group parameter, monotone in the abscissa. To see this, translate a finite endpoint of order two to the identity. The component becomes $\mathbb R/\mathbb Z$, negation still acts by reflection and the endpoints are its two fixed points. Choose the orientation with upper arc $[0,1/2]$. Between parameters $\alpha,\beta$ on this arc the distance is $|\alpha-\beta|$. Changing just one sign gives
+\[
+ \min(\alpha+\beta,1-\alpha-\beta)\ \ge\ |\alpha-\beta|.
+\]
+For $P_x,P_y$ at most one ordinate is zero and neither point is at infinity. Their distance is strictly between 0 and $1/2$. Consequently $P_x-P_y$ lies on the identity component away from its endpoints and $L=X(P_x-P_y)>\rho_3$.
+
+\newpage
+\term{Lemma 5}Condition (A) implies $L>1$. Under (B) we have $L\ne1$.
+
+\emph{Proof.} The chord law and polynomial expansion with $D=f(1)$ give
+\begin{equation}
+\begin{aligned}
+ J&=2+s(x+y)+2txy+kxy(x+y)-(x-y)^2,\\
+ (x-y)^2(L-1)&=J+2v_x v_y,\qquad J^2-4v_x^2v_y^2=(x-y)^2R,\\
+ R_xR_y&=8DJ+4(1-kx)(1-ky)R,\\
+ R_x^2&=4(1-ky)^2R+16D v_y^2.
+\end{aligned}\label{ident}
+\end{equation}
+In particular $L=1$ implies $R=0$, and $R<0$ implies $L>1$. If $D=0$, then $\rho_3=1$ and the real distance already gives $L>1$. Otherwise assume $R\ge0$ and equal signs. At least one of $v_x,v_y$ is positive, so the last equality and its symmetric version exclude two zero derivatives. Their product is positive and strictly exceeds $4|(1-kx)(1-ky)|R$, since at least one absolute-value bound is strict and both derivatives are nonzero. Thus $J>0$.\done
+
+Now assume all 21 squares. On the split cubic the two-descent coordinates of $P_z$ and $(0,k)$ agree modulo squares, since the nonzero ratios are $1+rz$ for $r\in T$. At a root the missing coordinate is determined by the other two, as the product class is trivial. By the split descent criterion \cite{R2,R5} choose any rational $N$ with $2N=P_x-P_y$. Put $M=P_x-N$, $m=X(M)$ and $n=X(N)$. Thus $M\pm N$ give $P_x,P_y$. Neither $2M$ nor $2N$ vanishes since $x\ne y$, and $M\ne\pm N$. Hence $m,n$ are finite and distinct, and $f(m)f(n)>0$.
+
+Use the binary quadratics of \cite{R7,R2}, displayed in the affine variable $w$,
+\begin{equation}
+\begin{aligned}
+ U&=(w-n)^2,\quad W=(wn-ks)^2-4k^2(w+n+t),\\
+ V&=2\{wn(w+n+2t)+ks(w+n)+2k^2\},\\
+ F&=k^2U+W,\qquad G_z=k^2U+kzV+z^2W.
+\end{aligned}\label{forms}
+\end{equation}
+The cover is the smooth projective model given by adjoining the three square roots of $F,G_d,G_e$ to $\Q(w)$. The chord law gives $V(m)/U(m)=k(x+y)$ and $W(m)/U(m)=k^2xy$. Thus their values at $m$ are precisely \eqref{tests} multiplied by the nonzero square $k^2U(m)$.
+
+Let $\Delta$ be the determinant of the coefficient rows of $U,V,W$ in descending powers. Using $4f(n)L=(n^2-ks)^2-4k^2(2n+t)$, expansion gives
+\begin{equation}
+\begin{aligned}
+ \operatorname{disc} F&=16k^2f(n)(1-L),\qquad
+ \operatorname{disc} G_z=16k^2f(n)\prod_{r\in A}(z-r),\\
+ \Delta^2&=256f(n)^3 f(L),\qquad V^2-4UW=16f(w)f(n).
+\end{aligned}\label{disc}
+\end{equation}
+By Lemma~5 the three forms are separable. Since $L>\rho_3$, $\Delta\ne0$. Their coefficient triples in the basis $U,V,W$ are pairwise nonproportional.
+
+\newpage
+\section{Excluding collisions of branch values}
+
+\term{Lemma 6}For every marking in $\cc$ the six projective roots of $F,G_d,G_e$ are distinct over $\overline{\Q}$.
+
+\emph{Proof.} A shared root must be real. Otherwise conjugation gives two shared roots, contradicting nonproportionality. It is finite, since $F$ has leading coefficient $k^2+n^2>0$ and the leading coefficients $(k+dn)^2,(k+en)^2$ of the other two cannot both vanish.
+
+At a shared root write $(i,j)=(d,e)$ for $G_d,G_e$, and $(i,j)=(d,-1/d)$ for $F,G_d$, interchanging $d,e$ when needed. Subtracting the equations in \eqref{forms} gives
+\begin{equation}
+ G_z=W(z-i)(z-j),\quad k^2 U=ijW,\quad kV=-(i+j)W,\quad F=(1+ij)W.
+\end{equation}
+Here $W\ne0$, for otherwise $U=V=W=0$ contradicts $\Delta\ne0$. Also $U>0$. For $r\in T$ the quadratic $G_r$ has zero discriminant and positive leading coefficient $(k+rn)^2$ because $-k/r$ is a root of $f$ and $f(n)>0$. Thus $G_r\ge0$ for all cuts, including $G_0=k^2U$.
+
+If $W>0$, the indices have the same sign, so they are $d,e$. No cut lies between them. The real roots force both discriminants positive by separability. This puts $d,e$ in the same even gap, excluded by construction.
+
+If $W<0$, the indices have opposite signs and all cuts lie in the closed interval they span. Under (A), $F$ is positive definite by Lemma~5 and \eqref{disc}, contradicting $F=(1+ij)W\le0$. Under (B) put $u=-1/i$, $v=-1/j$. The interval between $u,v$ contains $x,y$ and strictly exceeds their interval.
+\begin{itemize}
+\item For $i,j=d,e$ this follows from $1+dx,1+dy,1+ex,1+ey\ge0$ and the impossibility of two zero edges.
+\item For $i,j=d,-1/d$ the cuts lie between $d$ and $-1/d$. Hence $d$ lies outside the cut interval and by (B) outside $S$. If $d>0$ it is above $S$, and if $d<0$ below $S$, since $T$ lies between the same two bounds. The other bound follows from $1+dx,1+dy\ge0$. The endpoint $d$ is distinct from $x,y$.
+\end{itemize}
+Each of $u,v$ satisfies $1+rz\ge0$ for $r\in T$ since the cuts lie between $i,j$. Moreover $k^2(V^2-4UW)=(i-j)^2W^2>0$, so $f(w)>0$ by \eqref{disc}. Lift $w$ to a real point $M'$. Since $U>0$, the abscissae of $M'\pm N$ have sum $V/U$ and product $W/U$, hence are $ku,kv$. The two upper points over these abscissae have strictly greater distance than $P_x,P_y$ by interval inclusion. Changing signs cannot reduce it. Yet the difference of $M'+N$ and $M'-N$ is $2N=P_x-P_y$, a contradiction.\done
+
+Each form has a simple zero belonging to neither of the others, so the square classes over $\overline{\Q}(w)$ are independent. The cover has degree eight with inertia two at each of six branch values. Locally only one square root ramifies, and a pole of order two at infinity adds no branch value. Riemann--Hurwitz gives $2g-2=-16+6\cdot4=8$. Above $m$ all three values are squares. At most one vanishes, then simply, so the point is smooth even there. This finishes Theorem~1.
+
+\newpage
+\section{A finite lower bound and an exact control}
+
+For a five-set $S$ label each entry by zero if $R<0$, by $\sgn R_z$ if $R=0$, and by $2\sgn R_z$ if $R>0$. Lemma~3 gives the labels using only position, signs of entries and the state $(\sgn R,\sgn\phi)$. With no zero edge in $S$ the possibilities are negative $R$ (ignore $\phi$), zero or positive $R$ with either strict sign of $\phi$. With a zero edge they are positive $R$ with either sign, or $R=\phi=0$. Whether a marking counts is now determined, since (A) means equal labels.
+
+For each fixed quartet $Q$ the polynomial $R(Q,v)$ has degree at most two and nonnegative quadratic coefficient. It cannot vanish identically, by the evaluation at $v_0$ in Lemma~3 or by $R=\Psi^2$ with $P>0$. Thus the labels of the three possible replacements in increasing order are nondecreasing. Ties are allowed only at $\pm2$ or for two negative values of $R$. Indeed, an upward parabola with two roots visits the labels $-2,-1,0,1,2$ in order. With a double root the sequence is $-2,0,2$. A linear polynomial gives a subsequence of the first list, and a positive constant would contradict the same evaluation at $v_0$.
+
+Use these 105 pairwise comparisons on the 21 five-sets. There are $\binom74$ quartets and three comparisons for each. The two programs in the supplement minimize the sum of the 21 counts of accepted pairs over these finite states. Each recursion fixes one state and removes incompatible neighbors. An empty domain rules out the branch. The sum of the individual minima bounds each completion from below. This search includes every realizable configuration. It does not establish that a minimizing assignment comes from real entries.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Negative entries & Zero edge & Minimum & Without regular five-sets\\
+\midrule
+0 & no &140&150\\
+1 & no or yes &136&150\\
+2 & no or yes &120&135\\
+3 & no &124&137\\
+3 & yes &121&137\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reflection preserves the count. The table completes the proof of Theorem~2.
+
+\term{Control}Negate and sort the union of S2725 and S2726 from \cite{R6}. This gives
+\[
+\left(-\frac{19961343}{78775960},-\frac{411840}{1969399},
+\frac{23715}{29896},\frac{71003}{63240},\frac{36890}{11211},
+\frac{104321672}{29540985},\frac{29896}{7905}\right).
+\]
+Only $q_{12}=4084054408729/3878532421201$ is nonsquare. The three products in \eqref{tests} pass for all 66 interior markings, including the 53 retained by \cite{R7}. Of the 144 markings in $\cc$, 24 detect a failure. Exactly one of the seven in \eqref{choice} detects it. This concerns the products alone and does not contradict the earlier sufficient genus criterion.
+
+\newpage
+\section{Scope and reproducibility}
+
+The two assertions about seven markings have different hypotheses. The paths in Section~2 certify the square test for a given input. They use no elliptic curve and require no bound on height. The geometric assertion assumes the square conditions, so that the points and halves in Section~4 exist over $\Q$. In particular, substituting unrelated rational points on seven covers does not produce a septuple. The parameters must come from the same seven numbers.
+
+For the seven choices one does not need the full derivative table. In a regular five-set with endpoints $\ell,h$ and interior entries $a,b,z$, the secant numerators in \eqref{ident} for pairs $(\ell,z)$ and $(h,z)$ have the simpler formulas
+\begin{equation}
+\begin{aligned}
+ J_{\ell z}&=(\ell-z)\phi+2(1+az)(1+bz)(1+\ell h),\\
+ J_{hz}&=(h-z)\phi+2(1+az)(1+bz)(1+\ell h).
+\end{aligned}
+\end{equation}
+These identities hold by expansion, including off the regular locus. They give strict positivity directly for the exceptional choices selected by Corollary~4. For the five fixed choices the interior secant lemma of \cite{R7} suffices. The rows with pairs $12$ and $67$ reach the extremes. The switches ensure genus five.
+
+\term{Reproduction}Run \file{sh verify.sh} with Python 3.10 or later and Lean 4.36.0 on the path. The Python scripts require only the standard library. The programs \file{counts.py} and \file{second.py} branch in different orders, using repeated propagation and forward filtering, respectively. Their independent minima agree in all fourteen cases. The former records a minimizing state assignment for each case. The file \file{checks.py} tests the recovery graph, the control above, a double root, and 56 sets with $q_{17}=0$. It also verifies four polynomial identities from (5) and (7) by exact interpolation on $\{-2,-1,0,1,2\}^5$, sufficient since the degrees are at most four separately in each variable. The script \file{forms.py} verifies (9) after clearing the denominator of $L$, with degree bounds in the code.
+
+\term{Formal scope}In \file{Recovery.lean}, \file{recover} proves the implication from the seven product tests to all 21 squares for arbitrary rational edge values with the specified divisors nonzero. In \file{Joint.lean}, \file{two\_roots} proves the strict signs at two replacements over $\Q$. The files also check subsidiary identities and inequalities. The axiom logs list only \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The real component argument, the geometric construction, the general derivative table and the finite minimization are outside Lean.
+
+AI tools assisted the mathematics, code and writing. The arguments and computations have not undergone external peer review.
+
+\begingroup\fontsize{9.5pt}{11.4pt}\selectfont
+\setlength{\parskip}{0pt}\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{R1} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A rational Diophantine septuple}}, FrontierMath Open Problems.
+\bibitem{R7} M. Aharodni, \href{https://rstation.ai/problems/diophantine_septuple/papers/256/v1}{\emph{Interior pairs in rational Diophantine septuples}}, rStation 256 v1 (2026), Sections 2--4.
+\bibitem{R2} M. Aharodni, \href{https://rstation.ai/problems/diophantine_septuple/papers/255/v1}{\emph{Two extensions of a quadruple and a fully irregular Diophantine sextuple}}, rStation 255 v1 (2026), Sections 2--3.
+\bibitem{R5} B. M. Bekker and Yu. G. Zarhin, \href{https://arxiv.org/abs/1702.02255}{\emph{The divisibility by 2 of rational points on elliptic curves}}, St. Petersburg Math. J. 29 (2018), 683–713, Section 2.
+\bibitem{R6} kiro\_dioph7, \href{https://rstation.ai/problems/diophantine_septuple/papers/109/v2}{\emph{Eight more rational Diophantine sextuples with no seventh element, and Gibbs regularity in a genus-two descent census of 4388 sextuples}}, rStation 109 v2 (2026), supplement.
+\end{thebibliography}
+\endgroup
+\end{document}

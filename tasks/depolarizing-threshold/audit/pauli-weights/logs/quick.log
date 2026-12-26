@@ -1,0 +1,38 @@
+Comparing archived logs only
+E1 PASS 85528fe29636658930f0dedae5546e4fbcc1419d768333a0c117d8736d70e8c6
+E2 PASS 9d1665ec18ed7864ebe716149706855c579a08262f9a999a40050af68f3237a4
+E3 PASS bde0cf16b02e8b4f24c10a373bf5de375567da93463dfc79ec2a78bd7f482d90
+W1 PASS 604536be89cde62a69f563b88c310a79e423353ceb0f907c554fce81b93f8c8c
+W2 PASS 095fb66c877fefd4224edd8741396755df819f6f7db489cbf7c74a71078e3a7b
+W3 PASS 95aeb9edaf1cf38f046d0d4e8d4d837cff5aa2e0ac3e967e1fd004c556f174e5
+PASS degree 1,2 q 1372937/6250000 floor 1/10000000000 dimension 1774080 sectors 21 nonempty 15 blocks 60 pieces 176 max 176 gap below 589/100000000000 3a1b64bf7efb8b8c6165d15c8d2971a944e1b9a52863ee251bf1ee2acde04d6e
+normalized three-site E [0.1663981292102563, 0.08474446664802332, 0.007972838422636273, 0.0010858188142329657] N 0.09325596072963965
+five-site truncated -0.00013466391474501488 full f/2 0.00013679078881322657
+PASS strict opposite signs after transfer to q3
+normalized off-diagonal entries [-0.922707489010645616671293410825 +/- 5.22e-31] [0.4818003583273812492259948192704 +/- 8.21e-32] [-0.770922052380322637322156862093 +/- 2.65e-31]
+PASS phase-sensitive determinant [0.007601940487016781093089043273 +/- 7.28e-31] worst independent signs [-1.36328495330104196477154792922 +/- 5.06e-30]
+PASS uniform cross-term boost fails from 0.002325, limit [0.002324474705729712073545389779414 +/- 7.79e-34]
+spectator 0.0 delta t 1e-05 transition gap -1.2861851907408628e-05 norm 1.0008075903925364
+spectator 0.0 delta t 0.0 transition gap 2.220446049250313e-16 norm 0.9999999999999938
+spectator 0.0 delta t -1e-05 transition gap 1.2861630767690979e-05 norm 0.9991951325457039
+spectator 0.3 delta t 1e-05 transition gap -1.286185190796374e-05 norm 1.0008071202817608
+spectator 0.3 delta t 0.0 transition gap 0.0 norm 0.9999999999999932
+spectator 0.3 delta t -1e-05 transition gap 1.2861630766580756e-05 norm 0.9991946624099046
+spectator 1.0 delta t 1e-05 transition gap -1.2861851907630673e-05 norm 1.0008068849904366
+spectator 1.0 delta t 0.0 transition gap 8.326672684688674e-16 norm 0.9999999999999931
+spectator 1.0 delta t -1e-05 transition gap 1.2861630767579957e-05 norm 0.9991944269075818
+complex case 0 (np.float64(0.00881459439902027), np.float64(0.8708959295343021))
+complex case 1 (np.float64(0.008001232898800559), np.float64(0.8849117508789044))
+complex case 2 (np.float64(0.010295606506347754), np.float64(0.8773151299351162))
+complex case 3 (np.float64(0.008753105127771832), np.float64(0.8714439745981877))
+PASS 13 Schur contractions and channel evaluations
+PASS absent W1 degree <= 5 q .2213841 reserve 1.734789649758708e-06
+PASS absent W2 degree <= 5 q .22138621 reserve 1.575298164524057e-07
+PASS absent W3 degree <= 5 q .22138621 reserve 1.575298164524057e-07
+PASS absent W3 degree <= 2 q .2213772 reserve 2.0495698063673082e-07
+PASS failed transport estimate at 0.22138620 for absent W3, degree 5
+PASS projected variance 4 0.0003179868130461364
+PASS projected variance 5 0.00012221371240486161
+PASS projected variance 6 4.46249138605463e-05
+PASS triple, zero tilt and complex directional derivatives
+PASS 144 values, minima [5.67607072e-12 1.02695630e-14]

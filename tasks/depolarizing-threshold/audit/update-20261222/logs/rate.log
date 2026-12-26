@@ -1,0 +1,5 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+contact slope [1.714898844765427 +/- 7.72e-17]
+sign 1 verified normal coefficient >= 0.0048, order 10
+sign -1 verified normal coefficient >= 0.0048, order 7
+PASS 1/400 and 1/1024 local bounds, no explicit radius

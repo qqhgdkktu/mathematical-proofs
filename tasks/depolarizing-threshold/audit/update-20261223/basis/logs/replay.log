@@ -1,0 +1,251 @@
+PASS checksums four/endpoint
+>>> four/endpoint check.py
+Integer C++ dot products: 1
+Pauli and elementary matrices PASS
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+independent stationary tangent directions PASS 21
+raw residual norm < [5.55013e-13 +/- 2.27e-20]
+0000 [0, 0, 16, 16] PD PASS
+0001 [4, 4, 28, 28] PD PASS
+0002 [0, 0, 31, 31] PD PASS
+0011 [16, 16, 48, 48] PD PASS
+0012 [5, 5, 27, 27] PD PASS
+0022 [0, 0, 5, 5] PD PASS
+0111 [34, 34, 109, 109] PD PASS
+0112 [7, 7, 24, 24] PD PASS
+0122 [1, 1, 5, 5] PD PASS
+0222 [0, 0, 1, 1] PD PASS
+1111 [36, 36, 94, 94] PD PASS
+1112 [10, 10, 22, 22] PD PASS
+1122 [3, 3, 5, 5] PD PASS
+1222 [1, 1, 1, 1] PD PASS
+2222 [0, 0, 0, 0] PD PASS
+face loss < [1.1098355e-13 +/- 4.64e-21]
+equal spin permutations PASS
+S nonzeros before rounding 212292 trace 2552
+entries 45805
+A nonzeros before rounding 98467 trace -
+entries 179083
+B nonzeros before rounding 2956175 trace -
+compress 0 7.88
+compress 1 18.51
+entries 3037210
+compress 2 33.75
+entries 3150694
+compress 3 52.01
+H >= I/64 PASS 56.13 seconds
+FINITE CHECKS FOR THE ENDPOINT PASS
+four-site complex input against 256 Pauli words PASS
+indefinite minor and wrong sign rejected PASS
+Tr(Y2 H) unscaled -3073969286685370498609469045621036107328197740503240401086408818688
+H tensor I on Sym^3 PASS blocks 15 max 102 sec 0.22
+primal q 55348057/250000000
+Q PASS blocks 15 max 102 sec 0.22
+Z PASS blocks 15 max 305 sec 0.67
+D PASS blocks 15 max 305 sec 0.69
+residual P PASS blocks 15 max 102 sec 0.36
+ALL CHECKS PASS 80.6 seconds
+>>> four swap_rank.py endpoint
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+interval determinant [7.25717908534262633655823e+139 +/- 3.69e+115]
+PASS: 21 independent tangents, replacing Z by I destroys full rank
+>>> four support.py
+Singlet with symmetric inputs [(1, 0)]
+0 15 spin types, nonzero rows 303 outside support 0
+1 15 spin types, nonzero rows 303 outside support 0
+2 15 spin types, nonzero rows 781 outside support 383
+3 15 spin types, nonzero rows 781 outside support 383
+PASS positive margin per unscaled term 5.229155555555555e-08
+PASS 42 sample states, all 24 projection orders
+PASS stage four
+>>> critical verify.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+triple kernel dimension 2 including scalar, conditional on the stationary identities
+g [0.85500 +/- 3e-10] delta [0.0048000 +/- 1e-12] closed cover 20 leaves 1/8 1/4 3/8 1/2 5/8 11/16 3/4 13/16 27/32 7/8 29/32 59/64 15/16 61/64 31/32 125/128 63/64 127/128 255/256 1
+g [0.94500 +/- 3e-10] delta [0.0017000 +/- 1e-12] closed cover 13 leaves 1/8 1/4 3/8 1/2 5/8 3/4 13/16 7/8 29/32 15/16 31/32 63/64 1
+g [0.98000 +/- 3e-10] delta [0.00055000 +/- 1e-13] closed cover 13 leaves 1/8 1/4 3/8 1/2 5/8 3/4 13/16 7/8 29/32 15/16 31/32 63/64 1
+PASS 28 by 28 complex form, all three continuous covers
+>>> critical rate.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+contact slope [1.714898844765427 +/- 7.72e-17]
+sign 1 verified normal coefficient >= 0.0048, order 10
+sign -1 verified normal coefficient >= 0.0048, order 7
+PASS 1/400 and 1/1024 local bounds, no explicit radius
+>>> critical multi.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+triple kernel dimension 2 including scalar, conditional on the stationary identities
+PASS single critical triple, normal coefficient 0.001 sec 0.04
+PASS k >= 4, operator bound 0.86 sec 0.06
+word 00 columns 12 rows 256 leaves 13 -15/16 -7/8 -13/16 -3/4 -11/16 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 1 sec 0.1
+word 01 columns 12 rows 192 leaves 15 -63/64 -31/32 -15/16 -7/8 -3/4 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 15/16 31/32 1 sec 0.13
+word 02 columns 8 rows 320 leaves 12 -15/16 -7/8 -13/16 -3/4 -5/8 -1/2 0 1/2 3/4 7/8 15/16 1 sec 0.15
+word 03 columns 8 rows 288 leaves 12 -15/16 -7/8 -13/16 -3/4 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 1 sec 0.18
+word 11 columns 9 rows 144 leaves 14 -15/16 -7/8 -13/16 -3/4 -5/8 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 0.2
+word 12 columns 7 rows 240 leaves 12 -7/8 -3/4 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 15/16 31/32 1 sec 0.22
+word 13 columns 7 rows 216 leaves 15 -31/32 -15/16 -7/8 -13/16 -3/4 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 15/16 31/32 1 sec 0.24
+word 22 columns 5 rows 400 leaves 8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 1 sec 0.26
+word 23 columns 5 rows 360 leaves 13 -15/16 -7/8 -13/16 -3/4 -5/8 -1/2 -1/4 0 1/2 3/4 7/8 15/16 1 sec 0.27
+word 33 columns 5 rows 324 leaves 11 -7/8 -3/4 -5/8 -1/2 -3/8 -1/4 0 1/2 3/4 7/8 1 sec 0.28
+PASS 2 critical triples 10 types 125 closed intervals, largest matrix 12 sec 0.28
+word 000 columns 32 rows 4096 leaves 11 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 1 sec 1.78
+word 001 columns 28 rows 3072 leaves 15 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 2.95
+word 002 columns 20 rows 5120 leaves 13 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 4.03
+word 003 columns 20 rows 4608 leaves 12 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 4.94
+word 011 columns 20 rows 2304 leaves 19 -511/512 -255/256 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 255/256 1 sec 5.63
+word 012 columns 16 rows 3840 leaves 17 -255/256 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 1 sec 6.4
+word 013 columns 16 rows 3456 leaves 16 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 1 sec 7.02
+word 022 columns 12 rows 6400 leaves 15 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 7.77
+word 023 columns 12 rows 5760 leaves 13 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 8.36
+word 033 columns 12 rows 5184 leaves 13 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 8.88
+word 111 columns 13 rows 1728 leaves 18 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 255/256 511/512 1 sec 9.18
+word 112 columns 11 rows 2880 leaves 17 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 255/256 1 sec 9.52
+word 113 columns 11 rows 2592 leaves 18 -255/256 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 255/256 1 sec 9.88
+word 122 columns 9 rows 4800 leaves 15 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 1 sec 10.29
+word 123 columns 9 rows 4320 leaves 16 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 127/128 1 sec 10.69
+word 133 columns 9 rows 3888 leaves 15 -127/128 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 11.12
+word 222 columns 7 rows 8000 leaves 13 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 11.59
+word 223 columns 7 rows 7200 leaves 14 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 63/64 1 sec 12.04
+word 233 columns 7 rows 6480 leaves 13 -63/64 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 12.45
+word 333 columns 7 rows 5832 leaves 12 -31/32 -15/16 -7/8 -3/4 -1/2 0 1/2 3/4 7/8 15/16 31/32 1 sec 12.76
+PASS 3 critical triples 20 types 295 closed intervals, largest matrix 32 sec 12.76
+ALL PASS sec 12.76
+>>> critical cross.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+2 0 direct 0.8472580013320302 error 1.5210055437364645e-14 wrong transpose 0.26985080591962973
+2 0 direct 0.8436563785030439 error 2.55351295663786e-15 wrong transpose 0.3114538416410101
+2 1 direct 2.721178826899415 error 3.9968028886505635e-14 wrong transpose 1.2660131777956125
+2 1 direct 3.0956996389937292 error 4.263256414560601e-14 wrong transpose 1.6052782344815562
+2 2 direct 2.277317457173982 error 2.0694557179012918e-13 wrong transpose 1.0277175408603831
+2 2 direct 2.3572318528655867 error 2.0294876890147862e-13 wrong transpose 1.0883183380043868
+2 3 direct 2.7175040479028323 error 5.284661597215745e-14 wrong transpose 1.7693243021149012
+2 3 direct 2.862188367742364 error 1.865174681370263e-14 wrong transpose 1.4853313512933344
+3 0 direct 1.7195197936934605 error 6.705747068735946e-14 wrong transpose 0.4533197343814295
+3 0 direct 1.7456759310988315 error 3.630429290524262e-13 wrong transpose 0.39316968623930015
+PASS 10 complex tests. Maximum error 3.630429290524262e-13
+>>> critical cubic.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+PASS two-copy bound. Matrix order 49 pair factor [0.560070872739 +/- 2.92e-13]
+boundary ratio 0.3228556161414109
+PASS 12 direct tests. Maximum swap error 3.122502256758253e-17
+PASS stage critical
+>>> five check.py
+q = 692169/3125000 p = 27686757/125000000 variance loss <= 9.95885059725934e-07 reserve 4.11494027406589e-09
+uniform deletion checks PASS, 1/(5K) = 0.0763401539305702
+single-price obstruction: cap <= 0.002532975740923852 uniform transfer needs >= 0.004218060805233503
+R(q3) upper 0.5010564939073261
+q 692169/3125000 read 0.67
+stationarity terms 105 sector 5
+multiplier SHA256 bdf7cee3783d5c97c97364c246a1d3c882720309396e2c678827bfeea433b7d5
+subtracted full norm coefficient 1/10000000000
+transposed (2, 3, 4) denominator bits 418
+transposed (2,) denominator bits 418
+transposed (3, 4) denominator bits 418
+P exact SHA256 a19617f0cbd7b35a5de07ba7296225939fc7eb190bbb795908089b0c54b559d3
+computed P 431 bits 36.34
+00000 1547 ok 20 sec 47.9
+00001 1243 ok 40 sec 55.45
+00002 313 ok 60 sec 55.78
+00011 998 ok 80 sec 60.1
+00012 251 ok 90 sec 60.4
+00022 63 ok 100 sec 60.42
+00111 802 ok 120 sec 62.99
+00112 202 ok 140 sec 63.09
+00122 51 ok 150 sec 63.1
+00222 13 ok 160 sec 63.11
+01111 647 ok 180 sec 64.59
+01112 164 ok 190 sec 64.7
+01122 42 ok 200 sec 64.71
+01222 11 ok 205 sec 64.71
+02222 3 ok 210 sec 64.71
+11111 527 ok 230 sec 65.65
+11112 136 ok 250 sec 65.69
+11122 36 ok 260 sec 65.7
+11222 10 ok 270 sec 65.7
+12222 3 ok 275 sec 65.7
+22222 1 ok 280 sec 65.7
+PASS 692169/3125000 blocks 105 pieces 280 max 558 sec 65.7
+
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+direct W-dependent swap sums PASS multiplier
+direct W-dependent swap sums PASS target
+integer tensor power, two orderings PASS 175590 69.1
+integer tensor power, two orderings PASS 175590 72.5
+integer tensor power, two orderings PASS 175590 74.8
+integer tensor power, two orderings PASS 175590 84.5
+integer tensor power, two orderings PASS 175590 90.3
+integer tensor power, two orderings PASS 175590 92.6
+integer tensor power, two orderings PASS 175590 102.6
+integer tensor power, two orderings PASS 175590 105.3
+Full transpose after compression PASS
+multiplier SHA256 bdf7cee3783d5c97c97364c246a1d3c882720309396e2c678827bfeea433b7d5
+integer tensor power, two orderings PASS 175590 129.9
+transposed (2, 3, 4) denominator bits 418
+integer tensor power, two orderings PASS 175590 146.3
+transposed (2,) denominator bits 418
+integer tensor power, two orderings PASS 175590 166.0
+transposed (3, 4) denominator bits 418
+integer tensor power, two orderings PASS 175590 171.7
+integer tensor power, two orderings PASS 175590 176.8
+integer tensor power, two orderings PASS 175590 194.4
+P exact SHA256 a19617f0cbd7b35a5de07ba7296225939fc7eb190bbb795908089b0c54b559d3
+
+Exact certificate and alternate contractions agree
+PASS stage five
+>>> normal strong.py .000547 .00196 .00284
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+claim .000547 .00196 .00284
+(0, 0, 1) 197 9 controls [(0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1)] sec 3.01
+(0, 1, 1) 264 15 controls [(0, 0.0625), (0.0625, 0.125), (0.125, 0.25), (0.25, 0.375), (0.375, 0.5), (0.5, 0.75), (0.75, 1)] sec 9.31
+(0, 2, 1) 64 3 controls [(0, 1)] sec 9.36
+(1, 0, 1) 198 9 controls [(0, 0.125), (0.125, 0.25), (0.25, 0.5), (0.5, 1)] sec 11.73
+(1, 1, 1) 262 5 controls [(0, 0.5), (0.5, 1)] sec 13.76
+(1, 2, 1) 64 3 controls [(0, 1)] sec 13.8
+(0, 0, -1) 197 9 controls [(0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1)] sec 16.2
+(0, 1, -1) 264 15 controls [(0, 0.0625), (0.0625, 0.125), (0.125, 0.25), (0.25, 0.375), (0.375, 0.5), (0.5, 0.75), (0.75, 1)] sec 21.82
+(1, 0, -1) 195 7 controls [(0, 0.25), (0.25, 0.5), (0.5, 1)] sec 23.63
+(1, 1, -1) 262 5 controls [(0, 0.5), (0.5, 1)] sec 25.66
+ALL NORMAL BLOCKS PASS 10 80 2095
+>>> normal cross.py
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+15 dense complex perturbations, relative error 1.1869254930269515e-13 sign flip 0.0738603318265716
+>>> normal bounds.py
+global to local PASS 0.5010564939073261 cubic cost < .69 and quartic cost < .002
+derivative bounds PASS
+1500 99916 470000 determinant reserve 0.0003375214276432525
+1520 98652 29000 determinant reserve 0.0001910584899911983
+1550 96815 12200 determinant reserve 0.00012848626807980464
+1600 93902 6400 determinant reserve 0.00018559898094587225
+1800 83814 2400 determinant reserve 0.0001582639632795923
+2025 74779 1520 determinant reserve 6.197850364977661e-05
+2100 72185 1380 determinant reserve 7.773244441299662e-05
+2250 67503 1180 determinant reserve 7.912079065650186e-05
+2300 66075 1130 determinant reserve 7.957151547946933e-05
+2500 60919 980 determinant reserve 8.073631663383075e-05
+3000 50975 780 determinant reserve 8.036578153994805e-05
+5000 30843 550 determinant reserve 5.703221863041218e-05
+10000 15521 445 determinant reserve 1.965719041322704e-05
+50000 3121 385 determinant reserve 3.0626505159184506e-06
+PASS 14 explicit radii and rates
+PASS stage normal
+>>> six search.py --check
+160 correlated endpoints. Maximum discrepancy 3.83026943495679e-15
+mass >= 0.0 count 160 min gap 5.329070518200751e-15
+mass >= 0.01 count 158 min gap 0.00015280086778673985
+mass >= 0.02 count 156 min gap 0.00021765012557223296
+mass >= 0.05 count 155 min gap 0.0008839307293988519
+mass >= 0.1 count 154 min gap 0.0013235494574613815
+Of these at .02 with single-site tail < .001 109
+minimum all 5.329070518200751e-15 negative beyond tolerance 0
+>>> six search.py --all --check
+160 correlated endpoints. Maximum discrepancy 1.8318679906315083e-15
+mass >= 0.0 count 160 min gap 1.27675647831893e-15
+mass >= 0.01 count 154 min gap 0.00015280298485575994
+mass >= 0.02 count 148 min gap 0.00021320178306794002
+mass >= 0.05 count 142 min gap 0.000875567326882376
+mass >= 0.1 count 136 min gap 0.0014452462823517087
+Of these at .02 with single-site tail < .001 0
+minimum all 1.27675647831893e-15 negative beyond tolerance 0
+PASS stage six
+All requested checks passed.

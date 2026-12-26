@@ -1,0 +1,3 @@
+candidate pool Counter({('regular', True): 87704, ('root', False): 26289, ('four+regular', True): 86, ('root', True): 37, ('four', True): 22})
+positive multiplicities [((117, 3, 1, 6), 37, 37), ((126, 4, 0, 6), 87711, 4388), ((129, 4, 0, 6), 13, 1), ((160, 5, 0, 10), 88, 86)]
+rows 4388

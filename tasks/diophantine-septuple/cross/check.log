@@ -1,0 +1,15 @@
+input d10995b7a9c7158d4530970ab25bce1da10957dc8c75fff2da132891b2ac6496
+0 Counter({0: 1})
+500 Counter({4: 230, 0: 222, 8: 41, 12: 8})
+1000 Counter({0: 464, 4: 451, 8: 73, 12: 13})
+1500 Counter({4: 666, 0: 650, 8: 144, 12: 41})
+2000 Counter({4: 816, 0: 809, 8: 262, 12: 114})
+2500 Counter({4: 997, 0: 958, 8: 348, 12: 198})
+3000 Counter({4: 1198, 0: 1080, 8: 429, 12: 294})
+3500 Counter({4: 1426, 0: 1091, 8: 541, 12: 443})
+4000 Counter({4: 1651, 0: 1106, 8: 648, 12: 596})
+zero edge S4133
+zero qxy with double F S4133 245|16 -813661189804753147/94168854457611693977 28305285806863008801/94168854457611693977 75974566778266654053/94168854457611693977 273209226435121866201/94168854457611693977
+rows 4388 distribution [(0, 1130), (4, 1721), (7, 1), (8, 729), (12, 807)]
+totals [('D FG at 1 degree 4', 22407), ('D FG at 1 outside', 4), ('D FG at 1 roots', 6), ('D FG below 1 degree 2', 1), ('D FG below 1 degree 4', 24), ('D FG below 1 roots', 6), ('D FG candidates', 22432), ('D GG candidates', 11), ('D GG degree 2', 11), ('D GG outside', 22), ('D GG roots', 22), ('D known FG candidates', 8), ('D known FG degree 0', 8), ('D known FG roots', 0), ('L<1', 37308), ('L<1 square', 25), ('L=1', 22407), ('L=1, qxy zero', 1), ('T FG candidates', 171), ('T FG degree 4', 171), ('T FG outside', 623), ('T FG roots', 630), ('T GG candidates', 6), ('T GG degree 4', 6), ('T GG outside', 21), ('T GG roots', 21), ('X FG candidates', 16), ('X FG degree 4', 16), ('X FG outside', 42), ('X FG roots', 52), ('X GG candidates', 4), ('X GG degree 4', 4), ('X GG outside', 14), ('X GG roots', 15), ('distinct external roots per row', 87790), ('external regular roots', 87799), ('regular known five-sets', 7459), ('regular roots', 131633), ('regular sets 0 L=1 0', 85), ('regular sets 1 L=1 0', 1045), ('regular sets 1 L=1 4', 1145), ('regular sets 1 L=1 7', 1), ('regular sets 2 L=1 4', 576), ('regular sets 2 L=1 8', 492), ('regular sets 3 L=1 12', 807), ('regular sets 3 L=1 8', 237), ('split F halves', 89628), ('zero edges', 1)]
+genus-five markings 899073

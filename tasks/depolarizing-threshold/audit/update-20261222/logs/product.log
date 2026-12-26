@@ -1,0 +1,6 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+G tensor error 2.220446049250313e-16 G on complement 0.5827717472595213 nine-site variation error 2.0463630789890885e-12
+G tensor error 1.2212453270876722e-15 G on complement 0.7972965468475198 nine-site variation error 3.1377567211166024e-11
+G tensor error 1.9984014443252818e-15 G on complement 0.7408312563546188 nine-site variation error 2.2396307031158358e-11
+G tensor error 2.3869795029440866e-15 G on complement 0.7388103746979757 nine-site variation error 2.029310053330846e-11
+PASS 4 nine-site diagnostics

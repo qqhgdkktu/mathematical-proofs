@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=26mm,headheight=14pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1B405B}
+\newcommand{\authorname}{Mikita Aharodni}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Quadratic thresholds for the depolarizing channel}
+\fancyhead[R]{\small\authorname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quadratic thresholds for four and five uses of the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={Quadratic witnesses for the qubit depolarizing channel},colorlinks=true,urlcolor=navy,linkcolor=navy,citecolor=navy}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{needspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\av}{\mathbb E}
+
+\newcommand{\HS}{\mathrm{HS}}
+
+\newcommand{\qb}{q_{\mathrm b}}
+\newcommand{\dd}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{navy}Quadratic thresholds for four and five uses\\[2pt]
+of the qubit depolarizing channel\par}
+\vspace{2.5mm}
+{\large Mikita Aharodni\par}
+{\small \href{https://orcid.org/0009-0004-6635-1169}{ORCID 0009-0004-6635-1169}
+\quad $\cdot$ \quad 21 December 2026\par}
+\end{center}
+\noindent\textbf{\color{navy}Abstract.} Let $q_n$ be the supremum of the noise levels at which the symmetrized Schwarz inequality for $n$ uses of the qubit depolarizing channel can fail. We give a computer-assisted proof that $q_4=q_3=0.221392221577\ldots$ and $q_5<0.221494976$, with $q$ the total probability of a nonidentity Pauli error. The optimization allows arbitrary complex inputs and operators. At four uses, exact compatibility with a 21-dimensional kernel permits a rigorous correction of an approximate certificate. At five uses, a certificate with a Pauli variance term remains effective after decreasing the noise. We give an obstruction to extending this comparison to $q_3$ using one variance coefficient. Four six-qubit inputs exhibit a strict loss under every single-output deletion, yet all remain below the violation threshold. The exact five-use threshold and the threshold for positive quantum capacity remain open.
+
+\Needspace{6\baselineskip}
+\section{The finite-use question}
+
+How much can an extra use of a noisy channel improve a quadratic witness? For a qubit depolarizing channel, the three-use construction in \cite{goel} gives a natural test case. One can always leave the extra site unused. Consequently, any proof that a fourth site gives no improvement must establish positivity at a point with many exact zeros. We treat those zeros explicitly, then ask how close a strict certificate can get on five sites.
+
+Let $q\in[0,3/4]$ be the total probability of a nonidentity Pauli error. Set $t_q=1-4q/3$, $T_q(X)=t_qX+(1-t_q)\tr(X)I/2$ and $\Phi_{n,q}=T_q^{\otimes n}$. We suppress indices when fixed and write $t=t_q$, $T=T_q$ and $\Phi_n=\Phi_{n,q}$. Define the operator defect
+\[
+ D_n(W)=\Phi_n(W^\dagger W+WW^\dagger)-2\Phi_n(W)^\dagger\Phi_n(W).
+\]
+The number $q_n$ is the supremum of the noise levels for which $u^\dagger D_n(W)u<0$ for some unit $u\in\mathbb C^{2^n}$ and complex square matrix $W$ of order $2^n$. This is Goel's quadratic test \cite{goel}, with the adjoint convention of \cite{three}. The argument below concerns this finite-use inequality directly. It does not require the proposed transfer to positive capacity \cite{goel,yu}.
+
+\textbf{Theorem 1.} For $q_A=0.22139222157712458061741315580171$,
+\[
+ q_A < q_3=q_4<q_A+10^{-32}.
+\]
+\textbf{Theorem 2.} The five-use threshold satisfies
+\[
+ q_3\le q_5<0.221494976,\qquad q_5-q_3<0.000102755 .
+\]
+Theorems 1 and 2 are proved in Sections 2--7 and 8--10, respectively. Section 11 gives fixed-input results for six uses. The ancillary files contain all certificate data and verification programs. This paper incorporates the four-use proof of \cite{four} and strengthens the five-use estimates of \cite{five,hybrid}. We also identify a limitation of the new transfer estimate.
+
+Adding a scalar multiple of the identity to $W$ leaves the defect invariant. Throughout Sections 1--7 let $q_0$ denote the critical root in Section 2.
+Tensoring \(W\) with the identity and \(u\) with a unit vector gives \(q_3\le q_4\). If all defects are positive semidefinite at one noise level, they remain so at higher noise. Indeed, the new channel is \(\Theta\circ\Phi_n\) with \(\Theta\) the tensor power of a depolarizing channel whose visibility is the ratio of the two visibilities. For \(X=\Phi_n(W)\) the new defect is
+
+\[\Theta(D_n(W))+2[\Theta(X^\dagger X)-\Theta(X)^\dagger\Theta(X)].\]
+
+The second term is positive semidefinite by the Schwarz inequality for unital completely positive maps. Thus a three-use violation arbitrarily close below \(q_0\) and four-use positivity at \(q_0\) suffice. This argument is independent of the global upper bound in \cite{three}.
+
+\Needspace{6\baselineskip}
+\section{A stationary zero from three sites}
+
+Set \(h=2q/3\) and \(a(z)=|001\rangle+|010\rangle+|100\rangle+z|111\rangle\). For rows and columns \(i,j\) interpreted as bit strings of length three, retain the entries of odd Hamming distance. Group them by the three weights of \(i,j,i\mathbin{\&}j\), ordering by first appearance in row-major order. Let \(B_k\) be the resulting ten indicator matrices and \(W(w)=\sum_k w_kB_k\). For real \(w\) define the symmetric matrix \(M\) by
+
+\[a(z)^T D_3(W(w))a(z)=w^TM(h,z)w.\]
+
+Its degrees in \(h,z\) are at most six and two. The checker interpolates exactly on the integer grids from \(-3\) to \(3\) and \(-1\) to \(1\), respectively. Set \(w_{10}=1\). The system \(f(x)=0\) for the remaining eleven variables is
+
+\[Mw=0,\qquad w^TM_z w=0.\]
+
+The file \texttt{endpoint/state.py} constructs a center \(c\) by Newton iteration. For \(B=f'(c)^{-1}\) and \(r=10^{-80}\), ball arithmetic verifies \(\|Bf(c)\|_\infty<r/4\) and \(\|I-Bf'(x)\|_\infty<1/2\) on the closed maximum-norm ball of radius \(r\). Thus \(x\mapsto x-Bf(x)\) contracts this ball into itself. At its root, \(q_0=3h/2\) lies in the claimed interval, \(z\approx0.09639629766787056\), and \(w^TM_h w>1\). Holding the vector and operator fixed therefore gives violations immediately below \(q_0\).
+
+Take \(u_0=a(z)\otimes |0\rangle\), \(W_0=W(w)\otimes I\) at that root. The first derivatives of the four-site expectation vanish along changes of \(W_0\) by each \(B_k\otimes I\) and \(B_k\otimes Z\), where \(Z=\operatorname{diag}(1,-1)\), and along the change of \(z\). Here a free variation of the operator also varies the coefficient fixed for normalization in the root system. The first ten derivatives vanish by \(Mw=0\), the next ten are \(t\) times the first ten, and the last vanishes by the remaining equation. Multiplication by \(\|u\|^4\) preserves these 21 zeros.
+
+\Needspace{6\baselineskip}
+\section{Polynomial certificate}
+
+At each site use five binary slots, consisting of the row and column of \(W\) and three inputs. Transform the column by \(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\), so \(J\bar U=UJ\) for \(U\in SU(2)\). Before this change of coordinates define local blocks indexed by two-by-two matrix units \(E_i\),
+
+\[A_{ij}=T(E_i^\dagger E_j),\quad B_{ij}=T(E_j E_i^\dagger),\quad C_{ij}=T(E_i)^\dagger T(E_j).\]
+
+Extend each by the identity on the last two inputs and perform the column transformation. Group slots by site. For the correspondingly transformed \(v=\operatorname{vec}(W)\otimes u^{\otimes3}\), expansion in matrix units gives
+
+\[K=A^{\otimes4}+B^{\otimes4}-2C^{\otimes4},\qquad v^\dagger Kv=\|u\|^4u^\dagger D_4(W)u.\]
+
+Let \(E\) project onto traceless operators and symmetry of the last two input copies. Let \(S\) impose tracelessness and full symmetry of the three inputs. These exchanges act on whole four-site vectors. If \(\tau\) exchanges the first two copies then \(S=E(I+2\tau)E/3\) by the cosets of the stabilizer of the first copy.
+
+Use the four sets \(\varnothing,\{1,2,3\},\{1\},\{2,3\}\) in this order, indexed from zero. For each, \(\Gamma_i\) transposes those input copies and conjugates by \(J\) at each selected binary slot. These self-adjoint Frobenius isometries preserve support on \(E\) because the last two copies are always treated together. For a product \(vv^\dagger\), each selected \(u\) becomes \(J^{\otimes4}\bar u\). In particular the transformed product remains positive even for complex inputs. It suffices to obtain
+
+\[g=SKS=S\left(\sum_{i=0}^3\Gamma_i(X_i)\right)S,\qquad X_i\succeq 0.\tag{1}\]
+
+Indeed \(Sv=v\) for traceless \(W\), so pairing (1) with \(vv^\dagger\) proves the desired inequality. No symmetry of \(u\) across physical sites is required.
+
+\Needspace{6\baselineskip}
+\section{Invariant coordinates and forced kernels}
+
+Work with real symmetric matrices supported on \(E\) invariant under independent local rotations and permutations of the four sites. Write \(\mathcal E\) for this real inner product space, and \(\mathcal S\) for its subspace supported on \(S\), with the Frobenius metric. Covariance gives \(g\in\mathcal S\). The intertwining identity for \(J\) shows that each \(\Gamma_i\) preserves invariance.
+
+The five binary slots have spins \(j=1/2,3/2,5/2\) with multiplicities \(5,4,1\). For highest weights \(v_{ja}\) let \(v_{ja}^{(m)}\) denote their descendants after \(m\) lowerings divided by \(m!\). The file \texttt{local.py} verifies orthogonality, completeness and squared norms \(w_{ja}\binom{2j}{m}\), with \(w_{ja}=\|v_{ja}\|^2\). The 42 local commutant units before normalization are
+
+\[60\sum_{m=0}^{2j}\frac{v_{ja}^{(m)}(v_{jb}^{(m)})^T}{\binom{2j}{m}}.\]
+
+Their squared norms are \(60^2 w_{ja}w_{jb}(2j+1)\). Normalization gives the multiplicity matrix unit times the magnetic identity divided by \(\sqrt{2j+1}\). These units span by irreducibility on the magnetic index. Delete the simultaneous operator singlet at all four sites and retain even parity for the exchange of copies two and three on each side. Sum normalized tensor units over site permutations and transposition, dividing by the square root of the orbit size. The resulting orthonormal basis has 19,493 elements. Compression by \(S\) is an orthogonal projector of exact trace 2,552, computed using the formula in Section 3 on both sides. There are 15 sorted spin types and the largest retained multiplicity block has order 305.
+
+For each \(i\), let \(R_i\) project onto a space containing the transformed critical product vector and all its rotations and site permutations. In a sorted spin block the magnetic columns are linear combinations of the form \(\sum_{k,d} w_k z^d p_{kd}\) with \(0\le d\le3\). The code \texttt{spans.py} collects the four possible spectator positions and contracts the three active sites with the descendants. Divide each multiplicity row by the square root of the product of its highest-weight squared norms. Nonzero magnetic column scales can be dropped.
+
+The four spectator positions suffice because permuting the other three sites preserves the active triple. For coefficient matrices \(P_{kd}\) of these columns, the checker either spans all columns of their horizontal concatenation, or uses the evaluation at the root. In the latter case the vertical concatenation gives an upper rank bound by its common kernel. Interval inversion of a selected Gram matrix proves the matching lower bound. The former case uses exact integer rank before row normalization. With selected columns \(U\), use \(U(U^TU)^{-1}U^T\), or zero for the empty span. Extending by magnetic identities and transporting by permutations covers the whole orbit. The column space is invariant under exchanges of equal spins, since all spectator positions are present and the active triple is symmetric.
+
+\Needspace{6\baselineskip}
+\section{Exact solvability of the correction equation}
+
+Put \(F_i=E-R_i\) and \(\mathcal L(Y)_i=F_i\Gamma_i(Y)F_i\) for \(Y\in\mathcal S\), with squared norms summed over the four outputs. The adjoint on tuples supported on these complements is the right hand side of (1). Differentiate \(vv^\dagger\) along the 21 directions of Section 2, average over rotations and site permutations, and take real parts. Each derivative belongs to \(\ker\mathcal L\) because one side of each transformed outer product is a critical vector. Each is orthogonal to \(g\) by stationarity and invariance.
+
+The original rank test uses 24 spin-coordinate probes. We also obtain a square nonsingular pairing using only permutations of five binary slots. Let \(L\) be a symmetric integer linear combination of the 120 permutation matrices. Then \(L^{\otimes4}\) is invariant and its pairing with each derivative is unchanged by the averaging. The three active sites have 2,048 supported positions before any coefficients are specialized. Direct contraction over their ordered pairs gives the active derivative. The spectator factors are \(s^TLs\) and \(s^TLp\), with \(s=|01000\rangle-|10000\rangle\) and \(p=|01000\rangle+|10000\rangle\). Dropping a factor two from each real derivative, the 21 probes in \texttt{swap\_rank.py} give an interval determinant between \(7.25\cdot10^{139}\) and \(7.26\cdot10^{139}\). This calculation reuses the root enclosure. Replacing \(Z\) by \(I\) duplicates ten columns and the determinant test fails as required.
+
+Section 7 bounds the rank from below by 2,531. Since \(2552-2531=21\), the derivatives span the entire kernel. Thus \(g\) belongs exactly to the image of \(\mathcal L^*\). This compatibility is essential for the correction in Section 7.
+
+\Needspace{6\baselineskip}
+\section{Interior margin on the complementary subspaces}
+
+The file \texttt{equality.json} specifies four integer arrays with denominator \(2^{160}\) in the unnormalized orbit basis. In a block with magnetic dimension \(d=\prod_j(2j+1)\), counting each of the four sites, scale the multiplicity matrix by \(\sqrt d\). The resulting Frobenius norms, weighted by spin-type multiplicities, account for the full Frobenius norm. Add \(E-S\) in this scale to blocks zero and one. These additions are killed by the projection in (1). For the second block this follows from \(\Gamma_1(SYS)=S\Gamma_1(Y)S\), since the input symmetrizer is real, commutes with the common \(J\) action and acts on all transposed inputs.
+
+For the resulting blocks \(H_i\), the checker \texttt{valid.py} proves \(H_i+R_i\succ 2\cdot10^{-6}I\) in all 60 cases by interval diagonal dominance after a proposed inverse Cholesky congruence. Restriction to \(F_i\) retains the margin. The change under compression is bounded by \(2\|R_iH_i\|_F\) per block, with total error below \(2\cdot10^{-12}\) after accounting for multiplicities and summing group norms.
+
+The raw residual of (1) before these changes has norm below \(2\cdot10^{-12}\) by integer operations with common denominators at a rational point within \(2\cdot10^{-54}\) of \(q_0\). Each local entry and its derivative is bounded by 10 on \([0,1/2]\), so \(\|K'(q)\|_F\le16\cdot320^4\). The stated bound includes this error. For \(X_i\) assembled from \(F_iH_iF_i/\sqrt d\) we obtain
+
+\[r=g-\mathcal L^*X,\qquad \|r\|_F<4\cdot10^{-12}.\]
+
+\Needspace{6\baselineskip}
+\section{A certified singular value bound}
+
+Let \(O\) be the columnwise compression to \(\mathcal S\) of the \(19493\times2552\) seed in \texttt{seed.npz}, with entries in units of \(1/b\), \(b=2^{25}\). Its Frobenius norm is below 51. Set \(D=\mathcal L O\). The files \texttt{maps.py} and \texttt{gap.py} compute a dyadic approximation \(\widetilde D\) and verify for the 21 columns \(V\) of \texttt{fill.npy} in the same units
+
+\[\widetilde D^T\widetilde D+VV^T\succeq I/64.\]
+
+After subtracting an explicit positive semidefinite integer Gram product in scaled units, the remainder has diagonal excess greater than \(1/64\) in each row. The proposed factor need not be accurate. All bounds below use Frobenius errors over all 2,552 columns.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Each of the compression, full input transformation and first input transformation is a contraction. The latter two compose to transform inputs two and three. Each map has fewer than four million nonzero entries. The entry \(c\sqrt{w_{out}/w_{in}}\) for a raw rational coefficient \(c\) uses the orbit size times the product of squared local norms as weight. Integer square roots truncate magnitudes within \(1/b\), giving map error below \(2000/b\). At most three maps are applied per group. Intermediate norms stay below 52 by induction, with additional rounding \(\sqrt{19493\cdot2552}/(2b)\) per step. The accumulated error is below \(0.0097\).
+\item
+  Unpacking one block per sorted spin type uses inverse square roots of orbit sizes up to 48. The sum of squared block orders is 248,867. Truncation and rounding cost less than \(\sqrt{48}\cdot52/b+\sqrt{250000\cdot2552}/(2b)<0.0004\).
+\item
+  Each projector has error below \(10^{-12}\) before rounding and below \(10^{-5}\) afterwards by its order bound of 305. Each multiplication adds at most \(53\cdot10^{-5}+\sqrt{250000\cdot2552}/(2b)\). Together with unpacking the error is below \(0.0023\).
+\item
+  Repacking selects one representative per orbit, amplifying these last errors by at most \(\sqrt{48}<7\). Truncation within \(2/b\) and final rounding cost below \(0.00012\). The earlier map error passes through exact compression with norm at most one.
+\end{enumerate}
+
+Thus each group costs below \(0.027\), giving \(\|D-\widetilde D\|_F<0.054<1/16\). On \(\ker V^T\), of dimension at least 2,531, we have \(\|Dx\|\ge\|x\|/16\). The minimax principle and \(\|O\|\le51\) give \(\sigma_{2531}(\mathcal L)\ge1/816\) in descending order. This completes the rank argument in Section 5.
+
+Since \(r\in\operatorname{im}\mathcal L^*\), there exists a supported correction with \(\mathcal L^*\Delta=r\) and \(\|\Delta\|_F\le816\|r\|_F\). In each scaled block its size is bounded by
+
+\[36\cdot816\cdot4\cdot10^{-12}<1.18\cdot10^{-7}<2\cdot10^{-6},\]
+
+using \(\sqrt d\le36\). Thus \(X+\Delta\) remains positive semidefinite and satisfies (1) exactly. Sections 1 and 2 now give Theorem 1.
+
+
+\Needspace{7\baselineskip}
+\section{A positive margin at five uses}
+
+Fix a unit input $u$. In the rest of the paper write $\Phi_q$ for $\Phi_{n,q}$, put $\rho=\Phi_q(uu^\dagger)$ and $Z=\Phi_q(W)$, and define
+\[
+\begin{aligned}
+N_\rho(W)&=\tr\rho(W^\dagger W+WW^\dagger),\\
+f_q(W)&=u^\dagger D_n(W)u=N_\rho(W)-2\|Zu\|^2,\\
+\dd_q(W)&=N_\rho(W)-\|Zu\|^2-\|Z^\dagger u\|^2.
+\end{aligned}
+\]
+The scalar variance $\dd_q$ is distinct from the operator defect $D_n$. Let $P$ be a word of independent Pauli letters of law $\nu_q=(1-q,q/3,q/3,q/3)$. For the vector pair
+\[
+ X_W(P)=(P^\dagger WPu,\ P^\dagger W^\dagger Pu)
+\]
+the mean is $(Zu,Z^\dagger u)$ and the second moment is $N_\rho(W)$. Thus $\dd_q$ is a variance, nonnegative and invariant under scalar shifts of $W$. At $0<q<3/4$ it vanishes only for a scalar $W$. Indeed, if the first vector is constant on all words, uniform averaging identifies its value as $(\tr W/2^n)u$. Every $Pu$ is then an eigenvector with the same eigenvalue. These vectors span the whole space because their uniformly averaged projector is $I/2^n$.
+
+\textbf{Proposition 3.} For $n=5$, $\qb=44299/200000=0.221495$ and $\eta=10^{-6}$ we have
+\[
+ F(W,u):= f_{\qb}(W)-\eta\dd_{\qb}(W)>0
+ \qquad\text{for every nonscalar }W .
+ \tag{2}
+\]
+We prove this stronger inequality in order to decrease the noise after verifying a single rational certificate. Restrict to traceless $W$ and $\|W\|_{\HS}=\|u\|=1$. Compactness gives a minimum $\mu$. At a minimizing pair, write $F=\langle W,H_uW\rangle=\langle u,A_Wu\rangle$. These Hermitian forms obey
+\[
+ H_uW=\mu W,\qquad A_Wu=\mu u.
+\]
+There is no scalar Lagrange multiplier in the first equation since $H_u I=0$ by scalar invariance.
+
+Use $v=\operatorname{vec}(W)\otimes u^{\otimes3}$ in the rotated coordinates of Section 3. Number the slots $0,1,2,3,4$ for the operator row, rotated column, active input and two spare inputs. Besides $A,B,C$ of Section 3 take $C'_{ij}=T(E_j)T(E_i)^\dagger$ before extension and rotation, all at $\qb$. Then
+\[
+ K=(1-\eta)(A^{\otimes5}+B^{\otimes5})+(\eta-2)C^{\otimes5}
+      +\eta(C')^{\otimes5},\qquad \langle v,Kv\rangle=F.
+\]
+For slots $a,b$ let $\tau_{ab,R}$ exchange them on a subset $R$ of sites. Let $\av_s$ be the uniform average over the $\binom{5}{s}$ subsets of size $s$. On the operator factor let $\Pi_j$ project onto Pauli words of weight $j$, and $\Pi_{j,R,k}$ onto the subspace with exactly $k$ of those $j$ nonidentity letters in $R$. Form two operators
+\[
+ U_s=\av_s(\tau_{23,R}-\tau_{34,R}),\qquad s=1,2.
+\]
+The real part of $\langle v,KU_s v\rangle$ vanishes at the minimum. To see this, write $\rho_R=\tr_{R^c}uu^\dagger$. Contracting the spare input in $\tau_{23,R}$ inserts $\rho_R\otimes I_{R^c}$ on the active copy. Moving $A_W$ to the left gives $\mu\tr(\rho_R^2)$. The second exchange gives the same number.
+
+The other 103 directions $M$ leave the active input intact. They consist of
+\begin{itemize}\tightlist
+\item the four projections $\Pi_1,\ldots,\Pi_4$,
+\item the 60 averages $\av_s(\tau_{ab,R}\Pi_j)$ in pair order $(0,3),(1,3),(3,4)$, with $s=1,\ldots,5$ for the first two pairs and $s=1,2$ for the last, then $j=1,\ldots,5$ within each size,
+\item the 39 averages $\av_s(\tau_{ab,R}\Pi_{j,R,k})$ indexed in order by \texttt{upper/keys.py}. In both families the projection acts first.
+\end{itemize}
+Contracting the active copy and moving $H_u$ to the left now gives
+$\langle v,KMv\rangle=\mu\langle v,Mv\rangle$.
+Define $\sym X=(X+X^\dagger)/2$. The file \texttt{upper/certificate.json} stores $c_L$ in the array \texttt{line}. Its first two entries correspond to $U_1,U_2$, followed by the directions $M$ in the order above. Put
+\[
+ K'=K+\sum_L c_L\sym(KL),
+ \qquad B_0=I+\sum_M c_M\sym M .
+\]
+Here $L$ runs through all 105 terms, while $M$ omits $U_1$ and $U_2$. At the minimum we have the exact identity
+\[
+ \langle v,K'v\rangle=\mu\langle v,B_0v\rangle .\tag{3}
+\]
+
+\Needspace{6\baselineskip}
+\section{Verifying both signs in the stationary identity}
+
+Use $E,S$ of Section 3 on five sites. Now subscripts on $\Gamma$ specify the actual slot numbers. The arrays \texttt{Q,Z,D} give $Q,Z_0,Y_0$ in the unnormalized orbit basis with denominator $2^{120}$. With $\varepsilon=10^{-10}$ define
+\[
+\begin{aligned}
+ \Omega&=\Gamma_{234}(Q)+\Gamma_2(Z_0)+\Gamma_{34}(Y_0),\\
+ P_0&=S\big[E(K'-\varepsilon I)E-\Omega\big]S+E-S,\\
+ B_1&=S\Gamma_{234}(EB_0E)S+E-S .
+\end{aligned}
+\]
+All five matrices $P_0,Q,Z_0,Y_0,B_1$ are positive definite on $\operatorname{im}E$, as verified below. Each input transpose in $\Omega$ replaces the selected full copies in the product vector by $J^{\otimes5}\bar u$ up to phase. The last two remain equal, so $\langle v,\Omega v\rangle\ge0$. Since $Sv=v$, this gives $\langle v,K'v\rangle>\varepsilon$. For $B_1$ the replacement acts on all three input copies. It maps the unit sphere onto itself, giving $\langle v,B_0v\rangle>0$ for every admissible product. Equation (3) implies $\mu>0$, proving (2). The number $\varepsilon$ bounds the modified expectation before division by the multiplier.
+
+\textbf{Finite checks.} The 42 local units of Section 4 are used without normalization. The local scalar and traceless projections on the first two slots are $(I-\tau_{01})/2$ and $(I+\tau_{01})/2$. This identifies Pauli support on either side of a matrix unit. The verifier checks multiplication, norms, transpose and exchanges on the local space. Sorting five unit labels and identifying transposes leaves 175,590 coefficients on $E$. Subset averages can be computed by expanding a product of local factors, marking a swap with one indeterminate and occupied selected sites with another, extracting the stated degrees and dividing by $\binom5s$. The alternate implementation sums the subsets directly and reconstructs $T$ by Pauli conjugations. Fourteen integer tensor contractions are compared in two orders. The implementations share the spin basis. The compiled routine splits the inputs into 29-bit digits and bounds all partial sums by $m_0^5(2^{29}-1)<2^{127}$ for maximum absolute row sum $m_0$ of the local map.
+
+For each of 21 sorted spin types and each matrix, disjoint exchanges of equal spins commute with the block. The checker verifies this and splits into the sum and difference subspaces. For an involution $\pi$ the reduced entries are $A_{ij}\pm A_{i,\pi(j)}$ on representatives, omitting zero differences. These are congruent to the restrictions by positive rescalings of the orbit vectors. The 105 blocks split into 280 pieces of order at most 558. Their dimensions are checked at each split. After clearing positive denominators, a floating-point inverse Cholesky factor suggests a square integer matrix $V$. For $G=VAV^T$ integer arithmetic checks
+\[
+ 2G_{ii}>\sum_j |G_{ij}|\qquad\text{in every row}.
+\]
+Thus $G$ is positive definite, $V$ is nonsingular and $A$ is positive definite. Scalar signs are checked directly. The search tolerances are immaterial to these tests.
+
+\Needspace{6\baselineskip}
+\section{Transferring the bound to lower noise}
+
+Let $0<p<q<3/4$, $s=t_q/t_p$ and $\Theta$ be the tensor power of the one-site map with Bloch contraction $s$. Thus $\Phi_q=\Phi_p\Theta$. Starting with a word of law $\nu_p^{\otimes n}$, independently replace each letter with a uniform Pauli letter with probability $1-s$. The new word has law $\nu_q^{\otimes n}$. The conditional mean of $X_W$ on the new word given the old one is $X_{\Theta W}$ on the old word by the uniform Pauli average. Also,
+\[
+ f_p(\Theta W)=f_q(W)-\dd_q(W)+\dd_p(\Theta W)
+\]
+because $f_q-\dd_q$ depends only on $\Phi_q(W)$ and $u$.
+
+On $(I,X,Y,Z)$ take the following orthogonal basis in $L^2(\nu_q)$,
+\[
+ (1,1,1,1),\quad (0,1,-1,0),\quad (0,1,1,-2),\quad
+ (-q,1-q,1-q,1-q).
+\]
+The conditional expectation $g\mapsto sg+(1-s)\av_{\rm unif}g$ takes it to orthogonal functions in $L^2(\nu_p)$. The last three images are $s$ times the same functions with parameter $p$. The four ratios of squared norms, in order, are
+\[
+ 1,\ m,\ m,\ mr,\qquad m=s^2p/q,\quad r=(1-p)/(1-q),\qquad 0<m\le mr\le1.
+\]
+The last inequality also follows from contraction of conditional expectation. Normalize the original basis. Write $D_{a,b}$ for the sum of squared norms of coefficients of $X_W$ in the tensor basis having $a$ factors from the middle pair and $b$ factors of the last kind. With $1\le a+b\le n$,
+\[
+ \dd_q(W)=\sum_{a,b}D_{a,b},\qquad
+ \dd_p(\Theta W)=\sum_{a,b}m^{a+b}r^b D_{a,b}\ge m^n\dd_q(W).
+\]
+For $q=\qb$ and $p=0.221494976$ the rational check gives
+$1-m^5=9.9588359991\ldots\times10^{-7}<\eta$.
+Consequently (2) implies $f_p(\Theta W)>0$ for every nonscalar $W$. The linear map $\Theta$ is invertible and preserves the traceless subspace. By compactness on the two unit spheres the minimum stays positive on some interval to the left of $p$. Monotonicity from Section 1 gives $q_5<p$. Tensoring a three-site witness with two identities gives the lower bound. This proves Theorem 2.
+
+\textbf{A limitation.} Now take $p=q_3$ and any $p<q<3/4$. Extend the critical triple of Section 2 by two idle sites to obtain a nonscalar $Y$ with $f_p(Y)=0$. Set $W=\Theta^{-1}Y$. Only the three active letters affect $X_W$. A uniform estimate $f_q\ge\alpha\dd_q$ would therefore satisfy
+\[
+ \alpha\le\frac{f_q(W)}{\dd_q(W)}
+ =1-\frac{\dd_p(Y)}{\dd_q(W)}
+ \le 1-m^3<1-m^5.
+\]
+At $\qb$ the first upper bound $1-m^3$ is below $0.002556$, while the worst five-site cost $1-m^5$ exceeds $0.004256$. A single coefficient combined with this worst-case cost cannot reach $q_3$. Separate estimates for the components of degree four and five would avoid this particular obstruction.
+
+
+
+\Needspace{6\baselineskip}
+\section{What changes when one output is removed?}
+
+For a unit $u$ let $Cv=\Phi_q(vu^\dagger)$ and $\mathcal A W=\rho W+W\rho$, with Hilbert--Schmidt inner product on operators. For $0<q<3/4$, $\rho$ is positive definite. For $\|v\|=1$ and $v\perp u$, completing the square gives
+\[
+ R(u,v)=\max_W\{2\operatorname{Re}\langle Cv,W\rangle-N_\rho(W)\}
+       =\langle Cv,\mathcal A^{-1}Cv\rangle .
+\]
+Write $R(u)=\max_{v\perp u,\ \|v\|=1}R(u,v)$. We have $C^\dagger W=\Phi_q(W)u$ and $\mathcal A^{-1}Cu=I/2$. Hence $C^\dagger\mathcal A^{-1}C$ has eigenvalue $1/2$ on $u$. Its other eigenvalues are those on $u^\perp$. The squared norm of $\mathcal A^{-1/2}C$ exceeds $1/2$ exactly when some $W$ has $f_q(W)<0$. Thus the violation criterion is $R(u)>1/2$.
+
+For a fixed pair the optimal $W$ equals $\mathcal A^{-1}Cv$. Removing output $i$ restricts $W$ to operators $I_i\otimes B$, with factors returned to their original order. Completing the square shows that the loss for this pair is
+$V_i=\min_B N_\rho(W-I_i\otimes B)$.
+For arbitrary $W$ with $V_i$ defined by the same minimum, let $\mathcal P_i$ be the uniform average over Pauli conjugations on site $i$. Then
+\[
+ \dd_q(W)\le \sum_i V_i\le \sum_i N_\rho(W-\mathcal P_iW)
+ \le n K_q\dd_q(W),\qquad K_q=\frac1{16(1-q)}+\frac9{16q}.
+\]
+Indeed, let $d_i$ be the expected conditional variance of $X_W$ with the other letters fixed. An operator constant on site $i$ gives an approximation independent of its letter, so $d_i\le V_i$. Subtracting the uniform mean instead of the conditional mean costs at most a factor $K_q$, by Cauchy--Schwarz applied to the centered vector and $1/(4\nu_q)-1$, whose squared norm is $K_q-1$. Each nonconstant tensor component of $X_W$ contributes between once and $n$ times to $\sum_i d_i$. In particular (2) gives $f_{\qb}(W)>\eta\sum_i V_i/(5K_{\qb})$ on five sites for nonscalar $W$.
+
+\textbf{Six-use tests.} At $q=q_3$ let $R^{(-i)}(u)$ be the result after tracing out output $i$ in both $\rho$ and $C$, optimizing again over all unit $v\perp u$ and all remaining output operators. Define $\Delta=R(u)-\max_i R^{(-i)}(u)$. The maximizing direction $v$ can change after deletion. Use normalized representatives of the rays
+\[
+ \begin{aligned}
+ w&=(a+b\mathrm i)|001\rangle+c(|010\rangle+|100\rangle)+(e+h\mathrm i)|111\rangle,\\
+ u&\propto w\otimes |000\rangle+\bar w\otimes |111\rangle .
+ \end{aligned}
+\]
+The following bounds are strict on both sides.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(c,a,b,e,h)$ & Lower $R(u)$ & Upper $R(u)$ & Lower $\Delta$\\
+\midrule
+$(221,221,-8,21,0)$ & 0.49999735343&0.49999735344&0.00001\\
+$(227,226,-26,22,-1)$&0.49997378285&0.49997378287&0.00010\\
+$(4314,4312,-156,416,-5)$&0.49999740047&0.49999740049&0.00001\\
+$(4396,4239,-1284,448,-45)$&0.49982257895&0.49982257897&0.00065\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four inputs benefit from retaining every output. None crosses $1/2$. These bounds apply to four individual rays and leave open the existence of a six-site improvement.
+
+\textbf{Interval verification.} Use the unnormalized vector directly with $d=u^\dagger u$. For $k$ retained outputs the term that replaces all of them by the maximally mixed state gives $\rho\succeq d(2q/3)^k I$. With a trial map $Y$ for $\mathcal A^{-1}C$, put $E_0=C-\mathcal A Y$ and
+\[
+ \begin{aligned}
+ L&=C^\dagger Y+Y^\dagger E_0-uu^\dagger/(2d),\\
+ G&=C^\dagger\mathcal A^{-1}C-uu^\dagger/(2d)
+   =L+E_0^\dagger\mathcal A^{-1}E_0 .
+ \end{aligned}
+\]
+Thus $L\preceq G\preceq L+E_0^\dagger E_0/(2d(2q/3)^k)$. The normalization cancels in $G$. Its top eigenvalue is the desired optimum. The checker uses a Rayleigh quotient on $L$ for the lower bound. For the upper bound it subtracts the right endpoint matrix from a trial scalar times the identity, applies a proposed congruence and verifies strict positive diagonal dominance with ball arithmetic. Each of the six deletion upper bounds is below the stated full lower bound minus the stated lower bound on $\Delta$. The input coordinates are Gaussian integers and the calculations enclose the entire interval of Theorem 1.
+
+\Needspace{7\baselineskip}
+\section{Reproducing the calculations}
+
+From the \texttt{anc} directory, use Python 3.12 without optimization and a C++17 compiler supporting signed 128-bit integers. Run the following in a fresh virtual environment.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -B endpoint/check.py
+python -B swap_rank.py endpoint
+python -B check.py
+python -B six/examples.py
+\end{verbatim}
+The first two checks certify the four-site endpoint and repeat the tangent rank test in permutation coordinates. The next verifies (2), its multiplier and the rational transfer. The last checks four full values and 24 deletions. The certificates can be checked without repeating the numerical search. The analytic reductions in this paper remain part of the proof.
+
+\textbf{Use of software.} I used OpenAI Codex extensively to develop the arguments, search for certificate coefficients and examples, implement the checks, and prepare the manuscript. The computations use NumPy, SciPy and python-flint. No Lean formalization or independent peer review of the proofs presented here is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\small
+\bibitem{goel} D. Goel.
+\emph{A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation}.
+Preprint v1.04 (2026), Sections 2 and 6.
+\href{https://doi.org/10.5281/zenodo.25162753}{doi:10.5281/zenodo.25162753}.
+
+\bibitem{three} M. Aharodni.
+\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/677fb77551b32f74b8ef31d1285c7265822dd124/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf}{\emph{The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel}}. Preprint, 14 December 2026.
+
+\bibitem{yu} Y. Yu. \emph{The qubit depolarizing channel has positive quantum capacity whenever its Bloch contraction exceeds the inverse square root of two}.
+Preprint (2026), Lemma 1.
+\href{https://doi.org/10.5281/zenodo.25136214}{doi:10.5281/zenodo.25136214}.
+
+\bibitem{four} M. Aharodni.
+\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/677fb77551b32f74b8ef31d1285c7265822dd124/tasks/depolarizing-threshold/reports/four-use-en.pdf}{\emph{Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel}}. Preprint, 16 December 2026.
+
+\bibitem{five} M. Aharodni.
+\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/677fb77551b32f74b8ef31d1285c7265822dd124/tasks/depolarizing-threshold/reports/five-use-en.pdf}{\emph{A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses}}. Preprint, 16 December 2026.
+
+\bibitem{hybrid} M. Aharodni.
+\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/677fb77551b32f74b8ef31d1285c7265822dd124/tasks/depolarizing-threshold/audit/update-20261220/README.md}{\emph{Five qubits. Excluding neighborhoods of equality points}}. Technical note in Russian, 20 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'Covers.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.fourTwo' depends on axioms: [propext]
+'Covers.threeThree' depends on axioms: [propext]

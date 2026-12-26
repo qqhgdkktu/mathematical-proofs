@@ -1,0 +1,2 @@
+PASS 64 weighted product tests, 256 Fourier coefficients, max reconstruction discrepancy 2.3919377300260635e-17
+Sample maximum ratio to the coarse upper bound 0.00037056346631381327

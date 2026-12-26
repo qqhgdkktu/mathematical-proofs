@@ -1,0 +1,10 @@
+PASS triple bounds 2.4e-10, 3e-5, 9e-7
+PASS operator complement, one plus three, one plus four, two plus three
+PASS shifted pair implication and variance bounds
+PASS four-site bound 169/1000000000000000000000
+PASS mixed triple and stationary operator bounds
+cut 1 4 radius 177/1000000000000 tail 31329/1000000000000000000000000 determinant reserve 0.00924976829046722
+cut 2 3 radius 61/100000000 tail 3721/10000000000000000 determinant reserve 0.008569566374735625
+cut 1 4 radius 89/500000000000 tail 7921/250000000000000000000000 determinant reserve -0.0019765813680231886
+cut 2 3 radius 31/50000000 tail 961/2500000000000000 determinant reserve -0.022407594495204165
+PASS common radius 1.77e-10 with negative controls on the chosen lower estimate
