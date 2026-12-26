@@ -23,6 +23,26 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Three basis words
+
+[English preprint](../tasks/depolarizing-threshold/reports/three-words-en.pdf) · [Russian note](../tasks/depolarizing-threshold/audit/three-words/) · [Replay driver](../tasks/depolarizing-threshold/audit/three-words/replay.py)
+
+From the repository root, use a fresh Python 3.12 environment, assertions enabled, and a C++17 compiler for the additional five-use check.
+
+```sh
+cd tasks/depolarizing-threshold/audit/three-words
+python3 -m pip install -r requirements.txt
+python3 -B replay.py hash
+python3 -B replay.py quick
+python3 -B replay.py sparse
+python3 -B replay.py five
+python3 -B replay.py six
+```
+
+The archive pins NumPy 2.3.5, SciPy 1.16.3 and python-flint 0.9.0. The release audit checked 56 hashes, ran quick and five, and replayed the sparse and six-use calculations in parts. The exact determinant check reproduced all 443 noncritical rows, including 13 ordered subdivisions. The critical sector has 133 strictly positive coefficients and three vanishing at the root. The separate numerical comparison covers 135 inputs and 3528 sectors. The six-use interval checks covered two disjoint batches of 72 inputs and five closed balls. This is a finite sample at six uses. The three-word theorem covers the full restricted class for each length 3–8. Neither check identifies the unrestricted capacity threshold.
+
+The author used OpenAI Codex extensively. The computational cross-checks are AI-assisted, with no external review or Lean verification of this preprint.
+
 ### Five local filters and the five-use endpoint
 
 Run from the root with CPython 3.12, assertions enabled, and C++17 with 128-bit integer support.

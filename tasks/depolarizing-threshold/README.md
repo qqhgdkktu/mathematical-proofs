@@ -2,6 +2,8 @@
 
 **For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221493956.** These bounds allow arbitrary complex inputs and operators. The [26 December note](audit/update-20261226/) gives the latest bound. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
+**Three basis words.** For 3–8 uses, [Goel’s W-state value](https://hexagonmath.org/pdf/2612.01781v1#page=19) is optimal for the quadratic test on inputs supported on at most three words in one tensor product of local orthonormal bases. The [preprint](reports/three-words-en.pdf) proves 0.22138994956120 < qW < 0.22138994956121 for this class with arbitrary complex amplitudes and output matrices. At q₃, four words are necessary and sufficient for nonscalar equality. The [longer Russian note](reports/three-words-ru.pdf) also treats two words at every length, a five-use rank obstruction and 144 six-use inputs. [Reproduction and scope](../../docs/verification.md#three-basis-words). OpenAI Codex contributed to proofs, code, testing and writing. No external review or Lean formalization of this update.
+
 **Mikita Aharodni** · Updated 26 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
 Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4** conditional on the transfer for the lower bound. That implication relies on [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
@@ -10,6 +12,7 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 26 Dec · [Sharp three-word thresholds](paper/three-words.tex) | [PDF](reports/three-words-en.pdf) | [Extended Russian PDF](reports/three-words-ru.pdf) · [Proof](audit/three-words/) | [Checks](audit/three-words/replay.py) |
 | 26 Dec · Five local filters and an improved upper bound | [Summary](#five-local-filters) | [Russian PDF](reports/c11-filters-ru.pdf) · [Proof](audit/update-20261226/) | [Checks](audit/update-20261226/replay.py) |
 | 23 Dec, revised 26 Dec · Exact degree-two threshold on five qubits | [Proof](audit/degree-two/PROOF.md) | [Russian PDF](reports/c11-degree-two-ru.pdf) · [Details](audit/degree-two/) | [Checks](audit/degree-two/logs/replay.log) |
 | 23 Dec · Three necessary Pauli weights | [Summary](#operator-weights) | [Russian PDF](reports/c11-pauli-weights-ru.pdf) · [Details](audit/pauli-weights/) | [Checks](audit/pauli-weights/logs/) |
@@ -290,6 +293,8 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 Из корня [общего репозитория](../../) перейдите в каталог проекта командой `cd tasks/depolarizing-threshold`. Команды проверки приведены в [Reproduction](#reproduction).
 
 **Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. В [работе о четырёх применениях](reports/four-use-en.pdf) доказано q₄ = q₃. Для улучшения результата в рамках критерия потребуется как минимум пять применений.
+
+**Три базисных слова.** При 3–8 использованиях канала [порог пары Гоэла](https://hexagonmath.org/pdf/2612.01781v1#page=19) точен для всех входов с поддержкой до трёх слов в одном произведении локальных ортонормированных базисов. [Расширенная заметка](reports/three-words-ru.pdf) · [Проверки](audit/three-words/).
 
 **Для пяти кубитов получена граница q₃ ≤ q₅ < 0,221493956.** [Заметка от 26 декабря](reports/c11-filters-ru.pdf) содержит условие на пять производных. [Код и данные](audit/update-20261226/) включают точную проверку сертификата и интервальные проверки 68 шестикубитных входов. В [уточнённой работе о степени до двух](reports/c11-degree-two-ru.pdf) исправлена константа устойчивости. Теперь она равна 1/250000.
 
