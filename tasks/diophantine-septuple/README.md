@@ -37,6 +37,8 @@ The four notes are unrefereed. AI tools assisted with the arguments, code and ex
 
 ## Research in progress
 
+**22 December 2026.** [The audit of rStation 253 and 17 further sextuple exclusions](p253-audit/) accounts for 40 of 72 selected sextuples. The proof compares quadratic heights on two genus-two Jacobians in fourteen cases. [PDF](p253-audit/paired-heights.pdf) · [Cases](p253-audit/cases.csv).
+
 **[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.
 
 [Paper](mixed3457/mixed.pdf) · [LaTeX](mixed3457/mixed.tex) · [Audit](mixed3457/AUDIT.md) · [Lean 4](mixed3457/Mixed.lean) · [Run record](mixed3457/logs/full.txt) · [Reproduction archive](mixed3457/Mixed-reproduction.zip?raw=1) · [По-русски](mixed3457/RESULT-RU.md) · [Word](mixed3457/Mixed-RU.docx?raw=1)

@@ -1,0 +1,6 @@
+match cases.csv
+match logs/rank-witnesses.jsonl
+match logs/rank-extra.log
+match logs/rank-whole.log
+residual cases 32 5-factor rank witnesses 25 additional occurrences 33
+two-quotient table: 14 rows, 17 digit traces agree

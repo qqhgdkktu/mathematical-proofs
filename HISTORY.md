@@ -15,6 +15,8 @@
 
 ## 2026-12-22
 
+- Added [two genus-two quotients and the extension of rational Diophantine sextuples](tasks/diophantine-septuple/p253-audit/). The author audits 23 exclusions in rStation 253 and proves 17 further cases with no height bound on the proposed extension. The general question remains open.
+
 - Added the [four- and five-use preprint](tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf) and the [C11 follow-up](tasks/depolarizing-threshold/audit/update-20261222/) with q₅ < 0.221494076 and local stability at six uses. Both are unrefereed. The exact capacity threshold remains open.
 
 ## 2026-12-20

@@ -773,5 +773,30 @@
     "abstract": "For S0836, S1007 and S3237, a nonzero solution of all six square conditions would require more than 10¹¹¹, 10⁹⁸ and 10¹⁴⁹ decimal digits in its reduced numerator, respectively. A Mordell–Weil sieve and a height argument on one rank-two Jacobian per row give the bounds without any denominator restriction. Existence for each of the three rows remains open.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, Mordell–Weil sieve, canonical height, S0836, S1007, S3237",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/height-gap/height-gap.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-p253-audit",
+    "type": "manuscript",
+    "title": "Two genus-two quotients and the extension of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          22
+        ]
+      ]
+    },
+    "genre": "Unrefereed preprint",
+    "language": "en",
+    "abstract": "The audit reproduces 23 exclusions in rStation 253 and proves that 17 further rational Diophantine sextuples cannot be extended by a seventh distinct nonzero rational. Together these results cover 40 of the 72 selected sextuples.",
+    "keyword": "rational Diophantine septuple, rational Diophantine sextuple, rStation 253, genus-two quotients, height bounds",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/p253-audit/paired-heights.pdf"
   }
 ]

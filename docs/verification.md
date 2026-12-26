@@ -165,6 +165,10 @@ PYTHON="$SAGE_PYTHON" sh height-gap/verify.sh
 
 The check reproduced [1,018 Jacobian orders](../tasks/diophantine-septuple/height-gap/checks/orders.log), [27,892 residue images and 121 logarithmic matrices](../tasks/diophantine-septuple/height-gap/checks/audit.log), the [three lower bounds](../tasks/diophantine-septuple/height-gap/checks/gap.log) and the [appendix tests](../tasks/diophantine-septuple/height-gap/checks/fourier.log). For S0836, S1007 and S3237 the exponents in the strict bound on the number of decimal digits are 111, 98 and 149 respectively. A separate check reran the [eight quadratic searches](../tasks/diophantine-septuple/height-gap/checks/quadratics.log) and verified the [saved graph-search results](../tasks/diophantine-septuple/height-gap/supplements/search/) with `classify.py` and `audit.py`. Neither experiment enters the height proof. This paper has no Lean formalization.
 
+### Checks for the 22 December preprints
+
+- [Audit of rStation 253 and 17 further sextuple exclusions](../tasks/diophantine-septuple/p253-audit/). Run `python3 fetch_inputs.py`, `python3 verify_tables.py` and `sh run.sh` in the package. Two Lean files check the final modular implications.
+
 ### Earlier packages
 
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.
