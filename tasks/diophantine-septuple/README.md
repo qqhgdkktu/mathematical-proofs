@@ -37,6 +37,8 @@ The four notes are unrefereed. AI tools assisted with the arguments, code and ex
 
 ## Research in progress
 
+[Prime divisors and the seventh element of a rational Diophantine tuple](prime-signs/) · 22 December 2026 · Unrefereed preprint. For 443 specified sextuples a seventh element requires at least six distinct primes in its reduced numerator. The general question remains open.
+
 **22 December 2026.** [The audit of rStation 253 and 17 further sextuple exclusions](p253-audit/) accounts for 40 of 72 selected sextuples. The proof compares quadratic heights on two genus-two Jacobians in fourteen cases. [PDF](p253-audit/paired-heights.pdf) · [Cases](p253-audit/cases.csv).
 
 **[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.

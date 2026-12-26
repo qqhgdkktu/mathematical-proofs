@@ -1,0 +1,9 @@
+'SeptupleSigns.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.homDiscriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.parity_constants' does not depend on any axioms
+'SeptupleSigns.heavy_words' depends on axioms: [propext]
+'SeptupleSigns.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeptupleSigns.numerical' does not depend on any axioms

@@ -167,6 +167,7 @@ The check reproduced [1,018 Jacobian orders](../tasks/diophantine-septuple/heigh
 
 ### Checks for the 22 December preprints
 
+- [Prime divisors and the seventh element of a rational Diophantine tuple](../tasks/diophantine-septuple/prime-signs/) · 22 December 2026 · Unrefereed preprint. Run `python3 fetch_inputs.py`, then `sh run.sh` and `sh run-shared.sh` in the package. Python and GMP agree on both samples. Lean 4.36 checks selected identities and finite witnesses.
 - [Audit of rStation 253 and 17 further sextuple exclusions](../tasks/diophantine-septuple/p253-audit/). Run `python3 fetch_inputs.py`, `python3 verify_tables.py` and `sh run.sh` in the package. Two Lean files check the final modular implications.
 
 ### Earlier packages

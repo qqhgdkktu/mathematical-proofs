@@ -798,5 +798,30 @@
     "abstract": "The audit reproduces 23 exclusions in rStation 253 and proves that 17 further rational Diophantine sextuples cannot be extended by a seventh distinct nonzero rational. Together these results cover 40 of the 72 selected sextuples.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, rStation 253, genus-two quotients, height bounds",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/p253-audit/paired-heights.pdf"
+  },
+  {
+    "id": "aharodni-2026-septuple-prime-signs",
+    "type": "manuscript",
+    "title": "Prime divisors and the seventh element of a rational Diophantine tuple",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          22
+        ]
+      ]
+    },
+    "genre": "Unrefereed preprint",
+    "language": "en",
+    "abstract": "For each of 443 specified rational Diophantine sextuples, any seventh element must have at least six distinct prime divisors in its reduced numerator. This necessary condition has no height cutoff.",
+    "keyword": "rational Diophantine septuple, rational Diophantine sextuple, prime divisors, reduced numerator, divisibility",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/prime-signs/prime-signs.pdf"
   }
 ]
