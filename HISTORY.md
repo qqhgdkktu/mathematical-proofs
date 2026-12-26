@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Added the [degree-five argument](tasks/erdos-nesetril/RESTRICTIONS.md) with its [finite search](tasks/erdos-nesetril/check_58.cpp). The proposed bound covers any 58 selected edges and raises both thresholds from 32 to 39 in the critical graph and tree routing criteria.
 - Added the [strong edge coloring proof and checks](tasks/erdos-nesetril/) for degrees 7–15. The nine palettes come from Cinna Davis and OpenAI Codex's pair-count experiment. [Research PR #2958](https://github.com/1337isnot1337/solved-conjectures/pull/2958) presents the follow-up for review.
 
 ## 2026-12-21

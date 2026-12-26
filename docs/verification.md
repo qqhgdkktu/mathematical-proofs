@@ -11,6 +11,8 @@ Record proof scope, formalization, reproducibility, independent mathematical rev
 
 ## Strong edge coloring
 
+For degree five, compile and run [check_58.cpp](../tasks/erdos-nesetril/check_58.cpp) as in the [replay instructions](../tasks/erdos-nesetril/RESTRICTIONS.md#replay-and-scope). The exact inequalities exclude 429 support cases. The other 16 lead to 3,358,049 search leaves, including repetitions. The program checks the finite part of the proof.
+
 Run `python3 -I -B tasks/erdos-nesetril/verify_pairs.py` from the repository root. The [reproduction guide](../tasks/erdos-nesetril/#reproduction) covers 12,468 cases, negative controls and a separate comparison with the original search. The graph reduction awaits independent review. There is no Lean verification.
 
 ## Majority choice in digraphs

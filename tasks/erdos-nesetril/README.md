@@ -1,6 +1,21 @@
-# Strong edge coloring in degrees seven through fifteen
+# Strong edge coloring in degree five and degrees seven through fifteen
 
 Mikita Aharodni, with OpenAI Codex assisting in the proof, implementation and computational audit. [Research PR #2958](https://github.com/1337isnot1337/solved-conjectures/pull/2958) · [Issue #339](https://github.com/1337isnot1337/solved-conjectures/issues/339)
+
+## Degree five
+
+The [candidate proof](RESTRICTIONS.md) gives 29 colors on any 58 selected edges of a finite simple graph of maximum degree at most five. Edges outside the selection still witness conflicts. Together with [Cinna Davis and OpenAI Codex's critical graph and cut reductions](https://github.com/1337isnot1337/solved-conjectures/blob/01b1a3cfd6876b865aa407c6fea36aa64a9347e7/research/erdos-nesetril/CRITICAL.md), this gives a strong 29-coloring of the entire graph whenever at most 39 edges have endpoint degree sum at least nine. The same threshold works for their tree node count with edge loads at most six.
+
+Run the [integer checker and finite search](check_58.cpp) from this directory.
+
+```sh
+c++ -std=c++20 -O3 check_58.cpp -o check_58
+./check_58
+```
+
+Expected final line with a C++20 compiler, tested on Apple Clang 21.0.0, is `PASS: 429 excluded, 16 small, 3358049 leaves`. This includes the degree-five clique case. The general 29-color question remains open. Independent review is pending.
+
+## Degrees seven through fifteen
 
 **Candidate partial result.** For every finite simple graph of maximum degree at most $d$, the [written argument](proof.md) gives a partition of the edges into at most $K$ induced matchings. The order of the graph is unrestricted.
 
