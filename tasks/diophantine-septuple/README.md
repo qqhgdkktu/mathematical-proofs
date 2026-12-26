@@ -14,7 +14,7 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Covers and heights
 
-**Mikita Aharodni · 26 December 2026** · [Reproduction and verification](../../docs/verification.md#four-notes-of-26-december-2026) · [По-русски](#по-русски)
+**Mikita Aharodni · 26 December 2026** · [Reproduction and verification](https://github.com/qqhgdkktu/mathematical-proofs/blob/592c819fd61e6bc40c0e9a587ff7844d7f577194/docs/verification.md#four-notes-of-26-december-2026) · [По-русски](#по-русски)
 
 Choose a pair of entries $x,y$ and two unused entries $d,e$ from the other five. Each of the 210 possible markings asks whether the following three numbers are rational squares.
 
