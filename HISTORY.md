@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Added four research notes on rational Diophantine septuples. [Seven marked covers](tasks/diophantine-septuple/joint/) recover the pair conditions. [Pair coverage](tasks/diophantine-septuple/cross/) gives the sharp finiteness threshold of 114. [Genus-two covers](tasks/diophantine-septuple/above114/) describe candidates above it. A [height argument](tasks/diophantine-septuple/height-gap/) gives necessary conditions for three fixed sextuples. The [verification guide](docs/verification.md#four-notes-of-26-december-2026) records the checks and limits. [Issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) remains open.
 - Updated [C11](tasks/depolarizing-threshold/#five-local-filters) with the strict five-use bound 0.221493956, simultaneous local derivatives and 68 six-use checks. The capacity question remains open.
 - Corrected the [degree-two estimate](tasks/depolarizing-threshold/audit/degree-two/PROOF.md) following [feedback on C11](https://openquantumproblems.com/p/C11). Restoring the missing triplet Gram factors gives 1/250000. The original 1/240000 is unproved. The threshold and the equality cases are unchanged.
 

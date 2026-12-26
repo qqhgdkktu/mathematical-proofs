@@ -1,0 +1,41 @@
+\paragraph{Enlarging the list.}
+The same proof determines the eight points on 50 further sextics.
+For 47, take the six-factor rows in Table~1 of M.~Aharodni,
+\emph{Local and global obstructions to extending rational
+Diophantine sextuples}, Sections 7--9, excluding the 18 rows
+already in \texttt{complete.csv}. We use the rank-one bounds proved
+there. The earlier conclusion on simultaneous square roots alone
+would not justify this step. The sieve primes and their auxiliary
+primes are recorded in \texttt{primes47.json}. The exact checks run in
+\texttt{expand.py}.
+
+For S2717, S3820 and S3206 we regenerated the rank certificates
+for the profile rows of rStation 263 v1, Section 3.1. In each case the
+2-Selmer dimension is seven, the rational two-torsion dimension is
+four, and the residual Cassels--Tate matrix has rank two. Its radical
+contains the rational image, giving rank at most one. The supplied
+certificates pass the original verifier. For S3820 and S3206 we used
+PARI to reduce the integral Gram matrices, retaining the exact
+unimodularity and transformation checks. The remaining profile
+row of rank one, S1190, is already among the 47.
+The additional checks are in \texttt{check\_extra.py}.
+\[
+\begin{array}{c|c|c|c|c|c|c}
+ &p &o_p &(L,H)&\text{Other sieve primes}&\text{Extra primes}&
+ \text{Pairs}\\ \hline
+\mathrm{S2717}&181&22&(22,10)&\varnothing&109,367&0\\
+\mathrm{S3820}&37&20&(15,28)&\varnothing&103,179&0\\
+\mathrm{S3206}&61&62&(36,34)&197&71,241&8,0
+\end{array}
+\]
+Together with the 69 earlier lists in \texttt{complete.csv} and S3389,
+S4106 of M.~Aharodni, \emph{Two genus-two quotients and the extension
+of rational Diophantine sextuples}, Section~3, we obtain
+$69+2+5+47+3=126$ distinct rows. For each of the $126\cdot15=1890$
+choices of a row and a split into four and two, there is no rational
+parameter realizing two distinct nonzero square classes. Indeed, the
+six factors would have nonzero square product, forcing $z=0$, where
+their classes agree. Among the 756 reciprocal values, 746 give a
+score of 110, nine give 114 and one gives 117. The latter is
+$z=636/425$ on S3477, with the third factor zero. It does not define
+a pair of nonzero classes.

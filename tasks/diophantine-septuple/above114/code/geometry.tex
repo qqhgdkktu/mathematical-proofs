@@ -1,0 +1,27 @@
+\paragraph{Corollary (rational points on the covers).}
+Fix a row and let $X$ denote the smooth projective cover obtained by
+adjoining square roots of five ratios along a tree on all six indices.
+For any partition into triples $A,B$, let $Y_{A,B}$ be the corresponding
+cover using one tree on each triple. There is a geometrically connected
+\'etale double cover $X\to Y_{A,B}$ of curves of genera $17$ and $9$,
+respectively. Every point of $Y_{A,B}(\mathbb Q)$ has two rational preimages.
+In particular, the ten sets of rational parameters on the projective line
+arising from the partitions of a given row are identical.
+
+\paragraph{Proof.}
+A change of tree has no effect on the extension of function fields,
+since the ratios along a path multiply. Join the two trees by one edge.
+Geometric independence of the five classes follows by taking a leaf in
+each nonempty subforest. The covers of the parameter line have degrees
+$32$ and $16$, and ramification index two at each of the same six roots.
+The double cover is therefore unramified, and the genera follow by
+Riemann--Hurwitz.
+
+At $z=r_i$, rationality on $Y_{A,B}$ requires that the nonzero factors
+in each triple have the same square class within that triple. Indeed,
+one can choose a nonvanishing denominator in each tree. At infinity
+the analogous condition uses the leading coefficients $t_j$.
+The file \texttt{boundary.py} checks that neither condition occurs in
+any of the $4\,388\cdot10\cdot7=307\,160$ tests. Elsewhere the proposition
+implies that the ratio on the joining edge is a nonzero rational square,
+which gives two rational lifts.\hfill$\square$

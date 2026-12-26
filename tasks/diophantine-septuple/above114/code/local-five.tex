@@ -1,0 +1,45 @@
+\paragraph{Proposition (a local obstruction to the method).}
+Fix any finite collection of ordered lists $t_1,\ldots,t_6$ of distinct
+nonzero rational numbers. There are infinitely many pairs of distinct
+positive primes $q,r$ with the following property, simultaneously for
+all lists and all choices of a distinguished index, here denoted by $6$.
+At every place $v$ of $\mathbb Q$, there is a $z_v\in\mathbb Q_v$
+outside $\{0,t_1,\ldots,t_6\}$ such that
+\[
+  1+t_i z_v\in q\mathbb Q_v^{\times2}\quad(1\le i\le5),
+  \qquad 1+t_6 z_v\in qr\mathbb Q_v^{\times2}.
+\]
+In particular, local solubility everywhere permits infinitely many
+nontrivial ratios of the two rational square classes. This statement does
+not supply a common rational parameter.
+
+\paragraph{Proof.}
+Let $M$ be divisible by 8, all primes at most $16384$, and all primes in
+the numerators and denominators of the $t_i$ and the differences $t_i-t_j$
+for $i\ne j$ in every list. Choose primes $r\equiv1\pmod M$ and
+$q\equiv1\pmod{Mr}$. Such primes exist in infinite supply. Indeed,
+for $n>1$ and any finite set of primes, let $a$ be a positive multiple
+of $n$ and of those primes, large enough that $\Phi_n(a)>1$.
+Any prime divisor of this cyclotomic value is coprime to $a$ and to $n$.
+The factorization of $X^n-1$ modulo that prime has no repeated roots, so
+the order of $a$ is exactly $n$.
+
+At the real place and every prime dividing $M$, both primes are local
+squares. Take a sufficiently small nonzero $z_v$. Quadratic reciprocity
+gives that each $t_i$ and each $t_i-t_j$ is a square unit at both $q$
+and $r$. Also $r$ is a square at $q$, and $q$ is a square at $r$.
+At $r$, take $z_r=(qr-1)/t_6$. The last factor is $qr$, and the other
+five reduce to the nonzero squares $1-t_i/t_6$. At $q$, take $z_q=1/q$.
+Then $(1+t_i z_q)/q=(q+t_i)/q^2$ is a square for all six indices.
+Local square classes are open away from zero, so the finitely many
+forbidden parameters may always be avoided.
+
+At any remaining prime $p$, put $a_1=\cdots=a_5=q$ and $a_6=qr$.
+Over $\mathbb F_p$ consider the smooth projective curve obtained by adjoining
+the six square roots of $(1+t_i Z)/a_i$. The six distinct simple zeros
+give geometric independence. The cover has degree $64$ and inertia of
+order two above each of the six zeros and infinity, so its genus is $49$.
+By Hasse--Weil it has at least $p+1-98\sqrt p>672$ rational points.
+At most $7\cdot32+7\cdot64=672$ points lie over the branch values or the
+excluded parameters. A remaining point has all six factors nonzero and
+lifts by Hensel's lemma.\hfill$\square$

@@ -1,0 +1,3 @@
+splits 2 4 {2: 3, 1: 12}
+splits 3 3 {1: 6, 2: 3, 6: 1}
+patterns 877 fixed-edge cases 2 above 114 (with multiplicity) 200

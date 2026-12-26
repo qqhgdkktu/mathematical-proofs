@@ -102,6 +102,51 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Four notes of 26 December 2026
+
+Start in `tasks/diophantine-septuple/`. Use a POSIX shell and shasum for the manifests. The short mathematical checks need only Python 3.10 or later with assertions enabled. They cover the seven choices, the finite sign restrictions, the square-class counts and the genus-two design.
+
+```sh
+for dir in joint cross above114 height-gap
+do
+  (cd "$dir" && shasum -a 256 -c SHA256SUMS) || exit 1
+done
+sh joint/verify.sh --python-only
+sh cross/verify.sh --general
+python3 -B above114/code/covers.py
+python3 -B above114/code/universal21.py
+```
+
+For the first three full runs, put [Lean 4.36.0](../tasks/diophantine-septuple/lean-toolchain) on PATH. Set `SAGE_PYTHON` to an interpreter containing SymPy and cypari2. The replay used Python 3.14.2 and a second interpreter with Python 3.13.18, SymPy 1.14.0, cypari2 2.2.9 and PARI 2.17.4. See the [census instructions](../tasks/diophantine-septuple/cross/#reproduce-the-results) and [external rank inputs](../tasks/diophantine-septuple/above114/#reproduction) for the original downloads and SHA-256 values. Supply absolute paths to the 109 v2 table, the 263 v1 archive and the unmodified verifier from its nested archive.
+
+```sh
+export SAGE_PYTHON=/path/to/python-with-sympy-and-cypari2
+export LEAN="$(command -v lean)"
+CSV=/path/to/sextuples.csv
+RANK_ZIP=/path/to/263.zip
+RANK_CHECK=/path/to/ctpairing/verify.py
+sh joint/verify.sh
+sh cross/verify.sh "$CSV"
+sh above114/verify.sh "$CSV" "$RANK_ZIP" "$RANK_CHECK"
+python3 -B above114/code/lift.py "$CSV" above114/code/examples.csv
+```
+
+- **[Seven midpoint covers](../tasks/diophantine-septuple/joint/).** The two enumerations gave the same fourteen minima. Lean checked [identities and signs](../tasks/diophantine-septuple/joint/lean.log) and [recovery with nonzero divisors](../tasks/diophantine-septuple/joint/recovery.log).
+- **[Pair coverage](../tasks/diophantine-septuple/cross/).** Both computations agreed on all 4,388 rows. Assuming an extension, 899,073 of 921,480 markings have genus five. The separate [score check](../tasks/diophantine-septuple/cross/threshold.log) covers 877 partitions with and without a zero among the fixed pairs. [Lean](../tasks/diophantine-septuple/cross/cross-lean.log) checks recovery, algebraic identities and the bound of 114 under the stated cardinality assumptions.
+- **[Genus-two covers](../tasks/diophantine-septuple/above114/).** For nonzero factors, the replay excluded unequal classes in all 43,880 splits into two triples and in 64,232 of the 65,820 splits into four and two. The last command returned `87849 21 37` for rational lifts, charts used and lifts with a vanishing factor. The [55 point-list calculations](../tasks/diophantine-septuple/above114/point-lists/SOURCES.md) use separate rank inputs. The driver checks three additional rank certificates and imports five other bounds from 263 v1. It does not reconstruct the upstream descent. [Lean](../tasks/diophantine-septuple/above114/code/lean.log) covers three algebraic statements and two finite split properties.
+
+All four Lean files in the first three packages reproduced the supplied axiom reports. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The geometric arguments and the full rank computations remain outside Lean. The four notes are AI-assisted and have not undergone external peer review.
+
+The [height gap](../tasks/diophantine-septuple/height-gap/#reproduction) uses a separate offline check. The replay used the second interpreter above with NumPy 2.5.5. The optional comparison with Flynn’s original formula files also passed for all three sets of duplication quartics. To repeat it, set `FLYNN` as explained in the package. Those files are external.
+
+```sh
+PYTHON="$SAGE_PYTHON" sh height-gap/verify.sh
+```
+
+The check reproduced [1,018 Jacobian orders](../tasks/diophantine-septuple/height-gap/checks/orders.log), [27,892 residue images and 121 logarithmic matrices](../tasks/diophantine-septuple/height-gap/checks/audit.log), the [three lower bounds](../tasks/diophantine-septuple/height-gap/checks/gap.log) and the [appendix tests](../tasks/diophantine-septuple/height-gap/checks/fourier.log). For S0836, S1007 and S3237 the exponents in the strict bound on the number of decimal digits are 111, 98 and 149 respectively. A separate check reran the [eight quadratic searches](../tasks/diophantine-septuple/height-gap/checks/quadratics.log) and verified the [saved graph-search results](../tasks/diophantine-septuple/height-gap/supplements/search/) with `classify.py` and `audit.py`. Neither experiment enters the height proof. This paper has no Lean formalization.
+
+### Earlier packages
+
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.
 
 ```sh
