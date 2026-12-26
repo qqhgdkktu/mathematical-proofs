@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\qw}{q_{\mathrm W}}
+\newcommand{\tw}{t_{\mathrm W}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\code}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/0dc0ef36291ecbedc197e2757a4575e8e178741a/tasks/depolarizing-threshold/audit/three-words/#1}{\texttt{#2}}}
+\title{Sharp three-word thresholds for the quadratic test\\of the qubit depolarizing channel}
+\author{Mikita Aharodni}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Goel's three-qubit W-state pair gives a threshold of approximately
+$0.2213899495612$ in a quadratic test. We prove that no input supported
+on at most three words in a common product basis improves this value for
+three through eight uses. The output matrix is unrestricted. We reduce
+the problem to signs of homogeneous determinants and give a reproducible
+integer certificate. Equality forces a W state up to local unitaries,
+permutations and pure spectator qubits. The unrestricted capacity
+threshold remains open.
+\end{abstract}
+
+\section{Statement}
+Let $q\in[0,3/4]$ be the total probability of a nonidentity Pauli error,
+$t=1-4q/3$, $h=(1-t)/2$, $k=1-h$. Set $T(X)=tX+h\tr(X)I$ and
+$\Phi=T^{\otimes n}$. For a nonzero vector $u$ and a complex square
+matrix $W$ on $(\mathbb C^2)^{\otimes n}$ put
+\[
+ \rho_u=\Phi(uu^\dagger),\quad K_u W=\Phi(W)u,
+\]
+\[
+ A_u(W)=\tr \rho_u(W^\dagger W+WW^\dagger),\quad
+ f_{q,u}(W)=A_u(W)-2\|K_u W\|^2 .
+\]
+The threshold of a class of inputs is the supremum of $q$ admitting
+$f_{q,u}(W)<0$ in that class. A word means one vector of a tensor
+product of local orthonormal bases, fixed for the entire expansion of $u$.
+This hypothesis is stronger than a bound on tensor rank.
+
+\begin{theorem}
+For each $3\le n\le8$, the threshold for at most three words is
+$\qw=3(1-\tw)/4$, where $\tw>0$ and $P(\tw^2)=0$ for
+\[
+ P(s)=320s^5+776s^4+752s^3+195s^2-234s-81.
+\]
+At $\qw$, equality with nonscalar $W$ occurs precisely for inputs
+proportional, up to local unitaries and permutations, to
+$(\ket{001}+\ket{010}+\ket{100})\otimes\ket{0}^{\otimes(n-3)}$.
+\end{theorem}
+There is one positive root by the coefficient signs and $P(0)<0<P(1/2)$.
+Rational bounds give $0.22138994956120<\qw<0.22138994956121$.
+The polynomial and the witness are due to Goel \cite{goel}.
+Our claim concerns optimality over the stated class. In combination with
+the four-word equality example at $q_3\simeq0.22139222157712$
+in \cite{three}, it implies that four words are necessary and sufficient
+for nonscalar equality at $q_3$ for these lengths.
+\newpage
+\section{Noise, spectators and the lower bound}
+In the Hilbert--Schmidt inner product the form has operator
+$H_u=\LL_u-2K_u^\dagger K_u$, with $\LL_u X=\rho_u X+X\rho_u$.
+It kills $I$. If $0<p<q<3/4$, let $\Psi$ be the extra tensor noise with
+one-site multiplier $r=t_q/t_p$. By composition and self-adjointness,
+\[
+ f_{q,u}(W)-f_{p,u}(\Psi W)=
+ \tr \rho_{p,u}\big[\Psi(W^\dagger W+WW^\dagger)
+ -(\Psi W)^\dagger\Psi W-(\Psi W)(\Psi W)^\dagger\big].
+\]
+The bracket is positive semidefinite by Schwarz. For unit $u$ we have
+$\rho_{p,u}\succeq h_p^n I$ from the full replacement term. On traceless
+matrices $\Psi$ contracts the Hilbert--Schmidt norm with bound $\|\Psi W\|_2\le r\|W\|_2$, by the Pauli expansion.
+Thus the difference is at least $2h_p^n(1-r^2)\|W\|_2^2$ after centering
+$W$. At $q=3/4$ positivity follows directly.
+
+Write $u=\ket0\otimes v$ and decompose $W=X+Y$ into the block diagonal
+part with blocks $R,S$ and the off-diagonal part with upper and lower
+blocks $U,V$. Write $a(F)=\tr(\rho_v F^\dagger F)$, $b(F)=a(F^\dagger)$,
+$w(F)=\|K_vF\|^2$, suppressing $q$. Conjugation by the first Pauli $Z$
+eliminates the cross term. Direct expansion gives
+\begin{align*}
+ f_u(X)&= f_v(kR+hS)+khA_v(R-S),\\
+ f_u(Y)&= kb(U)+ha(U)+hf_v(V)+t(a(V)-w(V))+(1-2t^2)w(V).
+\end{align*}
+Since $a\ge w$ by Schwarz, positivity lifts when $t^2\le1/2$.
+For $0<t^2<1/2$, equality requires $R=S$ and $U=V=0$.
+This proves strict positivity modulo scalars for product inputs by
+induction from zero sites. For two sites we use the two-use obstruction
+in \cite{goel}. One can also run \code{test/verify.py}{test/verify.py}:
+in Schmidt form $\ket{00}+z\ket{11}$, substitute $z=x/(1+x)$,
+$x\ge0$. At $t^2=1/2$ the characteristic polynomial of the negative
+scaled Gram matrix on the traceless Pauli basis has nonnegative
+coefficients in $x$ after clearing denominators. The matrix is Hermitian,
+so it has no positive eigenvalue. Continuity covers $z=1$.
+
+For the three-site input in the theorem put $y=\ket{110}+\ket{101}+\ket{011}$
+and $C=K_u^\dagger$. Then $Cy=\Phi(yu^\dagger)$. At $0<t<1$,
+$\LL_u$ is positive definite. The Schur complement gives
+$H_u\succeq0$ iff $I-2C^\dagger\LL_u^{-1}C\succeq0$. The weight-block
+calculation \cite{goel}, checked in \code{w3.py}{w3.py}, gives for $s=t^2$
+\[
+ \frac{\langle y,(I-2C^\dagger\LL_u^{-1}C)y\rangle}{\|y\|^2}
+ =\frac{-P(s)}{9(3s+1)(16s^2+23s+9)} .
+\]
+This is negative for $\tw<t<1$. Tensoring $W$ with identities on the
+spectators leaves the form unchanged, proving the lower bound.
+\newpage
+\section{Reduction without a symmetry assumption on the matrix}
+Enlarge any smaller support to three distinct words by allowing zero
+coefficients. By covariance take the computational basis. Remove all
+constant columns using the spectator argument. If the remaining length
+$m$ is at most two, the preceding section applies. Otherwise flip bits
+so that the majority in every column is zero. The words $A,B,C$ now
+have disjoint supports of sizes $0\le a\le b\le c$, $b>0$, $a+b+c=m$.
+Local phase rotations on $B,C$ and a common phase make the three
+amplitudes nonnegative.
+
+For $v\in\mathbb R^m$ write $[v]$ for its class modulo the real span
+of $B-A,C-A$. Label matrix units $E_{ij}$ by $[i-j]$ and output basis
+vectors $\ket v$ by $[v-A]$. Here differences are ordinary vector
+differences. Diagonal local phases orthogonal to the two word
+differences preserve $u$ up to phase. Covariance therefore preserves
+each label under $\LL_u$ and sends each operator label to the same
+output label under $K_u$. With no matching output the form is strictly
+positive because $\LL_u$ is.
+
+Within a label, average over the permutations within each support that
+fix every output word of this label individually. The resulting
+orthogonal projection $J$ commutes with $\LL_u$ and $K_uJ=K_u$ there.
+Consequently
+\[
+ f_u(W)=f_u(JW)+A_u((I-J)W).
+\]
+Use unnormalized sums of matrix units over orbits as a basis of the
+fixed space. Within each set of columns sharing the same support block
+and output bits, the weights of $i,j$ and their intersection determine
+the orbit, since they give all four pair counts. In the zero label
+omit the orbit of $E_{00}$, with $0$ the all-zero word. This fixes a
+representative modulo $I$. Labels having the same lexicographically
+least triple of output weights in the blocks are equivalent: a block
+permutation mapping two such output representatives maps the entire
+label. These reductions preserve all possible negative directions.
+
+\paragraph{Exact entries.}
+For a bit string $x$, $\Phi(E_{ij})\ket{x}$ vanishes if $j$ and $x$
+differ at any site where $i$ and $j$ differ. Otherwise it equals
+\[
+ t^{d(i,j)}h^{d(j,x)}k^{m-d(i,j)-d(j,x)}
+ \ket{i\mathbin{\oplus}j\mathbin{\oplus}x},
+\]
+where $d$ is Hamming distance. This determines all Gram entries
+$\langle F,\LL_u G\rangle-2\langle K_u F,K_u G\rangle$ on orbit sums.
+For a matrix of size $d$ its determinant is homogeneous of degree $d$
+in the squared amplitudes $p_1,p_2,p_3$. Indeed the entries are
+quadratic in the real amplitudes. A sign flip on $B$ is realized by
+phase $\pi/b$ at each site of $B$ and acts diagonally by phases on orbit
+sums. Similarly for $C$. Together with a global sign these flips prove
+evenness in each amplitude.
+\newpage
+\section{Certificate on the entire simplex}
+The verifier \code{tri.py}{tri.py} scales the Gram matrix at $t=N/D$
+by $(2D)^{2m}$. It interpolates each determinant over the integers at
+$(p_1,p_2,p_3)=(1,i^2,j^2)$ for $i,j\ge0$, $i+j\le d$.
+After the order-$j$ divided difference in the last variable, the degree
+in the second is at most $d-j$, so triangular Newton interpolation
+suffices. Homogeneity restores the first variable.
+
+Except for one label, use $t=12/17$ ($q=15/68<\qw$). If any coefficient
+is nonpositive, check all six orderings via
+$(p_{\pi(1)},p_{\pi(2)},p_{\pi(3)})=(x+y+z,y+z,z)$ for $x,y,z\ge0$.
+The exact counts are
+\[
+\begin{array}{c|rrrrrr|r}
+ m&3&4&5&6&7&8&\text{total}\\ \hline
+ \text{noncritical determinants}&5&14&32&72&118&202&443
+\end{array}
+\]
+All coefficients pass strict positivity, with 13 subdivisions among
+443 determinants and 286403 original coefficients. Hence no eigenvalue
+can cross zero from a product vertex. The extra noise preserves the
+labels and permutation symmetries, so positivity transfers to $\qw$.
+
+For $(a,b,c)=(1,1,1)$ the exceptional output label consists of the
+three weight-two words. Its size-15 determinant, with matrix scale 64,
+has degree at most 90 in $t$. Interpolation at integers $0,\ldots,90$
+verifies symmetry in the three $p_i$ and gives at $(1,1,1)$
+\begin{align*}
+ F(t)&=31128880624384868352\,P(s)R(s)^2(s-1)^{11},\qquad s=t^2,\\
+ R(s)&=32s^5-568s^4+836s^3+294s^2-153s-81 .
+\end{align*}
+In ordered coordinates the coefficients of $z^{15},xz^{14},yz^{14}$
+are $F,5F,10F$. The other 133 are positive at $\tw$. To check, bisect
+$[0.70481038,0.70588235]$ 72 times using the sign of $F$, verifying
+opposite signs of $P(t^2)$ at the final endpoints. Bound each positive
+term from below at the left endpoint and each negative term at the
+right. This also proves $-F'(\tw)>0$. Thus the determinant is positive
+off the center. Paths to the largest-coordinate vertex avoid the center,
+so the matrix is positive definite off the center and semidefinite at the center
+by continuity. The simple root gives nullity one there, completing the proof.
+
+\paragraph{Reproduction and disclosure.}
+In the \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/0dc0ef36291ecbedc197e2757a4575e8e178741a/tasks/depolarizing-threshold/audit/three-words}{archived directory},
+install \texttt{requirements.txt} under Python 3.12 and run
+\texttt{python -B replay.py sparse} and \texttt{python -B test/verify.py}.
+OpenAI Codex contributed extensively to the proofs, implementation,
+testing and writing. No external peer review or Lean verification is claimed.
+
+\begin{thebibliography}{2}\small
+\bibitem{goel} D. Goel, \href{https://hexagonmath.org/pdf/2612.01781v1\#page=19}{A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation}, Hexagon 2612.01781v1, Sec.~6.4 (2026).
+\bibitem{three} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/44ad29fd941f72ac867279ba9cc9d4fc7b35c44d/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf}{The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel}, preprint (2026).
+\end{thebibliography}
+\end{document}

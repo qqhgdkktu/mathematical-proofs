@@ -1,0 +1,8 @@
+PASS (0, 1, 7) [0, 1, 254, 255] 39 820 0
+PASS (0, 1, 7) [2, 3] 36 703 0
+PASS (0, 1, 7) [6, 7] 36 703 0
+PASS (0, 1, 7) [14, 15] 36 703 0
+PASS (0, 1, 7) [30, 31] 36 703 0
+PASS (0, 1, 7) [62, 63] 36 703 0
+PASS (0, 1, 7) [126, 127] 36 703 0
+SUMMARY n, sectors, max size, coefficients, sectors split, seconds: 8 7 39 5038 0 6.06
