@@ -8,7 +8,7 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ### Strong edge coloring
 
-In degree five the [restriction theorem and checker](tasks/erdos-nesetril/RESTRICTIONS.md) give a candidate 29-color bound on any 58 selected edges. For the whole graph it suffices to have at most 39 edges whose endpoint degrees sum to at least nine.
+In degree five the [candidate proof](tasks/erdos-nesetril/LAYERS.md) gives 29 colors on any 61 selected edges, using the [58-edge lemma](tasks/erdos-nesetril/RESTRICTIONS.md). A counterexample must retain a 27-critical restriction of order at least 53 after deleting any three induced matchings. For the whole graph it suffices to have at most 42 edges whose endpoint degrees sum to at least nine.
 
 The [degree 7–15 argument](tasks/erdos-nesetril/) gives nine candidate upper bounds for finite simple graphs of arbitrary order. The [proof](tasks/erdos-nesetril/proof.md) accounts for repeated opposite edges in four-cycles and uses an exact integer check. The sharp conjecture remains open.
 
