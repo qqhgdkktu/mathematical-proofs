@@ -24,7 +24,7 @@ int main(int argc,char **argv){
  vector<Table> tests;
  int blocks=(2*H+64)/64;
  for(int p: {3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103}){
-  vector<int> sq(p),inv(p),F(p+1); 
+  vector<int> sq(p),inv(p),F(p+1);
   for(int j=0;j<p;j++){
    sq[j*j%p]=1;
    for(int l=1;l<p;l++) if(j*l%p==1)inv[j]=l;
