@@ -9,6 +9,10 @@
 
 Record proof scope, formalization, reproducibility, independent mathematical review, and external peer review separately. A finite check covers its documented range. A conditional Lean theorem retains its stated hypotheses.
 
+## Strong edge coloring
+
+Run `python3 -I -B tasks/erdos-nesetril/verify_pairs.py` from the repository root. The [reproduction guide](../tasks/erdos-nesetril/#reproduction) covers 12,468 cases, negative controls and a separate comparison with the original search. The graph reduction awaits independent review. There is no Lean verification.
+
 ## Majority choice in digraphs
 
 Run `python3 -I -B tasks/majority-three-coloring/check_capacity_repair.py` from the repository root. The [reproduction guide](../tasks/majority-three-coloring/#reproduction) gives the expected 3,911 comparisons, a second implementation and exhaustive tests on selected small systems. The [proof](../tasks/majority-three-coloring/CAPACITY-REPAIR.md) has no Lean formalization or independent mathematical review.

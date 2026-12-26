@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-26
+
+- Added the [strong edge coloring proof and checks](tasks/erdos-nesetril/) for degrees 7–15. The nine palettes come from Cinna Davis and OpenAI Codex's pair-count experiment. [Research PR #2958](https://github.com/1337isnot1337/solved-conjectures/pull/2958) presents the follow-up for review.
+
 ## 2026-12-21
 
 - Added the [comparison at composite hypotenuses](tasks/diophantine-septuple/composite-hypotenuses/) and reproduced the census of 15,919 triples. The combined count is 1,726 exclusions.
