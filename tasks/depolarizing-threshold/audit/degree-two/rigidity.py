@@ -21,6 +21,9 @@ def projector(path):
     return G,d
 def gram(G,d):
     T=np.array([E[0].ravel(),E[3].ravel(),(E[1]+E[2]).ravel()])
+    # Triplet basis vectors are orthogonal with squared norms 1, 1, 2.
+    weight=T@T.T
+    assert np.array_equal(weight,np.diag([1,1,2]))
     a=np.kron(T,np.eye(8,dtype=int))
     B=a@rawB@a.T
     i,j=np.nonzero(G)
@@ -42,7 +45,12 @@ def gram(G,d):
             i=np.flatnonzero(A.any(axis=0))
             C=A[:,i].astype(object)
             return C@H[np.ix_(i,i)].astype(object)@C.T
-        return np.kron(P,val(V))+(1+t*t)*val(W),np.kron(P,(V@V.T).astype(object))*(3600*d)
+        # The projector terms already use the triplet embedding through B.
+        # The norm needs its Gram factor on both sites as well.
+        norm=(V@V.T).astype(object) @ np.kron(weight,weight)
+        direct=np.stack([kron(e,J@x@J.T,x,x).ravel() for e in np.kron(T,T)])
+        assert np.array_equal(norm,direct@direct.T)
+        return np.kron(P,val(V))+(1+t*t)*val(W),np.kron(P,norm)*(3600*d)
     # Degree <= 8. Interpolation at nine distinct integers is exact.
     vals=[cols(t) for t in range(-4,5)]
     T=np.array([[F(math.comb(8,k)*t**k*(1-t)**(8-k)) for k in range(9)] for t in range(-4,5)],object)
@@ -54,8 +62,8 @@ def gram(G,d):
     assert np.array_equal(T@Z,scale*np.eye(9,dtype=int).astype(object))
     C=np.array([[int(v) for v in row] for row in Z],object)@np.array(vals,object).reshape(9,-1)
     for k,(m,n) in enumerate(C.reshape(9,2,27,27)):
-        assert inertia(2*m-n)==27
-    print("PASS 9 positive definite Bernstein matrices of order 27, factor 1/2")
+        assert inertia(25*m-12*n)==27
+    print("PASS 9 positive definite Bernstein matrices of order 27, factor 12/25")
 def pairtest(h,G,d):
     # G tensored with the scalar projector on the other three W sites, summed over pairs.
     # rawB/60 for diagonal labels is norm(v)^2 times an orthogonal projector.

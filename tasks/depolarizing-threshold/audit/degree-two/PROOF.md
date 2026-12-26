@@ -1,6 +1,8 @@
 # The exact degree-two threshold on five qubits
 
-Mikita Aharodni · 23 December 2026 · Research note for review
+Mikita Aharodni · 23 December 2026 · Revised 26 December 2026 · Research note for review
+
+**Correction, 26 December.** The [Open Quantum Problems review of C11](https://openquantumproblems.com/p/C11) identified a missing Gram factor in the norm term of the original program. The corrected calculation gives $12/25$ in the local estimate and $1/250000$ in the stability inequality. The earlier $1/240000$ is unproved. The threshold and the characterization of equality are unchanged.
 
 [Full derivation in Russian](README.md) · [Verification program](replay.py) · [Run log](logs/replay.log)
 
@@ -15,7 +17,7 @@ Subtracting a scalar from $W$ leaves the form unchanged. We allow all complex op
 **Claim.** The supremum of $q$ allowing strict negativity in this class is $q_1=3(1-1/\sqrt2)/4$. At $q_1$, write $W_{ij}$ for the exact support component on the pair $ij$, including its identity factors on the three other sites. With $\sigma_A$ the *input* marginal on $A$, we obtain
 
 $$
-f_{q_1}(u,W)\ge \frac1{240000}\sum_{i<j}
+f_{q_1}(u,W)\ge \frac1{250000}\sum_{i<j}
 (1-\operatorname{tr}\sigma_{ij}^2)\|W_{ij}\|_{\rm HS}^2 .
 $$
 
@@ -61,18 +63,20 @@ $$
  F(x,y,z)=\|G(w\otimes J^{\otimes2}\bar x\otimes y\otimes z)\|^2 .
 $$
 
-For any orthonormal $x,y$, the same program proves $F(x,x,x)+F(x,y,x)\ge\|w\|^2/2$. Here is how the continuous quantifier is handled. The spin basis commutes with local rotations, so write $x=a/\sqrt\nu$ with $a=|00\rangle+r|11\rangle$, $0\le r\le1$ and $\nu=1+r^2$. Use $b=(|01\rangle,|10\rangle,|11\rangle-r|00\rangle)$ as a basis of $x^\perp$, with Gram matrix $P=\operatorname{diag}(1,1,\nu)$. Let the rows of $V_0$ be the real test vectors before $G$ for $F(a,a,a)$ as $w$ ranges over the nine products of local triplet basis vectors. Stack the analogous rows for $F(a,b_k,a)$ to form $V_1$. All nine Bernstein coefficients of the following degree-eight matrix polynomial are positive definite, by rational interpolation and integer sign checks.
+For any orthonormal $x,y$, the same program proves $F(x,x,x)+F(x,y,x)\ge(12/25)\|w\|^2$. Here is how the continuous quantifier is handled. The spin basis commutes with local rotations, so write $x=a/\sqrt\nu$ with $a=|00\rangle+r|11\rangle$, $0\le r\le1$ and $\nu=1+r^2$. Use $b=(|01\rangle,|10\rangle,|11\rangle-r|00\rangle)$ as a basis of $x^\perp$, with Gram matrix $P=\operatorname{diag}(1,1,\nu)$. Let the rows of $V_0$ be the real test vectors before $G$ for $F(a,a,a)$ as $w$ ranges over the nine products of local triplet basis vectors. Stack the analogous rows for $F(a,b_k,a)$ to form $V_1$. All nine Bernstein coefficients of the following degree-eight matrix polynomial are positive definite, by rational interpolation and integer sign checks.
 
 $$
- 2P\otimes(V_0 G V_0^T)+2\nu V_1G V_1^T-P\otimes(V_0V_0^T).
+ 25P\otimes(V_0 G V_0^T)+25\nu V_1G V_1^T-12P\otimes(V_0V_0^T).
 $$
+
+Here $V_0$ uses physical vectors, so $V_0V_0^T=\nu^3(D\otimes D)$ with $D=\operatorname{diag}(1,1,2)$ for the local triplets $|00\rangle,|11\rangle,|01\rangle+|10\rangle$. The program has already contracted the triplets into $G$ in its first two terms. It must restore their Gram matrix in the last term.
 
 Testing on the tensor product of the coordinates of $y$ and $w$ and dividing by $\nu^3$ proves the assertion, including complex phases.
 
 For eigenvalues $\lambda_a$ and eigenvectors $x_a$ of $\sigma_{ij}$, the expectation is the average of $F(x_a,x_b,x_c)$ over three independent samples. Keep $c=a$. For each $a$, match the diagonal contribution to the terms with $b\ne a$ up to their common available mass. This lower bounds the average by
 
 $$
- \tfrac12\|w\|^2\sum_a\lambda_a^2\min(\lambda_a,1-\lambda_a).
+ \tfrac{12}{25}\|w\|^2\sum_a\lambda_a^2\min(\lambda_a,1-\lambda_a).
 $$
 
 With $p=\sum_a\lambda_a^2$, the sum is at least $p^2\ge(1-p)/12$ when every eigenvalue is at most $1/2$. Otherwise the largest eigenvalue $m$ alone contributes $m^2(1-m)\ge(1-p)/8$. This proves the claimed constant.

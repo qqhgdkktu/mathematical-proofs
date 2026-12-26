@@ -1,0 +1,25 @@
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+direct W-dependent swap sums PASS multiplier
+direct W-dependent swap sums PASS target
+integer tensor power, two orderings PASS 175590 43.7
+integer tensor power, two orderings PASS 175590 45.6
+integer tensor power, two orderings PASS 175590 47.1
+integer tensor power, two orderings PASS 175590 54.1
+integer tensor power, two orderings PASS 175590 58.6
+integer tensor power, two orderings PASS 175590 60.8
+integer tensor power, two orderings PASS 175590 68.9
+integer tensor power, two orderings PASS 175590 70.6
+Full transpose after compression PASS
+multiplier SHA256 26611b0d56fdcb1692a30ec24fa99814992ef4ca5f14d2b409609a7ec54c04ea
+integer tensor power, two orderings PASS 175590 95.9
+transposed (2, 3, 4) denominator bits 451
+integer tensor power, two orderings PASS 175590 110.0
+transposed (2,) denominator bits 451
+integer tensor power, two orderings PASS 175590 126.0
+transposed (3, 4) denominator bits 451
+integer tensor power, two orderings PASS 175590 130.7
+integer tensor power, two orderings PASS 175590 133.5
+integer tensor power, two orderings PASS 175590 143.4
+P exact SHA256 9b8a6a97f7c3f3887b0f0582310a3c4c107c2bed8076979ced9ec84ba38932ee
