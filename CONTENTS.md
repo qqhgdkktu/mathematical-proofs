@@ -1,6 +1,6 @@
 # Mathematical Proofs · Research catalogue
 
-[English papers and LaTeX sources](README.md#english-papers) · [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) · [Verification guide](docs/verification.md) · [Working notes](README.md#research-in-progress)
+[Find a paper by question](README.md#find-a-paper-by-question) · [Search all abstracts](https://mikitaaharodni.com/research/#papers) · [English papers and LaTeX sources](README.md#english-papers) · [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) · [Verification guide](docs/verification.md) · [Working notes](README.md#research-in-progress)
 
 Mikita Aharodni's preprints are grouped by the question they address. The links to the original repositories identify the earlier releases cited in the manuscripts.
 

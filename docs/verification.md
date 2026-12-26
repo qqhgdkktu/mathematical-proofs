@@ -11,9 +11,11 @@ Record proof scope, formalization, reproducibility, independent mathematical rev
 
 ## Bibliography and paper links
 
+Each **Abstract** link next to a catalogued PDF leads to its record on the [research site](https://mikitaaharodni.com/research/). The offline check requires one distinct abstract page per manuscript. When updating a record, compare the SHA-256 digest of the linked PDF with the file on the abstract page. A title or a catalogue identifier alone can refer to a different edition.
+
 From the repository root, run `python3 scripts/check_catalogue.py`. The [offline check](../scripts/check_catalogue.py) looks for duplicate identifiers, titles and PDF URLs, missing metadata, missing local papers and entries absent from the [front page](../README.md). With a local copy of the research branch, add `--research-ref origin/research` to check its PDF paths too. The script does not fetch external files or verify the arguments in them.
 
-The December 26 catalogue review also downloaded and compared 75 distinct PDFs by SHA-256. Those files included all 73 manuscripts in the [author’s bibliography](https://mikitaaharodni.com/research/papers.json) at the time and two additional working papers on prime and composite hypotenuses. See the [plain-text guide](../llms.txt) for direct links to the problem pages and notes.
+On December 26, 2026, the 75 distinct PDFs in the [research library](https://mikitaaharodni.com/research/papers.json) matched the 75 catalogue PDFs by SHA-256, including the two working papers on prime and composite hypotenuses. See the [plain-text guide](../llms.txt) for direct links to the problem pages and notes.
 
 ## SubsetConnectivity
 
