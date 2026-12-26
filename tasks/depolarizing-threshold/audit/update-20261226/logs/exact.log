@@ -1,0 +1,31 @@
+q 55373489/250000000 read 0.43
+stationarity terms 105 sector 5
+multiplier SHA256 26611b0d56fdcb1692a30ec24fa99814992ef4ca5f14d2b409609a7ec54c04ea
+subtracted full norm coefficient 1/10000000000
+transposed (2, 3, 4) denominator bits 451
+transposed (2,) denominator bits 451
+transposed (3, 4) denominator bits 451
+P exact SHA256 9b8a6a97f7c3f3887b0f0582310a3c4c107c2bed8076979ced9ec84ba38932ee
+computed P 464 bits 23.83
+00000 1547 ok 20 sec 31.32
+00001 1243 ok 40 sec 35.92
+00002 313 ok 60 sec 36.09
+00011 998 ok 80 sec 38.73
+00012 251 ok 90 sec 38.93
+00022 63 ok 100 sec 38.94
+00111 802 ok 120 sec 40.71
+00112 202 ok 140 sec 40.77
+00122 51 ok 150 sec 40.78
+00222 13 ok 160 sec 40.78
+01111 647 ok 180 sec 41.73
+01112 164 ok 190 sec 41.79
+01122 42 ok 200 sec 41.8
+01222 11 ok 205 sec 41.8
+02222 3 ok 210 sec 41.8
+11111 527 ok 230 sec 42.36
+11112 136 ok 250 sec 42.39
+11122 36 ok 260 sec 42.4
+11222 10 ok 270 sec 42.4
+12222 3 ok 275 sec 42.4
+22222 1 ok 280 sec 42.4
+PASS 55373489/250000000 blocks 105 pieces 280 max 558 sec 42.4

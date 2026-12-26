@@ -1,0 +1,2 @@
+partitions 2095 direct score tests 4190
+above by (new zero, old zero) {(False, False): 100, (False, True): 100, (True, False): 942, (True, True): 1038}

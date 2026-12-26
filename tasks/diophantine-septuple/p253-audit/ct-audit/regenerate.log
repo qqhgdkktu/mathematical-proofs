@@ -1,0 +1,38 @@
+python 3.13.18 all_rows False
+id status dim_sel2 ct_rank lower upper support min_margin seconds
+S3543 RANK_ONE 7 2 1 1 24 64 41.88
+S3535 RANK_ONE 7 2 1 1 25 60 49.12
+S1015 RANK_ONE 7 2 1 1 26 61 60.73
+S3953 RANK_ONE 7 2 1 1 31 32 84.52
+S3755 RANK_ONE 7 2 1 1 26 66 51.82
+S2252 RANK_ONE 7 2 1 1 27 52 68.08
+S2897 failed {
+  "error": "",
+  "exit_code": 3,
+  "ok": false
+}
+ 
+S0940 RANK_ONE 7 2 1 1 26 54 111.94
+S2731 RANK_ONE 7 2 1 1 28 45 89.05
+S3209 RANK_ONE 7 2 1 1 24 55 85.54
+S1523 RANK_ONE 7 2 1 1 28 65 90.0
+S2007 RANK_ONE 7 2 1 1 22 68 68.14
+S3295 RANK_ONE 7 2 1 1 21 55 35.66
+S3503 RANK_ONE 7 2 1 1 26 48 102.68
+S2008 RANK_ONE 7 2 1 1 27 55 109.95
+S0576 RANK_ONE 7 2 1 1 25 59 54.95
+S0979 RANK_ONE 7 2 1 1 25 61 149.16
+S0247 failed {
+  "error": "",
+  "exit_code": 3,
+  "ok": false
+}
+ 
+S1711 RANK_ONE 7 2 1 1 26 47 152.37
+S1699 RANK_ONE 7 2 1 1 26 38 118.73
+S3590 RANK_ONE 7 2 1 1 29 56 137.43
+S2815 RANK_ONE 7 2 1 1 29 57 141.11
+S0202 RANK_ONE 7 2 1 1 31 47 138.87
+S2897 missing
+S0247 missing
+rows 23 identical_except_environment 21 same_curve_torsion_basis_pairing_and_conclusion 21

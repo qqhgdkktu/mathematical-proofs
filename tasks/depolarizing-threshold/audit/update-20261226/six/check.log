@@ -1,0 +1,4 @@
+PASS 4 Pauli signs and rational 1/18 bound
+PASS 12 full matrix controls on rational witness formulas and marginal signs
+PASS all 256 stage scores and modes, 64 final signatures distinct vs 916, 16 near products
+PASS 68 log records; replay certify_walk.py for proof

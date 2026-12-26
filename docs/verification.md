@@ -23,7 +23,41 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Three basis words
+
+[English preprint](../tasks/depolarizing-threshold/reports/three-words-en.pdf) · [Russian note](../tasks/depolarizing-threshold/audit/three-words/) · [Replay driver](../tasks/depolarizing-threshold/audit/three-words/replay.py)
+
+From the repository root, use a fresh Python 3.12 environment, assertions enabled, and a C++17 compiler for the additional five-use check.
+
+```sh
+cd tasks/depolarizing-threshold/audit/three-words
+python3 -m pip install -r requirements.txt
+python3 -B replay.py hash
+python3 -B replay.py quick
+python3 -B replay.py sparse
+python3 -B replay.py five
+python3 -B replay.py six
+```
+
+The archive pins NumPy 2.3.5, SciPy 1.16.3 and python-flint 0.9.0. The release audit checked 56 hashes, ran quick and five, and replayed the sparse and six-use calculations in parts. The exact determinant check reproduced all 443 noncritical rows, including 13 ordered subdivisions. The critical sector has 133 strictly positive coefficients and three vanishing at the root. The separate numerical comparison covers 135 inputs and 3528 sectors. The six-use interval checks covered two disjoint batches of 72 inputs and five closed balls. This is a finite sample at six uses. The three-word theorem covers the full restricted class for each length 3–8. Neither check identifies the unrestricted capacity threshold.
+
+The author used OpenAI Codex extensively. The computational cross-checks are AI-assisted, with no external review or Lean verification of this preprint.
+
+### Five local filters and the five-use endpoint
+
+Run from the root with CPython 3.12, assertions enabled, and C++17 with 128-bit integer support.
+
+~~~sh
+cd tasks/depolarizing-threshold/audit/update-20261226
+python -m pip install -r requirements.txt
+python -B replay.py full
+~~~
+
+Expect `PASS full`. The [proof](../tasks/depolarizing-threshold/audit/update-20261226/) separates the numerical search from the checks. The two polynomial calculations give a square-free denominator of degree 2046. They establish genericity only. The five-use certificate at 55373489/250000000 uses 105 blocks split into 280 pieces. The two contractions share the spin basis. The relative comparison checks 95 leading minors. The 68 six-use interval checks apply only to the stored rays. The example with correlated errors concerns a different channel.
+
 ### Degree two and necessary Pauli weights
+
+**26 December correction.** The current replay checks the triplet Gram factors against a direct physical embedding and gives a local factor of 12/25, hence 1/250000 in the stability estimate. The original discovery log in `logs/rebuild.log` predates the correction. Use the revised `logs/replay.log` for the bound.
 
 Run the following commands from the repository root with CPython 3.12. Keep assertions enabled. Both directories use the same pinned packages. The second verification also needs C++17 with `__int128` support.
 
@@ -88,6 +122,51 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Four notes of 26 December 2026
+
+Start in `tasks/diophantine-septuple/`. Use a POSIX shell and shasum for the manifests. The short mathematical checks need only Python 3.10 or later with assertions enabled. They cover the seven choices, the finite sign restrictions, the square-class counts and the genus-two design.
+
+```sh
+for dir in joint cross above114 height-gap
+do
+  (cd "$dir" && shasum -a 256 -c SHA256SUMS) || exit 1
+done
+sh joint/verify.sh --python-only
+sh cross/verify.sh --general
+python3 -B above114/code/covers.py
+python3 -B above114/code/universal21.py
+```
+
+For the first three full runs, put [Lean 4.36.0](../tasks/diophantine-septuple/lean-toolchain) on PATH. Set `SAGE_PYTHON` to an interpreter containing SymPy and cypari2. The replay used Python 3.14.2 and a second interpreter with Python 3.13.18, SymPy 1.14.0, cypari2 2.2.9 and PARI 2.17.4. See the [census instructions](../tasks/diophantine-septuple/cross/#reproduce-the-results) and [external rank inputs](../tasks/diophantine-septuple/above114/#reproduction) for the original downloads and SHA-256 values. Supply absolute paths to the 109 v2 table, the 263 v1 archive and the unmodified verifier from its nested archive.
+
+```sh
+export SAGE_PYTHON=/path/to/python-with-sympy-and-cypari2
+export LEAN="$(command -v lean)"
+CSV=/path/to/sextuples.csv
+RANK_ZIP=/path/to/263.zip
+RANK_CHECK=/path/to/ctpairing/verify.py
+sh joint/verify.sh
+sh cross/verify.sh "$CSV"
+sh above114/verify.sh "$CSV" "$RANK_ZIP" "$RANK_CHECK"
+python3 -B above114/code/lift.py "$CSV" above114/code/examples.csv
+```
+
+- **[Seven midpoint covers](../tasks/diophantine-septuple/joint/).** The two enumerations gave the same fourteen minima. Lean checked [identities and signs](../tasks/diophantine-septuple/joint/lean.log) and [recovery with nonzero divisors](../tasks/diophantine-septuple/joint/recovery.log).
+- **[Pair coverage](../tasks/diophantine-septuple/cross/).** Both computations agreed on all 4,388 rows. Assuming an extension, 899,073 of 921,480 markings have genus five. The separate [score check](../tasks/diophantine-septuple/cross/threshold.log) covers 877 partitions with and without a zero among the fixed pairs. [Lean](../tasks/diophantine-septuple/cross/cross-lean.log) checks recovery, algebraic identities and the bound of 114 under the stated cardinality assumptions.
+- **[Genus-two covers](../tasks/diophantine-septuple/above114/).** For nonzero factors, the replay excluded unequal classes in all 43,880 splits into two triples and in 64,232 of the 65,820 splits into four and two. The last command returned `87849 21 37` for rational lifts, charts used and lifts with a vanishing factor. The [55 point-list calculations](../tasks/diophantine-septuple/above114/point-lists/SOURCES.md) use separate rank inputs. The driver checks three additional rank certificates and imports five other bounds from 263 v1. It does not reconstruct the upstream descent. [Lean](../tasks/diophantine-septuple/above114/code/lean.log) covers three algebraic statements and two finite split properties.
+
+All four Lean files in the first three packages reproduced the supplied axiom reports. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The geometric arguments and the full rank computations remain outside Lean. The four notes are AI-assisted and have not undergone external peer review.
+
+The [height gap](../tasks/diophantine-septuple/height-gap/#reproduction) uses a separate offline check. The replay used the second interpreter above with NumPy 2.5.5. The optional comparison with Flynn’s original formula files also passed for all three sets of duplication quartics. To repeat it, set `FLYNN` as explained in the package. Those files are external.
+
+```sh
+PYTHON="$SAGE_PYTHON" sh height-gap/verify.sh
+```
+
+The check reproduced [1,018 Jacobian orders](../tasks/diophantine-septuple/height-gap/checks/orders.log), [27,892 residue images and 121 logarithmic matrices](../tasks/diophantine-septuple/height-gap/checks/audit.log), the [three lower bounds](../tasks/diophantine-septuple/height-gap/checks/gap.log) and the [appendix tests](../tasks/diophantine-septuple/height-gap/checks/fourier.log). For S0836, S1007 and S3237 the exponents in the strict bound on the number of decimal digits are 111, 98 and 149 respectively. A separate check reran the [eight quadratic searches](../tasks/diophantine-septuple/height-gap/checks/quadratics.log) and verified the [saved graph-search results](../tasks/diophantine-septuple/height-gap/supplements/search/) with `classify.py` and `audit.py`. Neither experiment enters the height proof. This paper has no Lean formalization.
+
+### Checks for the 24 December preprints
+
 For the [catalogue corollary](../tasks/diophantine-septuple/interior-catalogue/), use the same CSV from paper 109 v2 as in the interior-pairs comparison. In `tasks/diophantine-septuple/interior-catalogue/` run `shasum -a 256 -c SHA256SUMS` and `SAGE_PYTHON=/path/to/sage/bin/python3 sh verify.sh /path/to/data/sextuples.csv`. Exact fractions and the SageMath group law give the same four rejected candidates in rows S1832 and S2614. This corollary has no Lean formalization.
 
 For [Interior pairs](../tasks/diophantine-septuple/interior-pairs/), enter `tasks/diophantine-septuple/interior-pairs/` and run `shasum -a 256 -c SHA256SUMS`, `python3 -B orders.py`, `python3 -B six_pairs.py`, `lean Interior.lean` and `lean Orders.lean`. Lean 4.36.0 verifies [nine algebraic statements and four counts](../tasks/diophantine-septuple/interior-pairs/lean.log). The geometric arguments are written proofs. The [catalogue comparison](../tasks/diophantine-septuple/interior-pairs/#catalogue-comparison) gives the external input, commands and scope of the SageMath checks.
@@ -95,6 +174,13 @@ For [Interior pairs](../tasks/diophantine-septuple/interior-pairs/), enter `task
 For the [addendum to Proposition 4](../tasks/diophantine-septuple/six-pairs/), enter `tasks/diophantine-septuple/six-pairs/` and run `shasum -a 256 -c SHA256SUMS`, `python3 -B six_pairs.py` and `lean SixPairs.lean`. The [six auxiliary statements](../tasks/diophantine-septuple/six-pairs/lean.log) include the central secant inequality. The geometry is a written proof. See the [reproduction instructions](../tasks/diophantine-septuple/six-pairs/#verification) for the optional 4,388-row check and three SageMath controls.
 
 For the [N5 preprint](../tasks/diophantine-septuple/n5/), enter `tasks/diophantine-septuple/n5/` and run `shasum -a 256 -c SHA256SUMS` and `sh run.sh cover` with Python 3.10 or later. These commands suffice for the 60 marked cases. The full `sh run.sh all` additionally uses C++20 with GMP, cypari2 and Lean 4.36.0. The [recorded run](../tasks/diophantine-septuple/n5/checks.log) includes the four-cycle and complete-array checks, both numerator screens and the audit of fourteen auxiliary Lean statements. A [separate SageMath implementation](../tasks/diophantine-septuple/n5/audit/notes.txt) checks the marked cases. The full proof has no external peer review.
+
+### Checks for the 22 December preprints
+
+- [Prime divisors and the seventh element of a rational Diophantine tuple](../tasks/diophantine-septuple/prime-signs/) · 22 December 2026 · Unrefereed preprint. Run `python3 fetch_inputs.py`, then `sh run.sh` and `sh run-shared.sh` in the package. Python and GMP agree on both samples. Lean 4.36 checks selected identities and finite witnesses.
+- [Audit of rStation 253 and 17 further sextuple exclusions](../tasks/diophantine-septuple/p253-audit/). Run `python3 fetch_inputs.py`, `python3 verify_tables.py` and `sh run.sh` in the package. Two Lean files check the final modular implications.
+
+### Earlier packages
 
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.
 

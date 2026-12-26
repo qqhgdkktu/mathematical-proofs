@@ -1,0 +1,5 @@
+'Septuple.S3892.inverseColumn' depends on axioms: [propext, Quot.sound]
+'Septuple.S3892.obstruction' depends on axioms: [propext, Quot.sound]
+'Septuple.S3892.residue' does not depend on any axioms
+Septuple.S3892.obstruction (a b : Nat) (ha : a < 47) (hb : b < 47) (h₁ : (5 * a + 24 * b) % 47 = 1)
+  (h₂ : (15 * a + 3 * b) % 47 = 0) (coincide : (2 * 24 * a + 38 * b + 2 * 21) % 47 = (12 + (24 + 31) * b) % 47) : False

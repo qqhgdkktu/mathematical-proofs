@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Pair coverage and positive rank in the Diophantine septuple problem},
+ pdfauthor={Mikita Aharodni},pdfsubject={Genus-five covers and an exact specialization test},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, rational Diophantine sextuple, elliptic curves, real elliptic curves, simultaneous square conditions}}
+\title{Pair coverage and positive rank in the Diophantine septuple problem}
+\author{Mikita Aharodni}
+\date{26 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Pair coverage and positive rank}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\term}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{#2}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}\noindent\textbf{#1.}\quad}
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\newcommand{\om}{\omega}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\bp}{\boldsymbol{+}}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{8pt}
+{\LARGE\bfseries Pair coverage and positive rank in the\\[1pt]
+Diophantine septuple problem\par}
+\vspace{5pt}
+{\large Genus-five covers and an exact specialization test\par}
+\vspace{11pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3pt}
+{\large\itshape 26 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{9pt}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\marking}[2]{#1\!\mid\!#2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\term{Abstract}For every pair in a putative rational Diophantine septuple we choose a triple so that the associated midpoint cover has genus five. A genus-one quotient has positive rank. Seven such markings suffice to recover all twenty-one square conditions, including a possible zero. At least 123 of the 210 markings have genus five. For 4,388 specified sextuples we classify the genera under the assumption of a seventh entry of arbitrary height. Each row has at most twelve exceptional markings, all explained by a split quadratic. These are necessary conditions. For any fixed sextuple, more than 114 passing groups occur only finitely often. Exactly 114 occur infinitely often even when all six new pairs fail. The existence question remains open.
+
+\section{Statement of the results}
+A rational Diophantine septuple is a set $B$ of seven distinct nonzero rationals for which $q_{xy}=1+xy$ is a rational square for every pair \cite{R1}. In the order $u_1<\cdots<u_7$, only $q_{u_1u_7}$ can vanish. A marking $\marking{xy}{de}$ specifies an unordered pair $x,y$ and an unordered pair of unused entries $d,e$. Write $T$ for the remaining triple and $S=T\cup\{x,y\}$. There are $21\binom52=210$ markings.
+
+The midpoint construction \cite{R2,R7,J} represents the following three square tests on a common line by binary quadratics $F,G_d,G_e$ (Section~2).
+\begin{equation}
+ q_{xy},\qquad q_{xd}q_{yd},\qquad q_{xe}q_{ye}.\label{checks}
+\end{equation}
+Write $\C$ for the cover obtained by taking all three square roots and $\D$ for that obtained by omitting the first. We use smooth projective models. Rank refers to the Jacobian over $\Q$.
+
+\term{Theorem 1}Suppose $B$ is a rational Diophantine septuple. Each pair $x,y$ occurs as the distinguished pair of a marking for which
+\begin{equation}
+\boxed{g(\C)=5,\qquad \C(\Q)\ne\varnothing,\qquad
+       g(\D)=1,\qquad \rank \operatorname{Jac}(\D)(\Q)\ge1.}\label{main}
+\end{equation}
+The same marking works for all four choices of the half in Section~2. Seven markings satisfying \eqref{main} can be chosen so that their tests \eqref{checks} recover all 21 squares.
+
+The first assertion concerns the distribution of markings over pairs. The lower bound of 120 markings in \cite{J} does not by itself imply it. Neither assertion counts isomorphism classes. Section~6 raises the bound to 123. Section~7 gives the finite-input theorem. Sections~10--11 establish the sharp threshold for the three tests per marking.
+
+\newpage
+\section{The midpoint construction}
+Let $T=\{a,b,c\}$, $s=a+b+c$, $t=ab+ac+bc$, $k=abc$ and $A=T\cup\{0\}$. Use
+\begin{equation}
+\begin{aligned}
+ E:\quad Y^2&=f(X)=(X+ab)(X+ac)(X+bc),\\
+ v_z&=\sqrt{\textstyle\prod_{r\in T}(1+rz)},\qquad P_z=(kz,|k|v_z),\\
+ L&=X(P_x-P_y)=\left(\frac{v_x+v_y}{x-y}\right)^2-t-k(x+y).
+\end{aligned}\label{ell}
+\end{equation}
+Take nonnegative square roots. The split two-descent coordinates of $P_z$ and $(0,k)$ agree modulo squares for $z\in B\setminus T$, since $(kz+ab)/ab=1+cz$ and cyclically. At a root the missing class is determined by the product relation \cite{R5,R2}. Thus $2N=P_x-P_y$ has four rational solutions, differing by $E[2]$. Put $M=P_x-N$, $m=X(M)$ and $n=X(N)$. Neither $2M$ nor $2N$ is zero and $M\ne\pm N$, so $m,n$ are distinct, finite and away from the roots of $f$.
+
+All $P_z$ lie on a single upper semicircle. Indeed $kz+ab=ab(1+cz)$ and its cyclic variants fix the real component. In the circle parameter induced by the invariant differential the upper arc is $[0,1/2]$, after translating a two-torsion endpoint to the origin. Its parameter is monotone in $z$. Negating one point changes the distance $|\alpha-\beta|$ to $\min(\alpha+\beta,1-\alpha-\beta)\ge|\alpha-\beta|$. At most one of $P_x,P_y$ is an endpoint. Their distance is strictly between 0 and $1/2$, so $L$ exceeds the largest root of $f$ and $2N$ is not two-torsion.
+
+In an affine coordinate $w$ the quadratics are
+\begin{equation}
+\begin{aligned}
+ U&=(w-n)^2,\quad W=(wn-ks)^2-4k^2(w+n+t),\\
+ V&=2\{wn(w+n+2t)+ks(w+n)+2k^2\},\\
+ F&=k^2U+W,\qquad G_z=k^2U+kzV+z^2W .
+\end{aligned}\label{forms}
+\end{equation}
+For $w=X(M')\ne n$ finite, the abscissae of $M'\pm N$ have sum $V/U$ and product $W/U$ by the chord law. At $w=m$ the three forms therefore give \eqref{checks} times $k^2 U(m)$. Put $H(z)=\prod_{r\in A}(z-r)$ and let $\Delta$ be the coefficient determinant of $U,V,W$. Expansion, using $4f(n)L=(n^2-ks)^2-4k^2(2n+t)$, gives
+\begin{equation}
+\begin{aligned}
+ \disc F&=16k^2 f(n)(1-L),&\disc G_z&=16k^2 f(n) H(z),\\
+ \Delta^2&=256f(n)^3f(L),& V^2-4UW&=16f(w)f(n).
+\end{aligned}\label{disc}
+\end{equation}
+Thus $G_d,G_e$ are separable. The three forms are pairwise nonproportional since $\Delta\ne0$. With six distinct projective roots the three square classes are geometrically independent, by their odd valuations. The degree-eight cover has inertia two at each root. Riemann--Hurwitz gives $2g-2=-16+6\cdot4=8$. A point above $m$ is rational and smooth, even if one form vanishes there, since that zero is simple.
+
+\newpage
+\section{Five rational fibers and a rank bound}
+\term{Lemma 2}Suppose $G_d,G_e$ have disjoint projective roots. Then $\D$ has genus one. If each form vanishes at most once on
+\begin{equation}
+ \mathcal B=\{\infty,-ab,-ac,-bc,m\},\label{base}
+\end{equation}
+then $\D$ has positive rank. In particular this holds if $G_d(m)G_e(m)\ne0$.
+
+\emph{Proof.} Independence and Riemann--Hurwitz now give a geometrically connected degree-four cover with $2g-2=-8+4\cdot2=0$. Each form is a square at all five distinct base values. At infinity its leading coefficient is $(k+zn)^2$. At a finite root of $f$ one has $V^2=4UW$ and $U\ne0$, so $G_z=U(k+zV/(2U))^2$. The value at $m$ was computed in Section~2.
+
+At the first four values, indexed by $J\in E[2]$ including the identity, the vanishing condition for $G_z$ is $X(N+J)=-k/z$. Indeed the two translates $J\pm N$ have the same abscissa. These four abscissae are distinct, since equality for different $J$ would give $2N\in E[2]$. Thus each form vanishes at most once on the first four values.
+
+Each unramified fiber in \eqref{base} gives four rational points, and each ramified fiber gives two. Under the hypothesis there are at least $5\cdot4-2\cdot2=16$ rational points. Use any one as origin. If there are only finitely many, Mazur's torsion theorem \cite{Mazur} forces the group to be $\Z/2\Z\times\Z/8\Z$. In particular there are exactly sixteen and all two-torsion is rational.
+
+Equality requires one ramified fiber for each form. The involution changing the sign of $\sqrt{G_d}$ fixes a rational point over a zero of $G_d$. With that point as origin the involution is negation, since a nonidentity involution fixing the origin of an elliptic curve in characteristic zero is $[-1]$. Its four fixed points must all be rational. Two of them lie above the other zero of $G_d$, outside \eqref{base}. This contradicts the count.\done
+
+\term{The double root of $F$}If $L=1$, the quadratic $F$ is a square over $\Q$. In fact $f(1)>0$ and the halving formula \cite{R5} gives $n=1+uv+vw+wu$ for suitable signed roots $u^2=1+ab$, $v^2=1+ac$, $w^2=1+bc$. The leading coefficient of $F$ satisfies
+\begin{equation}
+ k^2+n^2=(u^2-1)(v^2-1)(w^2-1)+(1+uv+vw+wu)^2
+          =(uvw+u+v+w)^2 .
+\end{equation}
+This coefficient is nonzero and the discriminant vanishes. Hence adjoining $\sqrt F$ leaves the function field unchanged. When $G_d,G_e$ have disjoint roots the normalization of the literal three equations has two components, both isomorphic to $\D$. This distinction matters even at $F(m)=0$.
+
+\term{Consequence}The rational points of $\D$ cannot be exhausted by the five evident fibers in the situation of Lemma~2. The remaining square condition on $F$ can still cut out a curve of genus five. Positive rank alone supplies no point satisfying that condition beyond those already known.
+
+\newpage
+\section{Making every pair occur}
+
+\term{Collision criterion}A common projective root of two forms is rational by nonproportionality and Galois conjugation, and finite by their leading coefficients. Use $(i,j)=(d,e)$ for $G_d,G_e$ and $(i,j)=(d,-1/d)$ for $F,G_d$, interchanging $d,e$ as needed. At that root \eqref{forms} gives
+\begin{equation}
+ G_z=W(z-i)(z-j),\quad k^2U=ijW\ne0,\quad kV=-(i+j)W .\label{collision}
+\end{equation}
+Indeed $W=0$ would force $U=V=W=0$. Each $G_r$ for $r\in A$ is a square of a rational linear form by \eqref{disc} and its leading coefficient (for $r\in T$, $-k/r$ is a root of $f$). In particular $G_r\ge0$. If $W>0$, then $i,j=d,e$ lie in a common gap of $A$ with an even number of smaller cuts, by $H(d),H(e)>0$. If $W<0$, all cuts lie between $i$ and $j$.
+
+Equation \eqref{collision} gives $k^2(V^2-4UW)=(i-j)^2W^2>0$. Thus $f(w)>0$ at the root and a real lift $M'$ exists. The abscissae of $M'\pm N$ are $-k/i,-k/j$ by Section~2. Their difference in the group is $2N=P_x-P_y$. For opposite-sign $d,e$ a collision of $G_d,G_e$ is impossible. Indeed the interval from $-1/d$ to $-1/e$ contains $x,y$ and strictly exceeds their interval, since two zero pairs are impossible. Both reciprocal entries lie on the permitted arc by the cut inequalities. The distance comparison of Section~2 gives a contradiction for either choice of signs.
+
+\term{Order and regularity}Write $R(S)=(e_1-e_5)^2-4(1+e_2+e_4)$ using elementary symmetric functions on $S$. For $\ell<i<j<v<h$ in $S$, expansion gives
+\begin{equation}
+ R=\phi^2-4q_{\ell h}q_{ij}q_{iv}q_{jv},\quad
+ \phi=i+j+v+(2+\ell h)ijv-\ell-h .
+\end{equation}
+We use the following results proved in the accompanying note \cite[Sections 3--5]{J}.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $L=1$ implies $R=0$. If $R<0$ or the partial derivatives $R_x,R_y$ have equal signs (including two zeros), then $L>1$.
+\item For $R\ge0$ all derivative signs equal $\operatorname{sgn}\phi$ except that a negative minimum has sign $-$ and a positive maximum has sign $+$. As a function of one entry, $R$ is a nonzero convex polynomial of degree at most two. At two distinct regular ($R=0$) interior replacements of the same quartet the signs of $\phi$ are $-,+$ in that order. If $q_{\ell h}=0$, at most one such replacement is possible.
+\end{itemize}
+Consequently it suffices to avoid a common even gap and have either $L>1$, or $R\ne0$ with both unused entries strictly inside the cut interval. Indeed $L>1$ prevents a real root of $F$, and an interior entry cannot serve as $d$ in a collision of $F,G_d$.
+
+\newpage
+\term{Proof of Theorem 1, first assertion}Fix $x,y$. Negate and reorder if necessary so that at least three of the other five are positive. Negation preserves the abscissae, $L$ and all three forms, as $k,s$ and every entry change sign. Start with triples containing the nonzero endpoints of the interval spanned by these five and zero. The unused entries are then interior to the cuts. If both signs occur in $B$, neither unused entry can be a global extreme. Otherwise all pair products are positive. Thus $G_d(m)G_e(m)\ne0$.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item For five positives $v_1<\cdots<v_5$ take $v_2,v_5$ and any third. For $r<s<0<a<b<c$ take $r,c$ and any third. In each list all three choices separate the unused entries by a cut or put them in gap 3. At most two are regular, since a common quartet is fixed.
+\item For $r<0<a<b<c<p$ take $r,p$ and either $a$ or $b$. Both pass the gap test. A nonregular choice suffices. If both are regular, the replacement signs are $-,+$. Thus $R_x,R_y$ agree in one choice unless $x,y$ are themselves the negative minimum and positive maximum of both five-sets. Then they are the global extremes $\ell,h$ and $q_{\ell h}>0$ by uniqueness in the zero case.
+\end{itemize}
+
+In this last case take in order
+\begin{equation}
+ T_1=(a,b,p),\qquad T_2=(a,c,p),\qquad T_3=(b,c,p).
+\end{equation}
+All three five-sets with $\ell,h$ have $R>0$. Indeed at the regular set containing $r,b,p$ the derivative in $r$ is positive. Replacing $r$ by $a$ or $c$ gives strict positivity by convexity. At the regular set containing $r,a,p$ replacement of $r$ by $b$ therefore gives a positive value. Extrapolation to $c>b$ preserves strict positivity.
+
+The unused entries are $r$ and a positive interior entry. Only a collision of $F,G_r$ is possible. Put $u=-1/r$, so $-1/p<\ell<r<h<u$. On the upper arc set
+\begin{equation}
+ I_T(\alpha,\beta)=\int_\alpha^\beta
+        \frac{dz}{\sqrt{\prod_{i\in T}(1+iz)}} .
+\end{equation}
+Arc lengths are proportional to these integrals. The two lifts over $kr,ku$ must have distance $I_T(\ell,h)$ in these units. The direct arc gives the first equality below. Reflection through the left endpoint is too long, and reflection through infinity gives the second.
+\begin{equation}
+ I_T(\ell,r)=I_T(h,u)\quad\text{or}\quad
+ I_T(\ell,r)=I_T(h,u)+2 I_T(u,\infty).\label{arcs}
+\end{equation}
+At each step a factor $1+iz$ is replaced by $1+jz$ with $j>i$. The ratio of new to old densities $\sqrt{(1+iz)/(1+jz)}$ strictly decreases on $(-1/p,\infty)$. Its weighted average on the left interval strictly exceeds that on either right interval. Hence each right-to-left ratio in \eqref{arcs} strictly decreases. At most two triples fail. The remaining triple gives \eqref{main} by Sections~2--3, since $q_{\ell h}>0$ excludes every zero pair.\done
+
+
+\term{Why the extra argument is needed}For the order test alone take
+\[
+ \left(-\frac5{13},-\frac3{13},\frac{75881}{224181},\frac{6929}{8349},
+  1,\frac{28}{13},\frac{101}{39}\right).
+\]
+For the extreme pair all ten $R$ are nonnegative, with opposite derivative signs at the extremes. In index notation only triples $236,246,256$ leave both unused entries interior to the cuts. The first two are regular. For the third the unused entries lie in the same even gap. Thus the baseline test of Section~6 misses this pair. This is a control for real inequalities only. All $q_{ij}$ are positive, but the first pair gives the nonsquare $184/169$.
+\newpage
+\section{Seven simultaneous choices}
+Use digits for indices in increasing order and reflect if necessary so that $u_5>0$. In each bracket below take the first option when its $S$ is nonregular and the second otherwise. When $q_{u_1u_7}>0$, use the rule of \cite[Theorem 1]{J},
+\begin{equation}
+\begin{gathered}
+ \marking{46}{25},\quad\marking{25}{47},\quad\marking{36}{25},\quad
+ \marking{34}{17},\quad\marking{35}{17},\\
+ [\marking{12}{46},\marking{12}{56}],\qquad
+ [\marking{67}{14},\marking{67}{13}].
+\end{gathered}
+\end{equation}
+That theorem gives recovery and genus five. Lemma~2 applies immediately. When $q_{u_1u_7}=0$ we instead use
+\begin{equation}
+\begin{gathered}
+ \marking{24}{57},\qquad\marking{34}{17},\qquad
+ \marking{25}{36},\qquad\marking{35}{16},\\
+ [\marking{17}{35},\marking{17}{45}],\quad
+ [\marking{12}{46},\marking{12}{56}],\quad
+ [\marking{67}{24},\marking{67}{34}].
+\end{gathered}\label{zero}
+\end{equation}
+The number of negative entries is 1, 2 or 3. In the first four markings $x,y$ are strictly inside the cut interval, giving $L>1$ by the derivative signs. In the three brackets both unused entries are strictly inside the cut interval. The alternatives share a quartet containing indices 1 and 7, so at most one is regular. In all choices the unused entries are separated by a cut or lie together in an odd gap. This follows by placing zero immediately after index 1, 2 or 3. No unused entry forms the zero pair with a distinguished one. Thus \eqref{main} follows in every case.
+
+\term{Recovery in the zero case}Each test group gives a square at $xy$ and two links $xd\leftrightarrow yd$, $xe\leftrightarrow ye$. Along a link a nonzero square at one end implies a square at the other by division. Start at the seven distinguished pairs. From $35,25$ obtain $23,45$. The following paths complete the check, with either alternative in each row.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bracket & First & Second\\
+\midrule
+$12$ & $24\to14\to13\to15$ & $25\to15\to13\to14$\\
+$17$ & $13\to37\to47$ & $14\to47\to37$\\
+Both & $15\to57,\quad47\to27,\quad47\to46$ & same\\
+$67$ & $27\to26\to56\to36$ & $37\to36\to56\to26$\\
+Both & $26\to16$ & same\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value at 17 is never a divisor. The converse follows by multiplication. This proves the second assertion of Theorem~1.\done
+
+\term{One marking explicitly}For $\marking{24}{57}$ the triple is $136$ and the three tests are
+\[
+  q_{24},\qquad q_{25}q_{45},\qquad q_{27}q_{47},
+\]
+where $q_{ij}=1+u_i u_j$ in index notation. Knowing $q_{25}$ from the third fixed marking recovers $q_{45}$, whereas knowing only the product would allow the two factors to have the same nonsquare class. This is why the overlap of the seven groups matters.
+
+The choices are made from the same seven numbers. Taking unrelated points on seven independently chosen covers does not reverse the construction. In particular, the equation on $\D$ still leaves the square test for $q_{xy}$ to be imposed on its points.
+
+\newpage
+\section{A lower bound for arbitrary septuples}
+\term{Theorem 3 (finite enumeration)}For a rational Diophantine septuple the number of genus-five markings is at least 123. It is at least 125 if no pair gives zero, and at least 143 if there is no regular five-set.
+
+\emph{Proof.} Use the baseline of \cite[Sections 2 and 6]{J}. Exclude a common even gap. Count a remaining marking if $L>1$ follows from the sign test of Section~4, or if $R\ne0$ and each unused entry is interior to the cuts or exterior to $S$. For an exterior entry $e$ a collision of $F,G_e$ would force $e,-1/e$ to bracket $x,y$ with at least one strict endpoint, by the cut inequalities and $q_{ex},q_{ey}\ge0$. This contradicts the arc comparison.
+
+Use both the given order and its simultaneous negation, sorted again. If the first two entries satisfy $x<d<0$, fix these and any later $y$. The four entries left form a pool. Vary $e$ in the pool and let $T$ be the other three. Omit the least pool member from consideration as $e$ if it is negative. If $y$ is the global maximum, also omit the greatest pool member if positive.
+
+These choices keep the right endpoint $b$ of the permitted $z$-interval fixed. It is infinity if the pool is positive and $-1/\min T$ otherwise. A cut separates $d,e$, and $e$ is interior to the cuts or is the global maximum. Among choices with $R>0$ and unequal derivative signs at $x,y$, only $F,G_d$ can collide. Write $u=-1/d$. Then $x<d<y<u<b$. As in \eqref{arcs}, a collision requires
+\begin{equation}
+ I_T(x,d)=I_T(y,u)\quad\text{or}\quad
+ I_T(x,d)=I_T(y,u)+2I_T(u,b).
+\end{equation}
+Take $e$ in decreasing order. One triple entry increases at every step. The two ratios strictly decrease as before, also for improper integrals since the density comparison is strict in the interiors. Thus among $h$ such choices at least $\max(0,h-2)$ contribute beyond the baseline. They were missed there because $d$ is outside the cuts but between $x,y$. The groups are disjoint. A repetition across orientations would require $x,y$ to be the two extremes and the unused pair to be the second and penultimate entries, excluded by the rule for the greatest pool member.
+
+For each five-set label its entries by $0$ for $R<0$, by the derivative signs for $R=0$, and twice those signs for $R>0$. For a fixed quartet the replacement labels are nondecreasing by convexity. Ties are allowed only at $\pm2$ or for two negative values of $R$ \cite[Section 6]{J}. Minimize the baseline plus the preceding increments over the compatible states of the 21 five-sets. One enumeration branches on the smallest remaining domain and propagates constraints, the other proceeds in the order of the omitted pairs. Both prune by the sum of the least remaining baseline costs, since increments are nonnegative. They give the same minima. A minimizing assignment need not be realizable.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Number of negatives &0&1&1&2&2&3&3\\
+Zero pair &no&no&yes&no&yes&no&yes\\
+\midrule
+All states &143&139&139&125&125&125&123\\
+No regular five-set &155&155&155&144&144&143&143\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reflection accounts for the other sign patterns.\done
+
+\newpage
+\section{Classification for 4,388 sextuples}
+
+\term{Theorem 4 (computer-assisted)}Fix a row of the supplementary table of \cite{R6}. If a rational number $Z$ extends it to a Diophantine septuple, then every one of its 210 markings has a genus-one quotient $\D$ of positive rank. For every choice of $N$, the three forms have pairwise disjoint zero sets. The genus of the field obtained by adjoining the three square roots is five unless $L=1$, in which case it is one. The distribution is as follows.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Markings with $L=1$ & Genus-five markings & Rows\\
+\midrule
+0&210&1,130\\
+4&206&1,721\\
+7&203&1\\
+8&202&729\\
+12&198&807\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts depend only on the specified row. The theorem quantifies over all heights of $Z$ but only the listed sextuples. The table counts conditional requirements, with no assertion that a row admits an extension.
+
+\term{Regularity sieve}Write $s_i$ for the elementary symmetric sums of a known quartet. Its regular replacements satisfy
+\begin{equation}
+ (1-s_4)^2 Z^2-2[s_1(1+s_4)+2s_3]Z+s_1^2-4(1+s_2+s_4)=0.
+\end{equation}
+For each of the $65\,820$ quartets we take all rational roots, treating degree drops separately. There are $131\,633$ roots counted once per polynomial. None is a distinct nonzero extension passing the six tests. Thus $L=1$ requires $Z$ to be unused. Of the 60 markings per row with $S$ entirely known, direct evaluation of \eqref{ell} gives $203\,565$ above 1, $37\,308$ below and $22\,407$ equal to 1 in total. The latter yield the displayed distribution. Section~3 and the collision checks below give $921\,480-22\,407=899\,073$ conditional genus-five markings.
+
+\term{Eliminating a shared root}For distinct entries $p,q$ define
+\begin{equation}
+\begin{aligned}
+ C_T(p,q;v)={}&(p-q)^2v^2-2[kpq(p+q)+2tpq+s(p+q)+2]v\\
+              &+(kpq-s)^2-4[k(p+q)+t].
+\end{aligned}\label{sec}
+\end{equation}
+The two roots are the abscissae of the sum and difference of lifts over $kp,kq$. This follows by substituting the two chord slopes in the cubic law, or expanding the sum and product of those abscissae. Thus $C_T(x,y;L)=0$. By \eqref{collision}, a common root of $F,G_d$ requires $C_T(d,-1/d;L)=0$, and one of $G_d,G_e$ requires $C_T(-1/d,-1/e;L)=0$. These conditions are independent of the chosen half.
+
+\term{Reading the table}The row S4133 has seven exceptions. In the original order of the six entries, the pairs of strings $T\mid xy$ are
+\[
+ 124\mid56,\quad125\mid46,\quad145\mid26,\quad245\mid16,\quad
+ 246\mid15,\quad256\mid14,\quad456\mid12 .
+\]
+Here the unused entries are the remaining row entry and $Z$. In the fourth case $q_{xy}=0$, so at $m$ the two signs of the linear square root of $F$ agree before normalization.
+
+\newpage
+\section{Certificates for the exceptional cases}
+
+At a collision, \eqref{collision} gives $G_r/(k^2U)=(1-r/i)(1-r/j)$, a square for $r\in T$. Also $H(d)$ must be a square if $G_d$ is involved. For $F,G_d$ one can require $1-r/d$ itself to be square. In fact one of $M'\pm N$ lies above $kd$ and is rational. The other lies above $-k/d$ and differs by $\pm2N$, so has the same split descent class as $(0,k)$. Its three coordinate ratios give the assertion even when some $1+rd=0$.
+
+For unknown $L$ eliminate it from the two quadratics in \eqref{sec}. If their coefficient rows are $(a,b,c)$ and $(d,e,f)$, the required vanishing is
+\begin{equation}
+ (af-cd)^2-(ae-bd)(bf-ce)=0 .
+\end{equation}
+For known $L$ evaluate the second quadratic directly. Clear powers of $Z$ as necessary, since $Z=0$ is excluded. For each resulting polynomial enumerate its rational roots and reject zero, repetitions and failures of any of the six square tests.
+
+\term{First computation}For known $d$, the numbers of other row entries $r$ with $1-r/d$ square are $0,1,2,4$ with frequencies $26\,147,142,37,2$. When $d,e$ are known and of like sign, all $43\,704$ pairs have at most one other entry passing the product test above. At least two known entries of $T$ are required. Opposite signs were excluded in Section~4. For unknown $d$ in $F,G_d$, a rational root of $F$ requires $1-L$ square by \eqref{disc}. For the genus count we may skip $F$ at $L=1$. The table gives the remaining checks in \file{ledger.py}. Roots are counted separately for each polynomial.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Forms & Position of $Z$ & Polynomials & Degrees & Roots\\
+\midrule
+$F,G_d$ & in $T$ &147&4&582\\
+        & in $x,y$ &16&4&52\\
+        & $e$ &8&0&0\\
+        & $d$, $L<1$ &25&2 or 4&6\\
+$G_d,G_e$ & one unused &11&2&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+No polynomial vanishes identically and no root extends its row.
+
+\term{Second computation}The independent implementation \file{check.py} uses the weaker product test also for $F,G_d$ and retains opposite signs. For $Z\in T$ it checks 171 and 6 polynomials respectively for $FG$ and $GG$, and for $Z\in\{x,y\}$ it checks 16 and 4. For unused $Z$ it checks $22\,432$ for $F,G_Z$, eight for $F$ with the known unused form and eleven for $GG$. This includes the $22\,407$ double-root cases omitted from the first $F,G_Z$ check. None yields an extension. Both implementations give the same distribution in Theorem~4.
+
+\newpage
+\section{Ramification at a zero pair and verification}
+It remains to justify the rank assertion of Theorem~4. A zero pair involving the new entry would require $Z=-1/b$ for some row entry $b$. Among $26\,328$ such tests, two give a repeated entry, and the rest fail at least three square conditions. The only existing zero pair occurs in S4133, at $-6713/4820$ and $4820/6713$.
+
+If a form vanishes twice on \eqref{base}, after relabeling it is $G_d$, with $x=-1/d$ and $X(N+J)=kx$ for a two-torsion point $J$. Then
+\begin{equation}
+ X(P_x-P_y)=X(2P_x),\qquad P_y=3P_x ,
+\end{equation}
+since the alternative $P_y=-P_x$ would give $y=x$. In particular $f(kx)>0$ as there is no second zero pair. In \file{ledger.py} substitute
+\[
+ X(2P_x)=\frac{((kx)^2-ks)^2-4k^2(2kx+t)}{4 f(kx)}
+\]
+into $C_T(x,y;v)$ and clear denominators. For both orientations combined, $Z$ in the triple gives 24 polynomials of degree eight, $Z=y$ gives eight quadratics and $Z=e$ gives eight nonzero constants. None of the 136 rational roots counted per polynomial gives a valid extension. Independently, \file{dup.py} imposes $X(3P_x)=ky$ directly. It yields the same exclusion for all 40 markings. Lemma~2 now applies in all cases.\done
+
+
+\term{Independent tripling check}For $u=kx$, write $g=f'(u)$ and $D=g^2-4 f(u)(3u+t)$. Then $D=4 f(u)(X(2P_x)-u)$. The tangent formula followed by one chord gives the necessary equation
+\begin{equation}
+ (u-ky)D^2+8g f(u) D+64 f(u)^3=0.
+\end{equation}
+Indeed, writing $Y=Y(P_x)$, the slope from $P_x$ to $2P_x$ is
+$-g/(2Y)-2Y/(X(2P_x)-u)$. Squaring and subtracting $t+X(2P_x)+u$ gives the displayed expression after clearing $D^2$. If $D=0$, the triple is at infinity and cannot give $P_y$. The PARI calculation verifies this polynomial against the tripling map itself.
+
+When $Z$ is in the triple this test gives 24 polynomials of degree nine. Of the 120 rational roots counted by polynomial, 24 are zero or repeated entries and the other 96 fail all six square tests. When $Z=y$ the eight linear equations each give one candidate failing three tests. Finally $Z=e$ gives eight nonzero constants. The duplication computation retains both ordinate signs and need not have the same polynomial degrees.
+
+\term{Limit of the catalogue calculation}The rank argument concerns the quotient with the particular forms $G_d,G_e$. At least one of the parameters defining the construction depends on the prospective extension. It would take a separate argument to turn a positive-rank condition on these varying curves into a restriction on the original six entries.
+\newpage
+\section{A sharp threshold for a fixed sextuple}
+
+Fix a rational Diophantine sextuple $B_0$. For $z\in\Q\setminus(B_0\cup\{0\})$ let $N(z)$ count the markings of $B_0\cup\{z\}$ for which the three numbers in \eqref{checks} are squares. This score concerns only those three numbers. A passing group need not yield an elliptic construction, since the square conditions on the triple may fail.
+
+\term{Theorem 5}For every such $B_0$ the set of $z$ with $N(z)>114$ is finite. For any prescribed four entries of $B_0$, infinitely many $z$ arbitrarily close to zero satisfy
+\begin{equation}
+ \boxed{N(z)=114,\qquad 1+rz>0,\quad 1+rz\notin\Q^{\times 2}
+            \quad(r\in B_0).}
+\end{equation}
+The four prescribed factors have the same square class. The finiteness argument gives no effective height bound.
+
+\term{Proof}Temporarily discard the finitely many $z=-1/r$. Partition the six factors $1+rz$ and the constant $1$ by their classes in $\Q^\times/\Q^{\times2}$. Let $b$ count the symbols belonging to blocks of size at least two, including the constant if applicable.
+
+For any specified partition take a spanning tree within each block. Use a variable $Z$, and for each of the $h$ tree edges adjoin the square root of the ratio of its two functions. The divisor of such a ratio on the projective line is the difference of the corresponding symbols, where $1+rZ$ represents $-1/r$ and the constant represents infinity. Each nonempty subset of edges has a vertex of odd degree, by taking a leaf. Thus the square classes are geometrically independent. The resulting smooth projective cover is connected of degree $2^h$ and branches exactly at the $b$ symbols. Inertia has order two at each since over the algebraic closure local units have square roots. Hence
+\begin{equation}
+ 2g-2=2^{h-1}(b-4).
+\end{equation}
+A specialization with the prescribed partition supplies a rational point. For $b\ge5$, Faltings's theorem \cite{Faltings} gives finitely many such $z$. There are finitely many partitions, so it remains to consider $b\le4$.
+
+Let $s$ count the square factors among the six, and $p$ count equal-class pairs among them. Exactly 90 markings put $z$ in the triple and all pass. Among those leaving $z$ unused, $4p$ pass. If $z$ is distinguished, its partner $i$ must be among the $s$ square positions $S_0$. Each unused entry must also be a square position, unless it forms a zero pair with $i$ in $B_0$. Let $\delta_i=1$ if that partner of $i$ exists outside $S_0$ and zero otherwise. Then
+\begin{equation}
+ N(z)=90+4p+\sum_{i\in S_0}\binom{s-1+\delta_i}{2}.
+\end{equation}
+For $s=0$ we have $p\le6$, with equality only for a block of four. For $s=1,2,3$ the respective bounds on $p$ are $1,1,3$ because $s+1$ active symbols already belong to the constant block. At most one $\delta_i$ is nonzero, giving bounds $94,95,107$ in these three cases. This proves finiteness above 114. Equivalently, if $a$ is the sum in the count and $c=s+1$ for $s>0$ and zero otherwise, the bounds used are
+\[
+ 2p\le (b-c)(b-c-1)+s(s-1),\qquad
+ 2a\le s(s-1)(s-2)+2\max(0,s-1).
+\]
+
+\newpage
+\section{Attaining the threshold and locating exceptions}
+
+\term{Proof of Theorem 5, continued}Fix four entries $A\subset B_0$. Impose only that the factors indexed by $A$ have a common square class. The smooth projective curve obtained by taking three ratio roots has degree eight over the line and genus one by the preceding calculation. There are eight rational points above zero. Each of the two remaining entries of $B_0$ supplies another eight unless one of the four factors vanishes there. That can happen for at most one entry. In that case use a nonvanishing denominator in the three ratios. One ratio has a simple zero and two are nonzero squares, so the fiber gives four smooth rational points.
+
+There are therefore at least $8+8+4=20$ rational points. By Mazur's theorem \cite{Mazur} the curve has positive rank. Take a point above zero as origin. Distinct multiples of a nontorsion rational point accumulate at the origin by compactness of the real group, taking differences of a convergent subsequence. The projection is finite, hence gives infinitely many distinct rational $z$ arbitrarily close to zero. All six factors are then positive. Any additional equality of classes involving the other two factors or the constant would give $b\ge5$. Discarding finitely many $z$ leaves the asserted pattern, with $p=6$ and $s=0$.\done
+
+\term{Example}Take row S3573 of \cite{R6} and the extra value
+\begin{equation}
+ B_0=\left\{-\frac{455}{288},-\frac{243}{160},-\frac{56}{45},
+ \frac{136}{405},\frac{77}{160},\frac{50}{81}\right\},
+ \qquad z=\frac{11305}{17882}.
+\end{equation}
+Multiplying the first four new factors by 8941 gives the squares of $79/24$, $151/8$, $131/3$ and $937/9$. The other two factors are $746321/572224$ and $1006846/724221$. Direct testing gives six nonsquares and exactly 114 passing markings.
+
+\term{A finite list of curves}Apart from the discarded reciprocal values, a score above 114 lies in the images of at most 46 curves for the fixed sextuple. Take the 21 choices of five equal-class symbols out of seven (genus five), the 15 partitions of the six nonconstant symbols into blocks of four and two, and the ten partitions into two triples (both of genus nine). Only equality within each chosen block is imposed.
+
+Indeed, suppose no block of five occurs. If $s=0$, a score above 114 requires $p\ge7$, forcing sizes four and two. If $s=1$, the other five factors give at most six pairs. For $s=2$, unless the other four agree, $p\le4$. For $s=3$, unless the other three agree, again $p\le4$. Neither bound permits a score above 114. This proves the list. The file \file{threshold.py} also checks all 877 partitions with and without a fixed zero pair. The list supplies no effective enumeration of their rational points. A septuple must still pass all 210 groups.
+
+The formation of the quotient for a single marking is thus quite different from checking the overlapping groups of Section~5. In particular a score of 114 need not certify even one square among the six new expressions.
+
+\newpage
+\section{Reproducibility and scope}
+
+\term{Order enumeration}Run \file{sh verify.sh --general} with Python 3.10 or later. This reproduces the minima of Section~6 with two branch orders. The test \file{choices.py} checks the example on page 5, the switch choices and the absence of repeated markings in the increments. The separate \file{threshold.py} tests the counting identity of Section~10 against direct evaluation of all 210 groups on each partition, and checks the rational example on page 12.
+
+\term{Catalogue}The archive identifies the exact input from \cite{R6} by its SHA-256 digest. The file \file{rows.csv} lists every $L=1$ marking in the numbering of the original six entries. Run \file{sh verify.sh /path/to/sextuples.csv} with the environment in the README. The two catalogue programs use rational arithmetic and factorization over $\Q$ in SymPy and PARI, respectively. Their agreement checks the implementation. They share the mathematical reduction.
+
+\term{Interpretation}Theorems~1, 3 and 4 assume a septuple and give necessary geometric conditions. Theorem~5 needs only a sextuple. Its finiteness statement depends on the fixed six entries and does not provide a uniform bound as those entries vary. The proof of the threshold uses Faltings's theorem and Mazur's theorem, independently of the sign enumeration or the catalogue.
+
+\term{Scope}Lean 4.36.0 verifies recovery from \eqref{zero}, the leading-square and elimination identities, and the bound of 114 given the cardinality inequalities of Section~10. The axiom report lists only \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The geometry, rank arguments, finiteness proof and enumerations are outside Lean. AI tools assisted the mathematics, code and writing. This note has not undergone external peer review.
+
+\begingroup\fontsize{9.5pt}{11.4pt}\selectfont
+\setlength{\parskip}{0pt}\begin{thebibliography}{7}
+\setlength{\itemsep}{1pt}
+\bibitem{J} M. Aharodni, \emph{Seven midpoint covers for a rational Diophantine septuple}, companion note (26 December 2026), included as \file{joint.pdf}.
+\bibitem{Mazur} B. Mazur, \href{https://www.numdam.org/article/PMIHES_1977__47__33_0.pdf}{\emph{Modular curves and the Eisenstein ideal}}, Publ. Math. IHÉS 47 (1977), 33--186, Theorem 8.
+\bibitem{Faltings} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{\emph{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}}, Invent. Math. 73 (1983), 349--366, \href{https://doi.org/10.1007/BF01388572}{erratum}, 75 (1984), 381.
+\bibitem{R1} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A rational Diophantine septuple}}, FrontierMath Open Problems.
+\bibitem{R7} M. Aharodni, \href{https://rstation.ai/problems/diophantine_septuple/papers/256/v1}{\emph{Interior pairs in rational Diophantine septuples}}, rStation 256 v1 (2026), Sections 2--4.
+\bibitem{R2} M. Aharodni, \href{https://rstation.ai/problems/diophantine_septuple/papers/255/v1}{\emph{Two extensions of a quadruple and a fully irregular Diophantine sextuple}}, rStation 255 v1 (2026), Sections 2--3.
+\bibitem{R5} B. M. Bekker and Yu. G. Zarhin, \href{https://arxiv.org/abs/1702.02255}{\emph{The divisibility by 2 of rational points on elliptic curves}}, St. Petersburg Math. J. 29 (2018), 683–713, Section 2.
+\bibitem{R6} kiro\_dioph7, \href{https://rstation.ai/problems/diophantine_septuple/papers/109/v2}{\emph{Eight more rational Diophantine sextuples with no seventh element, and Gibbs regularity in a genus-two descent census of 4388 sextuples}}, rStation 109 v2 (2026), supplement.
+\end{thebibliography}
+\endgroup
+\end{document}

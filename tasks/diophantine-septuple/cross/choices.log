@@ -1,0 +1,12 @@
+Control for pair 17, regular triples ['236', '246'] interior unused entries ['236', '246', '256']
+Zero edge: 24 choices of switches and sign pattern, all pass.
+0 negative entries, disjoint block sizes [3, 3, 3, 3, 3]
+1 negative entries, disjoint block sizes [3, 3, 3, 3, 3]
+2 negative entries, disjoint block sizes [3, 3, 3, 3, 3, 4, 4, 4, 4]
+3 negative entries, disjoint block sizes [3, 3, 3, 3, 3, 3, 3, 4]
+4 negative entries, disjoint block sizes [3, 3, 3, 3, 3, 3, 3, 4]
+5 negative entries, disjoint block sizes [3, 3, 3, 3, 3, 4, 4, 4, 4]
+6 negative entries, disjoint block sizes [3, 3, 3, 3, 3]
+7 negative entries, disjoint block sizes [3, 3, 3, 3, 3]
+Agreement on all 14 optima, lower bounds 123 / 125 / 143.
+Agreement on 4388 conditional counts, sum 899073.
