@@ -1,0 +1,12 @@
+indefinite tests rejected
+Local Pauli reconstruction PASS
+integer tensor power, two orderings PASS 175590 7.6
+transposed (2, 3, 4) denominator bits 508
+integer tensor power, two orderings PASS 175590 20.6
+transposed (2,) denominator bits 508
+integer tensor power, two orderings PASS 175590 34.8
+transposed (3, 4) denominator bits 508
+integer tensor power, two orderings PASS 175590 39.0
+integer tensor power, two orderings PASS 175590 42.1
+integer tensor power, two orderings PASS 175590 53.0
+P exact SHA256 604536be89cde62a69f563b88c310a79e423353ceb0f907c554fce81b93f8c8c
