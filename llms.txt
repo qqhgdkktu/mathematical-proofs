@@ -4,6 +4,10 @@
 
 ## Find and cite a manuscript
 
+- [Questions and scope](https://mikitaaharodni.com/research/index.md) — start with the problem statement, including smaller graph theory and number theory questions.
+- [Individual abstracts](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/README.md#find-a-paper-by-question) — each Abstract link opens a manuscript record with a citation and PDF. Change the final .html to .md for plain text.
+- [Research library](https://mikitaaharodni.com/research/papers.json) — match records by manuscript title or PDF content. Identifiers in the two catalogues can differ.
+
 - [Bibliography in CSL-JSON](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) — one record per manuscript, including title, author, issued date, language, keywords, abstract, archive and direct PDF URL.
 - [Problem catalogue](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/CONTENTS.md) — original questions, supporting material, related work and shorter notes outside the bibliography.
 - [Title index](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/README.md) — papers grouped by subject, working papers and Russian editions.

@@ -22,6 +22,16 @@ def check(records, readme, research_ref=None):
                 raise ValueError(f"Duplicate {field}: {value}")
 
     links = set(re.findall(r"\]\(([^)]+)\)", readme))
+    abstracts = {}
+    for line in readme.splitlines():
+        if "[Abstract](" not in line:
+            continue
+        pages = re.findall(r"\[Abstract\]\((https://mikitaaharodni\.com/papers/[^)]+\.html)\)", line)
+        if len(pages) != 1 or pages[0] in abstracts:
+            raise ValueError(f"Missing or duplicate abstract page: {line[:100]}")
+        abstracts[pages[0]] = set(re.findall(r"\]\(([^)]+\.pdf)\)", line))
+
+    matched = set()
     for item in records:
         for field in ("id", "title", "author", "issued", "abstract", "archive",
                       "genre", "language", "keyword", "URL"):
@@ -47,6 +57,12 @@ def check(records, readme, research_ref=None):
                     raise ValueError(f"Missing file: {path}")
         if not links.intersection(targets):
             raise ValueError(f"PDF not linked from README: {item['id']}")
+        pages = [page for page, pdfs in abstracts.items() if pdfs.intersection(targets)]
+        if len(pages) != 1 or pages[0] in matched:
+            raise ValueError(f"Expected a distinct abstract beside the PDF: {item['id']}")
+        matched.add(pages[0])
+    if matched != set(abstracts):
+        raise ValueError("Uncatalogued abstract link in README")
 
 
 if __name__ == "__main__":
@@ -55,6 +71,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     papers = json.loads((ROOT / "papers.json").read_text(encoding="utf-8"))
     check(papers, (ROOT / "README.md").read_text(encoding="utf-8"), args.research_ref)
-    print(f"{len(papers)} distinct records with PDF links in README")
+    print(f"{len(papers)} distinct records with PDF and abstract links in README")
     for archive, count in Counter(item["archive"] for item in papers).items():
         print(f"{archive}: {count}")
