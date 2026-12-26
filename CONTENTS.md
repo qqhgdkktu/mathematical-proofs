@@ -4,6 +4,10 @@
 
 Mikita Aharodni's preprints are grouped by the question they address. The links to the original repositories identify the earlier releases cited in the manuscripts.
 
+[Graph theory](#discrete-mathematics) · [Quantum information](#quantum-information) · [Number theory](#number-theory) · [Compartmental models](#structural-identifiability) · [Plain-text guide](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/llms.txt)
+
+For a paper title or a mathematical term, search the [full bibliography](papers.json). To search GitHub for a phrase in the front page, try `"rational Diophantine septuples" "Mikita Aharodni" in:readme`. The [author profile](https://orcid.org/0009-0004-6635-1169) connects the name to an ORCID iD.
+
 ## Discrete mathematics
 
 ### SubsetConnectivity and phylogenetic star covers
@@ -20,6 +24,14 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 - **Partial result.** A proposed construction handles any spine on at least two vertices with one or more leaves at each vertex. A label budget also covers some profiles with interior zeros.
 - **Verification.** The construction and both finite checks came from the same Codex session. The [upstream review](https://github.com/1337isnot1337/solved-conjectures/pull/2379#issuecomment-7710317267) reproduced the Python results. The all-orders argument still awaits independent mathematical review and has no Lean formalization.
 - **Materials.** [Problem page](tasks/gyarfas-lehel/) · [Argument and literature comparison](tasks/gyarfas-lehel/CATERPILLARS.md) · [Checks](tasks/gyarfas-lehel/#reproduction) · [Upstream discussion](https://github.com/1337isnot1337/solved-conjectures/issues/2327)
+
+### Removable matchings in cubic graphs
+
+[Chu and Fujita, Problem 5.2](https://arxiv.org/abs/2612.16664) asks how large a matching can be deleted while preserving 2-connectivity. The [preprint and supporting files](https://github.com/qqhgdkktu/cubic-matching) address 3-connected cubic graphs. The repository explains which steps have Lean proofs.
+
+### Coloring and complete graphs
+
+The [working notes](README.md#other-open-problems) cover [strong edge coloring](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/erdos-nesetril/README.md), [majority choice in digraphs](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/majority-three-coloring/README.md) and [the wild number of complete graphs](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/wild-number/README.md). Their hypotheses and unresolved cases are part of each statement.
 
 ## Quantum information
 
@@ -53,6 +65,8 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 - **Verification.** ⬜ Written self-audit and two finite computations. No independent review or Lean formalization.
 - **Materials.** [Problem and reproduction](tasks/triangular-split/) · [Proof and prior work](tasks/triangular-split/SPLIT.md) · [Source conjecture](https://arxiv.org/abs/2611.25270v1)
 
+The [height study](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/triangular-split/height/README.md) gives a separate bound and a finite computation for triangular pairs.
+
 ### Rational Diophantine septuples
 
 - **Question.** Does a rational Diophantine 7-tuple exist? A D(1)-septuple consists of seven distinct nonzero rational numbers such that the product of any two, plus one, is a rational square. All 21 pairs must qualify. Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
@@ -70,3 +84,17 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 - **Verification.** Written arguments, exact computations and selected Lean 4 proofs. The rank bounds, number fields and descent calculations require separate checks. Review to date includes AI-assisted audits.
 - **Materials.** [Problem page](tasks/diophantine-septuple/) · [Konavle proof](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) · [Russian summary](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.pdf) · [Word](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.docx?raw=true) · [Fixed sextuples](tasks/diophantine-septuple/unbounded/extensions.pdf) · [S3457](tasks/diophantine-septuple/rank3457/descent.pdf) · [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 - **Citation and provenance.** [Citation file](tasks/diophantine-septuple/CITATION.cff) · [Original repository](https://github.com/qqhgdkktu/diophantine-septuple) · [Author’s research page](https://mikitaaharodni.com/research/diophantine-septuple/)
+
+### Further work on Diophantine tuples
+
+- [Research branch papers](README.md#research-branch-papers) cover prime and composite hypotenuses, genus-one families, rank jumps, S3457 and height bounds. The [branch overview](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/README.md) gives the context for the individual computations.
+- [Additional preprints](README.md#rational-diophantine-tuples) concern the orbits of 13P, 15P and 17P, forbidden products and overlapping triples.
+- Shorter notes include [product triples and affine obstructions](tasks/diophantine-septuple/affine/README.md), [the 4,388-row corollary](tasks/diophantine-septuple/interior-catalogue/README.md) and [point descent for quadratic divisors](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/point3457/README.md).
+
+## Structural identifiability
+
+Can measurements at two sites in a catenary compartmental model recover the rates? The [three manuscripts](README.md#structural-identifiability-of-catenary-compartmental-models) cover a placement criterion, the multiplicity of positive solutions and a third measurement. The [source repository](https://github.com/qqhgdkktu/catenary-identifiability) documents the two-output result and its formalization.
+
+## Other research
+
+The [author’s research page](https://mikitaaharodni.com/research/) also lists student medical publications. A separate [cell-fate prediction study](https://github.com/qqhgdkktu/cell-fate-prediction) reports empirical results on microscopy data. These are outside the mathematical preprint bibliography.

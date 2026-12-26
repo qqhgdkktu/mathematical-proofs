@@ -22,7 +22,8 @@
     "language": "en",
     "abstract": "The proposed minimum is n − 2 spanning trees for n ≥ 4 when every nonempty vertex subset must induce a connected subgraph in at least one tree. The phylogenetic formulation concerns shortest cherry-picking sequences on a star. The general lower bound relies on a written topological argument.",
     "keyword": "SubsetConnectivity, phylogenetic star, cherry-picking sequences, spanning trees, algebraic topology",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-hybrid-five",
@@ -47,7 +48,9 @@
     "language": "ru",
     "abstract": "For arbitrary complex inputs and operators, the five-use threshold of the quadratic test satisfies q₃ ≤ q₅ < 0.221508. A separate four-copy test excludes neighbourhoods of equality states. The unassisted capacity threshold remains open.",
     "keyword": "qubit depolarizing channel, quadratic witness, C11, local stability, interval arithmetic, computer-assisted proof",
-    "URL": "https://github.com/qqhgdkktu/mathematical-proofs/blob/main/tasks/depolarizing-threshold/audit/update-20261220/README.md"
+    "URL": "https://mikitaaharodni.com/papers/depolarizing-threshold/2026-12-20/five-qubits.pdf",
+    "archive": "Mathematical Proofs (main)",
+    "note": "Verification at https://github.com/qqhgdkktu/mathematical-proofs/blob/main/tasks/depolarizing-threshold/audit/update-20261220/README.md"
   },
   {
     "id": "aharodni-2026-local-bounds-depolarizing",
@@ -72,7 +75,8 @@
     "language": "ru",
     "abstract": "For the unrestricted quadratic test, q₃ = q₄ ≤ q₅ < 0.221557. Near a critical triple on five uses and a pair of critical triples on six uses, the loss in threshold is bounded above and below by explicit multiples of the squared distance to the single-triple product family. Neither q₅ = q₃ nor the unrestricted capacity threshold is settled.",
     "keyword": "qubit depolarizing channel, quadratic witness, C11, local stability, interval arithmetic, computer-assisted proof",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/local-bounds-ru.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/local-bounds-ru.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-stabilizer-factors",
@@ -97,7 +101,9 @@
     "language": "en",
     "abstract": "For 3(1 − 1/√2)/4 ≤ q ≤ 3/4, adjoining any finite number of independent pure stabilizer factors with at most eight qubits each preserves the optimal transition ratio of a companion channel. The moment check covers 60,845 nonzero syndrome labels on 309 representatives. The paper also treats a single encoded qubit in stabilizer codes of lengths three to six.",
     "keyword": "qubit depolarizing channel, quadratic witness, C11, stabilizer states, computer-assisted proof",
-    "URL": "https://rstation.ai/problems/math/papers/169"
+    "URL": "https://mikitaaharodni.com/papers/depolarizing-threshold/2026-12-17/stabilizer-factors.pdf",
+    "archive": "Mathematical Proofs (main)",
+    "note": "Original preprint at https://rstation.ai/problems/math/papers/169"
   },
   {
     "id": "aharodni-2026-four-use-depolarizing",
@@ -122,7 +128,8 @@
     "language": "en",
     "abstract": "The four-use quadratic threshold equals the three-use threshold q₃ ≈ 0.22139222157712458 for arbitrary complex inputs and operators. The proof checks a singular certificate at the endpoint and corrects its residual on the complementary subspace. The unrestricted capacity threshold remains open.",
     "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/four-use-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/four-use-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-five-use-depolarizing",
@@ -147,7 +154,8 @@
     "language": "en",
     "abstract": "For the quadratic criterion, q₃ ≤ q₅ < 0.221702. The upper bound uses two stationarity equations and an integer certificate. Further checks cover product neighbourhoods, cyclic families and finite samples on five and six uses. Whether q₅ = q₃ is open.",
     "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/five-use-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/five-use-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-dicke-blocks",
@@ -172,7 +180,8 @@
     "language": "en",
     "abstract": "For total nonidentity Pauli probability q ≤ 0.2085, an explicit Dicke input has positive coherent information for every integer block length M ≥ 4.2 × 10¹³⁹. The calculation uses an amplitude expansion, a one-sided trace distance bound and interval spectra for a shifted comb. The minimum block length and the full capacity threshold remain open.",
     "keyword": "qubit depolarizing channel, Dicke states, C11, finite block length, coherent information, interval arithmetic",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-three-use-threshold",
@@ -197,7 +206,8 @@
     "language": "en",
     "abstract": "For arbitrary complex inputs the three-use quadratic test has the same threshold as the parity-restricted test, approximately 0.22139222157712458 in total Pauli error probability. The unrestricted quantum capacity threshold remains open.",
     "keyword": "qubit depolarizing channel, quantum capacity, C11, quadratic criterion, entanglement fidelity",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-three-use-parity",
@@ -222,7 +232,8 @@
     "language": "en",
     "abstract": "The optimum of Goel’s quadratic test with a first vector of definite parity in a local basis is algebraic of degree 174. An integer witness gives a lower bound on the capacity threshold via the transfer argument.",
     "keyword": "qubit depolarizing channel, C11, parity, quantum capacity, quadratic criterion",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-parity-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-parity-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-depolarizing-threshold",
@@ -247,7 +258,8 @@
     "language": "en",
     "abstract": "A spectral bound on coherent information and an explicit finite qubit block give a positive rate at total Pauli error probability 0.2085.",
     "keyword": "qubit depolarizing channel, C11, quantum capacity, Dicke states, coherent information",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/depolarizing-threshold-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/depolarizing-threshold-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-konavle-exclusion",
@@ -272,7 +284,8 @@
     "language": "en",
     "abstract": "The two square equations in the Konavle construction of Lasić and Claude have 32 rational affine solutions. Each yields a zero or repeated entry. The existence of a rational Diophantine septuple in general remains open.",
     "keyword": "Konavle, rational Diophantine septuple, FrontierMath, Hasse principle, Mordell–Weil sieve",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/konavle/konavle-exclusion.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/konavle/konavle-exclusion.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-konavle",
@@ -297,7 +310,8 @@
     "language": "en",
     "abstract": "Under the stated descent hypotheses, local signs and divisibility by powers of two reduce the Konavle problem to quartics. The classification treats all six quartics directly.",
     "keyword": "Konavle, rational Diophantine septuple, elliptic covers, descent",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/konavle.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/konavle.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-konavle-561",
@@ -322,7 +336,8 @@
     "language": "en",
     "abstract": "A reciprocity obstruction rules out a global point on the everywhere locally soluble quartic attached to class 32 over an octic field.",
     "keyword": "Konavle cover 561, Hasse principle, rational Diophantine septuple",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case561/konavle-561.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case561/konavle-561.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-konavle-769",
@@ -347,7 +362,8 @@
     "language": "en",
     "abstract": "A tangent product gives an obstruction to a global point on the genus-one quartic for class 96 on the Konavle cover 769.",
     "keyword": "Konavle cover 769, Hasse principle, rational Diophantine septuple",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case769/konavle-769.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case769/konavle-769.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-konavle-4096",
@@ -372,7 +388,8 @@
     "language": "en",
     "abstract": "Three quartics on the Konavle cover 4096 have points over every completion of an octic field and no point over the field itself.",
     "keyword": "Konavle cover 4096, Hasse principle, rational Diophantine septuple",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case4096/konavle-4096.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case4096/konavle-4096.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-diophantine-septuple",
@@ -397,7 +414,8 @@
     "language": "en",
     "abstract": "An elliptic curve rank condition obstructs the extension of rational Diophantine quadruples with equal outer gaps. The paper also gives a finite census of signed sextuples.",
     "keyword": "rational Diophantine septuple, elliptic curves, rank, height bounds, FrontierMath",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/diophantine-septuple-en.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/diophantine-septuple-en.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-prime-ratios",
@@ -422,7 +440,8 @@
     "language": "en",
     "abstract": "For a dense family of rational ratios q greater than one, no rational Diophantine quadruple has successive gaps proportional to 1, q − 1, 1.",
     "keyword": "rational Diophantine quadruples, elliptic curves, rank zero, prime ratios",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/prime-ratios.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/prime-ratios.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-antipodal",
@@ -447,7 +466,8 @@
     "language": "en",
     "abstract": "A fractional linear involution links extensions of one rational Diophantine quintuple to septuples. Congruences on elliptic factors bound the denominator of a further extension.",
     "keyword": "rational Diophantine septuple, antipodal quintuple, Mordell–Weil rank",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/general/antipodal.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/general/antipodal.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-four-cycles",
@@ -472,7 +492,8 @@
     "language": "en",
     "abstract": "Joining two entries whose complement is a regular quintuple gives a graph on seven vertices. A four-cycle forces this graph to have at most six edges.",
     "keyword": "rational Diophantine septuple, regular quintuples, four-cycles",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/irregular/four-cycles.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/irregular/four-cycles.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-regular-quintuples",
@@ -497,7 +518,8 @@
     "language": "en",
     "abstract": "The regular-quintuple graph of a rational Diophantine septuple can have seven edges only if it is a heptagon.",
     "keyword": "rational Diophantine septuple, regular quintuples, heptagon",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/theta/regular-quintuples.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/theta/regular-quintuples.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-heptagon",
@@ -522,7 +544,8 @@
     "language": "en",
     "abstract": "A 3-adic obstruction excludes the heptagon, giving at most six regular quintuples in any rational Diophantine septuple.",
     "keyword": "rational Diophantine septuple, regular quintuples, 3-adic obstruction",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/heptagon/heptagon.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/heptagon/heptagon.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-core",
@@ -547,7 +570,8 @@
     "language": "en",
     "abstract": "Any rational Diophantine septuple would contain a triple whose four remaining entries are all irregular extensions. At most one pair of them gives a regular quintuple with that triple.",
     "keyword": "rational Diophantine septuple, irregular extensions, common triple",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/core/core.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/core/core.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-last-pair",
@@ -572,7 +596,8 @@
     "language": "en",
     "abstract": "Seven primes must divide the reduced numerator of a possible nonzero seventh entry for the fixed rational Diophantine sextuple S3457.",
     "keyword": "rational Diophantine septuple, S3457, congruence sieve",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/last-pair/last-pair.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/last-pair/last-pair.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-extensions",
@@ -597,7 +622,8 @@
     "language": "en",
     "abstract": "The paper excludes nonzero extensions of 66 specified rational Diophantine sextuples without a height bound. It gives a numerator bound for S3457, whose extendibility remains open.",
     "keyword": "rational Diophantine septuple, Mordell–Weil sieve, S3457, S4133, FrontierMath",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/unbounded/extensions.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/unbounded/extensions.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-descent",
@@ -622,7 +648,8 @@
     "language": "en",
     "abstract": "For a possible extension of S3457 the relevant divisor class must be divisible by 4096 in the rational Jacobian of a genus-two curve. The paper also studies lifts to the four-Selmer group.",
     "keyword": "rational Diophantine septuple, S3457, genus-two Jacobian, Selmer group, descent",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/rank3457/descent.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/rank3457/descent.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-orbits",
@@ -647,7 +674,8 @@
     "language": "en",
     "abstract": "An extension of S3457 would require a reduced numerator with more than 10^10446 decimal digits and 83-adic logarithmic dimension 49 on the genus-49 Jacobian. The case remains open.",
     "keyword": "rational Diophantine septuple, S3457, torsion, elliptic orbits, 83-adic logarithms",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/torsion3457/orbits.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/torsion3457/orbits.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-eight-descent",
@@ -672,7 +700,8 @@
     "language": "en",
     "abstract": "For the genus-two Jacobian of the rational Diophantine sextuple S3457, a mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192 and the rational rank remains between one and three. An extension of the sextuple is neither exhibited nor excluded.",
     "keyword": "rational Diophantine septuple, S3457, genus two, Cassels–Tate pairing, 8-Selmer group",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-joint",
@@ -697,7 +726,8 @@
     "language": "en",
     "abstract": "Five fixed markings and two choices recover all 21 pair conditions on seven distinct nonzero rationals with nonnegative radicands. For a Diophantine septuple the seven associated midpoint covers have genus five and a rational point. The covers depend on the entries.",
     "keyword": "rational Diophantine septuple, midpoint covers, regular quintuples, genus five, simultaneous square conditions",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/joint/joint.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/joint/joint.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-cross",
@@ -722,7 +752,8 @@
     "language": "en",
     "abstract": "Every pair of a hypothetical septuple admits a genus-five marking with a positive-rank genus-one quotient. At least 123 of 210 markings have genus five. For any fixed sextuple, only finitely many candidates pass more than 114 groups of tests. Infinitely many pass exactly 114 while failing all six new pairs.",
     "keyword": "rational Diophantine septuple, elliptic curves, positive rank, genus five, Faltings theorem",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/cross/cross.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/cross/cross.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-above114",
@@ -747,7 +778,8 @@
     "language": "en",
     "abstract": "For each fixed sextuple, 21 genus-two curves cover all candidates that pass more than 114 groups of tests, including zeros of individual factors. The images can contain extra points. A separate descent treats 4,388 sextuples. On a different sextic quotient, 71 earlier point lists and 55 calculations using rank bounds account for 126 rows.",
     "keyword": "rational Diophantine septuple, genus two, square classes, Jacobian rank, rational points",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/above114/above114.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/above114/above114.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-height-gap",
@@ -772,7 +804,8 @@
     "language": "en",
     "abstract": "For S0836, S1007 and S3237, a nonzero solution of all six square conditions would require more than 10¹¹¹, 10⁹⁸ and 10¹⁴⁹ decimal digits in its reduced numerator, respectively. A Mordell–Weil sieve and a height argument on one rank-two Jacobian per row give the bounds without any denominator restriction. Existence for each of the three rows remains open.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, Mordell–Weil sieve, canonical height, S0836, S1007, S3237",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/height-gap/height-gap.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/height-gap/height-gap.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-p253-audit",
@@ -797,7 +830,8 @@
     "language": "en",
     "abstract": "The audit reproduces 23 exclusions in rStation 253 and proves that 17 further rational Diophantine sextuples cannot be extended by a seventh distinct nonzero rational. Together these results cover 40 of the 72 selected sextuples.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, rStation 253, genus-two quotients, height bounds",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/p253-audit/paired-heights.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/p253-audit/paired-heights.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-prime-signs",
@@ -822,7 +856,8 @@
     "language": "en",
     "abstract": "For each of 443 specified rational Diophantine sextuples, any seventh element must have at least six distinct prime divisors in its reduced numerator. This necessary condition has no height cutoff.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, prime divisors, reduced numerator, divisibility",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/prime-signs/prime-signs.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/prime-signs/prime-signs.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-interior-pairs",
@@ -847,7 +882,8 @@
     "language": "en",
     "abstract": "In any rational Diophantine septuple, at least 53 of the 210 choices of a triple and a complementary pair give genus-five curves with rational points. The proof uses the order of the entries and zero.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, interior pairs, order conditions, genus-five curves",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/interior-pairs/interior-pairs.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/interior-pairs/interior-pairs.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-six-pairs",
@@ -872,7 +908,8 @@
     "language": "en",
     "abstract": "In any rational Diophantine septuple, a single triple works for all six complementary pairs in the genus-five construction. This addendum strengthens Proposition 4 of rStation 255 and allows a zero radicand.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, extremal triple, complementary pairs, genus-five curves, rStation 255",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/six-pairs/six-pairs.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/six-pairs/six-pairs.pdf",
+    "archive": "Mathematical Proofs (main)"
   },
   {
     "id": "aharodni-2026-septuple-n5",
@@ -897,6 +934,1039 @@
     "language": "en",
     "abstract": "Of 60 marked regularity cases for the fixed sextuple N5, exactly four admit nonzero pairs, each unique up to order. The existence of a seventh entry remains open.",
     "keyword": "rational Diophantine septuple, rational Diophantine sextuple, N5, regular quintuples, irregular sextuples, extensions",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/n5/n5.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/n5/n5.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
+    "id": "aharodni-2026-c11-three-words",
+    "type": "manuscript",
+    "title": "Sharp three-word thresholds for the quadratic test of the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-words-en.pdf",
+    "abstract": "For three through eight uses, the quadratic threshold on inputs supported on at most three words in a common product basis is 0.22138994956120 < qW < 0.22138994956121. Dave Goel obtained this value for one W-state pair. I prove optimality in this class for arbitrary complex amplitudes and output matrices. The extended Russian note includes interval checks on 144 six-use inputs. The unrestricted capacity threshold remains open. OpenAI Codex contributed extensively to proofs, code, testing and writing. No external review or Lean formalization is claimed.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, three basis words, W state, Goel, quadratic test"
+  },
+  {
+    "id": "aharodni-2026-c11-filters",
+    "type": "manuscript",
+    "title": "Как может измениться знак на пяти кубитах",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-filters-ru.pdf",
+    "abstract": "Для пяти независимых использований деполяризующего канала получил q₃ ≤ q₅ < 0,221493956 для квадратичного критерия с произвольными комплексными входами и операторами. Если q₅ > q₃, то в одной граничной точке все пять локальных производных должны быть ненулевыми. Вывел совместную оценку этих производных. На шести кубитах интервальная проверка исключила выигрыш на 68 конкретных входах. Равенство q₅ = q₃ и общий порог квантовой пропускной способности остаются открытыми. Работу подготовил при существенном участии OpenAI Codex. Она пока не проходила независимую рецензию.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, five local filters, five-use upper bound"
+  },
+  {
+    "id": "aharodni-2026-c11-degree-two",
+    "type": "manuscript",
+    "title": "Точный порог для операторов степени до двух на пяти кубитах",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-degree-two-ru.pdf",
+    "abstract": "При пяти независимых использованиях деполяризующего канала разрешены произвольный комплексный вход и все одно- и двухкубитные члены оператора одновременно. В этом классе порог квадратичного критерия равен 3(1 − 1/√2)/4. При таком шуме нескалярный оператор даёт равенство для заданного чистого входа тогда и только тогда, когда вход является произведением хотя бы по одному из 15 разрезов. Для остальных входов приведена оценка через чистоты пар. Порог для произвольных пятикубитных операторов и порог квантовой пропускной способности остаются открытыми. Работа подготовлена при существенном участии OpenAI Codex и ожидает независимой проверки. В редакции от 26 декабря восстановил матрицу Грама в проверке нормы. Подтверждённая константа устойчивости равна 1/250000. Порог и случаи равенства сохранились.",
+    "original-date": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          23
+        ]
+      ]
+    },
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, degree-two operators, five qubits"
+  },
+  {
+    "id": "aharodni-2026-c11-pauli-weights",
+    "type": "manuscript",
+    "title": "Три обязательных веса Паули на пяти кубитах",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          23
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-pauli-weights-ru.pdf",
+    "abstract": "Для произвольного пятикубитного входа при q₃ всякий нескалярный оператор, дающий нуль или нарушение квадратичного критерия, должен одновременно содержать члены весов 1, 2 и 3. После удаления скалярной части на эти веса приходится соответственно более 45%, 4,1% и 2,05% квадрата нормы Гильберта–Шмидта. На шести кубитах интервальная проверка исключила улучшение для 144 фиксированных входов. Общие вопросы о пяти и шести использованиях остаются открытыми. Работа подготовлена при существенном участии OpenAI Codex и ожидает независимой проверки.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, Pauli weights, five qubits"
+  },
+  {
+    "id": "aharodni-2026-c11-radius",
+    "type": "manuscript",
+    "title": "Насколько запутанным должен быть контрпример на пяти кубитах",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          23
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-radius-ru.pdf",
+    "abstract": "Для квадратичного критерия получена граница q₃ ≤ q₅ < 0,22149396. Если чистое пятикубитное состояние находится на расстоянии не более 1,77 × 10⁻¹⁰ от произведения хотя бы по одному из 15 разрезов, оно не улучшает порог q₃. Для разрезов 2 + 3 достаточно радиуса 6,1 × 10⁻⁷. На шести кубитах проверены 414 записей. Равенство q₅ = q₃ и общий порог пропускной способности остаются открытыми. Работа подготовлена при существенном участии OpenAI Codex и ожидает независимой проверки.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, uniform radii, 15 cuts"
+  },
+  {
+    "id": "aharodni-2026-c11-products",
+    "type": "manuscript",
+    "title": "Где ещё возможно улучшение на пяти кубитах",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          23
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-products-ru.pdf",
+    "abstract": "Для произведения критической тройки и произвольной чистой пары получен достаточный радиус 1/1500. На шести кубитах локальное исключение улучшений охватывает разрезы 2 + 4 и 3 + 3. Рассмотрены произведения с несколькими критическими тройками. Промежуточная оценка q₅ < 0,221494056 уточнена в следующей записке. Работа подготовлена при существенном участии OpenAI Codex и ожидает независимой проверки.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, product inputs, critical triples"
+  },
+  {
+    "id": "aharodni-2026-c11-branches",
+    "type": "manuscript",
+    "title": "Когда запутывание двух троек не помогает",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          22
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-branches-ru.pdf",
+    "abstract": "Для квадратичного критерия получена граница q₅ < 0,221494076. На пяти кубитах доказана локальная оценка потерь для расстояний до 1/2025 от произведения критической тройки и пары. На шести кубитах показано существование окрестности всех произведений двух троек, где улучшения нет. Её общий радиус пока не вычислен. Результаты получены с помощью Codex и ожидают независимой проверки.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, local stability, two triples"
+  },
+  {
+    "id": "aharodni-2026-c11-quadratic",
+    "type": "manuscript",
+    "title": "Quadratic thresholds for four and five uses of the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/c11-quadratic-thresholds.pdf",
+    "abstract": "For Goel’s quadratic criterion a fourth use preserves the three-use threshold. An integer certificate and a variance estimate give q₅ < 0.221494976. Four six-qubit inputs lose strictly under every single-output deletion, yet none violates the criterion. The subsequent note improves the five-use upper bound. The threshold for positive quantum capacity remains open.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, four uses, five uses, quadratic thresholds"
+  },
+  {
+    "id": "aharodni-2026-denominator-primes",
+    "type": "manuscript",
+    "title": "Denominator primes in a family of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For each rational Diophantine sextuple in an elliptic orbit family, the primes admitting a local extension of negative valuation have density 1/32. For S3457 a stronger necessary test has density 301/55296 and all prime divisors of the denominator must be at least 47947.",
+    "keyword": "rational Diophantine septuple, S3457, denominator primes, elliptic curve, Chebotarev density",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/density3457/density.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-fixed-triple",
+    "type": "manuscript",
+    "title": "Rational Diophantine septuples through a fixed triple",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For a fixed rational Diophantine triple, infinitely many irregular quintuples containing it would give a Zariski dense set of rational points on a surface of general type. Non-density implies finiteness of septuples through the triple. Independently, an auxiliary function strengthens the numerator and denominator bounds for S3457.",
+    "keyword": "rational Diophantine septuple, S3457, irregular quintuple, Bombieri–Lang, elliptic curve, height bound",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/fixed-triple/triple.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-norm-lifts",
+    "type": "manuscript",
+    "title": "Explicit norm lifts in seven degree-32 fields for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For seven marked models of a covering attached to S3457, all 28 specified quartic square classes are norms modulo squares from the corresponding fields of degree 32. The certificates also give a partial product over 44 primes. This partial product depends on the choice of scale.",
+    "keyword": "rational Diophantine septuple, S3457, norm equations, multiquadratic fields, square classes",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/tower3457/norms.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-global-pairing",
+    "type": "manuscript",
+    "title": "A global Cassels–Tate pairing and the 16-Selmer group of the Jacobian attached to S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "The global product for an eight-torsion lift paired with a residual two-torsion class is positive. Among 437 retained places, 222 give a negative product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rational rank and the existence of a seventh entry are unresolved.",
+    "keyword": "rational Diophantine septuple, S3457, Cassels–Tate pairing, Selmer group, genus two Jacobian",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/global3457/pairing.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-relative-covers",
+    "type": "manuscript",
+    "title": "Relative covers and a norm obstruction for the next descent on S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For the next Cassels–Tate calculation, eight rational local tests distinguish 256 orbits of relative covers. An even residue-degree obstruction prevents the direct repetition of the previous multinorm construction. The 32-Selmer group remains unknown.",
+    "keyword": "rational Diophantine septuple, S3457, Selmer groups, Cassels–Tate pairing, relative covers",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/lift3457/lift.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-quadratic-fields",
+    "type": "manuscript",
+    "title": "Quadratic fields of rational divisor classes on the S3457 Jacobian",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "A quadratic field sieve leaves three possible radicands through ten billion for a rational class outside the known subspace modulo two. Three exclusions use Cassels–Tate pairings on quadratic twists. An independent coefficient bound exceeds ten to the power 42. The rank remains open.",
+    "keyword": "rational Diophantine septuple, S3457, rational divisors, genus two Jacobian, quadratic twists",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/divisor3457/fields.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-local-signs",
+    "type": "manuscript",
+    "title": "Local signs and quadratic divisors for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "Eight local signs select one orbit of sixteen-covers for S3457. A descent on conjugate points excludes all seven field and mask pairs left by the norm sieve up to absolute squarefree radicand ten billion. Twenty quadratic norm factors are given for the next Cassels–Tate computation. The value of that pairing and the existence of a seventh entry remain open.",
+    "keyword": "rational Diophantine septuple, S3457, Cassels–Tate pairing, Selmer groups, quadratic divisors, genus two Jacobian",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/sign3457/signals.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-degree-512-norms",
+    "type": "manuscript",
+    "title": "Degree-512 fields and norm equations for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "We give explicit equations and primitive elements for 264 labelled fields of degree 512. Under earlier descent hypotheses thirteen fields suffice for a rational multinorm criterion. Four proposed norm products match their targets at 701 finite places and at infinity, but all four fail at 5167. The four classes are independent modulo the norms generated by 408 tested elements. The next global pairing remains open.",
+    "keyword": "rational Diophantine septuple, S3457, genus two, norm equations, Cassels–Tate pairing, 32-descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/upper3457/fields.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-quadratic-heights",
+    "type": "manuscript",
+    "title": "Quadratic height obstructions for five rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "A comparison of two height slopes on an elliptic curve and a genus-two Jacobian excludes nonzero rational extensions of five fixed sextuples at every height. For S3457 the slopes are 22 and 56 modulo 83. The proof uses all six square conditions but only five factors in the genus-two equation. The general existence question remains open.",
+    "keyword": "rational Diophantine septuple, S3457, quadratic Chabauty, Mordell–Weil sieve, heights",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quadratic3457/quadratic.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-octic-norms",
+    "type": "manuscript",
+    "title": "Octic norm classes for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "We correct 156 octic factors by scalars in quartic subfields and reduce the intermediate lifting problem to 104 products of quadratic norms under the stated descent hypotheses. The next global pairing remains undetermined.",
+    "keyword": "rational Diophantine septuple, S3457, octic fields, norm equations",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ideals3457/ideals.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-successive-lifts",
+    "type": "manuscript",
+    "title": "Successive norm lifts for S3457 by prescribed prime ideals",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "We bound the auxiliary prime ideals needed to correct successive norm lifts. For one target two degree-sixteen lifts have equal octic norm. A local calculation at 2767 obstructs their uncorrected sum and difference at the next stage.",
+    "keyword": "rational Diophantine septuple, S3457, ray class groups, norm equations",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ray3457/ray.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-septuple-quotients",
+    "type": "manuscript",
+    "title": "A height criterion for rational sextuples and three genus-two quotients",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          17
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/three-quotients/quotients.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "A height comparison on an elliptic curve of rank one and a genus-two Jacobian of rank two rules out a nonzero extension at index 15. Omitting the first orbit entry gives incompatible slopes of 51 and 39 modulo 71. The three possible omissions yield pairwise geometrically nonisogenous Jacobians. The conditional calculation at index 13 is independent of the later proof by elliptic descent."
+  },
+  {
+    "id": "aharodni-2026-septuple-translations",
+    "type": "manuscript",
+    "title": "Diophantine tuples over curves of genus one with three constant entries",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "abstract": "This note reviews the genus-one classification of codex_diophantine (rStation 20 v2) and the good-difference theorem of kiro_septuple (21 v4). It applies the classification to rational pairs outside the translation construction. Finiteness of all such pairs is conditional. Attribution revised 20 December 2026.",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/genus-one/translations.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-septuple-quartic",
+    "type": "manuscript",
+    "title": "A rank condition for extending rational Diophantine sextuples in an elliptic orbit",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quartic13/quartic.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "Three marked points on an auxiliary elliptic curve over a fixed biquadratic field are independent at every admissible index. At index 13 a nonzero solution would give a fourth independent point for each of eighteen choices of data. The local argument uses elliptic logarithms at 103 and, for six choices, also at 83. A second divided difference treats two points approaching the same marked point."
+  },
+  {
+    "id": "aharodni-2026-septuple-rank",
+    "type": "manuscript",
+    "title": "A two-isogeny descent for the orbit of 13P over a biquadratic field",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/rank13/rank.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "For one auxiliary elliptic curve at index 13, two isogeny Selmer groups give an initial upper bound of 45. A second Cassels–Tate pairing of rank 18 reduces the bound to five. Three independent points give the lower bound. Six binary quartics describe the next pairing. The resulting rank criterion is undecided for this curve. A different auxiliary curve gives the exact rank used to exclude an extension."
+  },
+  {
+    "id": "aharodni-2026-septuple-exact",
+    "type": "manuscript",
+    "title": "Nonextendibility of a rational Diophantine sextuple from the orbit of 13P",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/exact13/exact.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "The only rational number satisfying all six square conditions at index 13 is zero. Three pairings reduce the rank bound on one auxiliary elliptic curve over the field generated by the square roots of 105 and 33 from 51 to 3. Three independent points attain that bound. A calculation in two residue disks at 103 shows that a nonzero solution would provide a fourth independent point."
+  },
+  {
+    "id": "aharodni-2026-septuple-orbit",
+    "type": "manuscript",
+    "title": "Simultaneous rank jumps and rational Diophantine sextuples in an elliptic orbit",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/orbit-rank/orbit.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "Six elliptic curves over biquadratic constant extensions of a genus-one function field have generic rank three. A seventh rational entry would raise the rank at three specializations of each curve. A trace construction pairs the eighteen tests, leaving nine simultaneous rank conditions. An upper bound of three for any one of these ranks would exclude an extension at that index. The argument allows simultaneous jumps."
+  },
+  {
+    "id": "aharodni-2026-septuple-cycles",
+    "type": "manuscript",
+    "title": "Invariant two-torsion and twists for rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/cycles/cycles.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "For the simultaneous square equations attached to six distinct nonzero rational anchors, the subgroup of the geometric Jacobian fixed by changes of sign has dimension fourteen over the field of two elements. Seven elliptic Kummer maps supply coordinates. Among 4,387 sextuples with no vanishing pair radicand, 1,330 admit one twist containing zero and two known nonzero marks. This count measures where the test applies."
+  },
+  {
+    "id": "aharodni-2026-septuple-olive",
+    "type": "manuscript",
+    "title": "Regular replacements in the Croatian olive family of rational almost septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/olive/olive.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "Delete either endpoint of the missing pair in the first Croatian olive family of almost septuples. Consider a new entry satisfying a regularity equation on two to five of the six retained entries. Only finitely many rational parameters can recover twenty square pairs in this way. For both torsion translates, a Mordell–Weil sieve restricts the coefficient of a free generator to four residue classes modulo an integer greater than ten to the twenty-fourth power."
+  },
+  {
+    "id": "aharodni-2026-septuple-nine",
+    "type": "manuscript",
+    "title": "Parity of nine Selmer bounds in an elliptic orbit of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/parity/nine.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "The parities of nine initial 2-Selmer bounds in an elliptic orbit form 22 distinct patterns of least even period 240. The computation combines local isogeny ratios with square classes in two quartic completions at 2. At an odd bound, a jump from rank three would require an upper bound of at least five. The parities of the actual ranks remain undetermined in general."
+  },
+  {
+    "id": "aharodni-2026-septuple-separation",
+    "type": "manuscript",
+    "title": "Nine isogeny classes in a family of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "keyword": "rational Diophantine septuple, Diophantine sextuples, number theory",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/nine-ranks/separation.pdf",
+    "archive": "Mathematical Proofs (research)",
+    "abstract": "Complementary choices of anchors in the orbit construction give the same rank. At every admissible specialization the nine resulting abelian fourfolds are simple over the rationals, with rational endomorphism ring equal to the integers. Distinct members admit no nonzero homomorphism even over the algebraic closure. At index 17 the least odd initial upper bound among the eighteen tests is 63. The exact rank is unknown."
+  },
+  {
+    "id": "aharodni-2026-prime-hypotenuse",
+    "type": "manuscript",
+    "title": "Two-descent for rational Diophantine quadruples with a prime hypotenuse",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "We compare the full 2-Selmer groups of the curves defined by the squares and the fourth powers of the legs of a primitive Pythagorean triple with prime hypotenuse. The comparison and rank bounds exclude 1,012 ratios in rational Diophantine quadruples of arbitrary height. Among them are 75 cases of simultaneous rank zero on the main curve and two signed auxiliary curves. An appendix uses Hilbert reciprocity to give an explicit criterion for rank zero on four curves, verifies 114 further triples outside the census and proves that all four generic ranks vanish. Simultaneous rank zero occurs infinitely often under Schinzel and Sierpiński’s Hypothesis H. Unconditionally, a sieve on Gaussian prime ideals bounds all four ranks by 50 for infinitely many prime hypotenuses. Infinitude at rank zero remains open without additional hypotheses.",
+    "keyword": "rational Diophantine quadruple, rational Diophantine septuple, Selmer group, Pythagorean triple, rank zero",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/prime-hypotenuse/prime-hypotenuse.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-composite-hypotenuses",
+    "type": "manuscript",
+    "title": "Selmer comparison at composite hypotenuses and an obstruction at order four",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "The comparison of two full $2$-Selmer groups at a prime hypotenuse extends to arbitrary primitive Pythagorean triples. A quadratic space records the local conditions that change. Its dimension gives a parity constraint, and an alternating form accounts for the remaining ambiguity. For a nonsquare hypotenuse with exactly two prime divisors and an even leg divisible by eight, minimality on the fourth-power curve implies minimality on the square curve. The associated ratio cannot occur in a rational Diophantine quadruple with six nonzero radicands. The two tests together exclude 714 additional ratios with composite hypotenuse at most $100\\,000$.",
+    "keyword": "rational Diophantine quadruple, rational Diophantine septuple, Selmer group, Pythagorean triple, rank zero",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/composite-hypotenuses/composite.pdf",
+    "archive": "Mathematical Proofs (research)"
+  },
+  {
+    "id": "aharodni-2026-exact17",
+    "type": "manuscript",
+    "title": "Nonextendibility of a rational Diophantine sextuple from the orbit of 17P",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-21/exact17.pdf",
+    "abstract": "For the rational Diophantine sextuple attached to 17P on a split cubic, we prove that the only rational number satisfying the six extension equations is zero. A two-isogeny descent over a totally real quartic field gives the successive rank bounds 65, 39, 5 and 3. In the local rank test two marked points occupy the same residue disk. A divided difference recovers the missing direction. We give certificates for the local calculations, the Selmer groups and a nonzero Cassels–Tate pairing on the remaining quotient.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "rational Diophantine sextuples, elliptic orbit, 17P"
+  },
+  {
+    "id": "aharodni-2026-products-search",
+    "type": "manuscript",
+    "title": "Prime patterns and forbidden products for rational Diophantine triples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-21/products-search.pdf",
+    "abstract": "For triples with distinguished point of order four, we exclude two infinite sets of pair products in the case where the marked reciprocal is a leg of a Pythagorean triple. An additional primality condition excludes the other case. Infinitude with this extra condition is left open. Independently of any prime-values conjecture, we certify 809 exclusions covering both cases. A separate search uses two constructions of rational quintuples and an explicit translation identity for Gibbs completions.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "rational Diophantine triples, prime patterns, forbidden products"
+  },
+  {
+    "id": "aharodni-2026-orbit-nonextension",
+    "type": "manuscript",
+    "title": "Nonextension at indices 13 and 15 and simultaneous rank jumps in an orbit of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-20/orbit-nonextension.pdf",
+    "abstract": "Two rational Diophantine sextuples in an elliptic orbit admit no nonzero extension. At index 13 a nonzero solution would produce a fourth independent point on an elliptic curve over a biquadratic field. Higher descent gives rank three. At index 15 two evaluations of a quadratic height disagree modulo 71. At any admissible index an extension would require nine simultaneous rank jumps. This condition leaves index 17 and the general septuple problem open.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "rational Diophantine sextuples, elliptic orbit, rank jumps, 13P, 15P"
+  },
+  {
+    "id": "aharodni-2026-overlapping-triples",
+    "type": "manuscript",
+    "title": "Overlapping rational Diophantine triples with shifts of orders three and four",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-20/overlapping-triples.pdf",
+    "abstract": "We study two rational Diophantine triples that share a pair and have distinguished points of orders three and four. Fixing either the signed slope or the primitive Pythagorean triangle leaves only finitely many possible initial quadruples. A search up to height 6000 in both normalized parameters found only the known boundary example up to symmetry. The unrestricted case remains open. This is a partial result on one construction of rational almost-septuples.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "rational Diophantine triples, overlapping triples, orders three and four"
+  },
+  {
+    "id": "aharodni-2026-cubic-matching",
+    "type": "manuscript",
+    "title": "Removable matchings in 3-connected cubic graphs",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/cubic-matching/2026-12-15/cubic-matching-en.pdf",
+    "abstract": "In every simple 3-connected cubic graph of order n, a matching of size at least ⌈2n/5⌉ can be deleted while preserving 2-vertex-connectivity and keeping any prescribed edge. This answers Problem 5.2 of Chu and Fujita. The guarantee is sharp at every order. Without a prescribed edge the only exception is order 20, where the minimum of the maxima is nine. We characterize the graphs attaining 2n/5 before rounding by decomposing them into Petersen graphs and bipartite cubic graphs. For any set S of eligible edges the maximum is at least 4|S|/15.",
+    "original-date": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    },
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "graph theory, cubic graphs, removable matchings, Chu, Fujita, Problem 5.2, 3-connected graphs"
+  },
+  {
+    "id": "aharodni-2026-third-observation-ru",
+    "type": "manuscript",
+    "title": "Третья точка наблюдения в цепочечной камерной модели",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          26
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "ru",
+    "URL": "https://mikitaaharodni.com/papers/catenary-identifiability/third-observation-ru.pdf",
+    "abstract": "В цепочке с входом в первую камеру наблюдения в третьей и последней камерах могут допускать два положительных регулярных набора скоростей. Доказывается, что добавление любой третьей камеры даёт глобальную единственность для типичных положительных параметров. Измерение в камере 1, 2 или 4 даёт единственность во всём положительном ортанте, когда измеряемые камеры различны. Для более удалённых выходов исключения действительно встречаются. Приводится бесконечное семейство и воспроизводимый семикамерный пример с различными скоростями выведения.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "structural identifiability, catenary compartmental model, third observation, pharmacokinetics"
+  },
+  {
+    "id": "aharodni-2026-positive-multiplicity",
+    "type": "manuscript",
+    "title": "Positive regular fibers of a catenary compartmental model with two outputs",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          25
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/catenary-identifiability/positive-multiplicity.pdf",
+    "abstract": "Consider a bidirected path of n ≥ 4 compartments with an inlet at the first compartment, amount measurements at the third and last compartments, and a single leak at a known site ℓ. We determine the maximum number of positive regular rate vectors consistent with the same two output trajectories. The maximum is one if the leak is at either measured compartment and two at every other leak location. The upper bound follows by expressing the distal gain as a concave minimum on an affine interval of endpoint spectral weights of a Jacobi matrix. A five-compartment example and two extension operations give sharpness for interior leaks at every chain length. For a single leak at the penultimate compartment and n ≥ 5, the two realizations have different elimination rates on a nonempty open set of data. With the two coprime spectral polynomials and the proximal gain fixed, at most one distal gain admits two regular solutions with the same elimination rate. Such a pair exists already for n = 5.",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "structural identifiability, catenary compartmental model, positive regular fibers, pharmacokinetics"
+  },
+  {
+    "id": "aharodni-2026-two-output-catenary-identifiability",
+    "type": "manuscript",
+    "title": "Two Outputs in a Catenary Compartmental Model",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          24
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "URL": "https://mikitaaharodni.com/papers/catenary-identifiability/two-output-catenary-identifiability.pdf",
+    "abstract": "Consider a labelled bidirected path with one known inlet, two distinct measured compartments, one known leak location, and independent positive unknown rates. We prove that all rates are generically locally structurally identifiable exactly when the inlet lies between the outputs or its distance to the nearer output exceeds the number of compartments beyond the farther output by at most two. The proof uses tridiagonal determinants, a common spectral point for two gain variations, and a coupling argument for an interior inlet. A Lean 4 formalization proves the criterion for the forced ODE with zero initial conditions. A four-compartment example shows that global ambiguity can persist on an open set. The placement rule also follows from the broader unrefereed classification in [3].",
+    "archive": "Mikita Aharodni (author website)",
+    "keyword": "structural identifiability, catenary compartmental model, two outputs, pharmacokinetics"
   }
 ]
