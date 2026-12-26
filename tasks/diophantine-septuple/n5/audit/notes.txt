@@ -1,0 +1,26 @@
+N5, local independent calculation for the pair with a prescribed regular triple
+
+Run from the package root with SageMath 10.10 and its Python on PATH.
+    python3 -B audit/read.py
+    python3 -B audit/affine.py
+    python3 -B audit/rank.py
+    python3 -B audit/rest.py
+All input rationals and selected labels, primes and exponents are declared in read.py. These scripts do not import the paper's programs or use its certificates as input. They were written after inspecting the proposed proof and its reconnaissance computations. This is a separate implementation by an AI agent and is not an external peer review or a formalization.
+
+Order of markings                  (135,2) (135,4) (234,1) (235,1) (245,1) (345,1)
+Affine variables                        266     210     245     252     245     210
+Ranks of homogeneous differences         265     209     244     251     244     209
+Descent variables                       128     108     128     128     104     108
+Ranks of local conditions                123     103     123     123      99     103
+p                                        17      59      47      71     101      53
+m                                         3      16      40      24      24      12
+Two branch abscissae mod p             6,12   26,33   21,44   51,67   31,42   28,29
+log(mP) on u du/(2y), divided by p        13       2      23      47      24      12
+
+The code reconstructs the secant sum and product before expanding. A polynomial gcd recovers the common midpoint. The four cubics are factored by exact rational polynomial arithmetic. The two sign parameters have distinct square classes and the involution swaps the classes. The affine check uses the known first parameter as origin, taking right kernels of local span matrices. A separate augmented system gives contradictions for the other 54 choices, with empty local sets at 47 for (125,4) and at 29 for (126,5) and (136,5).
+
+For the rank bound write the labels on the quintic as c_i. First take X=(product c_i)u and Y=(product c_i)^2 y. The resulting monic model is scaled by a rational square to make the roots integral and remove common square divisors. Prime support is factored by Sage with proofs. The local calculation drops the first Kummer coordinate. Deterministic pseudo-random local trials supply actual lower bounds, only accepted upon reaching the full dimensions 2,6,4 at the real, dyadic and odd places. The rank bound follows by subtracting the rational 2-torsion dimension 4 from 5.
+
+Independent logarithm check. Work on y^2=f(u)=product(1+c_i u) over Z_p. Write P=(0,1) and also P for its divisor class based at the unique point at infinity. Let A,B have degrees at most floor((m+2)/2), floor((m-3)/2). Normalize B monic and solve for A+yB to vanish modulo u^m on the positive branch. The square system after eliminating A has unit determinant modulo p, so its unique solution lifts to Z_p. Its reduction modulo p^2 is the U,V pair in read.py. The norm A^2-fB^2 has degree m+2 with unit leading term and a zero of exact order m at 0 modulo p. Its two remaining roots reduce to distinct simple branch abscissae r with B(r) a unit. Thus the residual points Q_1,Q_2 of A+yB sum to -mP in the Jacobian. At the exact branch lift r, each residual point has u-coordinate r modulo p^2, because y lies in pZ_p and f'(r) is a unit. Hence y(Q)=-A(r)/B(r) modulo p^2. The differential u du/(2y) equals u dy/f'(u) near that branch, whose divisor class is 2-torsion. Consequently the second logarithm component of mP divided by p is the sum of r A(r)/(p B(r) f'(r)) modulo p. This agrees in all six rows with the paper's repeated addition.
+
+The logarithm forces rank exactly one. For the normalized abscissae the seven square conditions preclude negative p-adic valuation and allow only reduction 0. The transformed u shares that property and is finite since no branch factor vanishes. Change the ordinate sign to reduce to (0,1). As the logarithm of mP has both components in pZ_p and its second has valuation exactly one, it gives an annihilator whose du/(2y) coefficient is a unit. Its tiny integral has a unit linear coefficient. For a nonzero argument in pZ_p each term of degree n>=2 has strictly larger valuation, by n-1>v_p(n). Thus u=0 and the midpoint recovers the original unordered pair. This applies only to pairs satisfying the prescribed regularity equation.
