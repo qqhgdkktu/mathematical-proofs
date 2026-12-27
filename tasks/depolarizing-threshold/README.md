@@ -2,6 +2,8 @@
 
 **For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221493956.** These bounds allow arbitrary complex inputs and operators. The [26 December note](audit/update-20261226/) gives the latest bound. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
+**Four basis words on five qubits.** The [27 December preprint](reports/four-words-en.pdf) proves that the quadratic threshold in this class is exactly q₃. An improvement at five uses would require at least five nonzero coefficients in every product of local orthonormal bases. The [integer checks](audit/four-words/) cover arbitrary complex phases and all output operators. This is a computer-assisted preprint without external peer review or Lean formalization.
+
 **Three basis words.** For 3–8 uses, [Goel’s W-state value](https://hexagonmath.org/pdf/2612.01781v1#page=19) is optimal for the quadratic test on inputs supported on at most three words in one tensor product of local orthonormal bases. The [preprint](reports/three-words-en.pdf) proves 0.22138994956120 < qW < 0.22138994956121 for this class with arbitrary complex amplitudes and output matrices. At q₃, four words are necessary and sufficient for nonscalar equality. The [longer Russian note](reports/three-words-ru.pdf) also treats two words at every length, a five-use rank obstruction and 144 six-use inputs. [Reproduction and scope](../../docs/verification.md#three-basis-words). OpenAI Codex contributed to proofs, code, testing and writing. No external review or Lean formalization of this update.
 
 **Mikita Aharodni** · Updated 26 December 2026 · Research notes for technical review · [По-русски](#по-русски)
@@ -12,6 +14,7 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 27 Dec · [Four basis words on five qubits](paper/four-words.tex) | [PDF](reports/four-words-en.pdf) | [Доказательство и запуск](audit/four-words/) | [Exact checks](audit/four-words/verify.py) · [Audit](audit/four-words/audit.py) |
 | 26 Dec · [Sharp three-word thresholds](paper/three-words.tex) | [PDF](reports/three-words-en.pdf) | [Extended Russian PDF](reports/three-words-ru.pdf) · [Proof](audit/three-words/) | [Checks](audit/three-words/replay.py) |
 | 26 Dec · Five local filters and an improved upper bound | [Summary](#five-local-filters) | [Russian PDF](reports/c11-filters-ru.pdf) · [Proof](audit/update-20261226/) | [Checks](audit/update-20261226/replay.py) |
 | 23 Dec, revised 26 Dec · Exact degree-two threshold on five qubits | [Proof](audit/degree-two/PROOF.md) | [Russian PDF](reports/c11-degree-two-ru.pdf) · [Details](audit/degree-two/) | [Checks](audit/degree-two/logs/replay.log) |
@@ -285,6 +288,8 @@ The [audit driver](audit/lean.py) checks the coverage of all 72 named theorems, 
 Artificial intelligence assisted the derivation, implementation, checks and writing. No peer review or priority is claimed. [Audit scope](AUDIT.md) and [document build](paper/README.md) are included. See the [BibTeX entry](CITATION.bib), [citation metadata](CITATION.cff) and [file digests](SHA256SUMS). The [original archived computation and preprints](https://github.com/qqhgdkktu/depolarizing-threshold/tree/ed970b2983c2821b191a800a50ff1f408cdfde5d) identify the exact revision used for the December 12 spectral results.
 
 ## По-русски
+
+**27 декабря.** [Порог для четырёх базисных слов на пяти кубитах](audit/four-words/) равен q₃. Поэтому для улучшения нужны хотя бы пять ненулевых амплитуд в любом произведении локальных ортонормированных базисов. Равенство q₅ = q₃ для произвольных входов остаётся открытым.
 
 **[Операторы степени до двух](reports/c11-degree-two-ru.pdf).** Для произвольного пятикубитного входа и всех одно- и двухкубитных слагаемых одновременно получен точный порог 3(1 − 1/√2)/4. Равенство с нескалярным оператором на границе возможно ровно для произведений хотя бы по одному из 15 разрезов.
 

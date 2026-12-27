@@ -31,6 +31,19 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Four basis words on five qubits
+
+[English preprint](../tasks/depolarizing-threshold/reports/four-words-en.pdf) · [Russian proof and replay instructions](../tasks/depolarizing-threshold/audit/four-words/) · [Expected output](../tasks/depolarizing-threshold/audit/four-words/results.txt)
+
+Use Python 3.10+ with assertions enabled and a C++17 compiler supporting signed 128-bit integers. No Python packages are needed for the new certificate. From the repository root run
+
+    cd tasks/depolarizing-threshold/audit/four-words
+    python3 -B verify.py --jobs 4
+    python3 -B verify.py --integer --jobs 4
+    python3 -B audit.py
+
+The two complete sign checks cover 205 cones, including both signs of the residual real part in each rectangle. The audit reconstructs the support orbits and the input-side form. For a support with a constant site, the proof uses the [earlier four-use theorem](../tasks/depolarizing-threshold/BLOCK-AUDIT.md). The new preprint has no Lean formalization or external peer review. It does not settle q₅ for general inputs.
+
 ### Three basis words
 
 [English preprint](../tasks/depolarizing-threshold/reports/three-words-en.pdf) · [Russian note](../tasks/depolarizing-threshold/audit/three-words/) · [Replay driver](../tasks/depolarizing-threshold/audit/three-words/replay.py)
