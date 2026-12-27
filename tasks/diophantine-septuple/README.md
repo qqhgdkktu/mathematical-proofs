@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–26 December 2026 · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–27 December 2026 · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,14 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Small replacements
+
+Remove an entry of least height from a hypothetical septuple. The same number can now replace any of the six remaining entries. How many positions in a sextuple admit a new number at most as high as its least entry?
+
+The [27 December preprint](small-replacements/small-replacements.pdf) treats the order-three construction with at least two base entries of height at most 2,000. The other four entries have unrestricted height. Of the 355 bases up to simultaneous sign change, 346 allow at most one replaceable position in every admissible orbit and 354 exclude a common small seventh entry. The remaining candidate 33/56 up to sign passes the local tests on an orbit containing zero. Its occurrence in a septuple remains open. Section 6 excludes every small replacement on the family $V_n$.
+
+[LaTeX](small-replacements/small-replacements.tex) · [Tables and reproduction](small-replacements/) · [Selected Lean results](small-replacements/Orbit.lean)
 
 ## Covers and heights
 
@@ -167,6 +175,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**27 декабря 2026 года.** [Малые замены](small-replacements/#по-русски) исследованы в конструкции с точкой порядка три при ограничении высоты двух чисел исходной тройки. Для 354 из 355 троек исключено общее седьмое число высоты не выше минимума исходной шестёрки. Единственный оставшийся кандидат с точностью до общей смены знака равен 33/56. Его существование в настоящей семёрке остаётся открытым.
 
 **26 декабря 2026 года.** [Семь разметок](joint/#по-русски) позволяют восстановить все 21 условие. Для каждой фиксированной шестёрки лишь конечное число кандидатов проходит [больше 114 групп проверок](cross/#по-русски). Все такие кандидаты лежат в образах [21 кривой рода 2](above114/#по-русски). В [отдельной работе](height-gap/) для S0836, S1007 и S3237 получены нижние границы числа цифр в числителе возможного продолжения. Вопрос о продолжении каждой из этих трёх шестёрок остаётся открытым.
 

@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-small-replacements",
+    "type": "manuscript",
+    "title": "Small replacements in rational Diophantine sextuples from points of order three",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "genre": "Research note",
+    "language": "en",
+    "abstract": "A replacement of an entry of a rational Diophantine sextuple is small if the new rational has height at most the least height of the original six. For sextuples built by translation by a point of order three, imposing height at most 2,000 on two entries of the base triple gives 355 bases up to permutation and simultaneous sign change. Every admissible orbit on 346 of these bases has at most one replaceable position. On 354 bases there is no common small seventh entry. On the remaining base only 33/56 survives up to sign. It occurs in a test orbit containing zero. Its occurrence as a seventh entry of a genuine septuple remains open. Lean verifies selected algebraic and finite steps.",
+    "keyword": "rational Diophantine septuple, rational Diophantine sextuple, small replacements, order three, rational points, height bounds",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/small-replacements/small-replacements.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-joint",
     "type": "manuscript",
     "title": "Seven midpoint covers for a rational Diophantine septuple",

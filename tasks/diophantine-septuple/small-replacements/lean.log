@@ -1,0 +1,6 @@
+'Orbit.twoSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cancelZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.exampleBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.examplePrime' does not depend on any axioms
