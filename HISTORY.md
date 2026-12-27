@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-27
+
+- Added [four basis words on five qubits](tasks/depolarizing-threshold/reports/four-words-en.pdf). The quadratic threshold in this class is q₃. [Two arithmetic modes](tasks/depolarizing-threshold/audit/four-words/) covered 28 support types and 195 operator sectors. The input-side audit checked all 12,532,640 ordered Gram entries. These are internal checks of an unrefereed preprint. The unrestricted five-use threshold remains open.
+
 ## 2026-12-26
 
 - Added [ten questions](README.md#find-a-paper-by-question) and linked all 75 catalogue entries to individual abstracts and citation pages. The links were matched by PDF content. Research status and original files are unchanged.

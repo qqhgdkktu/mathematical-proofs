@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{183D57}
+\usepackage[colorlinks=true,urlcolor=navy,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Four basis words on five qubits preserve the three-use quadratic threshold},pdfauthor={Mikita Aharodni}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Four basis words on five qubits}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\linespread{1.085}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\codeurl}{https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold/audit/four-words}
+\newcommand{\refpaper}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/bdb01a59b7726bd7011a9bdaaa2aecbcc44f712e/tasks/depolarizing-threshold/reports/#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{navy}\small\textsc{Quantum information}\quad / \quad Preprint \hfill 27 December 2026}\par
+\vspace{5mm}
+{\LARGE\bfseries Four basis words on five qubits preserve\\[3pt] the three-use quadratic threshold\par}
+\vspace{2mm}
+{\large Mikita Aharodni}\par
+\vspace{3mm}
+\textbf{Abstract.}
+A three-qubit input with four basis words attains the three-use threshold
+of Goel's quadratic test for the qubit depolarizing channel. Can four
+words spread over five qubits improve it? We prove they cannot.
+When both bits occur at every site, we obtain a strict bound already at
+noise $681/3076$, below the three-use threshold. The proof reduces the
+operator to 195 sectors and certifies positivity over continuous amplitude
+simplices by integer arithmetic. The unrestricted five-use test remains open.
+
+\section{The support restriction}
+Let $q\in[0,3/4]$ be the total probability of a nonidentity Pauli error.
+Set $t=1-4q/3$, $h=(1-t)/2$, $k=(1+t)/2$, $T(X)=tX+h\tr(X)I$
+and $\Phi=T^{\otimes n}$. For a nonzero input vector $u$ and an arbitrary
+complex $2^n$ by $2^n$ matrix $W$, put
+\[
+ \rho_u=\Phi(uu^\dagger),\quad K_u W=\Phi(W)u,\qquad
+ f_{q,u}(W)=\tr\rho_u(W^\dagger W+WW^\dagger)-2\|K_u W\|^2 .
+\]
+The quadratic threshold $q_n$ is the supremum of $q$ admitting a strict
+violation $f_{q,u}(W)<0$ \cite{goel}. A word is a vector of one common
+tensor product of local orthonormal bases. The bases may depend on $u$.
+This restriction is stronger than bounding the tensor rank. Local unitary
+covariance lets us work in the computational basis.
+
+\begin{theorem}
+The threshold $q_{5,\le4}$ for inputs with at most four words satisfies
+\[
+ q_{5,\le4}=q_3=0.22139222157712458\ldots .
+\]
+In fact, let $S$ consist of four distinct binary words of length five
+such that both bits occur at each site. For every $0\ne u\in\operatorname{span}S$
+and every nonscalar $W$,
+\[
+ f_{p,u}(W)>0,\qquad p=\frac{681}{3076}=0.221391417425\ldots .
+\]
+\end{theorem}
+Thus a five-use improvement would require at least five nonzero
+coefficients in \emph{every} such basis. The claim concerns a finite
+quadratic test. The quantum capacity threshold in
+\href{https://openquantumproblems.com/p/C11}{Open Quantum Problems C11}
+remains undetermined.
+
+\newpage
+\section{Separating the endpoint from the computation}
+Here are the two previous results we use. The unrestricted three-use
+threshold has the value above, exceeds $0.22139222$, and has a nonscalar
+equality at $u_*=\ket{001}+\ket{010}+\ket{100}+z_*\ket{111}$,
+$z_*\simeq0.0963963$ \cite{three,parity}. Also $q_4=q_3$ for all inputs
+\cite{four}. The new computation at $p$ uses neither result.
+
+\paragraph{Additional noise.}
+For $0<a<b\le3/4$, let $\Psi$ be the product channel of multiplier
+$s=t_b/t_a$. By composition and trace self-adjointness,
+\[
+ f_{b,u}(W)=f_{a,u}(\Psi W)+\tr\rho_{a,u}
+ \bigl(\Psi(W^\dagger W+WW^\dagger)
+ -(\Psi W)^\dagger\Psi W-(\Psi W)(\Psi W)^\dagger\bigr).
+\]
+The bracket is positive semidefinite by the Schwarz inequality.
+Subtracting a scalar multiple of the identity from $W$ leaves the defect
+unchanged. For traceless $W$, the trace term is at least
+$2h_a^n(1-s^2)\|u\|^2\|W\|_{\rm HS}^2$, since full replacement gives
+$\rho_{a,u}\succeq h_a^n\|u\|^2 I$ and a Pauli string of weight $j>0$
+has norm ratio $s^j\le s$. Thus the second claim of the theorem implies strict positivity
+at $q_3$ in the same class. At $n=5$ the coefficient of
+$\|u\|^2\|W\|_{\rm HS}^2$ exceeds $4.25\cdot10^{-10}$ by taking
+$a=p$ and using $b=q_3>0.22139222$.
+
+\paragraph{Constant sites.}
+For clarity we give the one-site argument of \cite{words}. Write
+$u=\ket0 v$, and split $W$ into its block diagonal part $X$ with
+blocks $R,S$ and its off-diagonal part $Y$ with upper and lower blocks
+$U,V$. The cross term vanishes by conjugation by $Z$ on the first qubit.
+Write $a(F)=\tr\rho_v F^\dagger F$, $b(F)=a(F^\dagger)$,
+$w(F)=\|K_vF\|^2$, omitting $q$ from $f$. Expansion gives
+\begin{align*}
+ f_u(X)&=f_v(kR+hS)+kh(a+b)(R-S),\\
+ f_u(Y)&=k b(U)+h a(U)+h f_v(V)+t(a(V)-w(V))+(1-2t^2)w(V).
+\end{align*}
+At $q_3$, $a\ge w$ by Schwarz and $1-2t^2>0$. The four-use theorem
+gives $f_v\ge0$ there by continuity. This proves nonnegativity if a
+site is constant. Otherwise extend any smaller support to four words and
+apply the strict bound. Conversely tensor $u_*$ with two pure spectators
+and its equality operator with two identities. This preserves equality.
+The strict trace term above then forces a violation on the same input
+at every $0<a<q_3$. This proves the claimed threshold once the strict
+bound at $p$ is certified.
+
+\paragraph{The four by four determinant.}
+Equivalently, set $D_W=\Phi(W^\dagger W+WW^\dagger)-2\Phi(W)^\dagger\Phi(W)$.
+The identity $f_{q,u}(W)=\langle u,D_Wu\rangle$ shows exactly what
+the theorem certifies. For any four-word set $S$, the principal submatrix
+$D_W[S,S]$ is positive semidefinite at $q_3$. For nonscalar $W$ and
+a set varying in all five positions, its determinant is strictly positive.
+We prove the matrix inequality by keeping the amplitudes as parameters
+and treating the entire operator space at once.
+
+\newpage
+\section{A finite list that retains the phase}
+Call a support active if both bits occur at every site. Flip bits to make
+the last word zero. Encode each column by its first three bits, read
+least significant bit first, hence by a number from 1 to 7. Sort the
+five columns. Retain four distinct rows and take the least sorted code
+under all row permutations, normalizing the last word to zero again.
+The 28 representatives account for $20\,480$ distinct unordered active
+supports before reduction. The audit checks this by a separate enumeration
+of all $\binom{32}{4}$ sets and all site permutations and flips.
+
+Let the word vectors be $s_0,s_1,s_2,s_3=0$ in $\mathbb Z^5$.
+For 26 representatives the first three have real rank three. Site phases
+act on their amplitudes by $\exp(\ii\theta\cdot s_j)$, so after a global
+phase all four amplitudes may be taken nonnegative. The other two
+codes are $33335$ and $33355$. They have rows $a+b,a,b,0$, with
+$a,b$ disjoint repetition blocks of sizes $4,1$ or $3,2$. Every three
+rows are affinely independent. After making the first three amplitudes
+nonnegative, the fourth is
+\[
+ \varepsilon x_3+\ii x_4,\qquad
+ \varepsilon\in\{1,-1\}, \qquad x_3,x_4\ge0 .
+\]
+Indeed simultaneous entrywise conjugation of $u,W$ preserves $f$.
+This covers vanishing coefficients as well. In particular no assumption
+of real relative phase is needed. For example, code $33355$ describes the
+support $\{00000,00111,11000,11111\}$. The phase of
+$u_{00000}u_{11111}\overline{u_{00111}u_{11000}}$ is unchanged by
+diagonal site rotations whenever the product is nonzero. Discarding that
+phase would leave a genuine gap in this case.
+
+\paragraph{Operator sectors.}
+Let $\Lambda$ be the integer span of the words. Label a computational
+output $i$ by $[i]$ in $\mathbb Z^5/\Lambda$ and a matrix unit $E_{ij}$
+by $[i-j]$, using bit vectors in differences. The calculation retains
+the full lattice, even if its real span contains other integer vectors.
+To compute a canonical residue, choose independent generating rows
+and nonsingular pivot columns. Express the pivot coordinates of the
+argument in that row basis and subtract the floors of the coefficients
+times the \emph{full} rows. Equality of residues is equivalent to
+difference in $\Lambda$. The code checks that the chosen rows generate
+all the words.
+
+The map $\Phi$ preserves matrix-unit labels. Every nonzero term of
+$\rho_u$ has label zero, so $\mathcal L(W)=\rho_u W+W\rho_u$ preserves
+labels. Also $K_u$ takes a unit of label $q'$ to outputs of label $q'$.
+Consequently the defect splits orthogonally into sectors. A sector
+without outputs is strictly positive because $\rho_u\succ0$.
+Permutations within equal columns preserve every word. Two sectors are
+equivalent if one target in each has the same weights in each equal-column
+group, since a permutation then takes the first target to the second
+and identifies the full sectors.
+
+The independent coverage check compares each possible operator label
+to every output by enumerating integer combinations of the three rows
+with coefficients between $-6$ and $6$. Indeed, a tested difference has
+coordinates of modulus at most two. The inverse of a nonsingular binary
+pivot matrix of order at most three has entries of modulus at most one
+by the cofactor formula. Thus any required coefficients in the generating
+basis have modulus at most six.
+
+\newpage
+\section{From operators to simplices}
+In a retained sector average over permutations within equal columns that
+fix every output of that label individually. This orthogonal projection
+$J$ commutes with $\mathcal L$ and $K_uJ=K_u$ there. Thus
+\[
+ f_u(W)=f_u(JW)+
+ \langle (I-J)W,\mathcal L((I-J)W)\rangle_{\rm HS}.
+\]
+It suffices to use orbit sums of matrix units. Split sites into cells
+according to their column and their bits in all target outputs. Within
+a cell the counts of ones in $i,j$ and of their common ones determine
+the four joint bit counts and hence the orbit of $(i,j)$. In the zero
+sector we omit the singleton $(0,0)$ by subtracting a scalar matrix.
+The remaining subspace meets the scalar line only at zero.
+
+For these orbit sums $O_r$, define $G_{ab}$ by
+\[
+ (G_{ab})_{lr}=
+ \langle s_a|\Phi(O_l^\dagger O_r+O_r O_l^\dagger)|s_b\rangle
+ -2\langle \Phi(O_l)s_a,\Phi(O_r)s_b\rangle ,
+\]
+where words inside inner products stand for basis vectors.
+For coefficients $u_a$ the operator matrix is
+$\sum_{a,b}\overline{u_a}u_b G_{ab}$. The generator computes the trace
+term in the density picture. An audit independently constructs the displayed
+input-side contraction. At $p$, the one-site numerators for an unchanged
+diagonal, a flipped diagonal and an off-diagonal unit are respectively
+$1311,227,1084$ over $1538$. All Gram entries thus have common
+denominator $1538^{10}$ before cancellation.
+
+For rank three the resulting matrix is real symmetric and tests all
+complex operator coefficients. For rank two replace a Hermitian $M$
+by its real representation
+$\left(\begin{smallmatrix}\Re M&-\Im M\\\Im M&\Re M\end{smallmatrix}\right)$.
+The matrix is now $B(x,x)$ for a symmetric matrix-valued bilinear form
+on $d=4$ or $5$ real variables. Normalize $x_i\ge0$ by $\sum_i x_i=1$.
+For vertices $v_i$ of a simplex and barycentric coordinates $\lambda_i$,
+\[
+ B\left(\sum_i\lambda_i v_i,\sum_i\lambda_i v_i\right)
+   =\sum_{i,j}\lambda_i\lambda_j B(v_i,v_j).
+\]
+If all matrices on the right are positive definite, the entire simplex
+passes. Otherwise bisect a failed edge at its midpoint, replacing each
+endpoint in turn. The two children cover the parent by separating the
+two orderings of the endpoint weights. Every new vertex must pass its
+diagonal test. This method controls all amplitudes even when a test
+on the individual faces would miss the interior.
+
+\paragraph{Constructing the coefficients.}
+One may check the implementation entry by entry. With binary XOR
+$\oplus$, $\Phi(E_{ij})\ket{x}$ vanishes if $i$ and $j$ differ at a
+position where $j$ and $x$ also differ. Otherwise the only output is
+$\ket{i\oplus j\oplus x}$ with amplitude $t^r h^s k^{5-r-s}$ for
+$r=|i\oplus j|$ and $s=|j\oplus x|$ (Hamming weights). This follows by
+applying the single-site channel to each unit. Polarization in the
+nonnegative coordinates then gives $B(e_i,e_j)$, with the factor
+$1/2$ on the sum of the two ordered terms.
+
+\newpage
+\section{Integer certificate and replay}
+Scale the coefficients $B(e_i,e_j)$ by $2^{48}$ and round each entry
+down to an integer. Each vertex is stored with denominator $2^{30}$,
+starting from the coordinate vertices. Midpoints are required to be
+exact. Each mixed matrix at two vertices is a convex combination of
+coefficient matrices. Truncating its entries toward zero adds less than
+one unit of error to the initial error of less than one unit. For a real
+symmetric matrix of order $m$, the spectral norm of the total error is
+at most $2m$ by the row sum bound. Subtract $2mI$ before testing.
+
+At a positive pivot $b$ with tail column $v$, approximate each entry
+$v_i v_j/b$ by an integer $c_{ij}$ with
+$|v_i v_j-bc_{ij}|\le b$. Subtract $c_{ij}$ from the trailing block and
+subtract its new order from each diagonal entry. The result is a lower
+bound in Loewner order on the exact Schur complement. Induction certifies
+positive definiteness. A rejected edge only requests a subdivision.
+The normal mode tests the residual in integers for every suggested
+quotient. The second mode takes integer division and reverses the basis.
+
+The code bounds coefficient and stored matrix magnitudes by $2^{57}$
+and the order by 112. Nonnegative integer weights sum to $2^{60}$.
+Weighted sums are bounded by $2^{117}$ in absolute value. Pivot products
+and residuals with $|c_{ij}|\le2^{58}$ fit in signed 128-bit arithmetic.
+Updates are checked before reuse. No sign decision relies on floating
+point accuracy.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Support class & Types & Sectors & Terminal simplices\\
+\midrule
+Rank three & 26 & 185 & 299\,732\\
+Rank two, both signs & 2 & 10 & 1\,006\,975\\
+\midrule
+Total & 28 & 195 & 1\,306\,707\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 205 simplex problems pass in both modes. The largest orbit basis
+has size 103. The two runs each certified $1\,544\,715$ distinct
+positive pairs summed over the problems, with maximum depth 28.
+Together with the reductions above this proves Theorem 1.
+
+\small
+In the \href{\codeurl}{verification directory} run
+\texttt{python3 -B verify.py --jobs 4}, repeat with
+\texttt{--integer}, then run \texttt{python3 -B audit.py}.
+Python 3.12.12 and Apple Clang 21.0.0 were used. OpenAI Codex contributed
+extensively to the proof, code, tests and writing. These checks are internal.
+The preprint has no external peer review or Lean formalization.
+\begin{thebibliography}{5}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{goel} D. Goel, \href{https://zenodo.org/records/25567425}{A Universal Quadratic Criterion and Three-Use Witness}, v5 (2026).
+\bibitem{three} M. Aharodni, \refpaper{three-use-threshold-en.pdf}{The Exact Three-Use Quadratic Threshold} (2026).
+\bibitem{parity} M. Aharodni, \refpaper{three-use-parity-en.pdf}{The three-use proof without the parity restriction} (2026).
+\bibitem{four} M. Aharodni, \refpaper{four-use-en.pdf}{Four Uses Preserve the Three-Use Quadratic Threshold} (2026).
+\bibitem{words} M. Aharodni, \refpaper{three-words-en.pdf}{Sharp three-word thresholds for the quadratic test} (2026).
+\end{thebibliography}
+\end{document}
