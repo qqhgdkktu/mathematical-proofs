@@ -143,6 +143,16 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Small replacements in order-three orbits, 27 December 2026
+
+From the repository root, use Python 3.10 or later, a C++17 compiler and shasum. Full mode also requires cypari2 and Lean 4.36.0. Set SAGE_PYTHON to the interpreter with cypari2 and LEAN to the pinned executable if they are outside the default path.
+
+```sh
+sh tasks/diophantine-septuple/small-replacements/verify.sh --full
+```
+
+The [reproduction guide](../tasks/diophantine-septuple/small-replacements/#reproduction) separates three modes. The full check recovered 355 triples from 74,119,371 pairs and repeated the root calculation in PARI with the extraneous factor retained. Separate code verified all 449 candidates and the [exclusion witnesses](../tasks/diophantine-septuple/small-replacements/witnesses.csv). The [axiom audit](../tasks/diophantine-septuple/small-replacements/lean.log) covers six subsidiary results. The elliptic-curve arguments, full enumeration and application of Faltings’ theorem are outside Lean.
+
 ### Four notes of 26 December 2026
 
 Start in `tasks/diophantine-septuple/`. Use a POSIX shell and shasum for the manifests. The short mathematical checks need only Python 3.10 or later with assertions enabled. They cover the seven choices, the finite sign restrictions, the square-class counts and the genus-two design.

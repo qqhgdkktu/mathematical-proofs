@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Added [small replacements in rational Diophantine sextuples](tasks/diophantine-septuple/small-replacements/small-replacements.pdf). The [supplement](tasks/diophantine-septuple/small-replacements/) checks 355 bases, 449 candidates paired with their bases, and the remaining case 33/56. The preprint includes a separate finiteness argument and only a partial Lean verification. The general question remains open.
 - Added [four basis words on five qubits](tasks/depolarizing-threshold/reports/four-words-en.pdf). The quadratic threshold in this class is q₃. [Two arithmetic modes](tasks/depolarizing-threshold/audit/four-words/) covered 28 support types and 195 operator sectors. The input-side audit checked all 12,532,640 ordered Gram entries. These are internal checks of an unrefereed preprint. The unrestricted five-use threshold remains open.
 
 ## 2026-12-26

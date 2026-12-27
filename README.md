@@ -111,6 +111,7 @@ Titles link to the papers in PDF or Markdown. The TeX links give the source as p
 
 | Paper | Source |
 | --- | --- |
+| [Small replacements in rational Diophantine sextuples from points of order three](tasks/diophantine-septuple/small-replacements/small-replacements.pdf) | [TeX](tasks/diophantine-septuple/small-replacements/small-replacements.tex) · [Verification](tasks/diophantine-septuple/small-replacements/) · [Abstract](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-27/small-replacements.html) |
 | [Seven midpoint covers for a rational Diophantine septuple](tasks/diophantine-septuple/joint/joint.pdf) | [TeX](tasks/diophantine-septuple/joint/joint.tex) · [Verification](tasks/diophantine-septuple/joint/) · [Abstract](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-26/joint.html) |
 | [Pair coverage and positive rank in the Diophantine septuple problem](tasks/diophantine-septuple/cross/cross.pdf) | [TeX](tasks/diophantine-septuple/cross/cross.tex) · [Verification](tasks/diophantine-septuple/cross/) · [Abstract](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-26/cross.html) |
 | [Genus-two covers above the 114 threshold in the rational Diophantine septuple problem](tasks/diophantine-septuple/above114/above114.pdf) | [TeX](tasks/diophantine-septuple/above114/above114.tex) · [Verification](tasks/diophantine-septuple/above114/) · [Abstract](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-26/above114.html) |
