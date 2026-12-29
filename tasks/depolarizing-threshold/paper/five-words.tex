@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{183D57}
+\usepackage[colorlinks=true,urlcolor=navy,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The sharp five-word threshold for five uses of the qubit depolarizing channel},pdfauthor={Mikita Aharodni}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Five basis words on five qubits}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\linespread{1.085}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\codeurl}{https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold/audit/five-words}
+\newcommand{\refpaper}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/c41d6b002769b4773d678f4a4b954f636c68807d/tasks/depolarizing-threshold/reports/#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{navy}\small\textsc{Quantum information}\quad / \quad Preprint \hfill 29 December 2026}\par
+\vspace{5mm}
+{\LARGE\bfseries The sharp five-word threshold for five uses\\[3pt]
+of the qubit depolarizing channel\par}
+\vspace{2mm}
+{\large Mikita Aharodni}\par
+\vspace{3mm}
+\textbf{Abstract.}
+Can a fifth nonzero coefficient improve the best three-use threshold of
+Goel's quadratic test? We prove that it cannot when the five words belong
+to a common product basis. The proof covers all complex amplitudes and
+output operators. Two support types contain an exact zero on a face.
+We preserve that face by a block contraction and certify strict positivity
+of an auxiliary form. In particular every five by five principal
+compression of the defect is positive semidefinite at the three-use
+threshold in every local product basis.
+
+\section{Statement and scope}
+Let $q\in[0,3/4]$ denote the total probability of a nonidentity Pauli
+error. Write $t=1-4q/3$, $h=(1-t)/2$, $k=1-h$,
+$T(X)=tX+h\tr(X)I$ and $\Phi=T^{\otimes n}$. For a nonzero vector
+$u\in\mathbb C^{2^n}$ and an arbitrary complex matrix $W$ of size $2^n$ put
+\[
+ \rho_u=\Phi(uu^\dagger),\qquad K_u W=\Phi(W)u,\qquad
+ f_{q,u}(W)=\tr\rho_u(W^\dagger W+WW^\dagger)-2\|K_u W\|^2 .
+\]
+Let $q_n$ be the supremum of the noise levels admitting a strict
+violation $f_{q,u}(W)<0$ in this test \cite{goel}.
+A word is one vector of a tensor product of local orthonormal bases.
+The bases may depend on $u$ but must be common to all its words.
+Local unitary covariance lets us take the computational basis.
+
+\begin{theorem}
+Restrict $u$ to at most five words on five qubits. Then
+\[
+ \boxed{q_{5,\leq 5}=q_3=0.22139222157712458\ldots}
+\]
+If exactly five coefficients are nonzero and both bits occur at every
+site, then $f_{q_3,u}(W)>0$ for every nonscalar $W$.
+\end{theorem}
+Thus a five-use improvement requires at least six nonzero coefficients
+in every such basis. This extends the four-word result \cite{words}
+and includes the full one-excitation subspace. The unrestricted $q_5$
+and the capacity threshold in
+\href{https://openquantumproblems.com/p/C11}{Open Quantum Problems C11}
+remain open. The support restriction differs from a bound on tensor rank.
+
+\newpage
+\section{Moving the noise level and removing a site}
+Earlier computer-assisted results \cite{three,parity,four} give
+\[
+ q_A<q_3=q_4<q_A+10^{-32},\quad q_A=0.22139222157712458061741315580171.
+\]
+At $q_3$ a nonscalar operator attains equality on
+$u_*=\ket{001}+\ket{010}+\ket{100}+z_*\ket{111}$,
+$z_*\simeq 0.0963963$. Appending two pure qubits and tensoring the
+operator with two identities preserves this equality.
+
+\paragraph{Strict transfer.}
+Adding a scalar multiple of the identity to $W$ leaves the defect
+unchanged. For $0<a<b\leq 3/4$, let $\Psi$ be the product channel of
+multiplier $s=t_b/t_a$. For traceless $W$,
+\[
+ f_{b,u}(W)\ge f_{a,u}(\Psi W)
+ +2h_a^n(1-s^2)\|u\|^2\|W\|_{\rm HS}^2 .
+\]
+Indeed the difference of the two forms is the trace against $\rho_{a,u}$
+of the sum of the Schwarz defects of $\Psi$ at $W,W^\dagger$.
+Full replacement gives $\rho_{a,u}\succeq h_a^n\|u\|^2 I$.
+On a nonidentity Pauli string the norm ratio is at most $s$.
+In particular the padded equality gives a strict violation below $q_3$
+for every positive noise level, establishing the lower bound.
+
+\paragraph{A constant bit.}
+For completeness, write $u=\ket0 v$ and decompose $W$ into its diagonal
+blocks $R,S$ and off-diagonal blocks $U,V$ (upper and lower).
+Conjugation by $Z$ separates the two parts $X,Y$. Set
+$a(F)=\tr\rho_v F^\dagger F$, $b(F)=a(F^\dagger)$,
+$w(F)=\|K_vF\|^2$ and suppress $q$ in $f$. As in \cite{words},
+\begin{align*}
+ f_u(X)&=f_v(kR+hS)+kh(a+b)(R-S),\\
+ f_u(Y)&=k b(U)+h a(U)+h f_v(V)+t(a(V)-w(V))+(1-2t^2)w(V).
+\end{align*}
+At $q_3$, Schwarz gives $a\ge w$, the enclosure gives $1-2t^2>0$,
+and $f_v\ge0$ follows from $q_4=q_3$ and continuity. This proves
+nonnegativity whenever one site is constant. Otherwise we can pad
+smaller supports with zero coefficients to obtain five distinct words.
+Call a support active if both bits occur at each site.
+
+\paragraph{What a compression controls.}
+For $D_W=\Phi(W^\dagger W+WW^\dagger)-2\Phi(W)^\dagger\Phi(W)$ one has
+$\langle u,D_Wu\rangle=f_{q,u}(W)$. The theorem therefore gives the
+sign of all principal compressions of size five at $q_3$.
+The full matrix has size 32.
+
+\newpage
+\section{From supports to operator sectors}
+Regard a support as a five-row binary matrix. Permute the rows, flip
+columns to make the last row zero, sort columns by the integers encoded
+in the first four entries (least significant bit first), and keep the
+lexicographically least list. Qubit permutations and flips preserve the
+test. Distinct rows and nonconstant columns are required. The program
+\texttt{supports.py} obtains 104 types. A second enumeration expands each
+orbit under all $32\cdot 5!$ transformations and checks disjointness and
+exact set equality with all $159\,936$ active five-element supports.
+Their representatives have real affine ranks four and three in 89 and
+15 cases respectively. No amplitude is restricted to be real.
+
+\paragraph{A lattice grading.}
+For the five binary vectors $s_a$ with $s_4=0$ set
+$\Lambda=\sum_a\mathbb Z s_a\subset\mathbb Z^5$.
+Label an output word $i$ by $[i]$ and a matrix unit $E_{ij}$ by
+$[i-j]$ in $\mathbb Z^5/\Lambda$, using ordinary coordinate differences.
+Locally $T$ preserves off-diagonal units up to scale and mixes only
+diagonal units. Thus $\Phi$ preserves labels. Since $\rho_u$ has label
+zero, $\mathcal L(W)=\rho_u W+W\rho_u$ preserves each sector and $K_u$
+maps it into the outputs of the same label. The quadratic form splits
+orthogonally. Sectors without outputs have strictly positive form on
+nonzero operators because $\rho_u\succ0$.
+
+\paragraph{Orbit sums.}
+Permutations within classes of identical columns fix the input. They
+identify sectors if they carry one output word to another, a condition
+detected by the population counts in the classes. In a retained sector
+average over the subgroup fixing each of its output words. This
+orthogonal projection $J$ commutes with $\mathcal L$ and $K_uJ=K_u$.
+Consequently
+\[
+ f_{q,u}(W)= f_{q,u}(JW)+
+ \langle W-JW,\mathcal L(W-JW)\rangle_{\rm HS}.
+\]
+The remaining basis consists of sums $O_p$ of matrix units over orbits.
+Within each class refined by the output bits, the three counts of ones
+in the row, column and their intersection characterize an orbit.
+In the zero sector fix $W_{00}=0$ by subtracting a scalar identity.
+The result is 442 sectors. Transfer in Section 2 preserves these
+symmetries and labels, allowing the scalar convention to be imposed again.
+
+\paragraph{Second check.}
+The main labelling uses Hermite normal form. The audit checks lattice
+membership using minors and Cramer's rule, and reconstructs the operator
+orbits and allowed single-site transitions.
+
+\newpage
+\section{Excluding sectors with at most two positive corrections}
+For a unit input let $\sigma_i$ be its reduced state at site $i$ and
+$r_i$ its Bloch-vector length. For traceless $W$ write the projection
+onto Pauli weight one as $\sum_i A_i^{(i)}/4$, with $A_i$ traceless.
+Set
+\[
+ N=\|W\|_{\rm HS}^2,\quad p_i=\|A_i\|_{\rm HS}^2,\quad
+ Z_i=(1-r_i^2)\tr\sigma_i(A_i^\dagger A_i-A_i A_i^\dagger).
+\]
+The following inequality is certified in Section 7. For every pair $D$
+of sites, $q_0=0.2213922215771<q_3$, and $N>0$,
+\[
+ f_{q_0,u}(W)+0.002\sum_{i\notin D}(Z_i-0.04p_i)
+ > 1.6\cdot 10^{-7}N.
+\]
+If at most two $Z_i$ are positive, take $D$ to contain them and transfer
+strict positivity to $q_3$. The traceless representative can always be
+used, since a scalar shift does not affect the $A_i$.
+
+\paragraph{Testing without amplitudes.}
+A transition at $i$ requires some unit $E_{xy}$ in which $x,y$ differ
+only at $i$. With neither transition $A_i$ is diagonal and $Z_i=0$.
+With both transitions we impose no restriction. If just one is
+available, the sector has no diagonal, as a transition of label zero
+would also have its reverse. Then $A_i$ is proportional to the allowed
+transition. Positivity of $Z_i$ requires probability strictly above
+one half on the source bit of that transition.
+
+Assign to each one-way site the indices of words with that source bit.
+Assign all indices to each unrestricted site. Three sets each carrying
+probability above one half must intersect pairwise. If there is no such
+triple of pairwise intersecting sets, the pair inequality suffices.
+The implementation allows extra possibilities in some diagonal sectors,
+which can only leave more work for the next step.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Disposition of the retained sectors & Count\\
+\midrule
+Pair inequality & 332\\
+One-copy identity & 63\\
+Two-copy identity below the endpoint & 45\\
+Two-copy identity with a boundary zero & 2\\
+\midrule
+Total & 442\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Integer identities for unrestricted complex amplitudes}
+Write $u=\sum_a x_a\ket{s_a}$ and $W=\sum_p y_p O_p$.
+The coefficient of $\overline{x_a y_p}\,x_b y_r$ is
+\[
+ G_{abpr}=\langle s_a|\Phi(O_p^\dagger O_r+O_r O_p^\dagger)|s_b\rangle
+ -2\langle \Phi(O_p)s_a,\Phi(O_r)s_b\rangle .
+\]
+The main program forms $\rho_u$ and $K_u$. The audit expands this
+display directly as tensor products. If $h=H/d$ in lowest terms,
+$d^{10}$ clears all denominators.
+
+For 63 sectors at $q=681/3076<q_3$ the integers certify
+\[
+ f_{q,u}(W)= (x\otimes y)^\dagger P(x\otimes y)
+             +(\bar x\otimes y)^\dagger Q(\bar x\otimes y)
+\]
+with $P,Q$ positive definite. For the other 47 cases set
+\[
+ z_+=(x_a x_b y_p)_{a\le b},\qquad
+ z_-=(\bar x_a\bar x_b y_p)_{a\le b},\qquad
+ z_m=(x_a\bar x_b y_p)_{a,b}.
+\]
+We check
+\[
+ \|x\|^2 f_{q,u}(W)=z_+^\dagger P z_+
+             +z_-^\dagger Qz_-+z_m^\dagger R z_m
+\]
+with $P,Q,R$ positive definite in 31 sectors at $681/3076$ and 14 at
+$0.22139222155$. The two remaining sectors use the same right side
+with a modified form on the left as detailed in Section 6.
+For nonzero $x,y$, $z_+$ is nonzero.
+
+\paragraph{Coefficient matching.}
+Rows are grouped by phase weights. The weight of a unit is its bit
+difference summed inside each identical-column class. Add the word
+weights for unconjugated factors and subtract them for conjugated
+ones. The grouping only restricts the search. With $Q,R$ given in
+multiples of $2^{-48}$, subtract all their contributions and recover
+$P$ exactly. For example mixed rows $(a,b,p),(c,d,r)$ contribute
+conjugated indices $\{a,d\}$ and ordinary indices $\{b,c\}$ with
+operator indices $p,r$. Sort each pair and add repetitions.
+The verification checks that every required monomial is present,
+that the $P$ indexing is bijective, and that no unmatched term remains.
+
+\paragraph{Positive definiteness.}
+For each symmetric integer block $M$ after clearing denominators,
+a numerical Cholesky inverse proposes an integer $B$. The checker
+forms $H=BMB^{\mathsf T}$ with FLINT and requires
+$2H_{ii}>\sum_j|H_{ij}|$ for every row. Then $H\succ0$ by strict
+diagonal dominance, so $B$ is invertible and $M\succ0$.
+No eigenvalue tolerance enters acceptance.
+
+\newpage
+\section{Two support types with a zero on the boundary}
+Types 17 and 18, numbered from zero, have word lists
+\[
+ (3,12,20,24,0),\qquad(19,12,20,24,0).
+\]
+Here the final four words have low bits $00$. Setting the first
+amplitude to zero allows a copy of the equality in Section 2 after
+local bit flips. The only outstanding sector is number 2 in each case.
+Write $u=v+re$ where $e$ is the first word. Absorb a global phase so
+$r\ge0$ and scale so $\|v\|=1$ when $v\ne0$.
+Split the orbit sums into $X$ (equal low bits in row and column)
+and $Y$ (low bits $00,11$ in either order). Conjugation by $Z$ on
+the first site negates $Y$ and changes the sign of the first amplitude.
+Thus the matrix of the form has the shape
+\[
+ M(r)=\begin{pmatrix}A+r^2 B&rL\\rL^\dagger&C+r^2D\end{pmatrix}.
+\]
+At $q_3$ the four diagonal coefficients are positive semidefinite by
+the constant-site argument for $v$ and $e$. Put
+$b=1/1000$, $\lambda=1/25$, $\mu=49/50$. We certify strict positivity of
+\[
+ J(r)=\begin{pmatrix}
+ A+[\lambda b+(1-\lambda)r^2]B&rL\\
+ rL^\dagger&C+\mu(r^2-b)D
+ \end{pmatrix}.
+\]
+For $r^2\ge b$, $M(r)-J(r)$ has diagonal blocks $\lambda(r^2-b)B$
+and $[(1-\mu)r^2+\mu b]D$, with zero off-diagonal blocks.
+For $0<r^2\le b$, put $U=\operatorname{diag}((r/\sqrt b)I_X,I_Y)$.
+Then
+\[
+ M(r)-U^\dagger J(\sqrt b)U=
+ \operatorname{diag}((1-r^2/b)A,r^2D)\succeq0 .
+\]
+Both comparisons give $M(r)\succ0$. For $v=0$ or $r=0$ the endpoint
+argument gives nonnegativity.
+
+\paragraph{Certifying $J$ at the algebraic endpoint.}
+Homogenize by replacing $b$ by $b\|v\|^2$, using $|x_0|^2$ for $r^2$
+and retaining the original complex cross term. Section 5 certifies the
+form $y^\dagger J_{q_A}y-10^{-18}\|u\|^2\|W\|_{\rm HS}^2$ after
+multiplication by $\|x\|^2$. The norm weights are orbit sizes.
+Changing $q$ by $\delta$ changes the one-site Pauli probabilities in
+$\ell^1$ by $2|\delta|$, hence their product by at most $10|\delta|$.
+In units of $|\delta|\|u\|^2\|W\|_{\rm HS}^2$, the trace terms cost
+at most 20 and the doubled squared norm at most 40, by contractivity.
+The corrections on the orthogonal $X,Y$ blocks cost at most another
+60, since their coefficients are bounded by $\|u\|^2$.
+Thus $120\cdot10^{-32}<10^{-18}$ suffices.
+
+\newpage
+\section{Certificate for the pair inequality}
+Group $\xi=\operatorname{vec}(W)\otimes u^{\otimes3}$ by sites, using
+the row, column and three input bits at each site. Rotate the column
+by $J_0=\mathrm iY$ after forming the local blocks. For matrix units $F,G$ put
+\[
+ A_{FG}=T(F^\dagger G),\quad B_{FG}=T(GF^\dagger),\quad
+ C_{FG}=T(F)^\dagger T(G).
+\]
+These act on copy one with identities on the other two. The expectation
+of $A^{\otimes5}+B^{\otimes5}-2C^{\otimes5}$ equals $f$ for unit $u$.
+For $p_i$ use the projector onto traceless matrices at $i$ and the
+normalized identity line elsewhere. For $Z_i$ replace the distinguished
+factor by $F^\dagger G-GF^\dagger$ on copy one times
+$2(I-\mathrm{Swap})$ on the two remaining local copies. Its latter
+expectation is $2(1-\tr\sigma_i^2)=1-r_i^2$.
+Add the corrections and subtract the lower bound from Section 4 to get $K$.
+
+On the traceless operator space let $E$ project onto symmetry of the
+last two full copies and $S$ onto symmetry of all three. Then
+$S=E(I+2\tau_{12})E/3$ where $\tau_{12}$ exchanges the first two copies.
+Write $\Gamma_A$ for partial transpose on full copies in $A$, followed
+by conjugation by $J_0$ on their sites. Using the stored $Q,Z',D'$
+with denominator $2^{110}$ the checker forms
+\[
+ H=EKE-\Gamma_{123}Q-\Gamma_1Z'-\Gamma_{23}D',
+ \qquad P=SHS+E-S .
+\]
+All four matrices $P,Q,Z',D'$ are positive definite on the range of
+$E$ and extended by zero. Since $S\xi=\xi$, the expectation of $E-S$
+vanishes. Each transposed term has nonnegative expectation by replacing
+the indicated factors of $\xi$ by their spin conjugates. The strict
+sign follows from $P$.
+
+\paragraph{Finite reduction.}
+The local matrix units are those for multiplicity spaces of spins
+$1/2,3/2,5/2$, of dimensions $5,4,1$. The code verifies the multiplication
+table, transpose, resolution of the identity and coordinates in this
+42-element basis. Thus positivity reduces to multiplicity blocks.
+Permuting sites within the triple and the pair leaves 60 spin patterns
+per matrix. Splitting by exchanges of equal spins gives 512 blocks in
+total, of size at most 747. Site permutations give all choices of $D$.
+
+\paragraph{Conclusion.}
+The pair inequality and the integer identities cover all sectors.
+The two boundary comparisons preserve strict positivity at full support.
+Together with Section 2 this proves Theorem 1.
+
+\newpage
+\section{Reproducing the calculation}
+Use the \href{\codeurl}{verification directory} in the full repository.
+The reference run used Python 3.12.12, NumPy 2.3.5, python-flint 0.9.0
+and Apple Clang 21.0.0. A C++17 compiler with signed 128-bit integers is
+needed. Keep Python assertions enabled. Use the complete directory,
+including the 110 arrays and the compressed pair certificate.
+\begin{verbatim}
+python3 -m pip install -r requirements.txt
+python3 -B audit.py
+python3 -B verify.py --jobs 4
+python3 -B pair/verify.py pair/pair.json.gz
+\end{verbatim}
+The audit checks orbit coverage, lattice labels, matrix coefficients,
+monomial indices and rejection of a damaged certificate. The second
+program checks the one- and two-copy identities. The third proves the
+pair inequality. Both sign checks are required.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Count\\
+\midrule
+Active supports & 159\,936\\
+Types and retained sectors & 104 and 442\\
+New positive blocks & 60\,984\\
+Largest new block & 263\\
+Coefficient slots & 7\,843\,052\\
+Nonzero coefficients reconstructed in the audit & 1\,769\,880\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a second contraction run
+\texttt{python3 -B pair/alternate.py pair/pair.json.gz}.
+Compare the SHA-256 digest of the numerator of $P$ with that printed
+by the pair verifier. The two programs share the spin basis.
+The optional \texttt{--mode search} on the main verifier regenerates
+proposals. Replaying the saved data requires no numerical search.
+
+\paragraph{Authorship and status.}
+OpenAI Codex contributed extensively to the proof, code, tests and
+writing. These are internal checks of a computer-assisted preprint.
+There is no external peer review or Lean formalization of this result.
+\begin{thebibliography}{5}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{goel} D. Goel, \href{https://zenodo.org/records/25567425}{A Universal Quadratic Criterion and Three-Use Witness}, v5 (2026).
+\bibitem{three} M. Aharodni, \refpaper{three-use-threshold-en.pdf}{The Exact Three-Use Quadratic Threshold} (2026).
+\bibitem{parity} M. Aharodni, \refpaper{three-use-parity-en.pdf}{The three-use proof without the parity restriction} (2026).
+\bibitem{four} M. Aharodni, \refpaper{four-use-en.pdf}{Four Uses Preserve the Three-Use Quadratic Threshold} (2026).
+\bibitem{words} M. Aharodni, \refpaper{four-words-en.pdf}{Four basis words on five qubits preserve the three-use quadratic threshold} (2026).
+\end{thebibliography}
+\end{document}

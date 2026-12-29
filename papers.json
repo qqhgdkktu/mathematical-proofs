@@ -964,6 +964,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-c11-five-words",
+    "type": "manuscript",
+    "title": "The sharp five-word threshold for five uses of the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/five-words-en.pdf",
+    "abstract": "Can a fifth coefficient improve the best three-use threshold of Goel’s quadratic test? For five qubits the answer is no if all five words belong to one product of local orthonormal bases. The exact threshold in this class is q₃ ≈ 0.22139222157712458. The proof covers arbitrary complex amplitudes and operators. It reduces 159,936 active supports to 104 types and handles two boundary zeros by a block contraction. Any improvement would need at least six nonzero coefficients in every such basis. The unrestricted five-use test and the capacity threshold remain open. OpenAI Codex contributed extensively to the proof, code, tests and writing. The new result has no external peer review or Lean formalization.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, five qubits, five basis words, Goel, quadratic test, integer certificates"
+  },
+  {
     "id": "aharodni-2026-c11-four-words",
     "type": "manuscript",
     "title": "Four basis words on five qubits preserve the three-use quadratic threshold",

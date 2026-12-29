@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-29
+
+- Added [the five-word threshold on five qubits](tasks/depolarizing-threshold/reports/five-words-en.pdf). The [integer checks](tasks/depolarizing-threshold/audit/five-words/) cover 104 support types and 442 operator sectors, including two boundary cases. The new result is a computer-assisted preprint. The unrestricted five-use threshold and the capacity question remain open.
+
 ## 2026-12-27
 
 - Added [small replacements in rational Diophantine sextuples](tasks/diophantine-septuple/small-replacements/small-replacements.pdf). The [supplement](tasks/diophantine-septuple/small-replacements/) checks 355 bases, 449 candidates paired with their bases, and the remaining case 33/56. The preprint includes a separate finiteness argument and only a partial Lean verification. The general question remains open.

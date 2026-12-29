@@ -1,0 +1,13 @@
+indefinite tests rejected
+Local Pauli reconstruction PASS
+Local commutator and all five placements PASS
+integer tensor power, two orderings PASS 1510028 13.9
+transposed (2, 3, 4) denominator bits 508
+integer tensor power, two orderings PASS 1510028 82.9
+transposed (2,) denominator bits 508
+integer tensor power, two orderings PASS 1510028 160.8
+transposed (3, 4) denominator bits 508
+integer tensor power, two orderings PASS 1510028 177.6
+integer tensor power, two orderings PASS 1510028 192.7
+integer tensor power, two orderings PASS 1510028 220.6
+P exact SHA256 ebab6f625d7b2158f6e18a7bd0828e035d5b127c64bfb7c071d08b26b8ecbc04
