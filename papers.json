@@ -1016,6 +1016,84 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-c11-broadcast",
+    "type": "manuscript",
+    "title": "A sharp antidegradability threshold for permutation-averaged blocks of depolarizing channels",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/broadcast-en.pdf",
+    "abstract": "Partition the qubits into blocks of size at least two and average independently over permutations in each block. The resulting depolarizing channel is antidegradable for every length and every such partition exactly when q ≥ 0.2430696215572238… in the range 0 ≤ q ≤ 3/4. The endpoint is fixed by the spin-one sector of a pair. Explicit two-output channels on pairs and triples give the converse for arbitrary block sizes. The entanglement fidelity for one logical qubit is at most 3/4 for encoders supported on the product of the symmetric subspaces or for decoders invariant under these permutations. We also quantify the asymmetry required for exponentially small error. The unrestricted capacity threshold remains open. OpenAI Codex contributed extensively to the research, proofs, software, checks, writing and translation. No independent human review or formal verification.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, antidegradability, symmetric subspace, permutations, cloning, entanglement fidelity"
+  },
+  {
+    "id": "aharodni-2026-c11-readout",
+    "type": "manuscript",
+    "title": "Measurement restrictions on decoding the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/readout-en.pdf",
+    "abstract": "How much can a decoder recover if even one logical measurement has restricted form? For arbitrary encoding and block length, the entanglement fidelity is at most 0.758076 when both effects of such a measurement remain positive under every partial transpose and q ≥ 0.243652. For Bell measurements on disjoint pairs followed by classical processing, q ≥ 0.225345 suffices. We construct observables on the environment with the same first moment and a controlled second moment. The block thresholds concern these comparisons. The unrestricted capacity threshold remains open. OpenAI Codex contributed extensively to the research, proofs, software, checks, writing and translation. No independent human review or formal verification.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, PPT, Bell measurements, signed lifts, entanglement fidelity, Pauli channels"
+  },
+  {
+    "id": "aharodni-2026-c11-shared",
+    "type": "manuscript",
+    "title": "Common linear lifts of measurements for the qubit depolarizing channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/shared-en.pdf",
+    "abstract": "Suppose one linear map to the environment reproduces the means of all Pauli measurements and Clifford-rotated Bell measurements on disjoint pairs, with arbitrary classical processing. For 0 < q < 1/4 its worst-case root mean square grows at least exponentially in the number of allowed pairs. Allowing the map to depend on a product basis changes the conclusion. At q ≥ 0.243652, if the encoded maximally mixed logical qubit is diagonal in that basis, every decoder has entanglement fidelity at most 0.756349, independently of length. We also give weighted estimates for coherences and a certified interval for a single transition rate. The obstruction to a common map leaves the general capacity question open. OpenAI Codex contributed extensively to the research, proofs, software, checks, writing and translation. No independent human review or formal verification.",
+    "archive": "Mathematical Proofs (main)",
+    "keyword": "C11, qubit depolarizing channel, Fisher information, signed lifts, product bases, Bell measurements, linear maps"
+  },
+  {
     "id": "aharodni-2026-c11-five-words",
     "type": "manuscript",
     "title": "The sharp five-word threshold for five uses of the qubit depolarizing channel",

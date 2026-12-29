@@ -31,6 +31,22 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Three restrictions at arbitrary length
+
+Run from the repository root with uv and Python 3.12. Dependencies are pinned separately. Leave assertions enabled.
+
+    for name in broadcast readout shared
+    do
+        (cd tasks/depolarizing-threshold/audit/"$name" &&
+         uv run --no-project --python 3.12 --with-requirements requirements.txt python -B check.py) || exit 1
+    done
+
+- [Permutation-averaged blocks](../tasks/depolarizing-threshold/audit/broadcast/) · [Log](../tasks/depolarizing-threshold/audit/broadcast/verification.log). Combines exact spin embeddings, a quartic root bracket and two-output moment tests with an independent numerical construction by the raising operator and the Casimir. The latter compares both physical marginals on 58 matrix-unit tests to tolerance 10⁻¹². The entropy and random-swap tests use small states with seed 20261229. The general representation and entropy arguments are in the paper.
+- [Restrictions on decoder measurements](../tasks/depolarizing-threshold/audit/readout/) · [Log](../tasks/depolarizing-threshold/audit/readout/verification.log). Checks 81 mixed Pauli Gram blocks, exact threshold brackets for block sizes 2 through 20, and the Bell polynomial and its discriminant. Separate floating-point tests check small matrices and spectra. The estimates for arbitrary length rely on the analytical proofs.
+- [Common linear lifts](../tasks/depolarizing-threshold/audit/shared/) · [Log](../tasks/depolarizing-threshold/audit/shared/verification.log). Checks Pauli identities, rotation invariants, the four-site test, and 1,153 rational Bernstein inequalities at q = 0.249 using u384.txt. The interval 0.720879 < ρ < 0.726124 concerns a single transition cost. Run python3 transition.py for this certificate alone. Finite compression, matching and dense matrix tests supplement the analytical arguments. The companion paper on measurement restrictions supplies the fidelity inequalities.
+
+All three checks ran on the release files. The final lines start with PASS followed by the corresponding directory name. The arguments for arbitrary length have been audited with Codex and remain without human peer review or formal verification.
+
 ### Five basis words on five qubits
 
 [English preprint](../tasks/depolarizing-threshold/reports/five-words-en.pdf) · [Russian proof](../tasks/depolarizing-threshold/reports/five-words-ru.pdf) · [Verification directory](../tasks/depolarizing-threshold/audit/five-words/) · [Recorded checks](../tasks/depolarizing-threshold/audit/five-words/logs/)

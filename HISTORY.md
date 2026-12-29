@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Added three [C11 preprints](tasks/depolarizing-threshold/) on the uniform antidegradability threshold for permutation averages, measurement restrictions and common linear lifts. The [checks](docs/verification.md#three-restrictions-at-arbitrary-length) include exact spin constructions and rational certificates. The unrestricted problem remains open.
+
 - Added [simultaneous descent](tasks/diophantine-septuple/joint-descent/joint-descent.pdf), strengthening the support bound to 41 and giving an infinite family of obstructions. [Two computational checks](tasks/diophantine-septuple/joint-descent/) agree on 113,326 lists. The proof does not depend on the claimed theorems of GLn.
 - Added [Gaussian rotations](tasks/diophantine-septuple/rotations/rotations.pdf) and [reproducible checks](tasks/diophantine-septuple/rotations/). The prime bound applies to every hypothetical septuple. The bound of 4,000,000 concerns a sufficient construction only. Lean verifies ten identities.
 - Added [the five-word threshold on five qubits](tasks/depolarizing-threshold/reports/five-words-en.pdf). The [integer checks](tasks/depolarizing-threshold/audit/five-words/) cover 104 support types and 442 operator sectors, including two boundary cases. The new result is a computer-assisted preprint. The unrestricted five-use threshold and the capacity question remain open.

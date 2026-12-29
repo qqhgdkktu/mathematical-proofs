@@ -1,0 +1,413 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\usepackage[english]{babel}
+\definecolor{blue}{HTML}{153F5E}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp antidegradability threshold for permutation-averaged blocks of depolarizing channels},pdfauthor={Mikita Aharodni},pdfsubject={C11. Quantum capacity of the qubit depolarizing channel}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}C11\quad Qubit depolarizing channel}
+\fancyhead[R]{\small\color{blue}Permutation-averaged blocks}
+\fancyfoot[L]{\small\color{blue}Mikita Aharodni\quad / \quad 29 December 2026}
+\fancyfoot[R]{\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.17}
+\newcounter{notepart}
+\newcommand{\sect}[1]{\stepcounter{notepart}\pdfbookmark[1]{#1}{part\arabic{notepart}}{\Large\bfseries\color{blue}#1\par}\vspace{2pt}}
+\newcommand{\tit}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\begin{document}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\op}[1]{\left\|#1\right\|_\infty}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Fe}{F_{\rm e}}
+\newcommand{\Tc}{T_t}
+\newcommand{\qstar}{q_{\circ}}
+\newcommand{\tstar}{t_{\circ}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ts}{t_{\rm s}}
+\newcommand{\qs}{q_{\rm s}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\pdfbookmark[0]{A sharp antidegradability threshold for permutation-averaged blocks of depolarizing channels}{title}
+{\LARGE\bfseries\color{blue}\raggedright A sharp antidegradability threshold\\for permutation-averaged blocks\\of depolarizing channels\par}
+{\large\color{teal}Mikita Aharodni\quad / \quad 29 December 2026\par}
+\vspace{2mm}
+Consider the qubit depolarizing channel
+\[
+  T_t(X)=tX+(1-t)\tr(X)I/2,\qquad t=1-4q/3,\quad 0\le q\le 3/4 .
+\]
+Here $q$ is the total probability of a nonidentity Pauli error. One question in Open Quantum Problem \href{https://openquantumproblems.com/p/C11}{C11} is whether quantum capacity is positive for every $q<1/4$. We rule out reliable transmission for certain families of codes of arbitrary length. \textbf{The general problem remains open.}
+
+\tit{Theorem.} For any $n\ge2$, partition the physical qubits into disjoint blocks of size at least two. Let $\Delta$ average over independent, uniformly random permutations within the blocks. Let $\ts$ be the unique root in $[2/3,1]$ of
+\[
+           31\ts^4-22\ts^3+29\ts^2-28\ts+6=0 .
+\]
+Then $T_t^{\otimes n}\Delta$ is antidegradable for $t\le\ts$. The largest $t$ for which this holds for every admissible partition at every length is $\ts$. In terms of the noise probability, the sharp uniform threshold is
+\[
+ \boxed{\quad \qs=3(1-\ts)/4=0.2430696215572238\ldots .\quad} \tag{1}
+\]
+A single pair already forces this threshold. Individual partitions can have different thresholds.
+
+\tit{Application.} Suppose the encoder has range supported on the tensor product of the symmetric subspaces of the blocks. For $q\ge\qs$, the entanglement fidelity for sending half of a Bell pair is at most $3/4$, even with arbitrary entanglement across blocks and unrestricted decoding. The same bound holds for any encoder if the decoder is invariant under permutations within blocks. Covariance allows independent local changes of basis.
+
+Sections 7--8 bound fidelity when the \emph{average} of two encoded signals is approximately invariant. Sections 9--12 show that exponentially small error requires a linear increase in the entropy of the average output under permutation averaging. Equation (1) gives a sharp threshold for antidegradability of the restricted channel. The exact threshold for reliable transmission remains undetermined.\par\medskip{\small\tit{Disclosure.} OpenAI Codex was used extensively for the research, proof development, computations, translation and writing. The work has received no independent human review or formal verification.\par}
+
+\newpage
+\sect{1. Two receivers and reduction to pairs and triples}
+
+A channel is antidegradable if and only if it has a joint extension to two receivers whose two marginal channels both equal the given channel. Indeed, the environment of the first output can produce the second. Conversely, dilate a joint extension to an isometry and include the second output in the environment of the first.
+
+This property is preserved by tensor products, preprocessing the input, and applying the same decoder to both outputs. For transmission of a $D$-dimensional system it implies the entanglement fidelity bound
+\[
+                    \Fe\le(1+1/D)/2 .\tag{2}
+\]
+To see this, write $\Omega_D=D^{-1/2}\sum_i\ket{i,i}$. Define isometries $U,V$ by taking a vector on one receiver and appending $\Omega_D$ on the reference and the other receiver, in the two possible orders. Identifying the bases gives $U^\dagger V=I/D$. The Gram matrix of $[U\ V]$ shows that $UU^\dagger+VV^\dagger$ has norm $1+1/D$. Its expectation in the joint state is $2\Fe$.
+
+Every integer $m\ge2$ is a sum of twos and threes. Averaging over permutations within individual pairs and triples before averaging over the entire block leaves the latter average unchanged. It therefore suffices to construct joint extensions for these two sizes. Permutation averaging commutes with the physical channel and can precede or follow the noise.
+
+\tit{A pair.} Permutation averaging measures whether the input lies in the symmetric subspace $P_+$ or the one-dimensional singlet subspace $P_-$. For the singlet, prepare two copies of the fixed noisy output. The symmetric case reduces to a channel on spin $1$ with basis
+\[
+     \ket+=\ket{00},\qquad \ket{0}=(\ket{01}+\ket{10})/\sqrt2,\qquad
+     \ket-=\ket{11}.
+\]
+We use collective qubit rotations. The projectors onto $\ket\psi^{\otimes m}$ span the operator space on $\Sym^m(\mathbb C^2)$. Indeed, substitute the unnormalized vector $(1,z)$ for $\psi$ and compare the coefficients of $z^j\bar z^k$. To check equality of covariant channels on such an input space, it therefore suffices to compare their outputs on $\ket0^{\otimes m}$, where $0$ denotes a physical qubit state.
+\par\tit{Related work.} \href{https://arxiv.org/abs/2605.09138}{Agarwal et al.\ (2026)} optimize coherent information over rank-two states supported on the symmetric subspace and improve lower bounds on capacity thresholds. \href{https://arxiv.org/abs/2610.02176}{Baghali Khanian, Leung and Smith (2026)} prove a strong converse for pure-source entanglement generation with fully permutation-invariant inputs at fixed rates above the maximum single-use coherent information. Here independent permutations within blocks suffice, and the fidelity bounds apply even to a single logical qubit.
+\newpage
+\sect{2. A joint extension for the symmetric pair}
+
+Write $\alpha=(1+t)/2$, $\beta=(1-t)/2$ and $h=\alpha\beta$. On input $\ket+$, the output has singlet probability $h$ and triplet diagonal $(\alpha^2,\alpha\beta,\beta^2)$. Let $J_z$ have diagonal $(1,0,-1)$ on the triplet. The triplet probability and the expectations of $J_z$ and $3J_z^2-2I$ determine the triplet diagonal uniquely. On the unnormalized triplet component these expectations are $t,t^2$.
+
+It suffices to construct the extension at $t=\ts$, since applying $T_{t/\ts}$ to each output qubit yields the desired smaller parameter. With probability $h$ give the first receiver the original triplet and the second a singlet. With the same probability reverse their roles. With the remaining probability $1-2h$ we need two triplets with identical marginal moments
+\[
+  U(t)=\frac{t-h}{1-2h}=\frac{t^2+4t-1}{2(1+t^2)},\qquad
+  V(t)=\frac{t^2-h}{1-2h}=\frac{5t^2-1}{2(1+t^2)}.
+\]
+
+Set $w=4U(t)/3$. In the tensor product of the two triplets use the vectors
+\[
+\begin{aligned}
+ \ket S&=(\ket{+,-}+\ket{-,+}-\ket{0,0})/\sqrt3,\qquad
+ \ket{2,2}=\ket{+,+},\\
+ \ket{2,1}&=(\ket{+,0}+\ket{0,+})/\sqrt2,\qquad
+ \ket{2,0}=(\ket{+,-}+\ket{-,+}+2\ket{0,0})/\sqrt6 .
+\end{aligned}
+\]
+Introduce a spin-$1$ environment. Define two isometries with orthogonal ranges by
+\[
+\begin{aligned}
+ W_0\ket m&=\ket S\ket m,\\
+ W_2\ket+&=\sqrt{3/5}\ket{2,2}\ket-
+          -\sqrt{3/10}\ket{2,1}\ket0+\sqrt{1/10}\ket{2,0}\ket+ .
+\end{aligned}
+\]
+To obtain $W_2\ket0$ and $W_2\ket-$, apply the sum of the three spin lowering operators successively, dividing by $\sqrt2$ at each step. The vector $W_2\ket+$ has weight $1$ and the total raising operator annihilates it. This gives a covariant isometry, as explained in §3. Take
+\[
+                    W=\sqrt w\,W_2+\sqrt{1-w}\,W_0
+\]
+and trace out the environment. Both isometries are invariant under exchange of the receivers.
+
+\newpage
+\sect{3. Moments and covariant channels}
+
+In $W_2\ket+$, one output has mean $J_z$ equal to $3/4$ and probability $13/60$ of weight $0$. In $W_0\ket+$ the marginal is maximally mixed. Between these two vectors, the matrix element of the weight-zero projector is $-1/(3\sqrt5)$ and that of $J_z$ vanishes. Thus the moments of $W$ are
+\[
+       u=3w/4,\qquad f(u)=7w/20+(2/\sqrt5)\sqrt{w(1-w)},\quad w=4u/3 .
+\]
+Rotations about the $z$-axis imply diagonality. We have the identity
+\[
+ \frac45 w(1-w)-\left(V(t)-\frac7{20}w\right)^2
+    =-\frac{4(31t^4-22t^3+29t^2-28t+6)}{25(1+t^2)^2}
+\]
+for $w=4U(t)/3$. The polynomial in parentheses has positive derivative throughout $[2/3,1]$. Its root lies between $0.6759$ and $0.6760$, where $0<w<1$ and $V(t)>7w/20$. Hence $f(U(t))=V(t)$ at $t=\ts$, as required.
+
+\tit{Spin addition.} A spin-$j$ basis is indexed by weights $m=-j,\ldots,j$. The operators $J_\pm$ change $m$ to $m\pm1$ with coefficient $\sqrt{(j\mp m)(j\pm m+1)}$. On tensor products we sum the corresponding operators. If the raising operator annihilates a unit vector of weight $j$, successive normalized lowerings generate a spin-$j$ representation. This follows by induction from $[J_+,J_-]=2J_z$. Repeat the construction on the orthogonal complement. Counting weight multiplicities then gives the decomposition of spins $a,b$ into one copy of each spin from $|a-b|$ to $a+b$ in steps of one.
+
+The dual representation is equivalent to the original under the identification $\ket m\mapsto(-1)^{j-m}\ket{-m}$. The operator space on spin $j$ thus contains one copy of each spin from zero to $2j$. In particular, a vector operator transforming like the three spin components is proportional to them. This is Schur's lemma applied to the unique spin-$1$ copy, using the invariance of the kernel and image of an intertwiner.
+
+\newpage
+\sect{4. Sharpness for a pair}
+
+Restrict the input to the spin-$1$ triplet. Average any putative joint extension over rotations and exchange of receivers. Measure the triplet or singlet label at each output. These operations preserve the required marginals. By Schur's lemma the probabilities of label pairs are independent of the input. Write $r\le h$ for the probability of a triplet at the first receiver and a singlet at the second. The probability of two triplets is $1-h-r$.
+
+Set $U_*=U(\ts)$, $V_*=V(\ts)$ and $a=-f'(U_*)$. For any covariant, exchange-invariant channel to two triplets, we claim that the moments of one receiver on input $\ket+$ satisfy
+\[
+                  a u+v\le M:=aU_*+V_* . \tag{3}
+\]
+The output triplets have total spin $J=0,1,2$. The $J=1$ subspace is antisymmetric and $J=0,2$ are symmetric. The Choi matrix commutes with output exchange and with the rotation of the two outputs tensored with the dual input rotation. By §3 it splits into blocks of fixed total spin $l$ and exchange parity. The possible pairs are
+\[
+       (J,l)=(0,1),(1,0),(1,1),(1,2),(2,1),(2,2),(2,3).
+\]
+Each block is a positive matrix on the multiplicity space tensored with the identity on spin $l$. A rank-one decomposition of the multiplicity matrix gives a convex mixture of channels after normalization, since the partial trace over both outputs is proportional to the input identity. The vectorized Kraus operators of each term form a single spin $l$. Adjoining the dual basis as an environment gives an isometry into the total-spin-$1$ component of the product of spins $J$ and $l$, allowing superpositions over $J$ at fixed $l$ and parity.
+
+Only $W_0,W_2$ from §2 can mix at fixed $l$ and parity. Bounding the phase of the cross term gives $v\le f(u)$ for their superpositions, so (3) follows by concavity of $f$. All other pairs have $u\le1/2$. Indeed, the components of the total output spin $R$ compress to $cJ_i$ on the input by §3. Taking the scalar product with the sum of $R$ and the environment spin gives $2c=[2+J(J+1)-l(l+1)]/2$, whence $u=c/2$. Now $v\le1$, $a>4$, $U_*>0.74$ and $V_*>0.43$ imply $au+v<M$.
+
+Whenever one receiver gets a triplet and the other a singlet, both moments of the triplet are at most one. Since $a+1-M=a(1-U_*)+(1-V_*)>0$, we obtain $at+t^2\le r(a+1)+(1-h-r)M\le h(a+1)+(1-2h)M$. Thus $aU(t)+V(t)\le M$, impossible for $t>\ts$ because both functions are strictly increasing.
+
+\newpage
+\sect{5. Three qubits with a lower-spin input}
+
+For three qubits we construct a joint extension at $t=169/250=0.676>\ts$. We make no optimality claim for this block size. Keep $\alpha,\beta$ as before and now set $h=2\alpha\beta$.
+
+The three-qubit space decomposes as $H\oplus(L\otimes\mathbb C^2)$, where $H$ has spin $3/2$ and $L$ has spin $1/2$. Permutations act trivially on $H$ and by the standard irreducible representation on the multiplicity space $\mathbb C^2$. To see this, split each set of three basis vectors of Hamming weight one or two into the uniform line and the plane of zero coordinate sum. Permutation averaging measures the spin and replaces the multiplicity state by $I/2$. We can restore this factor independently at each output after all operations. It suffices to treat the two input spins separately.
+
+\tit{Input $L$.} To embed this input, take a singlet and a single qubit and average over permutations. The resulting state has spin $1/2$ and the required expectations of the total spin components. After the noise, the singlet pair becomes an unpolarized triplet with probability $3(1-t^2)/4$. Upon adding the last qubit, $2/3$ of this probability goes to $H$. Thus $H$ has weight $h$, and the normalized channel into this sector is
+\[
+             \rho\ \longmapsto\ \Pi_H (I_3\otimes T_t(\rho))\Pi_H/2 .
+\]
+On the highest-weight input, the mean of $J_z$ is $5t/6$, since the compression of the last qubit's Pauli $Z$ to $H$ is $2J_z/3$ and $\tr J_z^2=5$. The total mean before selecting a sector is $t/2$. By covariance the $L$ branch is a depolarizing channel, with parameter
+\[
+   \frac{t(3-5h)}{3(1-h)}=\frac{t(1+5t^2)}{3(1+t^2)}<2/3 .
+\]
+Universal qubit cloning gives two identical marginals for this channel. Explicitly, on the symmetric pair use $(2/3)\Pi_2(\rho\otimes I)\Pi_2$, with $\Pi_2$ the symmetric projector, and apply additional depolarizing noise to each output.
+
+For the $H$ branch, let $\Pi_6$ project onto the symmetric subspace of six qubits. Use the channel $(2/7)\Pi_6(T_{5t/4}(\rho)\otimes I^{\otimes5})\Pi_6$ and give each receiver three qubits. Here $5t/4\le1$. Symmetry and the rank of the projector, seven, imply trace preservation. For spin $3$ we have $\tr J_z^2=28$, so the total mean is $(5t/4)\cdot28/21=5t/3$. Each receiver gets $5t/6$. By §3 this determines the covariant channel from a qubit to $H$. Mix the two branches with their prescribed weights.
+
+\newpage
+\sect{6. Three qubits with a higher-spin input}
+
+For input $H$, test the highest weight $\ket{000}$. In descending order of weight the probabilities are $A=(\alpha^3,\alpha^2\beta,\alpha\beta^2,\beta^3)$ in $H$ and $h(\alpha,\beta)$ in $L$. Assign sectors $H,L$ to the receivers with probability $h$, sectors $L,H$ with the same probability, and $H,H$ with the remaining probability $t^2=1-2h$.
+
+\tit{The $H,L$ branch.} Use a spin-$1/2$ environment. The two isometries map the highest-weight input to
+\[
+\begin{aligned}
+ V_1&=(\ket{1/2,+}-\sqrt3\ket{3/2,-})\ket+/2,\\
+ V_2&=(\sqrt3\ket{1/2,+}+\ket{3/2,-})\ket+/(2\sqrt5)
+                           -2\ket{3/2,+}\ket-/\sqrt5 .
+\end{aligned}
+\]
+Extend these vectors by lowering as in §3. For $v=19/20$ introduce the matrix
+\[
+  C=\begin{pmatrix}1-v&c\\ c&v\end{pmatrix},\qquad
+  c=2\sqrt{5/3}\left(3(1-v)/4+v/20-\beta\right).
+\]
+This matrix is positive with trace one. By orthogonality of the isometries, $\sum_{ij}C_{ij}\tr_{\rm env}(V_i\rho V_j^\dagger)$ defines a channel. In $L$ the lower weight has probability $3(1-v)/4+v/20-c\sqrt{3/5}/2=\beta$. In $H$ the distribution is $B=(1-p,p,0,0)$, where $p=1-4v/5-\beta$.
+
+\tit{The $H,H$ branch.} Use a spin-$3/2$ environment. Take three isometries $W_J$ with total output spin $J=3,1,2$ in that order. After adjoining the environment, select total spin $3/2$. On the first output, the three diagonal terms give the probability vectors $R,S,D$. The cross term for $J=3,1$ has diagonal $E$. Explicitly,
+\[
+\begin{aligned}
+ R&=(517,157,25,1)/700,& S&=(39,19,15,27)/100,\\
+ D&=(9,5,5,1)/20,& E&=\sqrt{21}(11,-19,5,3)/700 .
+\end{aligned}
+\]
+Exchange parity gives the same vectors on the second output. Choose the sign of $W_1$ to match $E$. Section 13 details the exact construction of all three isometries. Use a matrix with diagonal $r,s,d$ and a single pair of off-diagonal entries $e$ coupling the first two isometries. The system
+\[
+          rR+sS+dD+2eE=(A-hB)/t^2
+\]
+yields $r>0.96$, $s>0.011$, $d>0.024$, $rs-e^2>0.003$ and $r+s+d=1$. The matrix therefore defines a channel. Mixing the branches gives all the prescribed probabilities.
+
+\newpage
+\sect{7. Approximate symmetry of the average state}
+
+We now impose a weaker condition on the input. Take $0<t\le\ts$ and $t<s\le1$. The channel $\mathcal E$ encodes one logical qubit into $n$ physical qubits. Let $\mathcal D$ be any decoder back to a qubit. Write $F=\Fe$ for the entanglement fidelity of $\mathcal D T_t^{\otimes n}\mathcal E$ on the maximally mixed input. Set
+\[
+ \begin{gathered}
+ \tau=T_s^{\otimes n}\mathcal E(I/2),\quad \sigma=\Delta\tau,\quad
+ \eta=\|\tau-\sigma\|_1/2,\\
+ r=t/s,\quad
+ p=\tfrac12\left(\frac{1-r}{1+3r}\right)^2,\quad
+ K=\frac{(1-2p)^2}{1-(1-2p)^2}.
+ \end{gathered}
+\]
+Taking $s=1$ tests the average state immediately after encoding. Taking $s<1$ tests it after part of the noise. Neither codeword needs to be symmetric individually. For $F\ge1/2$ we will prove
+\[
+ \boxed{\quad F\le\frac34+\frac32
+       \sqrt{4K\big(4F(1-F)+\eta\big)+\eta} .\quad} \tag{4}
+\]
+With $t,s$ fixed independently of $n$, $F\to1$ therefore requires $\liminf\eta\ge1/[36(4K+1)]$. For $\eta=0$ there is a uniform gap below fidelity one.
+
+Let $Z_0$ be any of the three logical Pauli matrices. Write $X=\mathcal D^*(Z_0)$, $N=T_r^{\otimes n}$ and $Z=N^*X$. Let $\tau_0,\tau_1$ be the images of the $+1,-1$ eigenstates of $Z_0$ under $T_s^{\otimes n}\mathcal E$, so that $\tau=(\tau_0+\tau_1)/2$. Set
+\[
+       z=\tr((\tau_0-\tau_1)Z)/2,\qquad
+       z'=\tr((\tau_0-\tau_1)\Delta Z)/2 .
+\]
+We have $z\ge2F-1$, since the probability $(1+z)/2$ of a correct answer in this basis is at least the Bell-pair fidelity. Indeed, the corresponding success projector contains the Bell vector when the reference is measured in the conjugate basis. Cauchy--Schwarz gives $\tr(\tau Z^2)\ge z^2$, hence
+\[
+              \tr(\sigma Z^2)\ge z^2-\eta
+\]
+because $0\preceq Z^2\preceq I$. For Hermitian $A$ write $\|A\|_{\sigma,2}^2=\tr(\sigma A^2)$. We will bound the change in $Z$ under permutations in this seminorm.
+
+\newpage
+\sect{8. Random swaps in the remaining noise}
+
+Consider any layer of disjoint qubit swaps within the blocks. Let $S_i$ denote conjugation by the $i$th swap, and $U$ conjugation by the whole layer. Write $R$ for the product of the commuting maps $R_i=(1-p)\id+p S_i$. Then $N=\Theta R$ for some channel $\Theta$.
+
+Indeed, $R_i^{-1}=((1-p)\id-p S_i)/(1-2p)$. In the unnormalized convention all eigenvalues of the Choi matrix of $T_r^{\otimes 2}$ lie between $[(1-r)/2]^2$ and $[(1+3r)/2]^2$. Unitary preprocessing preserves them. Our choice of $p$ therefore makes $T_r^{\otimes 2}R_i^{-1}$ completely positive. It also preserves trace. Take the tensor product of these channels and retain the original noise on all unused sites.
+
+Put $Y=\Theta^*X$. Since $\op Y\le1$ and $Z=RY$,
+\[
+             \tr\big(\sigma(Y^2-Z^2)\big)\le 1-z^2+\eta .
+\]
+By invariance of $\sigma$, each $S_i$ is a self-adjoint isometry for the inner product $\tr(\sigma A^\dagger B)$, passing to the quotient by its kernel if necessary. On their joint eigenspaces the eigenvalues of $R$ are $(1-2p)^j$, where $j$ counts the negative signs. For $j=0$, $U$ acts as the identity. Otherwise $4(1-2p)^{2j}\le4K(1-(1-2p)^{2j})$. Thus
+\[
+           \|Z-UZ\|_{\sigma,2}^2\le4 K\,\tr\big(\sigma(Y^2-Z^2)\big).
+\]
+Every permutation is a product of two such layers. Indeed, a reflection of each cycle conjugates it to its inverse, so the product of the reflection and the cycle is an involution. By the triangle inequality, invariance of $\sigma$ and averaging,
+\[
+ \|Z-\Delta Z\|_{\sigma,2}\le4\sqrt{K(1-z^2+\eta)}.
+\]
+Replacing $\sigma$ by $\tau$ increases the squared seminorm by at most $4\eta$. Consequently,
+\[
+  |z-z'|\le\|Z-\Delta Z\|_{\tau,2}
+           \le2\sqrt{4K(1-z^2+\eta)+\eta}.
+\]
+Expanding the Bell projector gives $F=(1+\sum z)/4$, summing over the three Pauli axes. Replacing $z$ with $z'$ gives the fidelity for the averaged decoder $\mathcal D\Delta$, since $\Delta$ commutes with $N$. This fidelity is at most $3/4$ by §1. Substituting $z\ge2F-1$ proves (4).
+
+\newpage
+\sect{9. How much symmetry is compatible with small error?}
+
+Consider the average state at the receiver, before decoding,
+\[
+           \tau=T_t^{\otimes n}\mathcal E(I/2),\qquad 0<t\le\ts .
+\]
+Throughout the rest of the paper use natural logarithms and the standard definitions
+\[
+ S(A)=-\tr A\log A,\qquad D(A\|B)=\tr A(\log A-\log B).
+\]
+Values on the kernel are understood by continuity where finite. Measure the asymmetry of $\tau$ by
+\[
+      d_B=D(\tau\|\Delta\tau)=S(\Delta\tau)-S(\tau).
+\]
+The equality follows from the invariance of $\log(\Delta\tau)$.
+
+Split each block into pairs and at most one triple. Let $a,b$ count all pairs and triples, respectively, so $2a+3b=n$. Define
+\[
+   H=\log\frac{1+3t}{1-t},\qquad
+   V=(a+25b/9)H^2\le 25 n H^2/27 .
+\]
+For every entanglement fidelity $F=\Fe$ we have
+\[
+ \boxed{\quad \frac14\log\frac1{1-F}-\log2
+                  \le \sqrt{2 V (d_B+2\log2)} .\quad}\tag{5}
+\]
+In particular, if $1-F\le\exp(-cn)$ for fixed $c>0$ and fixed $t$, then
+\[
+        \liminf_{n\to\infty}\frac{d_B}{n}
+                    \ge\frac{27 c^2}{800 H^2}.\tag{6}
+\]
+When all blocks have even size, the right-hand side improves to $c^2/(16H^2)$. The partition and the local bases may change with the block length.
+
+Thus $d_B=o(n)$ rules out exponential decay of the error. For $d_B=O(1)$, (5) gives $1-F\ge\exp(-O(\sqrt n))$. This estimate alone does not give a constant gap. If $d_B=0$, the average state before the noise is also invariant, because $T_t^{\otimes n}$ is invertible as a linear map and commutes with $\Delta$. Section 7 then applies with $s=1$.
+
+\newpage
+\sect{10. Comparing the two directions of relative entropy}
+
+Let $\rho$ be a full-rank state and $G_0\subset G_1\subset\dots\subset G_m$ nested compact groups of unitaries, with $G_0=\{I\}$. Let $P_i$ average conjugations over $G_i$, write $\rho_i=P_i\rho$ and set $\sigma=\rho_m$. Suppose the channels $R_i$ satisfy
+\[
+           R_i\rho_{i-1}=R_i\rho_i=\rho_i .
+\]
+Put $A=\log\rho$, $L_i=\op{A-R_i^* A}$ and $d=D(\rho\|\sigma)$. Then
+\[
+     d+D(\sigma\|\rho)\le
+             \sqrt{2d\,\sum_{i=1}^{m} L_i^2} .\tag{7}
+\]
+
+Indeed, invariance of $\log\sigma$ makes the left-hand side equal to $\tr((\rho-\sigma)A)$. Telescope the difference. At each step Pinsker's inequality, proved in §12, gives
+\[
+\begin{aligned}
+ \tr((\rho_{i-1}-\rho_i)A)
+ &=\tr((\rho_{i-1}-\rho_i)(A-R_i^* A))\\
+ &\le L_i\sqrt{2 D(\rho_{i-1}\|\rho_i)} .
+\end{aligned}
+\]
+Since $P_i\rho_{i-1}=\rho_i$ and $\log\rho_i$ is invariant under $G_i$, we have
+\[
+      D(\rho_{i-1}\|\rho_i)=S(\rho_i)-S(\rho_{i-1}) .
+\]
+These relative entropies therefore sum to $d$. Cauchy--Schwarz proves (7).
+
+The key feature of (7) is that $R_i$ can be much simpler than the full average $P_i$. When adding a site to a permutation group, one need only swap it with a uniformly chosen site, possibly itself. Bounding $L_i$ then requires controlling changes on just two qubits.
+
+\newpage
+\sect{11. Application to the noisy state}
+
+Let $\rho$ be the joint state of the reference qubit and all physical outputs after sending half of a Bell pair, before decoding. Its output marginal is $\tau$ from §9. Average only within the chosen pairs and triples to obtain $\sigma$. Denote this average by $P$, acting trivially on the reference.
+
+For any $k$ sites, let $M$ replace them by $I/2^k$, leaving the reduced state on the remaining systems. Comparing the Pauli probabilities with the uniform distribution gives
+\[
+          (1-t)^k M\rho\preceq\rho\preceq(1+3t)^k M\rho .
+\]
+Taking $k=n$ proves that $\rho$ has full rank, since the reference is maximally mixed. Any unitary $U$ on the selected sites leaves $M\rho$ invariant. Thus $\op{\log\rho-U(\log\rho)U^\dagger}\le kH$ by operator monotonicity of the logarithm. This monotonicity follows from the integral representation in §12 and the order-reversing property of matrix inversion.
+
+Build the permutation group for $P$ one pair or triple at a time. Within each, increase the number of permuted sites from $j-1$ to $j$. For $R_i$ take the average over the $j$ swaps of the new site with one of the $j$ sites, including the identity. These swaps represent the left cosets of the previous group in the enlarged group, so the hypotheses of §10 hold. We obtain $L_i\le 2H(1-1/j)$, giving $H$ for $j=2$ and $4H/3$ for $j=3$. Hence $\sum_i L_i^2\le V$.
+
+Including the reference qubit changes the entropy by at most $\log 2$ in either direction. This follows by applying subadditivity to the state and to a purification. Consequently,
+\[
+   d=S(\sigma)-S(\rho)\le S(P\tau)-S(\tau)+2\log2\le d_B+2\log2,
+\]
+where the last inequality uses $\Delta P=\Delta$ and $D(P\tau\|\Delta\tau)\ge0$.
+
+Apply the same decoder and Bell test to $\sigma$ and $\rho$. The error probability on $\rho$ is $1-F$. On $\sigma$ it is at least $1/4$ by (2). Section 12 gives
+\[
+         D(\sigma\|\rho)\ge\tfrac14\log(1/(1-F))-\log 2 .
+\]
+Now (7) proves (5). For $F\ge3/4$ we can strengthen the left-hand side of (5) to
+\[
+          \tfrac34\log(3/(4F))+\tfrac14\log(1/(4(1-F)))
+\]
+since binary relative entropy with second argument $F$ decreases in its first argument on $[0,3/4]$.
+
+\newpage
+\sect{12. Entropy and binary measurements}
+
+For completeness we prove the facts used above. For strictly positive states $A,B$ and a measurement with nonzero effects $E_j$, set $p_j=\tr AE_j$ and $q_j=\tr BE_j$. Then
+\[
+          D(A\|B)\ge\sum_j p_j\log(p_j/q_j). \tag{8}
+\]
+On the matrix space with inner product $\tr X^\dagger Y$, define the positive operator $L(X)=BXA^{-1}$. Left and right multiplication commute, so $D(A\|B)=-\langle\sqrt A,(\log L)\sqrt A\rangle$.
+
+Put $Vx=(\sum_j x_j E_j/\sqrt{p_j})\sqrt A$, $w=(\sqrt{p_j})_j$ and $C=\diag(q_j/p_j)$. For $M=\sum_j y_j E_j$, compressing a diagonal operator by the isometry $u\mapsto(\sqrt{E_j}u)_j$ gives $M^\dagger M,MM^\dagger\preceq\sum_j |y_j|^2 E_j$. Hence
+\[
+    V^\dagger V\preceq I,\qquad V^\dagger L V\preceq C,
+                     \qquad V^\dagger\sqrt A=w .
+\]
+Substituting $v=Vx$ into the variational formula $\langle u,K^{-1}u\rangle=\max_v(2\Re\langle u,v\rangle-\langle v,Kv\rangle)$ gives, for $s>0$,
+\[
+   \langle\sqrt A,(L+sI)^{-1}\sqrt A\rangle
+                         \ge\langle w,(C+sI)^{-1}w\rangle .
+\]
+Subtract $1/(1+s)$ from both sides and integrate from zero to infinity. The scalar integral identity for $-\log x$ and the spectral decomposition give (8).
+
+For one outcome, (8) gives nonnegativity. Comparing a joint state with the product of its marginals then gives subadditivity. On the boundary take limits within the supports. For two outcomes, the right-hand side of (8) is at least $2(p_1-q_1)^2$, since its second derivative in $p_1$ is at least four and its minimum occurs at $q_1$. Taking the projection onto the positive spectral subspace of $A-B$ gives $D(A\|B)\ge\|A-B\|_1^2/2$. The right-hand side of (8) is also at least $p_1\log(1/q_1)-\log 2$.
+
+\newpage
+\sect{13. Exact checks and scope of the result}
+
+The script \texttt{triplet\_check.py} checks the root bracket, polynomial identity, spin isometries and moments in §§2--4. In particular,
+\[
+        0.67590717125703488<\ts<0.67590717125703489 .
+\]
+For $j=3/2$, \texttt{triple\_check.py} constructs the highest-weight vector of $W_J$ in §6 in the weight basis $m_1,m_2,m_3$ using the Clebsch--Gordan coefficients
+\[
+ \langle j m_1,j m_2|J m\rangle
+                 \langle J m,j m_3|j j\rangle,\qquad m=m_1+m_2 .
+\]
+For each such vector, the script independently checks the weight and norm and verifies that the raising operator annihilates it. It then builds the remaining columns by lowering and checks orthogonality, exchange parity, both marginals and positivity of the coefficient matrices. The exact solution of the system in §6 is
+\[
+ \begin{aligned}
+ r&=\frac{34393897}{35701250},&s&=\frac{856191}{71402500},\\
+ d&=\frac{351703}{14280500},&e&=\frac{57618319\sqrt{21}}{2998905000}.
+ \end{aligned}
+\]
+These exact checks use only rational arithmetic and square roots. In addition, the script \texttt{asymmetry\_check.py} also checks permutation averaging on pairs and triples and numerically compares the two sides of (4), (5) and (7) on states with a reference qubit. The proof for arbitrary lengths is analytical.
+
+\tit{Addendum to §7.} For codes with exponentially small error we can test approximate symmetry of the average state after all the noise. Fix $0<t\le\ts$ and suppose $1-F_t\le\exp(-c n)$ for some fixed $c>0$. Choose a fixed $0<t'<t$ close enough that $(1-t')/(1-t)<\exp(c/2)$. For any Pauli string the ratio of its probabilities at $t'$ and $t$ is at most $\big((1-t')/(1-t)\big)^n$. The error is the average of the errors on these strings for the same encoder and decoder. Thus $1-F_{t'}\le\exp(-c n/2)$. Apply (4) with $t'$ in place of $t$ and $s=t$. In particular, the trace distance between $T_t^{\otimes n}\mathcal E_n(I/2)$ and its permutation average cannot tend to zero.
+
+\tit{Open question.} With unrestricted asymmetry in the inputs and measurements, averaging over permutations can change the information transmitted. No general reduction to the symmetries studied here is known. No separate priority search was conducted.
+\end{document}

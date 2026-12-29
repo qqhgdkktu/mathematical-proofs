@@ -1,0 +1,41 @@
+PASS exact Pauli isometry, 3 first-moment maps, all 81 centered mixed Gram blocks
+PASS reverse Gram, singleton, correction and sharp boundary identities
+PASS bracket of the one-site cubic and auxiliary rational bounds
+PASS exact 0.2473764664948271387899 < q_2 <= 0.2473764664948271387900
+PASS exact 0.2494390753025552565606 < q_3 <= 0.2494390753025552565607
+PASS exact 0.2498861968144859530697 < q_4 <= 0.2498861968144859530698
+PASS exact 0.2499771646868667647108 < q_5 <= 0.2499771646868667647109
+PASS exact 0.2499954295453033392254 < q_6 <= 0.2499954295453033392255
+PASS exact 0.2499990857572579924170 < q_7 <= 0.2499990857572579924171
+PASS exact 0.2499998171447365860040 < q_8 <= 0.2499998171447365860041
+PASS exact 0.2499999634286530267426 < q_9 <= 0.2499999634286530267427
+PASS exact 0.2499999926857178064412 < q_10 <= 0.2499999926857178064413
+PASS exact 0.2499999985371430082437 < q_11 <= 0.2499999985371430082438
+PASS exact 0.2499999997074285778834 < q_12 <= 0.2499999997074285778835
+PASS exact 0.2499999999414857145603 < q_13 <= 0.2499999999414857145604
+PASS exact 0.2499999999882971428687 < q_14 <= 0.2499999999882971428688
+PASS exact 0.2499999999976594285719 < q_15 <= 0.2499999999976594285720
+PASS exact 0.2499999999995318857143 < q_16 <= 0.2499999999995318857144
+PASS exact 0.2499999999999063771428 < q_17 <= 0.2499999999999063771429
+PASS exact 0.2499999999999812754285 < q_18 <= 0.2499999999999812754286
+PASS exact 0.2499999999999962550857 < q_19 <= 0.2499999999999962550858
+PASS exact 0.2499999999999992510171 < q_20 <= 0.2499999999999992510172
+PASS Bell shifts, mean and all 9 ordered pairs of nonzero characters
+PASS determinant reduction and endpoints
+p(k^2,x) = k^14*x^2 - k^14*x - 2*k^14 - 2*k^12*x^3 - 3*k^12*x^2 + 9*k^12*x + 10*k^12 + 8*k^10*x^3 - 43*k^10*x^2 + 19*k^10*x + 70*k^10 - 10*k^8*x^3 + 81*k^8*x^2 - 243*k^8*x + 370*k^8 + 3*k^6*x^2 - 195*k^6*x + 634*k^6 + 10*k^4*x^3 - 41*k^4*x^2 + 75*k^4*x + 446*k^4 - 8*k^2*x^3 - 25*k^2*x^2 + 241*k^2*x + 450*k^2 + 2*x^3 + 27*x^2 + 95*x + 70
+PASS D18 has no root in [9,10] and exactly one in (10,infinity)
+D18(y) = 9*x^18 + (-126)*x^17 + (-999)*x^16 + 13024*x^15 + 54228*x^14 + (-147320)*x^13 + (-2032412)*x^12 + (-9920000)*x^11 + (-31147682)*x^10 + (-69557796)*x^9 + (-114953074)*x^8 + (-139743008)*x^7 + (-113287196)*x^6 + (-41621592)*x^5 + 19718548*x^4 + 23628096*x^3 + 7803617*x^2 + 1288050*x + 143585
+PASS 3.21137868 < sqrt(y*) < 3.21137869, 0.225344443 < q_Bell < 0.225344446
+PASS one-site Gram and n≤3 transpose bound for t=0.6666666666666666, boundary=False
+PASS one-site Gram and n≤3 transpose bound for t=0.6666666666666666, boundary=True
+PASS one-site Gram and n≤3 transpose bound for t=0.667, boundary=False
+PASS one-site Gram and n≤3 transpose bound for t=0.667, boundary=True
+PASS one-site Gram and n≤3 transpose bound for t=0.675, boundary=False
+PASS one-site Gram and n≤3 transpose bound for t=0.675, boundary=True
+PASS one-site Gram and n≤3 transpose bound for t=0.675130870566646, boundary=False
+PASS one-site Gram and n≤3 transpose bound for t=0.675130870566646, boundary=True
+PASS one-site second moment >1 for t=0.6752
+PASS one-site second moment >1 for t=0.68
+PASS dense Stinespring b=2 spectrum, tolerance 1e-10
+PASS dense Stinespring b=3 spectrum, tolerance 1e-10
+PASS readout local checks. The analytic proofs and C11 are separate.

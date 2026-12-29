@@ -1,5 +1,7 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
+**Three restrictions at arbitrary length.** At q ≥ 0.243070, independent permutation averaging on blocks of at least two qubits gives an [antidegradable channel](reports/broadcast-en.pdf). A [restriction on a single logical measurement](reports/readout-en.pdf) or a [product-basis condition on the encoded average](reports/shared-en.pdf) also yields fidelity bounds uniform in length. The three preprints establish partial results. The unrestricted problem remains open. All three include extensive AI assistance and have no independent human review or Lean formalization.
+
 **For the quadratic test, q₃ = q₄ ≈ 0.22139222157712458 and q₃ ≤ q₅ < 0.221493956.** These bounds allow arbitrary complex inputs and operators. The [26 December note](audit/update-20261226/) gives the latest bound. The [19 December note](audit/update-20261219/) narrows the five-use interval and quantifies the loss near known equality states. Whether five or six uses improve the test is open. The unrestricted quantum capacity threshold q∗ remains open.
 
 **Five basis words on five qubits.** The [29 December preprint](reports/five-words-en.pdf) establishes q₃ as the sharp quadratic threshold on inputs with at most five nonzero coefficients in one product of local orthonormal bases. A strict improvement would require at least six such coefficients in every basis of this kind. The [certificate package](audit/five-words/) covers all complex amplitudes and output operators. This computer-assisted preprint has no external peer review or Lean formalization. Unrestricted q₅ remains open.
@@ -8,7 +10,7 @@
 
 **Three basis words.** For 3–8 uses, [Goel’s W-state value](https://hexagonmath.org/pdf/2612.01781v1#page=19) is optimal for the quadratic test on inputs supported on at most three words in one tensor product of local orthonormal bases. The [preprint](reports/three-words-en.pdf) proves 0.22138994956120 < qW < 0.22138994956121 for this class with arbitrary complex amplitudes and output matrices. At q₃, four words are necessary and sufficient for nonscalar equality. The [longer Russian note](reports/three-words-ru.pdf) also treats two words at every length, a five-use rank obstruction and 144 six-use inputs. [Reproduction and scope](../../docs/verification.md#three-basis-words). OpenAI Codex contributed to proofs, code, testing and writing. No external review or Lean formalization of this update.
 
-**Mikita Aharodni** · Updated 26 December 2026 · Research notes for technical review · [По-русски](#по-русски)
+**Mikita Aharodni** · Updated 29 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
 Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4** conditional on the transfer for the lower bound. That implication relies on [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
@@ -16,6 +18,9 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 29 Dec · [Permutation-averaged blocks](paper/broadcast-en.tex) | [PDF](reports/broadcast-en.pdf) | [PDF на русском](reports/broadcast-ru.pdf) · [TeX](paper/broadcast-ru.tex) | [Checks](audit/broadcast/) · [Log](audit/broadcast/verification.log) |
+| 29 Dec · [Restrictions on decoder measurements](paper/readout-en.tex) | [PDF](reports/readout-en.pdf) | [PDF на русском](reports/readout-ru.pdf) · [TeX](paper/readout-ru.tex) | [Checks](audit/readout/) · [Log](audit/readout/verification.log) |
+| 29 Dec · [Common linear lifts](paper/shared-en.tex) | [PDF](reports/shared-en.pdf) | [PDF на русском](reports/shared-ru.pdf) · [TeX](paper/shared-ru.tex) | [Checks](audit/shared/) · [Log](audit/shared/verification.log) |
 | 29 Dec · [Five basis words on five qubits](paper/five-words.tex) | [PDF](reports/five-words-en.pdf) | [PDF на русском](reports/five-words-ru.pdf) | [Replay and audit](audit/five-words/) · [Pair lemma](audit/five-words/pair/verify.py) |
 | 27 Dec · [Four basis words on five qubits](paper/four-words.tex) | [PDF](reports/four-words-en.pdf) | [Доказательство и запуск](audit/four-words/) | [Exact checks](audit/four-words/verify.py) · [Audit](audit/four-words/audit.py) |
 | 26 Dec · [Sharp three-word thresholds](paper/three-words.tex) | [PDF](reports/three-words-en.pdf) | [Extended Russian PDF](reports/three-words-ru.pdf) · [Proof](audit/three-words/) | [Checks](audit/three-words/replay.py) |
@@ -291,6 +296,8 @@ The [audit driver](audit/lean.py) checks the coverage of all 72 named theorems, 
 Artificial intelligence assisted the derivation, implementation, checks and writing. No peer review or priority is claimed. [Audit scope](AUDIT.md) and [document build](paper/README.md) are included. See the [BibTeX entry](CITATION.bib), [citation metadata](CITATION.cff) and [file digests](SHA256SUMS). The [original archived computation and preprints](https://github.com/qqhgdkktu/depolarizing-threshold/tree/ed970b2983c2821b191a800a50ff1f408cdfde5d) identify the exact revision used for the December 12 spectral results.
 
 ## По-русски
+
+**29 декабря.** [Симметрические блоки](reports/broadcast-ru.pdf), [ограничения на декодирование](reports/readout-ru.pdf) и [перенос измерений](reports/shared-ru.pdf). Получены оценки при любой длине с условиями на симметрию, измерение или средний вход. Общая задача C11 остаётся открытой.
 
 **29 декабря.** [Пять базисных слов на пяти кубитах](reports/five-words-ru.pdf). Точный порог в этом классе равен q₃. Для улучшения нужны хотя бы шесть ненулевых коэффициентов в каждом произведении локальных ортонормированных базисов. [Проверка](audit/five-words/) охватывает произвольные комплексные амплитуды и операторы. Общий вопрос о q₅ остаётся открытым.
 
