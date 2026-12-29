@@ -1,0 +1,8 @@
+13 4 0 distinct within tuple 0 rank counts []
+29 5 0 distinct within tuple 0 rank counts []
+37 6 0 distinct within tuple 0 rank counts []
+41 7 0 distinct within tuple 0 rank counts []
+53 7 12 distinct within tuple 0 rank counts [(4, 6), (5, 6)]
+61 7 283 distinct within tuple 18 rank counts [(4, 111), (5, 163), (6, 9)]
+73 7 8559 distinct within tuple 489 rank counts [(3, 8), (4, 2228), (5, 5220), (6, 1099), (7, 4)]
+confirmed four orientation systems of dimension one

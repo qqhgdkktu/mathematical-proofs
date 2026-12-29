@@ -1,0 +1,265 @@
+\section{A prime in the fourth-power support}\label{sec:support}
+
+\begin{theorem}\label{thm:support}
+For every rational Diophantine septuple there are an index $i$ and
+a prime $p\geq 29$ such that
+\[
+             v_p(1+x_i^2)\notin 4\Z .
+\]
+The valuation may be negative. The assertion allows either sign of
+each entry and permits zero among the pairwise squares.
+\end{theorem}
+
+We prove the theorem by a finite computation on the representatives
+$H_i$. The last step uses rational points on 31 elliptic curves to
+restrict the reductions of several rotations simultaneously.
+The proof gives no bound on the heights of the $x_i$.
+
+\subsection{Local tests on Gaussian representatives}
+
+Suppose that every $D_i$ is supported on the primes through 23.
+By the representative construction, each $H_i$ can be taken to be
+a product of the following factors, one choice per row and per prime.
+Here $\pi$ is a fixed Gaussian prime of norm $p$.
+\[
+\begin{array}{ll}
+\toprule
+\text{Source} & \text{Choices}\\
+\midrule
+\text{Unit} &1,\ \mathrm i\\
+2 &1,\ 1+\mathrm i,\ 2\\
+p=3,7,11,19,23 & 1,\ p\\
+p=5,13,17 & 1,\ \pi,\ \overline\pi,\ \pi^2,\ p,\
+                   \pi^3,\ \overline\pi^{\,3}\\
+\bottomrule
+\end{array}
+\]
+For the edge $ij$ put $H_i\overline{H_j}=a+\mathrm i b$, initially
+taking $H_0=1$ for edges to the origin. We may divide both coefficients
+by a common rational square. The binary quartic $F_{a,b}(u,v)$ must
+take a square value at a nonzero pair. At each prime we may scale
+$(u,v)$ to be integral and primitive there. We use three necessary
+tests, retaining zero as a possible value throughout.
+
+\begin{enumerate}
+\item At 2, if both coordinates are odd, remove the factor $1+\mathrm i$
+from $u+\mathrm i v$. Its fourth power is $-4$. Multiplication by
+$\mathrm i$ and scaling by an odd unit now reduce the test to
+$u+\mathrm i v=1+2j\mathrm i$. For $j\bmod 32$ compute
+$w=F_{a,b}(1,2j)\bmod 64$. Retain the edge if some $w$ is divisible
+by 16 or has even valuation and odd part $\pm1\bmod 8$. The two
+signs account for the possible factor $-4$.
+
+\item At an inert prime $p$ dividing both remaining coefficients, the
+common valuation is exactly one, since each initial representative
+contains at most one factor $p$. Require $F_{a/p,b/p}$ to have a zero
+in $\mathbf P^1(\F_p)$. Otherwise the original value has valuation one.
+
+\item At a split prime $p$ dividing the remaining norm, write the two
+images of $a+\mathrm i b$ as $p^\alpha A,p^\beta B$ with unit parts
+$A,B$. A lift of a square root of $-1$ modulo $p^7$ suffices since
+$\alpha+\beta\leq 6$. Twice the quartic is the sum of these images
+times the respective fourth powers of the images of $u+\mathrm i v$.
+If the two valuations differ, the smaller must be even and its
+corresponding $2A$ or $2B$ must be a square modulo $p$. This also
+covers a vanishing summand. Equal valuations require
+$\alpha\equiv\beta\pmod 4$. For odd $\alpha$ they also require
+$-A/B$ to be a fourth power modulo $p$, since cancellation is necessary.
+For even $\alpha$ we impose no further test in the equal case.
+\end{enumerate}
+
+\subsection{Forced zero edges and the finite lists}
+
+Write $D_iD_j=f^4q$ with $q$ fourth-power free. If $q=k^2$, then
+$k$ is positive and squarefree. For $R_{ij}\ne0$ the point from
+Section~\ref{sec:kummer}, with coordinates divided by $f^2$ and $f^3$
+respectively, lies on
+\[
+             E_k:\quad Y^2=X^3-k^2X,\qquad Y\ne0 .
+\]
+Indeed $W_{ij}\ne0$ by distinctness. The legs $|Y/X|$ and $|2kX/Y|$
+form a rational right triangle of area $k$, with hypotenuse
+$|(X^2+k^2)/Y|$. By the necessary direction of Tunnell's
+theorem~\cite{Tunnell} we must have
+\[
+ t(k)=\sum_{(x,y,z)\in\Z^3}(-1)^z
+ \begin{cases}
+  \mathbf 1_{x^2+2y^2+8z^2=k}, & k\text{ odd},\\
+  \mathbf 1_{x^2+4y^2+8z^2=k/2}, & k\text{ even}
+ \end{cases}
+ =0 .
+\]
+Thus $t(k)\ne0$ forces $R_{ij}=0$. This is impossible at the origin.
+There can be at most one such edge elsewhere. If its endpoints are
+$-1/x<0<x$, the inequalities for the other entries put them strictly
+between these endpoints, precluding a second negative reciprocal pair.
+
+In fact $q=1$ is impossible on every edge. Since $t(1)=2$, only the
+zero case needs attention. Write the endpoints as above. Then
+$(1+x^2)(1+x^{-2})=(x+1/x)^2$ is a fourth power, so $x+1/x=w^2$
+for some rational $w$. Setting $y=xw$ gives $y^2=x^3+x$. Now
+\[
+          (X,Y)=\bigl(x+1/x,\ y(1-1/x^2)\bigr)\in E_2(\Q).
+\]
+Here $Y\ne0$, since $x=1$ would give $w^2=2$. This contradicts
+$t(2)=2$.
+
+The entry point \texttt{global/final23.py} includes 23 in the prime
+lists used by \texttt{quad.py} and \texttt{enumerate19.py} in the same
+directory. Apply the origin tests to each representative,
+then test all unordered pairs, including pairs of equal labels.
+There are 1,261 vertex labels, 15,712 pairs passing without a forced
+zero and 1,764 pairs with a forced zero. Starting with the empty list,
+append labels in nondecreasing order. Intersect the remaining choices
+with the allowed neighbours of each new label, retaining a label itself
+when allowed. Discard a prefix with more than one forced zero or whose
+nontrivial $d_i$ fail the tests of Section~\ref{sec:local} at
+$2,3,5,13,17$. All these failures persist under extension. The counts
+at lengths $0$ through $7$ are
+\[
+  1,\quad 1261,\quad 13964,\quad 28546,\quad 28860,\quad
+  17174,\quad 6094,\quad 1112 .
+\]
+
+Keep only vertices with $D_i=k_i^2$ and the origin. Each $k_i$ is
+squarefree, and the $k_i$ are distinct since equality would give $q=1$.
+For each such vertex define $s_i$ as the positive squarefree
+representative of $\sigma(H_i/k_i)$. Explicitly,
+\[
+ s_i=\sfpart\bigl(2k_i(k_i+\operatorname{Re}H_i)\bigr)
+ \quad\text{unless }H_i=-k_i,\quad\text{when }s_i=1 .
+\]
+The origin has label $(1,1)$. Write $a\oplus b=ab/\gcd(a,b)^2$ on
+positive squarefree integers. For a pair of vertices put
+$K=k_i\oplus k_j$ and $s=s_i\oplus s_j$. The rotation
+$C+\mathrm i S=B_{ij}/(k_i k_j)$ satisfies
+\begin{equation}\label{eq:support-point}
+ C=Ku^2,\quad \sigma(C+\mathrm i S)=[s],\quad
+ P=(-KC,K^2uS)\in E_K(\Q),\quad
+ \delta(P)=([-1],[-2Ks])
+\end{equation}
+for some $u\in\Q$. The first identity follows from
+$k_i k_j=K\gcd(k_i,k_j)^2$, the second from multiplicativity and the
+square rotations $U_i^2$. The last follows from $X-K=-K(1+C)$.
+For $C=0$ we have $s=2$ and the same formula holds at $(0,0)$.
+
+The 1,112 lists have respectively five, six or seven square norms away
+from the origin in 672, 112 or 328 cases. After dropping the other
+vertices and identifying equal lists of pairs $(k_i,s_i)$, these
+counts become 21, 7 and 328. We have $t(17)=-8$ and $t(2737)=-32$.
+Hence a pair with $(K,s)=(17,1)$ or $(2737,1)$ would require both
+$C=0$ and $s\ne2$. Removing all such lists leaves the 116 rows in
+\texttt{global/pre23.txt}.
+
+\subsection{Certifying a basis modulo doubling}\label{sec:support-rank}
+
+The following rank bound applies to every squarefree $K>0$, including
+even $K$. Write $\mathcal B=\{-1,2\}\cup\{p\text{ odd prime}:p\mid K\}$
+and let $V$ be the space of rational square classes generated by
+$\mathcal B$. The map $\delta=(X,X-K)$ of Section~\ref{sec:kummer}
+embeds $E_K(\Q)/2E_K(\Q)$ in $V^2$. Indeed, at a prime outside $2K$
+a negative valuation of $X$ is even by the cubic equation. For integral
+$X$ at most one of $X,X-K,X+K$ is divisible by the prime and hence its
+valuation is even. The two generators of the rational $2$-torsion have
+images
+\[
+                T_0=(-1,-K),\qquad T_K=(K,2)
+\]
+in square classes, using the rule for zero factors.
+
+At the real place the image has dimension one, by the signs of the
+three factors. At a finite prime $p$ its dimension is two for $p$ odd
+and three at 2. To see this, put $A=E_K(\Q_p)$ and take an open
+subgroup $L$ isomorphic to $\Z_p$ via the formal group
+\cite{Silverman}. The index $[A:L]$ is finite and $L$ is torsion-free.
+As $|A[2]|=4$, one has $[2A:2L]=[A:L]/4$, whence
+\[
+                   [A:2A]=4[L:2L]=4/|2|_p .
+\]
+The Kummer map has kernel $2A$ by the same halving argument over
+$\Q_p$. For odd $p\mid K$, the valuation parities of $T_0,T_K$ are
+$(0,1)$ and $(1,0)$, so they span the local image.
+
+At 2 these torsion classes together with one further class suffice.
+For odd $K$, $X=1/4$ gives a point since $(1-16K^2)/64$ is a square
+in $\Q_2$. Its class $(1,5)$ is independent of $T_0,T_K$ by the
+valuation of the second coordinate and the first coordinate of $T_0$.
+For even $K$, take $X=5$. Then $5(25-K^2)\equiv1\pmod8$, and the
+class $(5,5-K)$ has both valuations even and first coordinate
+nonsquare. The torsion classes have independent valuation parities.
+
+For each of these places, localize the $2|\mathcal B|$ coordinate
+generators of $V^2$. Use signs at infinity, valuation parity and the
+unit Legendre symbol at odd primes, and valuation parity with the
+odd part modulo 8 at 2. The unit classes $3,5$ form a binary basis
+at 2. Pull back every linear form vanishing on the local image to
+obtain a binary matrix $A_K$ of constraints. Thus
+\[
+ \dim_{\F_2} E_K(\Q)/2E_K(\Q)
+ \ \leq\ 2|\mathcal B|-\operatorname{rank}_{\F_2} A_K .
+\]
+Equality is certified whenever the independent images of the two
+torsion points and the supplied rational points $G$ attain this bound.
+Only a basis modulo doubling is needed.
+
+For the 31 values of $K$ in \texttt{global/cert23.json}, the routine
+\texttt{ranktest} checks the equations of the points, their images and
+equality of these dimensions. At 2 it equivalently augments the torsion
+images using integers $-100\le X\le100$ with $X^3-K^2X$ a nonzero
+$2$-adic square, stopping at dimension three. The dimension is four for
+\[
+      K=161,\ 323,\ 1105,\ 1482,\ 1794,\ 2145,\ 4370,\ 7410
+\]
+and three for the other 23 curves. The same file gives a point $P_0$
+for each of 33 pairs $(K,s)$. Its class in \eqref{eq:support-point}
+is checked by testing that $-X_0$ and $-2Ks(X_0-K)$ are squares when
+$X_0<0$, or by using $(0,0)$ for $s=2$.
+
+\subsection{Simultaneous reduction}
+
+Take a listed prime $p\equiv7\pmod8$. For $p\nmid K$ reduction is good
+and $\#E_K(\F_p)=p+1$, by pairing the quadratic characters at $X$
+and $-X$. Let $n$ be the odd part of $p+1$, so $nE_K(\F_p)$ is a
+$2$-group. For the pairs selected at this prime in the certificate,
+\[
+       n\overline P\ \in\
+       n\overline P_0+\langle 2n\overline G : G\text{ supplied for }K\rangle .
+\]
+Indeed $P-P_0=2Q$ by \eqref{eq:support-point}. Expand $Q$ modulo
+doubling in the certified basis, and repeat on the remainder.
+The torsion generators disappear after one doubling. After reduction
+and multiplication by $n$, a sufficiently high power of 2 kills the
+remainder.
+
+Since $-1$ is a nonsquare modulo $p$, every rational unit-circle
+point has integral coordinates at $p$. Enumerate $(c,z)\in\F_p^2$
+with $c^2+z^2=1$ for each pair label $(K,s)$. If $p\mid K$ retain
+both $(0,\pm1)$, since $C=Ku^2$ forces $c=0$. Otherwise require $Kc$
+and $2s(1+c)$ to be squares, allowing zero. For $c=-1$ replace the
+second test by squarehood of $s$, using
+$[2(1-C)]=[2(1+C)]$ because $S\ne0$.
+For each selected pair also take either ordinate above $X=-Kc$ and
+test the abscissa of its $n$-fold multiple against the displayed coset,
+recording the point at infinity separately. Changing the ordinate
+negates the multiple and preserves its abscissa.
+
+The origin has direction $1$. Start the domain of each other vertex
+with the directions allowed on its edge to the origin. Assign a
+direction from a smallest remaining domain and delete from every
+other domain the directions whose quotient with it fails the pair
+test. Conjugating the quotient preserves the edge test, so either
+order of the two vertices works. Try all choices until an assignment
+is found or every branch fails. A row is discarded
+only if no assignment exists at the current prime. The successive
+counts are
+\[
+\begin{array}{c|rrrrrrr}
+ p&7&23&31&71&79&127&151\\ \hline
+ \text{Rows left}&27&15&12&11&2&1&0
+\end{array}
+\]
+The independent check \texttt{global/sage23.py} starts from the same
+116 rows, uses finite elliptic curve groups directly and assigns
+vertices in a fixed order. It gives the same counts. Every septuple
+supported through 23 would have supplied a surviving row, proving
+Theorem~\ref{thm:support}. \qed

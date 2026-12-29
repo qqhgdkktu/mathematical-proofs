@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–27 December 2026 · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–29 December 2026 · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,14 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Gaussian rotations
+
+Fix the classes of 1 + x² and 1 + y² modulo fourth powers to be 457 and 3490. The three edges with the origin can be realized together over every completion. Each edge separately has a rational solution. [Descent on three elliptic curves](rotations/triangle.tex) rules out a simultaneous rational solution modulo 7.
+
+For an arbitrary septuple some valuation of 1 + x² at a prime at least 29 lies outside 4ℤ. For seven independent square classes some odd valuation occurs at a prime at least 73. A separate construction from four positive rationals requires a squarefree representative larger than 4,000,000.
+
+[Preprint](rotations/rotations.pdf) · [LaTeX](rotations/rotations.tex) · [Reproduction](rotations/#reproduction) · [Ten Lean identities](rotations/Rotations.lean)
 
 ## Small replacements
 
@@ -175,6 +183,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**29 декабря 2026 года.** [Повороты и локально-глобальное препятствие](rotations/#по-русски). Для классов 457 и 3490 решения существуют во всех пополнениях. Спуск даёт несовместимые остатки по модулю 7 для рациональной пары. Для любой гипотетической семёрки нужна оценка, не кратная четырём, хотя бы у одной нормы при простом от 29.
 
 **27 декабря 2026 года.** [Малые замены](small-replacements/#по-русски) исследованы в конструкции с точкой порядка три при ограничении высоты двух чисел исходной тройки. Для 354 из 355 троек исключено общее седьмое число высоты не выше минимума исходной шестёрки. Единственный оставшийся кандидат с точностью до общей смены знака равен 33/56. Его существование в настоящей семёрке остаётся открытым.
 

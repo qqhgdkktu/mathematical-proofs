@@ -1,0 +1,64 @@
+\section{A separate search on 50,000 curves}\label{sec:search}
+
+To look beyond the bound of Theorem~\ref{thm:cube}, take integers
+$b\ge10001$ in order and $t=1+(137b\bmod4000)$ with $\gcd(b,t)=1$.
+Form the triple
+\[
+  U=b^2+2bt-t^2,\qquad V=b^2-2bt-t^2,\qquad h=b^2+t^2
+\]
+and divide all three by $\gcd(U,V)$, which divides $h$ since
+$U^2+V^2=2h^2$. Take the first 50000 cases with $U>V>4000000$ and
+$U,V$ squarefree. The values $a=U/V$ lie in $\mathcal S$ and
+$\sfpart(a)=UV$. They are distinct since $t/b$ is reduced and
+$a$ increases strictly with $t/b$ in $(0,\sqrt2-1)$.
+
+On $y^2=x(x+1)(x+a^2)$ put $P=(1,2h/V)$. For odd $j$ from $3$
+through $257$, $jP$ has the three Kummer classes $(1,2,2)$ of $P$.
+It cannot be infinity or $(0,0)$ by the second class, or either
+remaining point of order two by the first. Its abscissa $x_j$ thus
+gives $m=\sqrt{x_j}>0$ with $m,a/m\in\mathcal S$. For another index
+$k$ put $n=\sqrt{x_k}$. The trial quadruple
+$(m,a/m,1/n,n/a)$ requires $m/n,mn/a\in\mathcal S$, hence
+\[
+                     2(x_j+x_k),\qquad 2(a^2+x_jx_k)
+\]
+must be rational squares. Degeneracies would also have to be discarded.
+
+The program \texttt{cube/anchors.cpp} tests both expressions at the
+first 42 primes starting at $1009$. It skips bad reduction, primes
+dividing $V$ and tests involving a pole. A nonresidue on integral
+inputs proves failure. All $50000\binom{128}{2}=406400000$ index
+pairs fail by the 22nd prime. These are pairs of indices, with no
+deduplication of rational images. An independent calculation with
+48 exact rational points gives 435 comparisons. This search excludes
+only the stated parameters and multiples.
+
+\section{Scope and reproduction}\label{sec:end}
+
+For arbitrary fourth-power classes one needs both the rational edge
+fibres and their simultaneous realization. Theorem~\ref{thm:triangle}
+separates these requirements. Theorem~\ref{thm:many} prevents an
+exclusion of all independent labels by the local and reciprocity
+conditions alone. The bound of Theorem~\ref{thm:support} concerns
+valuations modulo four, including negative valuations. Theorem~\ref{thm:weak}
+concerns odd valuations and needs additional hypotheses.
+Theorem~\ref{thm:cube} concerns a sufficient construction only.
+Neither a septuple nor a general upper bound on the supports is obtained.
+
+The supplement contains the source, explicit point lists, checkers and
+expected outputs. Run \texttt{python3 global/triangle.py} for the local-global
+example, \texttt{sh replay.sh full} for the finite enumerations and
+\texttt{sh anchors.sh} for the separate search. These use Python with
+assertions enabled and C++17 with 128-bit integer support. The README
+lists versions, checks and independent SageMath calculations.
+Lean checks ten polynomial identities in \texttt{Rotations.lean}.
+The descents, local arguments and exhaustiveness of the programs
+remain outside that formalization. No analytic rank computation or
+conjectural converse to Tunnell's criterion is needed.
+
+\paragraph{Authorship and review.}
+Mikita Aharodni directed the research. OpenAI Codex assisted with the
+mathematical arguments, searches, verification and writing. The checks
+include separate AI-assisted audits of the mixed triangle, the support
+calculation and the four-rational construction. These are internal
+checks. There has been no external peer review.

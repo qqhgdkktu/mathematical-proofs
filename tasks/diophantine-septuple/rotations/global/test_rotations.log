@@ -1,0 +1,3 @@
+finite support 218 vertices Counter({'nonzero': 211, 'zero': 81})
+impossible triple [(('reciprocity', 0, 0), [('u', 0), ('root', 0, 13), ('rho', 0)], 0), (('reciprocity', 0, 1), [('u', 0), ('root', 1, 53), ('rho', 0)], 0), (('reciprocity', 0, 2), [('root', 0, 13), ('root', 2, 29)], 1), (('reciprocity', 1, 2), [('root', 1, 53), ('root', 2, 29)], 0)]
+inconsistent without extra dyadic equations 4078

@@ -1,0 +1,322 @@
+\section{Simultaneous local tests on square classes}\label{sec:local}
+
+We now forget $H_i$ and $D_i$ and prescribe only the positive squarefree
+$d_i$, with at most seven indices apart from the origin. Local solubility
+at a place means that one may choose distinct nonzero $x_i$ there
+with $(1+x_i^2)/d_i$ nonzero squares and $1+x_ix_j$ squares.
+At a prime write $d_i=p^e u$, $e\in\{0,1\}$. For odd $p$ use the bit
+$0$ for a square unit $u$ and $1$ otherwise. At $2$ the odd parts must
+be $1$ or $5\bmod8$, with bits $0$ and $1$ respectively. Let $a,b,c$
+count the types $(1,0),(1,1),(0,1)$, respectively, at the place in question.
+
+\begin{proposition}\label{prop:local}
+Simultaneous local solubility at every place is equivalent to the
+following tests. No prime $3\bmod4$ may divide any $d_i$.
+\begin{enumerate}
+\item At $2$ require $a+b\le2$. If $a+b>0$ require $c=0$,
+and otherwise $c\le3$.
+\item At $p\equiv3\pmod4$ require $c\le I_p$. The values below
+seven are
+\[
+\begin{array}{c|rrrrrrrrrr}
+p&3&7&11&19&23&31&43&47&59&67\\ \hline
+I_p&2&3&4&4&5&5&6&6&6&6 .
+\end{array}
+\]
+\item At $p\equiv5\pmod8$ require $a+b\le2$ and $ab=0$.
+\item At $p\equiv1\pmod8$ let $o=\lceil a/2\rceil+\lceil b/2\rceil$.
+Require $o\le2$ and $c\le(2-o)M_p$. The values below seven
+are $M_{17}=4$, $M_{41}=5$, $M_{89}=6$.
+\end{enumerate}
+Both capacities are truncated at seven. One may require every edge
+square to be nonzero in the local constructions.
+\end{proposition}
+
+\begin{proof}
+Locally trivial classes can always be appended last, sufficiently
+close to zero. At the real place use small positive entries.
+
+At $2$ the valuation of the norm is odd exactly for odd units $x$.
+Two such entries must differ modulo $4$, or their edge has valuation
+one. Class $5$ occurs exactly for $v_2(x)=\pm1$ and is incompatible
+with an odd unit. Two valuations $1$ give edge residue $5\bmod8$.
+For entries $u/2,v/2$ with odd units one needs $uv\equiv5\bmod8$,
+impossible pairwise for three. Examples for the pairs of classes
+$(2,2),(2,10),(10,10)$ are $(1,15),(1,3),(3,5)$ respectively.
+The triple $(2,3/2,15/2)$ realizes three classes $5$.
+
+At inert $p$, poles have trivial class and integral entries have
+unit norms. Write $\chi$ for the quadratic character with $\chi(0)=0$.
+The nontrivial entries have distinct residues $x$ with
+$\chi(1+x^2)=-1$ and $\chi(1+xy)\ge0$ on pairs. Define $I_p$ as their
+maximum possible number, capped at seven. Pairs with $1+xy=0$ in the
+residue field are disjoint. Lift one entry of each such pair and set
+the other equal to $(p^2-1)/x$. All other conditions persist.
+
+For split odd $p$ choose $\iota^2=-1$ in $\Q_p$.
+An odd norm valuation forces $x$ to lie over a root $\pm\iota$.
+For two entries at the same root use
+\[
+ 2(1+xy)=N(x)+N(y)-(x-y)^2,\qquad N(x)=1+x^2.
+\]
+Since $x+y$ is a unit the last term has valuation strictly above
+the smaller of the two norm valuations. Two odd valuations must be
+equal with opposite leading units modulo $p$. At most two such entries
+are possible at a root and they have the same unit bit. Opposite roots
+give edge residue $2$.
+
+For $p\equiv5\pmod8$ use one root, placing entries of type $c$ at
+distinct positive even norm valuations below all odd valuations.
+Their nonsquare leading units divided by $2$ are squares, as required.
+For $p\equiv1\pmod8$ an entry of type $c$ at a root cannot share it
+with an odd norm valuation. At a given root all such even valuations
+must coincide. Their leading units $z$ are distinct nonresidues with
+$\chi(z+z')\ge0$. Define $M_p$ as the maximum size of this latter
+set, capped at seven.
+
+A type $c$ entry away from the roots has residue $t$ with
+$\chi(1+t^2)=-1$. If both roots are occupied this is impossible, by
+$(1+\iota t)(1-\iota t)=1+t^2$. If just one is occupied, the sign
+of $\chi(1+\iota t)$ is forced. Otherwise partition by that sign.
+Within each part the distinct nonresidues $z=(1-\iota t)/(1+\iota t)$
+satisfy the same sum test, since
+\[
+ z+z'=\frac{2(1+tt')}{(1+\iota t)(1+\iota t')}.
+\]
+Thus the $o$ roots needed for odd valuations leave capacity $(2-o)M_p$.
+
+For sufficiency distribute the odd valuations in equal-bit pairs
+or singles. A pair can use norms $p^m z,-p^m z+2p^{m+1}$ with $m\ge3$
+odd and the prescribed bit. Its edge has valuation $m+1$ and leading
+unit $1$. Take $m$ large enough if other valuations must be smaller.
+For $p\equiv1\pmod8$ distribute the $c$ entries over free roots with
+norms $p^4 z$ from the indicated sets. Opposite pairs are disjoint.
+For one member of each replace $-p^4z$ by $-p^4z+2p^6$, giving
+edge valuation six and leading unit $1$. All small prescribed norms
+lift on their assigned roots by Hensel's lemma.
+\end{proof}
+
+\subsection{Certificates for the capacities}
+
+For $I_p$ use the matrix $\chi(1+xy)$ on nonzero residues, and for $M_p$
+use $\chi(x+y)$ on all residues. Both have operator norm at most
+$\sqrt p$, by restriction of the projective matrix in \eqref{eq:orth}
+and a coordinate swap in the second case. Start with the vertices
+whose diagonal entry is $-1$. There are $(p+1)/2$ for the inert test
+and $(p-1)/2$ for the split test. The first count follows by counting
+$(y-x)(y+x)=1$. On a subset of size $n$ some row sum is at least
+$-\sqrt p$ by the norm bound, leaving at least $(n-\sqrt p)/2$
+neighbours with nonnegative entries. After six choices at least
+$(n_0-63\sqrt p)/64$ remain. This is positive for the relevant primes
+$p>126^2$, since $126^2+1\equiv5\pmod8$ and $p\ge126^2+3$ suffices.
+Below this cutoff \texttt{local/local.py} enumerates cliques, stopping
+at seven, and checks the exceptional lists.
+
+\section{Reciprocity for the norm classes}\label{sec:law}
+
+The local tests allow choices to vary with the place. To couple them
+write $\epsilon_p$ for the nonsquare bit of a unit at an odd prime.
+All bit equations below are in $\F_2$. Let $m_i$ be the odd squarefree
+part of the reduced denominator of $x_i$, set $e_i=v_2(d_i)$ and let
+$\rho_i$ be the bit of the Jacobi symbol $(2/m_i)$.
+For each odd $p$ dividing some $d_i$ take
+$p=a_p^2+b_p^2$ with $a_p,b_p>0$, $a_p$ odd, and set
+$\pi_p=a_p+\mathrm i b_p$, $r_p=-a_p/b_p\bmod p$.
+For $p\mid d_i$ let $o_{ip}=0$ select $\pi_p$ and $o_{ip}=1$
+its conjugate. Denote the choice by $\pi_{ip}$.
+
+In the square classes of $\Q(\mathrm i)$ one has
+\begin{equation}\label{eq:gauss}
+ 1+\mathrm i x_i\ \equiv\
+ m_i\,\mathrm i^{u_i}(1+\mathrm i)^{e_i}
+ \prod_{\substack{p\mid d_i\\p\text{ odd}}}\pi_{ip},
+ \qquad x_i\equiv(-1)^{o_{ip}}r_p\pmod p .
+\end{equation}
+Indeed, at odd poles both split valuations equal the pole valuation.
+For an integral entry at most one is positive. An inert prime occurs
+only at a pole. The parity at $1+\mathrm i$ is $e_i$ and the remaining
+unit gives a bit $u_i$.
+
+If $q\mid m_i$, every other entry has $v_q(x_j)\ne0$, for otherwise
+the edge valuation would be negative and odd. All norms are then
+locally squares at $q$, including $N_i$. In particular no $d_j$ is
+divisible by $q$. By quadratic reciprocity and $p\equiv1\pmod4$,
+\begin{equation}\label{eq:rec}
+ \sum_{\substack{p\mid d_j\\p\text{ odd}}}\mu_{ip}=e_j\rho_i,
+ \qquad\mu_{ip}=\epsilon_p(m_i),\qquad\text{for all }i,j .
+\end{equation}
+
+For $p\mid d_i$ evaluate \eqref{eq:gauss} at the root
+$\mathrm i\mapsto-x_i\bmod p$, obtaining $2$ on the left.
+For $p\nmid d_i$ use any $j$ with $p\mid d_j$ and evaluate at
+$\mathrm i\mapsto x_j\bmod p$, lifting that root to $\Q_p$.
+The left side has square leading unit. Indeed a pole of $x_i$ has
+even order here and the leading unit agrees with that of $1+x_ix_j$.
+For an integral entry the assertion is immediate unless the edge
+vanishes modulo $p$. Then $x_i,x_j$ lie near the same root $t$.
+Their norm valuations have different parity, and the identity in
+Section~\ref{sec:local} forces $v_p(N_i)<v_p(N_j)$ or the edge
+would have odd valuation. Thus $1+t x_i$ and $1+x_i x_j$ have
+the same leading unit.
+
+For the substitution $\mathrm i\mapsto(-1)^y r_p$ the resulting
+formula for $\mu_{ip}$ is the sum of the following bits:
+\begin{enumerate}
+\item $u_i\epsilon_p(2)$ and $e_i(\epsilon_p(1+r_p)+y\epsilon_p(2))$,
+using $[r_p]=[2]$ in the residue field and
+$(1+r_p)(1-r_p)=2$.
+\item If $p\mid d_i$, add $\epsilon_p(2a_p)+\epsilon_p(2)$,
+with $y=o_{ip}+1$. Otherwise $y=o_{jp}$.
+\item For every other odd $q\mid d_i$ add
+$\epsilon_p(a_q+b_qr_p)+(o_{iq}+y)\epsilon_p(q)$.
+The conjugate product is $q$.
+\end{enumerate}
+Different admissible choices of $j$ must agree. These are affine
+equations, as are \eqref{eq:rec} and the constraints that two odd
+valuations at a root have the same bit and that opposite roots require
+$2$ to be a square. If $p\equiv1\pmod8$ and $c>0$, odd valuations
+can occupy at most one root.
+
+At $2$ an odd unit gives $u_i=(x_i-1)/2\bmod2$. Divide by
+$1+\mathrm i$ and reduce modulo $2$ in $\Z_2[\mathrm i]$,
+where a unit square is $1$ and our odd Gaussian factors reduce to $1$.
+Two odd units have opposite bits. Positive valuation gives $u_i=0$,
+and a pole of order $t\ge1$ gives $u_i=t+1\bmod2$ by
+$2=-\mathrm i(1+\mathrm i)^2$. In particular $d_i\equiv5\bmod8$
+gives $u_i=0$. With two odd units, every other valuation is at least
+three. Valuations one and two give forbidden residues, odd poles give
+odd edge valuations and an even pole gives two different odd parts
+modulo four after clearing denominators.
+
+\subsection{An example and a finite enumeration}
+
+The three square classes $26,106,145$ occur in pairs, witnessed in
+lexicographic index order by $(1/5,-9/5),(5,8/9),(5/9,8/9)$.
+But four rows of \eqref{eq:rec} read
+\[
+\begin{aligned}
+ u_1+o_{1,13}+\rho_1&=0,& u_1+o_{2,53}+\rho_1&=0,\\
+ o_{1,13}+o_{3,29}&=1,& o_{2,53}+o_{3,29}&=0 .
+\end{aligned}
+\]
+Adding gives a contradiction. This excludes every height and all
+fourth-power refinements.
+
+\begin{theorem}\label{thm:weak}
+If all seven $d_i$ are nontrivial, some $d_i$ has a prime divisor at
+least $53$. If also distinct, the bound is $61$. If independent in
+$\Q^\times/\Q^{\times2}$, the bound is $73$.
+\end{theorem}
+
+\begin{proof}
+In \texttt{global/scan.cpp} enumerate nondecreasing nonzero bit masks
+on the initial segment of $2,5,13,17,29,37,41,53,61,73$ up to the
+given bound. Repetitions are permitted. Test the local capacities,
+root restrictions and \eqref{eq:rec} in both directions upon adding
+each mask, including its self equation. In a row for $j$ we may use
+just its own root when several choices are possible. Omitting other
+equalities can only enlarge the surviving list. All failures persist
+under extension. Rank is binary rank of the masks. The counts from
+\texttt{global/populations.py} are
+\[
+\begin{array}{r|r|rrr}
+\text{Prime bound}&\text{Entries}&\text{Lists}&\text{Distinct}&
+ \text{Rank seven}\\ \hline
+13&4&0&0&-\\
+29&5&0&0&-\\
+37&6&0&0&-\\
+41&7&0&0&0\\
+53&7&12&0&0\\
+61&7&283&18&0\\
+73&7&8559&489&4 .
+\end{array}
+\]
+The only possible odd prime factors are $1\bmod4$, giving the
+asserted bounds. The four final independent lists pass the full
+affine test with solution dimension one each. No realization is claimed.
+\end{proof}
+
+As a check, the local criterion alone leaves 4078 independent
+unordered lists through 61, including 17 through 53. Enumerate the
+prime rows of a seven-column binary matrix, first $5,13,29,37,53,61$,
+then $2,17,41$. Sort columns within blocks equal in earlier rows.
+The first seven rows have weight at most two and must reach rank
+at least five. Applying the test at $2$ leaves 171714 prefixes.
+The last two rows have weight at most four. The program
+\texttt{local/recheck.cpp} repeats the calculation in another order.
+Both lists agree. All 4078 fail the affine test even without the
+additional dyadic bit equations.
+
+\section{Arbitrarily many locally compatible labels}\label{sec:many}
+
+\begin{theorem}\label{thm:many}
+For each $n\ge1$ there are infinitely many lists of $n$ Gaussian
+integer labels with pairwise coprime squarefree norms $D_i>1$ that
+satisfy the reciprocity equations and admit simultaneous rotations
+over every completion. All edge squares may be taken nonzero and
+directions distinct.
+\end{theorem}
+
+\begin{proof}
+Choose an integer $B>10^4(n+1)16^n$ and $m$ divisible by $8$ and
+all primes through $B$. We construct an infinite sequence of distinct
+primes $p>B$, $p\equiv1\bmod m$, such that the two images of every
+$\pi_p$ in the residue field of every other prime in the sequence
+are squares.
+
+To add $q$ take a number field containing a primitive $m$-th root of
+unity, $\mathrm i$, and square roots of all earlier $\pi_p$ and their
+conjugates. Express these elements and the inverses of all differences
+of distinct powers of the root of unity as rational polynomials in an
+integral primitive element. Outside finitely many denominators any
+prime at which its minimal polynomial $f$ has a root allows reduction
+of all these identities, preserving the order $m$. There are infinitely
+many such primes. If the prime divisors of nonzero values $f(k)$ had
+finite product $L$, take $f(a)\ne0$. Then
+$f(a+Lf(a)t)/f(a)$ would be an integer congruent to $1\bmod L$
+and unbounded in absolute value, a contradiction.
+
+For reciprocity in the other direction write $p=a^2+b^2$,
+$q=c^2+e^2$, $A=ae-bc$. Since $A^2+(ac+be)^2=pq$, $A$ is nonzero
+and coprime to $pq$. Both $a,b$ are squares modulo $p$ by ordinary
+quadratic reciprocity applied to their odd prime factors and
+$p\equiv1\bmod8$. Similarly $c,e$ are squares modulo $q$.
+The images of $c+\mathrm i e$ at $-a/b$ and $a+\mathrm i b$ at
+$-c/e$ are $-A/b$ and $A/e$. The symbols of $A$ at $p$ and $q$
+agree, since $pq$ is a nonzero square at every odd prime dividing
+$A$ and $-1,2$ give no sign. Replacing $e$ by $-e$ treats the other
+choice of root. This proves the claimed symmetry.
+
+Pick $2n$ primes whose $\pi_p$ coincide modulo $m$, possible in infinitely
+many disjoint groups by the pigeonhole principle. Pair them and put
+$H_i=\pi_p\overline{\pi_q}$ for each pair. Thus $H_i\equiv1\bmod m$ and
+$D_i=pq$. Choose the root bits from these factors and set $u_i=\rho_i=0$.
+All the sums giving $\mu_{ip}$ vanish since $2a_p$ and both images
+of the other factors are squares. At all primes through $B$, rotations
+close to $1$ suffice, including at $2$ by reduction modulo $8$.
+Over the reals rotate the normalized directions into a small arc
+about $1$.
+
+At a prime $p>B$ take all $H_i U^2$ over $\F_p$ for the indices of
+nonzero norm modulo $p$, including the origin. If $p$ divides one
+norm, fix that vertex at $H_i$. In split coordinates its nonzero
+component is $2a_p$ times a square. Both components of every other
+allowed vector are squares. Hence all dot products with the fixed
+vertex are nonzero squares, since a dot product is half a trace.
+
+For the other sets choose one vector at a time. At each stage the
+sizes are at least $p/(3\cdot4^n)$, starting from at least $(p-1)/2$.
+For any remaining set $T$, at most $64p/|T|$ choices in the current
+set $A$ have character sum of magnitude at least $|T|/4$, by
+\eqref{eq:orth}. The stated bound on $B$ makes the union of all such
+bad sets smaller than $A$. Choose outside it. In each $T$ keep just
+those with positive character, deleting also parallel vectors.
+At most two are perpendicular and at most two parallel, leaving
+at least $3|T|/8-3\ge|T|/4$. The size estimate follows inductively
+for all $n+1$ choices. As in Section~\ref{sec:triangle}, normalize by
+the origin and lift. Small perturbations separate directions.
+\end{proof}
+
+Independence follows from disjoint prime supports. This theorem concerns
+one fixed list of labels across all places. The rotations can vary with
+the place. It does not assert rational solubility.

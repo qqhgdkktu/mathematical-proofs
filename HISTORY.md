@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- Added [Gaussian rotations](tasks/diophantine-septuple/rotations/rotations.pdf) and [reproducible checks](tasks/diophantine-septuple/rotations/). The prime bound applies to every hypothetical septuple. The bound of 4,000,000 concerns a sufficient construction only. Lean verifies ten identities.
 - Added [the five-word threshold on five qubits](tasks/depolarizing-threshold/reports/five-words-en.pdf). The [integer checks](tasks/depolarizing-threshold/audit/five-words/) cover 104 support types and 442 operator sectors, including two boundary cases. The new result is a computer-assisted preprint. The unrestricted five-use threshold and the capacity question remain open.
 
 ## 2026-12-27

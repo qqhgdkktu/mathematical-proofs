@@ -158,6 +158,18 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Gaussian rotations, 29 December 2026
+
+Run from the repository root with CPython 3.10 or later and a C++17 compiler supporting 128-bit integers. The first command checks the three-curve example with the Python standard library.
+
+```sh
+python3 -B tasks/diophantine-septuple/rotations/global/triangle.py
+sh tasks/diophantine-septuple/rotations/replay.sh full
+sh tasks/diophantine-septuple/rotations/anchors.sh
+```
+
+The [reproduction guide](../tasks/diophantine-septuple/rotations/#reproduction) separates the 67 local witnesses, 116 lists in the fourth-power support test, 625,755 planes in the sufficient construction and the further bounded search. Optional checks use SageMath 10.10 and Lean 4.36.0. The Lean file covers ten identities. The descents and enumeration are outside its scope.
+
 ### Small replacements in order-three orbits, 27 December 2026
 
 From the repository root, use Python 3.10 or later, a C++17 compiler and shasum. Full mode also requires cypari2 and Lean 4.36.0. Set SAGE_PYTHON to the interpreter with cypari2 and LEAN to the pinned executable if they are outside the default path.

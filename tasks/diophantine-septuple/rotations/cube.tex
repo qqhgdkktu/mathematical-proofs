@@ -1,0 +1,439 @@
+\section{A multiplicative configuration of four rationals}\label{sec:cube}
+
+Put
+\[
+  \mathcal S=\{r\in\Q_{>0}:(1+r^2)/2\in\Q^{\times 2}\},
+  \qquad \mathbf r=(u,v,w,uv,uw,vw,uvw).
+\]
+Since \(\mathcal S\) is closed under inversion, requiring every entry of
+\(\mathbf r\) to lie in \(\mathcal S\setminus\{1\}\) is equivalent to imposing
+this condition on \(u,v,w,z\) and their six pairwise products, where
+\(z=1/(uvw)\).
+
+\begin{theorem}\label{thm:cube}
+If \(\mathbf r\in(\mathcal S\setminus\{1\})^7\), then
+\[
+                    \max_{1\le i\le7}\sfpart(r_i)>4\,000\,000 .
+\]
+There is no bound on the heights of the representatives in this assertion.
+\end{theorem}
+
+We give a proof with a finite computation. Here \(D=\sfpart(r)\) always
+denotes the positive squarefree integer representing \(r\) modulo squares.
+We first explain the interest of the configuration and the structure of its
+seven classes.
+
+\subsection{From the configuration to a septuple}
+
+Write \(r=n/m\in\mathcal S\setminus\{1\}\) in lowest terms, \(n,m>0\).
+There are positive integers \(h,g\) with \(2h^2=n^2+m^2\) and \(nm=Dg^2\).
+Indeed \((n^2+m^2)/2\) is a rational square with denominator dividing
+\(2\), hence an integer square. Parity and reduction modulo \(8\) show that \(n,m,h,g\) are
+odd. Every prime dividing \(D\) is \(\pm1\bmod 8\), since \(2\) is a
+quadratic residue there. Set
+\[
+ (X,Y,Z,W)=\bigl(h,(n-m)/2,(n+m)/2,g\bigr).
+\]
+Then
+\begin{equation}\label{eq:cube-cover}
+ X^2=Y^2+Z^2,\qquad Z^2-Y^2=DW^2,\qquad r=\frac{Z+Y}{Z-Y}.
+\end{equation}
+On \(E_D:y^2=x(x-D)(x+D)\) we have
+\begin{equation}\label{eq:cube-point}
+ P=\left(\frac{X^2}{W^2},\frac{2XYZ}{W^3}\right),\qquad
+ x(P)=\frac D2(r+r^{-1}),\qquad \delta(P)=(1,2),
+\end{equation}
+where \(\delta=(x,x-D)\) takes values in squareclasses as in
+Section~\ref{sec:kummer}. In fact \(x(P)-D=2Y^2/W^2\).
+The ordinate is nonzero. Thus \(D\) is a congruent number, as witnessed
+by the right triangle with legs \(|y/x|\) and \(|2Dx/y|\) and hypotenuse
+\(|(x^2+D^2)/y|\). The necessary direction of Tunnell's theorem
+\cite{Tunnell} gives
+\begin{equation}\label{eq:cube-tunnell}
+ \sum_{\substack{i,j,t\in\Z\\2i^2+j^2+8t^2=D}}(-1)^t=0 .
+\end{equation}
+For \(D=1\) the sum is \(2\). Consequently the only square in
+\(\mathcal S\) is \(1\).
+
+Using the slope coordinates of \cite{R192} put \(a=uv\),
+\(M=\{1,u,v,1/w,1/z\}\) and
+\(\phi(m)=(a^2-m^2)/(a(1+m^2))\). The seven numbers are
+\(a,-1/a\) and the five values \(\phi(m)\). Indeed
+\[
+\begin{aligned}
+ 1+a\phi(m)&=\frac{1+a^2}{1+m^2},&
+ 1-\phi(m)/a&=\left(\frac ma\right)^2\frac{1+a^2}{1+m^2},\\
+ 1+\phi(m)\phi(n)&=\frac{(1+a^2)(1+(mn/a)^2)}{(1+m^2)(1+n^2)} .
+\end{aligned}
+\]
+For distinct arguments \(m,n\) all of \(a,m,n,mn/a\) lie in
+\(\mathcal S\), by substitution and inversion. The two initial numbers
+give the square zero. Equality of two of \(u,v,w,z\) would make their
+product a square distinct from \(1\) in \(\mathcal S\). No two are
+reciprocal either. Hence \(M\) has five elements, none equal to \(a\).
+The function \(\phi\) decreases strictly from \(a\) to \(-1/a\), so all
+seven numbers are distinct and nonzero. Theorem~\ref{thm:cube} applies to
+this sufficient construction. Its conclusion does not extend by this
+argument to a general septuple.
+
+\subsection{The finite list of planes}
+
+No nonempty subset of \(u,v,w\) has square product. Their classes are
+therefore independent over \(\F_2\), and the seven classes in
+\(\mathbf r\) are the nonzero vectors of a three-dimensional space.
+We call this set a plane. Write \(a\oplus b=ab/\gcd(a,b)^2\) for the
+product of squareclasses in squarefree representatives.
+
+For a bound \(H\), sieve \(2,\ldots,H\) by deleting multiples of
+primes outside \(\pm1\bmod8\) and multiples of squares of the other
+primes. On each line \(\{a,b,a\oplus b\}\), the largest prime dividing
+any member occurs in exactly two members. Pairing numbers with the same
+largest prime and testing membership of their sum thus finds every line.
+In a plane take the two smallest members \(a<b\), put \(c=a\oplus b\),
+and take the smallest \(d\) off this line. Enumerate \(d>b\) on lines
+with each of \(a,b,c\), requiring
+\[
+      d<\min(a\oplus d,b\oplus d,c\oplus d).
+\]
+Together with \(c>b\) and \(d\ne c\) this lists each plane once.
+In the order \(a,b,c,d,a\oplus d,b\oplus d,c\oplus d\), addition of
+indices \(1,\ldots,7\) is binary exclusive or. The classes of
+\(u,v,w,z\) complement a line, the three pair-product classes. There
+are seven choices of that line. For each, the four variables may be
+permuted freely, so one ordering of three of them suffices.
+
+\subsection{Two tangent classes for a single entry}
+
+We need local restrictions on \(r\) before we know a rational point
+on~\eqref{eq:cube-cover}. For the rest of this subsection choose
+positive integers \(a,b,c,d\) with
+\(2b^2-a^2=c^2-2d^2=D\). The program finds a norm \(e^2-2f^2=p\)
+for each prime factor by trying \(0\le f\le p\), multiplies the
+\(e+f\sqrt2\) to obtain \(c+d\sqrt2\), and takes
+\((a,b)=(c+2d,c+d)\). Both equalities are checked for every \(D\) used.
+A failed search would stop the computation.
+
+Put \(U=2bZ-aX,\ V=cX-2dY\), and form the squareclasses
+\[
+        A=(U-DW)(Z-Y),\qquad B=(V-DW)(Z-Y).
+\]
+They are unchanged by scaling the four coordinates. The identities
+\[
+ U^2-D^2W^2=2(bX-aZ)^2,\quad
+ V^2-D^2W^2=2(cY-dX)^2,\quad (Z-Y)(Z+Y)=DW^2
+\]
+allow \(U-DW,V-DW,Z-Y\) to be replaced respectively by
+\(2(U+DW),2(V+DW),D(Z+Y)\). Use the replacement to define a class
+at a zero of a factor. At an odd prime \(q\nmid D\) take primitive
+local coordinates. In each pair at least one choice is a unit.
+Indeed simultaneous vanishing for the first or second pair would give
+\(W=0\) and \(X^2=2Y^2=2Z^2\) in the residue field. For example
+\(2bZ=aX\) would then give \(2DZ^2=0\), contrary to primitivity.
+The calculation for \(V\) is the same. For the third pair both \(Y,Z\)
+would vanish, forcing \(X=W=0\). Thus the classes are supported on
+\(-1,2\) and the primes of \(D\).
+
+The sign of \(U\) is that of \(Z\), since
+\(|aX|<2b|Z|\), and \(|U|\ge |DW|\). Hence \(A\) is positive.
+Changing the signs of the indicated coordinates multiplies the classes
+as follows.
+\[
+\begin{array}{c|ccc}
+ \text{coordinates changed}&X,Y,Z&Y,Z&Y\\ \hline
+ \text{multiplier of }(A,B)&(2,2)&(D,-D)&(D,1)\\
+ \text{new ratio}&r&r&r^{-1}
+\end{array}
+\]
+For example, the product of the two \(V-DW\) forms under \(Y\mapsto-Y\)
+is \(D(X-cW)^2\), and the corresponding product for \(U-DW\)
+under \(Z\mapsto-Z\) is \(-D(X-aW)^2\). These identities and the
+three replacements prove the table away from zeros. At a zero use
+local continuity of the nonvanishing choices at every place. In the
+chart \(W=1\) one may vary \(Y\) locally, since \(X,Z\ne0\), avoiding
+the finitely many zeros. A rational number square at every place is a
+rational square.
+
+We can consequently arrange \(B>0\) and \(A\) odd without changing
+\(r\). Up to inversion, we may also remove the smallest prime of \(D\)
+from \(A\). Enumerate \(A\mid D\) with this restriction and \(B\mid2D\),
+keeping only pairs passing the local tests at \(2D\) below. Each pair
+then gives two oriented choices \((A,B),(AD,B)\), interpreted modulo
+squares. The choice at each of the seven positions must be the same
+at every prime. For reproducibility, each divisor list starts with \(1\)
+and, for each allowed prime in increasing order, appends the current
+list multiplied by that prime. Loop over \(A\), then \(B\), and number
+the two choices for each surviving pair consecutively from zero.
+
+\paragraph{Local tests.}
+At \(2\) set \(W=1\), possible since \(g\) is odd. Enumerate odd \(X\)
+and all \(Y,Z\) modulo \(64\) satisfying
+\(2Y^2=X^2-D,\ 2Z^2=X^2+D\). The denominator \(Z-Y\) is odd. In
+each pair \(U\pm D,V\pm D\) one term has valuation one. Use that
+term, with the factor \(2\) for a replacement. The modulus determines
+both the valuation parity and the odd part modulo \(8\), as well as
+\(r\bmod64\).
+
+For \(p\mid D\), \(Z\) is a unit in primitive coordinates. Otherwise
+\(X,Y\) would also be divisible by \(p\), whereas \(DW^2\) would
+have valuation one. Take \(Z=1,\ W=t\). Modulo \(p\) there are four
+branches \(X=\pm\sqrt2,\ Y=\pm1\). For \(Y=-1\) the class of \(Z-Y\)
+is \(2\) and \(r\) reduces to zero. For \(Y=1\) the class is \(2D\)
+and \(r\) has a pole. If \(U\) vanishes modulo \(p\), \(2b+aX\) is a
+unit by squarefreeness, and
+\[
+ \frac{U\pm Dt}{D}=\frac{2+a^2t^2\pm(2b+aX)t}{2b+aX}.
+\]
+The numerators reduce to \(2(1\pm bt)^2\), at least one nonzero.
+As \(2\) is locally square, the class of \(U-Dt\) is \(2D(2b+aX)\).
+Likewise, if \(V\) vanishes, use
+\[
+ \frac{V\pm Dt}{D}=\frac{2Y^2+c^2t^2\pm(cX+2dY)t}{cX+2dY}
+\]
+to obtain the class \(2D(cX+2dY)\), since the numerators reduce to
+\(2(Y\pm dt)^2\). In the unit cases the residues alone suffice.
+
+For odd \(q\nmid D\) enumerate~\eqref{eq:cube-cover} over \(\F_q\)
+with \(W=1\) or with \(W=0,Z=1\), using the unit choices above.
+For each oriented pair retain the possible reductions of \(r\) in
+\(\F_q\cup\{\infty\}\).
+
+\subsection{Joint tests and the count}
+
+Use \(2\), the odd primes up to \(257\) outside \(3\bmod8\), and all
+prime factors of the seven classes. Initially allow either orientation
+at each prime. For survivors repeat with the orientations fixed globally.
+Simultaneous inversion of all entries preserves the problem, so one
+orientation bit can be fixed to zero.
+
+Here the exponent vectors of \(\mathbf r\) are the seven nonzero
+binary triples viewed over \(\Q\). A position whose residue set contains
+neither zero nor a pole must have valuation zero. All vectors in the
+span of these positions must also give valuation zero, by linearity.
+The only dependent triples over \(\Q\), by their determinants, are
+\[
+           124,\quad135,\quad236,\quad167,\quad257,\quad347 ,
+\]
+where \(ijk\) means \(r_i r_j=r_k\). For a forced triple test its
+product on the available units. At rank three test all seven positions
+together by enumerating the first three units. For the other spans
+require the forced positions to admit units. Use the same product
+test modulo \(64\) at \(2\). For each relation also check compatibility
+of the signs of valuations, allowing any sum sign for opposite signs.
+
+For the last interval we will also use a stronger test. Require the
+signs to come from a single triple of integers and its three pairwise
+sums and total sum. There are \(99\) patterns, obtained by enumerating
+\([-6,6]^3\). Indeed, besides the signs and the ordering of the absolute
+values, only the comparison of the largest magnitude with the sum of
+the other two matters. For distinct positive magnitudes the triples
+\((2,3,4),(1,2,3),(1,2,4)\) realize the three outcomes. With equal
+smaller magnitudes use \((2,2,3),(1,1,2),(1,1,3)\). Zeros and ties
+at the maximum need only \(0,1,2\). For each possible pattern restrict
+the residue sets accordingly and repeat the unit tests.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Range of \(\max D_i\) & Planes & Individual & Joint\\
+\midrule
+\((0,1\,000\,000]\)                 &66\,095&223&2\\
+\((1\,000\,000,1\,500\,000]\)       &62\,203&143&4\\
+\((1\,500\,000,1\,800\,000]\)       &44\,261&92&2\\
+\((1\,800\,000,2\,600\,000]\)      &140\,498&277&5\\
+\((2\,600\,000,4\,000\,000]\)      &312\,698&473&13\\
+\midrule
+Total &625\,755&1\,208&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The individual column requires~\eqref{eq:cube-tunnell} and a surviving
+tangent pair for every entry. For \(D\equiv7\pmod{8}\) the sum is empty.
+For \(D\equiv1\pmod{8}\) tabulate the numbers of representations by
+\(2i^2+j^2\) with \(i\) even and \(j\) odd, counting both signs of each
+nonzero coordinate. Sum the counts
+at \(D-8t^2\) with weight \((-1)^t\). The joint column uses the first product
+and sign tests, before the stronger \(99\)-pattern test or any
+Mordell--Weil information. The files in \texttt{cube/} of the supplement
+implement these stages in \texttt{bounded.py}, \texttt{tunnell.py},
+\texttt{descent.py} and \texttt{sieve.py}. In each interval the sieve
+takes the upper endpoint and then the lower endpoint as arguments
+to \texttt{bounded.py}. A single run with arguments
+\texttt{4000000 0} gives the same \(26\) planes.
+
+\subsection{Simultaneous constraints from an isogeny}
+
+For selected \(D\) the certificates in \texttt{basis.json},
+\texttt{support.json} and \texttt{support4.json} give points \(G_j\)
+which, with the two generators of \(E_D[2]\), form a basis modulo
+doubling. The procedure \texttt{index} in \texttt{boost.py} checks
+the equations and verifies equality of the dimension of their Kummer
+span with the local upper bound of Section~\ref{sec:support}.
+Choose a sum \(L\) of basis elements with \(\delta(L)=(1,2)\).
+Then \(P=L+2Q\) by~\eqref{eq:cube-point}. For good odd \(q\), let
+\(k\) be the odd part of \(\#E_D(\F_q)\). After reduction we must have
+\[
+                  kP\in kL+\langle 2kG_j\rangle .
+\]
+Indeed, repeatedly decomposing \(Q\) modulo doubling kills the remainder
+in the finite \(2\)-group after multiplication by \(k\), and doubling
+kills the rational \(2\)-torsion terms. Compare abscissae, using \(O\)
+when \(r\) has a zero or pole. This test removes respectively
+\(2,4,0,1,2\) planes in the five intervals.
+
+To retain the ratio \(r\) itself, put \(E'_D:t^2=s^3+4D^2s\) and use
+\[
+\begin{aligned}
+ \psi:E_D\longrightarrow E'_D,\quad
+ (x,y)&\longmapsto ((x^2-D^2)/x,\, y(x^2+D^2)/x^2),\\
+ \pi:E'_D\longrightarrow E_D,\quad
+ (s,t)&\longmapsto ((s^2+4D^2)/(4s),\,t(s^2-4D^2)/(8s^2)).
+\end{aligned}
+\]
+These maps preserve the origins, hence are homomorphisms
+\cite[III.4]{Silverman}. Substitution and the doubling formula give
+\(\pi\psi=[2]\), \(\psi\pi=[2]\) and
+\(\ker\pi=\{O,T\}\), \(T=(0,0)\).
+The point \(R=(2Dr,4DrX/W)\) maps to \(P\).
+For \(L=(x,y)\), take \(A=(s,2s\sqrt x)\) with
+\(s=2(x+y/\sqrt x)\), so \(\pi A=L\). Consequently
+\[
+                  R=A+\psi(Q)+\epsilon T,\qquad \epsilon\in\{0,1\}.
+\]
+Write \(Q=\sum c_jG_j+T_0+2Q'\), with \(c_j\in\{0,1\}\) and
+\(T_0\in E_D[2]\). Absorb \(\psi(T_0)\) into \(\epsilon T\).
+For \(n\) the odd part of \(\#E'_D(\F_q)\), the preceding finite
+group argument gives
+\begin{equation}\label{eq:cube-parity}
+ nR\in nA+\sum_j c_j n\psi(G_j)+\epsilon T+
+                     \langle 2n\psi(G_j)\rangle .
+\end{equation}
+The same bits \(c_j,\epsilon\) must work at all primes for this entry.
+For each allowed residue \(r\) compute the abscissa of \(nR\) from
+\(s=2Dr\), choosing either sign of \(t\), and taking \(R=O\) at a
+pole. Record which bit vectors allow this abscissa. Skip this extra
+test at primes dividing \(2D\).
+
+Start with all bit vectors at each position. At a given prime drop
+residues whose vectors have all been removed. Group the remaining
+residues of one position by their sets of vectors and test each group
+against all remaining choices at the other positions. Intersect the
+current vectors with the union from groups passing the product tests.
+Repeat until a contradiction or no change. At every step the group
+containing an actual solution would pass, so a deletion cannot lose
+such a solution.
+
+In the third interval \texttt{focus.py} first uses \(D=7\),
+\(G=(25,120)\), \(q=223\) in the abscissa test on \(E_D\).
+One orientation per plane remains. In \texttt{last/last.py} the
+chosen entries are \(r=v,\ D=7721\) and \(r=vw,\ D=64001\).
+Both require \(r\equiv1\pmod5\) by the tangent classes. In each case the
+basis off the torsion is \(L=\pi A,G\), with points specified in the
+script. Modulo the primes in question \(4A=8\psi(G)=O\), and the
+groups have orders \(8,32,256\) at \(5,31,257\), respectively.
+Enumerating \((2i+1)A+j\psi(G)+eT\) for \(0\le i,e<2,\ 0\le j<8\)
+gives \(r\equiv4\pmod5\) for even \(j\) and \(r\equiv1\pmod5\) for odd \(j\).
+For odd \(j\) the following residues are necessary.
+\[
+\begin{array}{rcl}
+ q&r&\text{common allowed set for }u,ur\\ \hline
+ 31&2,16&\{7,9,10,28\}\\
+ 257&15,120&\{34,42,46,68,73,88,95,104,153,162,169,184,189,211,215,223\}
+\end{array}
+\]
+In each row multiplication by either indicated residue carries the
+set off itself.
+
+In the fourth interval \texttt{parity.py} eliminates all six remaining
+orientations on four planes by~\eqref{eq:cube-parity}. In the fifth,
+\texttt{four.py} uses the \(99\) sign patterns in the same procedure
+and eliminates \(18\) of \(19\) orientations on eleven planes.
+The prime lists and the rejected orientations are recorded in
+\texttt{parity.log} and \texttt{four-check.log}.
+
+\subsection{The final orientation}
+
+In the order of \(\mathbf r\), the classes and oriented indices are
+\[
+\begin{aligned}
+ \mathbf D&=(63911,2620351,91417,41,8927,366007,3748097),\\
+ \mathbf I&=(1,0,11,0,0,0,10).
+\end{aligned}
+\]
+For \(r=w\) and \(D=91417=113\cdot809\),
+the norm parameters are \((539,437,335,102)\). Index \(11\)
+is the inverted choice from \((809,113)\), hence gives the classes
+\((113,113)\). Enumerating~\eqref{eq:cube-cover} at \(17\) leaves
+only \((\pm5,0,\pm5,1)\) in the two charts above. Thus \(r\equiv1\pmod{17}\) and
+\(x(P)\equiv D\equiv8\pmod{17}\).
+
+We give a separate proof of completeness modulo doubling on this
+curve. The following points have Kummer classes \((809,809)\) and
+\((1,2)\), respectively, by direct substitution.
+\[
+\begin{aligned}
+ A_0&=(17696332161/67600,\;2205893726550591/17576000),\\
+ B_0&=(51182331783765625/319944769,\;
+       11579239338229390641177000/5722852083103).
+\end{aligned}
+\]
+The first coordinate of any Kummer class is supported on \(-1,113,809\).
+Indeed the valuation of \(x\) at \(2\) is even, by the equation of
+\(E_D\) for either sign of a nonzero valuation. The torsion classes
+\((-1,-D),(D,2)\) and \(\delta(A_0)\) make it possible to reduce this
+coordinate to \(1\). Away from \(O\) the resulting point has \(x>D\)
+since \(x\) is square and \(D\) is not. Removing a factor of \(2\)
+from the second coordinate with \(B_0\), it suffices to rule out
+\((1,k)\) for \(k=113,809,D\).
+
+Write \(\ell=D/k\). Such a class gives primitive integral coordinates
+satisfying
+\[
+             kX^2-Y^2=\ell W^2,\qquad Z^2-kX^2=\ell W^2 ,
+\]
+by writing \(x=(kX/W)^2,\ x-D=k(Y/W)^2,\ x+D=k(Z/W)^2\).
+At \(113\) normalize \(W=1\) if \(113\mid k\), and \(X=1\)
+otherwise. Indeed if the indicated coordinate were divisible by \(113\),
+then \(Y,Z\) would both be divisible, and the term involving the
+remaining unit coordinate would have valuation one.
+
+Use the linear forms
+\[
+             U=kaX\pm bY-\ell cW,\qquad V=khX\pm eZ+\ell fW,
+\]
+with \(ka^2-b^2=\ell c^2,\ kh^2+\ell f^2=e^2\).
+In the first row replace \(V\) by \(Z\pm Y\). Choose signs giving
+units at \(113\). The last column gives the two quadratic characters
+there for every such choice.
+\[
+\begin{array}{rcccr}
+ k&(a,b,c)&(h,e,f)\ \text{or }V&(Y,Z)\bmod113&(\chi(U),\chi(V))\\ \hline
+ 113&(11,27,4)&Z\pm Y&(\pm35,\pm40)&(+1,-1)\\
+ 809&(3,7,8)&(4,179,13)&(\pm40,\pm40)&(-1,+1)\\
+ 91417&(5,1511,48)&(0,1,1)&(\pm15,\pm1)&(-1,+1)
+\end{array}
+\]
+
+At any prime outside \(2D\) each ternary point is primitive locally,
+by the two equations, as are the tabulated points of tangency.
+On a nonsingular diagonal conic
+\(\alpha x^2+\beta y^2+\gamma z^2=0\), a tangent form at
+\((x_0,y_0,z_0)\) vanishing modulo such a prime forces proportionality
+of the two points there. Otherwise they would span a totally isotropic
+plane in a nondegenerate ternary space. Flip the sign of a unit
+coordinate of the point of tangency, say \(x_0\). The new form is a
+unit, and the product of the forms is
+\(-\beta\gamma(yz_0-zy_0)^2\). Thus the original valuation is even.
+For \(Z\pm Y\) use \((Z-Y)(Z+Y)=2\ell W^2\) and primitivity.
+It follows that \(UV\) is supported modulo squares on \(-1,2,113,809\).
+It is a unit at \(113\), and \(-1,2,809\) are all squares there.
+Rescaling multiplies \(UV\) by a square, so the last column gives a
+contradiction in every row.
+
+This proves that \(A_0,B_0\) and the two torsion generators span
+\(E_D(\Q)/2E_D(\Q)\). Direct enumeration at \(17\) gives \(16\) points
+killed by \(4\), with \(B_0=(9,0)\), \(A_0=(5,14)\) and
+\(2A_0=(8,0)\) after reduction. Since \(P=B_0+2Q\), its reduction
+is either \((9,0)\) or \((9,0)+(8,0)=(0,0)\). Neither has abscissa
+\(8\). The last orientation is impossible, completing the proof of
+Theorem~\ref{thm:cube}.
