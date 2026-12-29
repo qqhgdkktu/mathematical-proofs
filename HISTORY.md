@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- Extended [rainbow K₂,₄ supersaturation](tasks/erdos-tuza-rainbow-k24/) from fourteen to fifteen twin classes, with two implementations of the finite check and a family separating the hypotheses.
 - Added the [Ore-degree eight argument](tasks/erdos-nesetril/ORE-EIGHT.md), including two clique tests and a separate counting check.
 - Added the [translation-group restriction](tasks/equational-20911/) for two order-five equations, with finite diagnostics. Both existence questions remain open.
 - Added the [local classification of three cube sections](tasks/erdos-769/), with witnesses and controls.

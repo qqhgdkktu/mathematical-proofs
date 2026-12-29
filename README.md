@@ -18,6 +18,7 @@ Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated wi
 
 The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) holds working papers and candidate arguments.
 
+- **[Rainbow bicliques, Erdős 811](tasks/erdos-tuza-rainbow-k24/).** Balanced eight-colorings sufficiently close to a partition into at most fifteen twin classes contain a positive density of rainbow K₂,₄ copies. Two finite checks support the proof. The unrestricted case remains open.
 - **[Translation groups of finite models](tasks/equational-20911/).** If E20911 has a nontrivial finite model, the right translations of a smallest one must generate an almost simple group. For E25087 exchange left and right. Finite existence remains open. [Blueprint PR](https://github.com/teorth/equational_theories/pull/1560)
 - **[Cube dissections, Erdős 769](tasks/erdos-769/).** A local classification gives 92 realizable inventories across three sections of cost at most 47 with unused volume. The global 47-piece exclusion is outside this audit. [Review PR](https://github.com/Ivaj1/erdos-769-cube-dissection/pull/1)
 - **[Tree balance](tasks/tree-balance/).** A fixed-excess count, a starting-exponent refinement of the [earlier dyadic result](https://github.com/vltanh/phylogenetics-open-questions/blob/b8a8db48d67b7c5d78af957a56ead8d14f898edc/answers/packages/knuver2026.1-extremal-shape-count/docs/paper.tex#L157-L175), and an exact joint distribution algorithm for unordered binary shapes.

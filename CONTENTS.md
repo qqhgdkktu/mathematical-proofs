@@ -14,6 +14,12 @@ The proof excludes a regular subgroup normalized by all right translations of a 
 
 ## Discrete mathematics
 
+### Rainbow bicliques in balanced eight-colorings
+
+[The fifteen-class theorem](tasks/erdos-tuza-rainbow-k24/fifteen.md) · [C++ checker](tasks/erdos-tuza-rainbow-k24/fifteen.cpp) · [Python replay](tasks/erdos-tuza-rainbow-k24/replay_fifteen.py) · [Erdős 811 discussion](https://github.com/1337isnot1337/solved-conjectures/issues/3074)
+
+A count of agreements between rows extends the [fourteen-class result](https://github.com/1337isnot1337/solved-conjectures/pull/3847) to fifteen. The [example](tasks/erdos-tuza-rainbow-k24/fifteen.md#why-the-extra-case-matters) gives balanced colorings outside the earlier two-full-class hypothesis. The general eight-color question remains open.
+
 ### Strong edge coloring
 
 [The Ore-degree eight argument](tasks/erdos-nesetril/ORE-EIGHT.md) proposes the sharp bound 20 for finite loopless multigraphs. It includes a [C++ clique search](tasks/erdos-nesetril/check_ore_eight.cpp) and a [profile count](tasks/erdos-nesetril/check_ore_eight_counts.py). [Research PR #3849](https://github.com/1337isnot1337/solved-conjectures/pull/3849)

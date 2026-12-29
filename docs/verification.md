@@ -26,6 +26,12 @@ python3 -B tasks/brinkmann-pp-waves/verify.py
 - [Tree balance](../tasks/tree-balance/) compares the joint distribution with all 4,012 shapes through 14 leaves. Backward extrapolation checks the additional minus endpoint for offsets 3, 5, 6 and 7. See the [proof and comparison with the earlier ranges](../tasks/tree-balance/proof.md) for the general argument.
 - [Plane waves](../tasks/brinkmann-pp-waves/) checks curvature and the Euler–Lagrange equations, including the zero-amplitude limit.
 
+## Rainbow bicliques, Erdős 811
+
+Follow the [fifteen-class replay](../tasks/erdos-tuza-rainbow-k24/fifteen.md#reproduction-and-scope) with C++17 and Python 3.10 or later. Compare all 52 lines. Both implementations give the same maximum of eight against a required ten. The [example test](../tasks/erdos-tuza-rainbow-k24/fifteen_example.py) checks three graph sizes and deliberately breaks one edge at each size.
+
+The two programs share the written reduction. The case with two large classes uses the [earlier proof](https://github.com/1337isnot1337/solved-conjectures/blob/27158282c228bb6dd2e0ee0bf11b16065a71d26a/research/erdos-tuza-rainbow-k24/two-full.md) and its [separate checker](https://github.com/1337isnot1337/solved-conjectures/blob/27158282c228bb6dd2e0ee0bf11b16065a71d26a/research/erdos-tuza-rainbow-k24/two_full.py). No Lean proof or external referee report is claimed.
+
 ## Strong edge coloring
 
 Follow the [Ore-degree eight replay](../tasks/erdos-nesetril/ORE-EIGHT.md#reproduction-and-limits) with a C++20 compiler and Python. The two anchor runs cover 2,308,340 and 4,478,779 neighborhoods. The Python count checks the enumeration totals separately. The written argument transfers the finite test to arbitrary host size.
