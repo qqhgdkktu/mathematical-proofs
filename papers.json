@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-coupled-diagonals",
+    "type": "manuscript",
+    "title": "Coupled diagonals and a missing square in order-four Diophantine orbits",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For rational Diophantine triples with an order-four step, four of the five elliptic quotients of the single-diagonal curve always carry a marked point of infinite order. On the fifth the point has order four exactly for a regular triple. Both diagonals together force rank at least 11 on a genus-17 Jacobian for any successful orbit with nonzero diagonals. The lower bound rises to 13 and 17 under additional squareclass and torsion hypotheses. A missing square gives a genus-33 cover. A local test at 73 excludes infinitely many positive and mixed-sign bases of positive induced rank. Two genus-17 curves are everywhere locally soluble and have no rational points. One example also gives a genus-one obstruction involving just three tests, each pair attainable rationally. Only a separate comparison of rational points assumes a recent preprint. The general septuple problem remains open.",
+    "keyword": "rational Diophantine tuples, elliptic curves, Mordell–Weil rank, Hasse principle, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/coupled-diagonals/coupled-diagonals.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-sign-ranks",
     "type": "manuscript",
     "title": "Joint rank bounds and norm obstructions for rational Diophantine tuples",

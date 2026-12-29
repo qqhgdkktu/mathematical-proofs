@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-30
+
+- Added [coupled diagonals](tasks/diophantine-septuple/coupled-diagonals/coupled-diagonals.pdf) and [verification programs](tasks/diophantine-septuple/coupled-diagonals/). The paper treats order-four orbits, with an infinite family excluded locally on a double cover and two fixed genus-17 failures of the Hasse principle. The general existence question remains open.
+
 ## 2026-12-29
 
 - Added three [C11 preprints](tasks/depolarizing-threshold/) on the uniform antidegradability threshold for permutation averages, measurement restrictions and common linear lifts. The [checks](docs/verification.md#three-restrictions-at-arbitrary-length) include exact spin constructions and rational certificates. The unrestricted problem remains open.
