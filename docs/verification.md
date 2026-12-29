@@ -158,6 +158,22 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Simultaneous descent, 29 December 2026
+
+The [Russian preprint](../tasks/diophantine-septuple/joint-descent/joint-descent.pdf) is accompanied by [source, input data and logs](../tasks/diophantine-septuple/joint-descent/). From the repository root, use Python 3.10 or later with assertions enabled and a C++17 compiler with 128-bit integer support.
+
+```sh
+cd tasks/diophantine-septuple/joint-descent
+shasum -a 256 -c SHA256SUMS
+python3 -B family.py
+python3 -B controls.py
+python3 -B prior.py
+python3 -B verify.py
+python3 -B audit.py
+```
+
+The two enumeration programs agree on 113,326 rows and 3,005 coefficients. Four reduced lists survive the linked tests through 23. On restoring the 912 full lists, the checks at 3 and 7 leave 32 and then zero. Both programs use the same mathematical reduction and conic points. They do not verify the written argument in Lean or assume any theorem from GLn.
+
 ### Gaussian rotations, 29 December 2026
 
 Run from the repository root with CPython 3.10 or later and a C++17 compiler supporting 128-bit integers. The first command checks the three-curve example with the Python standard library.

@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–29 December 2026 · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–29 December 2026 · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,14 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Simultaneous descent
+
+Every rational Diophantine septuple would have some entry x and some prime p ≥ 41 with the p-adic valuation of 1 + x² outside 4ℤ. This strengthens the earlier bound of 29, including negative valuations and zero pairwise squares. Keeping the same global square classes at all primes eliminates lists that survive separate local checks. The proof uses no height restriction on x.
+
+For the fourth-power classes 119² and 1330², a simultaneous solution exists over every completion and the three edges are rationally soluble separately. There is no rational pair. The sign obstruction extends to an infinite family. The septuple question remains open.
+
+[Preprint in Russian](joint-descent/joint-descent.pdf) · [TeX](joint-descent/joint-descent.tex) · [Reproduction](joint-descent/) · [Second enumeration](joint-descent/audit.log)
 
 ## Gaussian rotations
 
@@ -183,6 +191,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**29 декабря 2026 года.** [Совместный спуск](joint-descent/). Для любой гипотетической семёрки найдутся элемент x и простое p ≥ 41, для которых показатель p в 1 + x² не делится на четыре. Две программы сверили 113 326 списков. Для классов 119² и 1330² совместная разрешимость во всех пополнениях не приводит к рациональному решению.
 
 **29 декабря 2026 года.** [Повороты и локально-глобальное препятствие](rotations/#по-русски). Для классов 457 и 3490 решения существуют во всех пополнениях. Спуск даёт несовместимые остатки по модулю 7 для рациональной пары. Для любой гипотетической семёрки нужна оценка, не кратная четырём, хотя бы у одной нормы при простом от 29.
 

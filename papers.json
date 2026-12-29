@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-joint-descent",
+    "type": "manuscript",
+    "title": "Совместный спуск для рациональных диофантовых семёрок",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "ru",
+    "abstract": "Для любой рациональной диофантовой семёрки найдутся элемент x и простое p ≥ 41, для которых показатель p в 1 + x² не делится на четыре. Учитываются знаменатели, оба знака и нулевые квадраты на рёбрах. Условия при разных простых проверяются с одними и теми же глобальными квадратными классами на каждом ребре. Для классов 119² и 1330² по модулю четвёртых степеней совместное решение существует во всех пополнениях, каждое ребро отдельно имеет рациональное решение, но общей рациональной пары нет. Приведено бесконечное семейство таких запретов. Вопрос о существовании семёрки остаётся открытым.",
+    "keyword": "рациональные диофантовы семёрки, совместный спуск, квадратные классы, локально-глобальный принцип, эллиптические кривые",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/joint-descent/joint-descent.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-rotations",
     "type": "manuscript",
     "title": "Gaussian rotations and a local-global obstruction for rational Diophantine tuples",
