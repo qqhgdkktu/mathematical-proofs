@@ -1,0 +1,128 @@
+\section{A locally soluble triangle with no rational realization}\label{sec:triangle}
+
+\begin{theorem}\label{thm:triangle}
+There are no rational $x,y$ such that
+\[
+ 1+x^2\in457\,\Q^{\times4},\qquad
+ 1+y^2\in3490\,\Q^{\times4},\qquad 1+xy\in\Q^2 ,
+\]
+where $\Q^2$ denotes rational squares including zero.
+For the fixed labels $H_1=4+21\mathrm i$, $H_2=49+33\mathrm i$ and $H_0=1$,
+all three edge problems separately admit rational rotations.
+The three edges admit simultaneous rotations over every completion
+of $\Q$, with distinct directions and nonzero square real parts.
+\end{theorem}
+
+The obstruction concerns the two fourth-power classes themselves.
+It excludes a pair anywhere in a longer tuple, even if a different
+Gaussian representative is used.
+
+\subsection{Separate edges and global reduction}
+
+In the edge order $10,20,12$, the norms are $457,3490,1594930$.
+The first two labels already have square real parts. For the third,
+\[
+ (889+897\mathrm i)\left(\frac{3-2\mathrm i}{3+2\mathrm i}\right)^2
+     =\frac{43^2-213423\mathrm i}{13^2}.
+\]
+Thus on each $\mathcal E_M$ we have a point $P_0=(-R^2,RW)$ with
+$[X]=[-1]$. The three pairs $(R,W)$ are
+$(2,21),(7,33),(43/13,-213423/169)$.
+
+\begin{lemma}\label{lem:projection}
+Let $M>0$ be nonsquare and suppose $\mathcal E_M(\Q)$ has rank at
+most one and contains $P_0$ with first Kummer coordinate $[-1]$.
+For any finite set of good odd primes, project the reductions to the
+$2$-primary parts by multiplying at each prime by the odd part of
+the group order. Every point with this first coordinate projects
+to a common odd multiple of the projections of $P_0$.
+\end{lemma}
+\begin{proof}
+The only nonidentity rational point of order two is $T=(0,0)$.
+The classes $[-M]$ and $[-1]$ are independent. By finite generation
+\cite{Silverman}, the quotient modulo doubling has dimension at most
+two, so $T,P_0$ are a basis and the first coordinate is injective on
+this quotient. A point in question is $P_0+2Q$. Repeatedly expand $Q$
+and each successive remainder in the basis modulo doubling.
+Twice $T$ vanishes. For every $a\ge1$ this gives
+$P=mP_0+2^a Q_a$ with $m$ odd. Take $2^a$ divisible by the exponents
+of all the projected groups.
+\end{proof}
+
+We certify the rank hypothesis. For $b=-M,4M$ use the standard
+isogeny descent on $Y^2=X^3+bX$ with image $A_b$ under $[X]$,
+using $[b]$ at $(0,0)$ and $[1]$ at infinity. Its index formula is
+$2^{r+2}=|A_{-M}|\,|A_{4M}|$ for $r=\operatorname{rank}\mathcal E_M(\Q)$
+\cite{Aguirre}. Each class has a signed squarefree representative
+$d\mid b$. Indeed outside $b$ the valuation of $X$ is even by the
+equation. Writing $X=d(U/V)^2$ gives the necessary test
+\[
+              dU^4+(b/d)V^4=\text{an integer square},\qquad
+              \gcd(U,V)=1.
+\]
+The two exceptional classes satisfy this test with one parameter zero.
+For $b>0$ take $d>0$. Modulo 256 normalize one odd parameter to $1$
+and try all residues for the other. At an odd prime dividing $M$,
+exactly one coefficient has valuation one, since
+$3490=2\cdot5\cdot349$ and $457,349$ are prime. The unit coefficient
+must be a nonzero quadratic residue. Otherwise the only possibility
+would make its parameter divisible by the prime and force valuation
+one for the sum.
+
+For each of the three $M$ the remaining lists are
+$\{-M,-1,1,M\}$ and $\{1,M\}$ respectively. These short divisor loops
+are in \texttt{global/triangle.py}. Thus $r\le1$ in each case.
+At $7$ the three groups have order eight and full $2$-torsion
+(the residues of $M$ are $2,4,1$). The displayed points reduce to
+$(3,0),(0,0),(6,0)$ respectively, all of order two. The lemma forces
+these very reductions for every candidate. Indeed $R=0$ is impossible
+since $M$ is nonsquare.
+
+Now every pair of coordinates of norm prime to $7$ is integral there,
+as $-1$ is a nonresidue. In particular the $R^2$ obtained from the three
+abscissae reduce to $4,0,1$. Since $457-4^2=441$ is divisible by $7$,
+the imaginary part of $Z_1$ reduces to zero. Consequently
+$\Re(Z_1\overline{Z_2})$ reduces to zero, contradicting $1$.
+This proves the global assertion.
+
+\subsection{Joint local solutions}
+
+At the real place and at $2$ use $H_1,H_2$ as they stand:
+$889\equiv1\pmod8$. For each odd prime up to $320$, and also at
+$349,457$, try both rotations in the form
+$(1+\mathrm i v)/(1-\mathrm i v)$ modulo $p$, skipping $1+v^2=0$.
+The checker finds three nonzero square real parts simultaneously at
+each of these 67 primes. For instance at $7$ take $U_1=1$ and
+$U_2=2+2\mathrm i$, giving $4,2,1$. Lift the rotations by the rational
+parametrization or Hensel's lemma. Nonzero unit squares persist under
+small perturbations, so finitely many coincidences of directions can
+be avoided.
+
+Here is the estimate for all remaining primes. Write $\chi$ for the
+quadratic character, with $\chi(0)=0$. Choose one vector $v$ on each
+line of $\F_p^2$ and let $C_{vw}=\chi(v\cdot w)$. Then
+\begin{equation}\label{eq:orth}
+ CC^{\mathsf T}=pI,\qquad
+ \sum_{v\in A}\left(\sum_{w\in T}\chi(v\cdot w)\right)^2\le4p|T|
+\end{equation}
+for sets $A,T$ of nonzero vectors meeting each line in at most two
+points. Indeed the ratio of two independent linear forms runs over
+the projective line, giving orthogonal rows. With two vectors per line
+the signed column multiplicities have squared norm at most $2|T|$
+and a row occurs at most twice.
+
+For $j=0,1,2$ take all $H_j U^2$ over $\F_p$ with $U$ of norm one.
+Each set has size $s=(p\pm1)/2$ since the norm-one group has order
+$p\pm1$ and squaring has kernel $\{\pm1\}$. Each line contains at
+most two vectors of prescribed nonzero norm. From the zeroth set
+choose a vector whose character sum against each other set is at
+least $-4\sqrt p$. By \eqref{eq:orth} each test rules out at most $s/4$
+choices. Keeping just positive characters leaves at least
+$(p-1)/4-2\sqrt p-1>2\sqrt p+2$ vectors in each of the two sets for
+$p>320$. If there were no positive cross pair, the sum on each
+remaining row would have magnitude at least $|T|-2$ since at most
+two vectors are perpendicular. This contradicts \eqref{eq:orth},
+as $|A||T|(1-2/|T|)^2>4p$. Divide every chosen vector by the zeroth,
+itself a square rotation. This preserves dot products. The rotations
+lift, and perturbation again separates directions. This completes
+the proof of Theorem~\ref{thm:triangle}. \qed

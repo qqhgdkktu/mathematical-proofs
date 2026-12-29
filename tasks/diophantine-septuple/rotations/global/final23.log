@@ -1,0 +1,14 @@
+verified curves 31 point classes 33
+vertices 1261 747 429
+edges Counter({1: 15712, 2: 1764})
+prefix counts [1, 1261, 13964, 28546, 28860, 17174, 6094, 1112] square norms Counter({5: 672, 7: 328, 6: 112})
+distinct lists of strong labels [(5, 21), (6, 7), (7, 328)]
+after forced zero test 116
+prime 7 remaining 27
+prime 23 remaining 15
+prime 31 remaining 12
+prime 71 remaining 11
+prime 79 remaining 2
+prime 127 remaining 1
+prime 151 remaining 0
+EXCLUDED all supports through 23

@@ -1,0 +1,149 @@
+\section{The compatibility problem}\label{sec:start}
+
+A rational Diophantine tuple consists of distinct nonzero rationals $x_i$
+such that $1+x_i x_j$ is a rational square for $i\ne j$. Entries may have
+either sign, and we allow the square zero. The question is whether seven
+entries are possible \cite{Epoch}. Infinite families are known for six
+\cite{DKMS}. The obstruction studied here is visible already on two entries
+when the classes of their norms modulo fourth powers are prescribed.
+
+Circular coordinates go back to Lasić's appendix in \cite{KN}.
+Lasić and Oblak study rotations and congruences at isotropic directions
+\cite{R85}. Related work considers independent transformations on
+groups of an almost septuple \cite{R166} and plane configurations with
+square dot products \cite{R247}. We use the dot product, but keep the
+class modulo fourth powers at each vertex. This allows different norms
+and imposes a specified class modulo doubling on each elliptic curve.
+A single choice of a point on one edge can restrict several other edges.
+
+Section~\ref{sec:triangle} exhibits a failure of the local-global principle
+for this system. A different such gap for a genus-17 cover with a fixed
+base occurs in \cite{R261}. Here even the three individual edge problems
+have rational solutions. The obstruction is to combining them.
+Sections~\ref{sec:local} and~\ref{sec:law} treat the coarser square
+classes. Section~\ref{sec:many} constructs infinitely many systems
+surviving the local and reciprocity tests. Section~\ref{sec:support}
+returns to fourth powers and proves the unconditional prime bound.
+Finally, we use the slope parametrization in \cite{R192} to treat a
+specific construction with a negative reciprocal pair. Its arithmetic
+leads to a second application of simultaneous descent.
+
+\subsection{The origin and Gaussian representatives}
+
+Adjoin $x_0=0$. Write $\mathrm i^2=-1$, use an overline for conjugation,
+and write $|Z|^2=Z\overline Z$. For $a>0$ rational, $\sfpart(a)$ is
+its positive squarefree integer representative modulo squares. Set
+\[
+ N_i=1+x_i^2=D_i h_i^4,\qquad d_i=\sfpart(N_i),\qquad
+ Z_i=(1+\mathrm i x_i)/h_i^2 .
+\]
+Here $h_i>0$ is rational and the integer $D_i$ has all prime exponents
+in $\{0,1,2,3\}$. This convention includes primes in denominators.
+Then $Z_0=1$, $|Z_i|^2=D_i$, and
+\begin{equation}\label{eq:geometry}
+ \begin{aligned}
+ B_{ij}=Z_i\overline{Z_j}&=R_{ij}^2+\mathrm i W_{ij},
+ &R_{ij}^2&=\frac{1+x_ix_j}{(h_i h_j)^2},&
+ W_{ij}&=\frac{x_i-x_j}{(h_i h_j)^2},\\
+ R_{ij}^4+W_{ij}^2&=D_iD_j,
+ & B_{ij}B_{jk}&=D_jB_{ik}.
+ \end{aligned}
+\end{equation}
+Conversely take edges of the indicated norms with rational square real
+parts, $B_{ji}=\overline{B_{ij}}$, $W_{ij}\ne0$ and $\Re B_{i0}>0$
+for $i>0$. It suffices to impose the triangles through the origin.
+Indeed $Z_i=B_{i0}$ then gives $B_{ij}=Z_i\overline{Z_j}$. Setting
+$x_i=\Im Z_i/\Re Z_i$ recovers distinct nonzero entries, since
+$1+x_ix_j=\Re B_{ij}/(\Re Z_i\Re Z_j)$ and
+$1+x_i^2=D_i/(\Re Z_i)^2$. For a septuple there are 21 such triangles.
+
+\begin{lemma}\label{lem:rep}
+One can write $Z_i=H_i U_i^2$ with $H_i\in\Z[\mathrm i]$ of norm
+$D_i$ and $U_i\in\Q[\mathrm i]$ of norm one.
+\end{lemma}
+\begin{proof}
+For a split prime $p=\pi\overline\pi$, let the two valuations of $Z_i$
+be $\alpha,\beta$, with sum $e=v_p(D_i)$. For odd $e$ choose
+$\pi^e$ or $\overline\pi^e$ according to which valuation is odd.
+For $e=2$ choose $\pi^2$ if both are even and $p$ otherwise.
+For $e=0$ unequal valuations have minimum $v_p(2\Re Z_i)$,
+which is even. Equal ones are zero. No factor is needed there.
+At an inert prime take $p^{e/2}$. At $1+\mathrm i$ the exponent is
+$v_2(D_i)\in\{0,1,2\}$, since $v_2(1+x^2)$ is $0,1,2v_2(x)$
+according as $v_2(x)$ is positive, zero or negative. We can use $2$
+at exponent two. Choose a remaining unit $1$ or $\mathrm i$, since
+$-1$ is a square. The quotient is a Gaussian rational square of norm one,
+so its root has norm one.
+\end{proof}
+
+Set $H_0=U_0=1$. For $H=H_i\overline{H_j}=a+\mathrm i b$, write
+$U_i\overline{U_j}=(u+\mathrm i v)/(u-\mathrm i v)$ with
+$(u,v)\ne(0,0)$. These parameters include $-1$. The numerator of
+$\Re B_{ij}$ over $(u^2+v^2)^2$ is
+\[
+ F_{a,b}(u,v)=a(u^4-6u^2v^2+v^4)-4buv(u^2-v^2).
+\]
+Thus integer labels and one rotation per vertex suffice.
+Over a completion the same equations are interpreted in the quadratic
+algebra with basis $1,\mathrm i$, including when it splits.
+
+\section{An elliptic curve for each edge}\label{sec:kummer}
+
+Use $[a]$ for a nonzero square class in the field in question. For a
+rotation $V=C+\mathrm i S$ over a real number field $L$ put
+$\sigma(V)=[2(1+C)]$ if $C\ne-1$, and $\sigma(-1)=[1]$.
+Writing $V=z/\overline z$, for instance with $z=1+V$ or $z=\mathrm i$
+at $-1$, gives $\sigma(V)=[z\overline z]$. Choices differ by a scalar in
+$L^\times$. Hence $\sigma$ is multiplicative and its kernel consists of
+squares of rotations. Indeed if $z\overline z=h^2$ then $V=(z/h)^2$.
+
+Let $M=D_iD_j$, $t=\sqrt M>0$, $L=\Q(t)$ and put
+\[
+ \mathcal E_M:\quad Y^2=X^3-MX,\qquad P=(-R^2,RW),
+ \qquad B=R^2+\mathrm i W .
+\]
+Here $R,W$ are the edge coordinates in \eqref{eq:geometry}.
+The map $\delta(P)=([X],[X-t])$ takes values in the square classes of
+$\Q$ and $L$, respectively. Replace a zero factor by the product of the
+other two among $X,X-t,X+t$, and use identity classes at infinity.
+In particular $\delta(0,0)=([-M],[-t])$.
+
+\begin{proposition}\label{prop:edge}
+If $B=H U^2$ for a rational rotation $U$, then
+\begin{equation}\label{eq:delta}
+ \delta(P)=([-1],[-t/2]\,\sigma(H/t)).
+\end{equation}
+A nonempty fibre is a single coset of $2\mathcal E_M(\Q)$.
+For a point in the fibre with $X<0$ and $Y\ne0$, set
+$R=\sqrt{-X}$ and choose $W=\pm Y/R$. Exactly one sign gives
+$B/H$ a square root on the rational circle when $M$ is nonsquare.
+Both signs work when $M$ is square.
+\end{proposition}
+\begin{proof}
+For $R\ne0$ the second class is $[-(R^2+t)]=[-t/2]\sigma(B/t)$.
+If $R=0$, then $M$ is square and $W=\pm t$, so $\sigma(B/t)=[2]$
+and the convention at $(0,0)$ gives the same formula.
+For the converse, $\sigma(B/H)$ is trivial over $L$. Its value over
+$\Q$ is $[1]$ or $[M]$, since a rational square in $L$ is of one of
+these types. Replacing $B$ by $\overline B$ multiplies the class by
+$[M]$, proving the sign assertion. For $(0,0)$ in the fibre the two
+choices $W=\pm t$ work and $M$ must be square.
+
+For completeness, the usual Kummer argument gives the coset statement.
+On a nonvertical line the product of the three factors $X-e$ at the
+intersections with the cubic equals the square of the line value at
+the root $e$. At a root cancel the factor to obtain the derivative
+convention above. Tangencies count with multiplicity and vertical
+lines give equal abscissae. This proves additivity. The third class
+is recovered by the product rule in the split case and by conjugation
+otherwise. For a finite point with trivial classes choose
+$r_j^2=X-e_j$ for $e_j=0,t,-t$, with $\prod r_j=-Y$. In the nonsplit
+case choose a conjugate pair and adjust the rational sign. With
+$s_1=\sum r_j$ and $s_2=\sum_{j<k}r_jr_k$, a rational half is
+$(X+s_2,-Y-s_1s_2)$. Substitution uses
+$X+s_2-e_i=(r_i+r_j)(r_i+r_k)$ for distinct indices and tangent slope
+$-s_1$. Infinity halves itself. Thus the kernel is exactly the doubles.
+\end{proof}
+
+The conditions $W\ne0$ and $\Re B_{i0}>0$ must still be imposed.
+Individual fibres do not encode agreement of the chosen edges.

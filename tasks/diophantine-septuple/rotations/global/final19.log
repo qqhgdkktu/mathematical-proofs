@@ -1,0 +1,16 @@
+vertices 918 496 226
+edges Counter({1: 11502, 2: 777})
+prefix counts [1, 918, 9215, 14914, 12470, 6218, 1486, 2] square norms Counter({7: 2})
+labels [(13, 26), (323, 34), (935, 17), (1045, 2), (4199, 221), (12155, 442), (13585, 13)]
+domain sizes [38, 39, 39, 39, 38, 38, 38]
+K, quotient dimension, prime, projection 323 4 151 (130, 0)
+K, quotient dimension, prime, projection 935 3 151 (122, 0)
+K, quotient dimension, prime, projection 1045 3 151 (0, 0)
+domain sizes [38, 19, 19, 20, 38, 38, 38]
+closed at 151
+labels [(65, 130), (1463, 2), (1615, 170), (4199, 221), (6545, 85), (17017, 442), (95095, 65)]
+domain sizes [3, 2, 3, 3, 2, 2, 2]
+K, quotient dimension, prime, projection 1615 3 7 (0, 0)
+domain sizes [3, 2, 2, 3, 2, 2, 2]
+closed at 7
+EXCLUDED all supports through 19

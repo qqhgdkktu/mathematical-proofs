@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-rotations",
+    "type": "manuscript",
+    "title": "Gaussian rotations and a local-global obstruction for rational Diophantine tuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For the fourth-power classes 457 and 3490 of 1 + x² and 1 + y², the three square conditions have simultaneous solutions over every completion. Each edge separately has a rational solution. A descent on three elliptic curves gives incompatible reductions modulo 7, excluding every rational pair. For any rational Diophantine septuple, some 1 + x² has valuation outside 4ℤ at a prime at least 29. If the seven square classes are independent, some valuation is odd at a prime at least 73. In a separate sufficient construction from four positive rationals, one of seven squarefree representatives must exceed 4,000,000. The general septuple question remains open.",
+    "keyword": "rational Diophantine tuples, septuple, Gaussian rotations, local-global obstruction, square classes, elliptic curves, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/rotations/rotations.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-small-replacements",
     "type": "manuscript",
     "title": "Small replacements in rational Diophantine sextuples from points of order three",
