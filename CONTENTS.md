@@ -4,9 +4,19 @@
 
 Mikita Aharodni's preprints are grouped by the question they address. The links to the original repositories identify the earlier releases cited in the manuscripts.
 
+## Algebra
+
+### Translation groups for E20911 and E25087
+
+[Written argument](tasks/equational-20911/) · [Small-order diagnostics](tasks/equational-20911/check.py) · [Equational Theories Project](https://github.com/teorth/equational_theories/pull/1560)
+
+The proof excludes a regular subgroup normalized by all right translations of a nontrivial finite model of E20911. It then restricts the smallest possible model to the almost simple case. The opposite multiplication gives the dual result. Existence, including order 21, remains open.
+
 ## Discrete mathematics
 
 ### Strong edge coloring
+
+[The Ore-degree eight argument](tasks/erdos-nesetril/ORE-EIGHT.md) proposes the sharp bound 20 for finite loopless multigraphs. It includes a [C++ clique search](tasks/erdos-nesetril/check_ore_eight.cpp) and a [profile count](tasks/erdos-nesetril/check_ore_eight_counts.py). [Research PR #3849](https://github.com/1337isnot1337/solved-conjectures/pull/3849)
 
 In degree five the [candidate proof](tasks/erdos-nesetril/LAYERS.md) gives 29 colors on any 61 selected edges, using the [58-edge lemma](tasks/erdos-nesetril/RESTRICTIONS.md). A counterexample must retain a 27-critical restriction of order at least 53 after deleting any three induced matchings. For the whole graph it suffices to have at most 42 edges whose endpoint degrees sum to at least nine.
 
@@ -34,6 +44,26 @@ The [research note and finite checks](tasks/wild-number/) allow three exceptiona
 - **Partial result.** A proposed construction handles any spine on at least two vertices with one or more leaves at each vertex. A label budget also covers some profiles with interior zeros.
 - **Verification.** Written self-audit and two finite implementations obtained in the same Codex session. Independent review and Lean formalization remain outstanding.
 - **Materials.** [Problem page](tasks/gyarfas-lehel/) · [Argument and literature comparison](tasks/gyarfas-lehel/CATERPILLARS.md) · [Checks](tasks/gyarfas-lehel/#reproduction) · [Upstream discussion](https://github.com/1337isnot1337/solved-conjectures/issues/2327)
+
+### Three sections of a dissected cube
+
+[Local classification](tasks/erdos-769/) · [Enumeration](tasks/erdos-769/check.py) · [Ivaj review PR](https://github.com/Ivaj1/erdos-769-cube-dissection/pull/1)
+
+The classification recovers 17 planar inventories and 426 layouts. Exactly 92 stocks can be realized simultaneously in a full dissection with no prescribed total piece count, three generic perpendicular sections costing at most 47 each and at least one piece outside the sections.
+
+### Balance of phylogenetic trees
+
+[Counting theorems](tasks/tree-balance/proof.md) · [Python implementation](tasks/tree-balance/balance.py) · [Tests](tasks/tree-balance/check.py)
+
+For rooted unlabelled binary shapes with unordered children, the count at fixed excess above the minimum of the Sackin–Colless difference is eventually polynomial in the number of leaves. Maximizer counts at fixed positive and negative offsets from powers of two are polynomial in the exponent. The [scope note](tasks/tree-balance/) distinguishes both from earlier direct counting results.
+
+## General relativity
+
+### Brinkmann pp-waves
+
+[Derivation and examples](tasks/brinkmann-pp-waves/) · [Symbolic checks](tasks/brinkmann-pp-waves/verify.py) · [EinsteinPy PR #731](https://github.com/einsteinpy/einsteinpy/pull/731)
+
+The worked example derives exact geodesics in a constant diagonal plane wave and checks all curvature components for an arbitrary profile. The formulas are established results.
 
 ## Quantum information
 

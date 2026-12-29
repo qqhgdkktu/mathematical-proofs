@@ -1,6 +1,10 @@
-# Strong edge coloring in degree five and degrees seven through fifteen
+# Strong edge coloring by Ore-degree and maximum degree
 
 Mikita Aharodni, with OpenAI Codex assisting in the proof, implementation and computational audit. [Research PR #2958](https://github.com/1337isnot1337/solved-conjectures/pull/2958) · [Issue #339](https://github.com/1337isnot1337/solved-conjectures/issues/339)
+
+## Ore-degree eight
+
+[Twenty strong edge colors](ORE-EIGHT.md) gives a candidate sharp bound for finite loopless multigraphs in which the sum of the endpoint degrees on each edge is at most eight. The proof uses a [weighted clique search](check_ore_eight.cpp) and a [separate profile count](check_ore_eight_counts.py). The case with a degree-five endpoint is the new step beyond the maximum-degree-four theorem. [Research PR #3849](https://github.com/1337isnot1337/solved-conjectures/pull/3849) includes the companion work on Ore-degree nine.
 
 ## Degree five
 

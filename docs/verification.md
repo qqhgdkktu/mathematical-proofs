@@ -9,7 +9,26 @@
 
 Record proof scope, formalization, reproducibility, independent mathematical review, and external peer review separately. A finite check covers its documented range. A conditional Lean theorem retains its stated hypotheses.
 
+## Research checks added on 29 December 2026
+
+These five packages have internal AI-assisted review. None claims a Lean proof or external peer review. Run the following from the repository root with Python 3.11 or later. Only the last command needs an extra package, SymPy 1.14.0.
+
+```sh
+python3 -B tasks/equational-20911/check.py
+python3 -B tasks/erdos-769/check.py
+python3 -B tasks/erdos-769/controls.py
+python3 -B tasks/tree-balance/check.py
+python3 -B tasks/brinkmann-pp-waves/verify.py
+```
+
+- [Translation groups](../tasks/equational-20911/) uses the written proof for general orders. The checks exercise small loops and permutations of the alternating group on five letters.
+- [Cube sections](../tasks/erdos-769/) has 92 local witnesses. The optional comparison uses Ivaj’s pinned source inventories. The later global enumeration was not rerun here.
+- [Tree balance](../tasks/tree-balance/) compares the joint distribution with all 4,012 shapes through 14 leaves. The proofs supply the general polynomial laws.
+- [Plane waves](../tasks/brinkmann-pp-waves/) checks curvature and the Euler–Lagrange equations, including the zero-amplitude limit.
+
 ## Strong edge coloring
+
+Follow the [Ore-degree eight replay](../tasks/erdos-nesetril/ORE-EIGHT.md#reproduction-and-limits) with a C++20 compiler and Python. The two anchor runs cover 2,308,340 and 4,478,779 neighborhoods. The Python count checks the enumeration totals separately. The written argument transfers the finite test to arbitrary host size.
 
 For degree five, compile and run [check_58.cpp](../tasks/erdos-nesetril/check_58.cpp) as in the [replay instructions](../tasks/erdos-nesetril/RESTRICTIONS.md#replay-and-scope). The exact inequalities exclude 429 support cases. The other 16 lead to 3,358,049 search leaves, including repetitions. The program checks the finite part of the proof.
 

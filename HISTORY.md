@@ -1,5 +1,13 @@
 # Catalogue history
 
+## 2026-12-29
+
+- Added the [Ore-degree eight argument](tasks/erdos-nesetril/ORE-EIGHT.md), including two clique tests and a separate counting check.
+- Added the [translation-group restriction](tasks/equational-20911/) for two order-five equations, with finite diagnostics. Both existence questions remain open.
+- Added the [local classification of three cube sections](tasks/erdos-769/), with witnesses and controls.
+- Added two [tree-shape counting theorems](tasks/tree-balance/) for review and a stand-alone Python implementation.
+- Added a [worked example of Brinkmann waves](tasks/brinkmann-pp-waves/) with symbolic curvature and geodesic checks.
+
 ## 2026-12-26
 
 - Extended the [degree-five restriction](tasks/erdos-nesetril/LAYERS.md) from 58 to 61 selected edges and both thresholds from 39 to 42. Added the three-matching obstruction and finite checks. The general 29-color question remains open.
