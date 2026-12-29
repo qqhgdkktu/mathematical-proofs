@@ -174,6 +174,20 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Coupled diagonals, 30 December 2026
+
+The [preprint](../tasks/diophantine-septuple/coupled-diagonals/coupled-diagonals.pdf) studies order-four orbits. Use Python 3.10 or later with assertions enabled. Run the final two commands in a SageMath environment with SymPy, cypari2 and GAP.
+
+```sh
+cd tasks/diophantine-septuple/coupled-diagonals
+shasum -a 256 -c SHA256SUMS
+python3 -B replay.py standard
+python3 -B replay.py symbolic
+python3 -B replay.py sage
+```
+
+The [nine checks](../tasks/diophantine-septuple/coupled-diagonals/checks.log) include independent local computations, a Hilbert symbol table, split two-descent and six auxiliary torsion and rank calculations. The derived lower bounds 11, 13 and 17 have the hypotheses of Theorem 10.1. Only a separate comparison in Section 8 assumes a preprint criterion. The exclusions are unconditional. See the [package](../tasks/diophantine-septuple/coupled-diagonals/) for the full scope and versions. No Lean formalization or external peer review is claimed.
+
 ### Joint ranks and norm classes, 29 December 2026
 
 The [archived version and automated review](https://rstation.ai/problems/diophantine_septuple/papers/299/v1) record the original submission. The author’s copy clarifies odd exponents in the proof of Lemma 2.7. Both enumerations and all eleven short checks reproduce the archived results unchanged.

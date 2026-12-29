@@ -1,0 +1,93 @@
+RUN certificates.py
+triple 255/2050312 -8193152/258315 -120547/7590 ratios -4/45 -6480/289
+bad primes 17 [2, 3, 5, 7, 11, 13, 17, 23, 37, 41, 151, 157, 293, 337, 967, 1013, 3881]
+good odd primes below 2000 287 all soluble
+support generators -1 2 3 5 7 11 23 151 337 967 1013
+p 109 U 15 16 82 88 symbol -1 B 1
+p 137 U 12 13 46 54 80 82 86 111 symbol 1 B 1
+p 197 U 71 99 147 189 symbol 1 B 1
+p 73 U 11 59 60 63 symbol 1 B -1
+character obstruction 2941801
+triple -18262840455/8542647152 23616519680/52002574233 -141795157/66336720 ratios -16250/1207 -112622614/201977
+bad primes 23 [2, 3, 5, 7, 11, 13, 17, 19, 23, 71, 109, 173, 229, 281, 307, 373, 1129, 1669, 9781, 11437, 52313, 235181, 687457]
+good odd primes below 2000 285 all soluble
+support generators -1 2 3 5 7 13 17 23 71 229 281 1669 9781 52313
+p 31 U 11 27 symbol -1 B 1
+p 67 U 9 10 35 39 59 60 symbol -1 B -1
+p 131 U 22 31 54 68 72 73 symbol -1 B -1
+p 263 U 23 32 54 62 72 98 124 150 156 190 207 234 235 244 symbol 1 B 1
+character obstruction 71558881
+Both certificates passed.
+PASS certificates.py
+RUN family.py
+P* order 29 18
+P* order 73 10
+epsilon 0 auxiliary (35, 7) products (5, 17, 8) U [11, 59, 60, 63] 8P (68, 0)
+epsilon 1 auxiliary (54, 57) products (34, 37, 53) U [17, 31, 42, 56] 8P (39, 0)
+PASS family.py
+RUN three.py
+Exceptional valuation rows: {3: (0, 0, 0, 0, 1), 7: (0, 3, 1, 2, 2), 17: (-2, -1, -1, -2, -2), 71: (-2, -1, -1, -2, -2), 1669: (2, 1, 1, 2, 2)}
+Residue counts and local signs: {2: (64, 1), 5: (10, 1), 13: (26, -1), 19: (38, 1)}
+PASS three.py
+RUN fixed.py
+Ratios: 16250/1207 112622614/201977
+Local checks: 23 bad, 285 small good, branch lifts [(41, 16), (89, 4)]
+Mixed cubic Selmer basis: [(-364823585526, 1374), (265519349, 507355759156061)] orders 36, 28
+First ratio, isogenous Selmer basis: [(-15691, 429), (-1, 10131), (1, 265519349)]
+Second ratio Selmer basis: [(-1, 1), (15691, 1), (507355759156061, 507355759156061)]
+PASS fixed.py
+RUN check.py
+Second-ratio identities passed
+Möbius map, branch sets, involutions and separation passed
+Genus-two quotient and both elliptic maps passed
+Elliptic characters: 3 fixed, 6 interchanged pairs
+base 720 1519 1681 861 ratios -1681/882 -2401/162 strong False False
+sign -1 good prime 11 order 16 rules out three-torsion
+sign 1 good prime 19 order 28 rules out three-torsion
+base 3536 48777 48905 8345 ratios -16250/1207 -112622614/201977 strong False False
+sign -1 good prime 11 order 16 rules out three-torsion
+sign 1 good prime 29 order 20 rules out three-torsion
+Weierstrass squareclass table passed
+PASS check.py
+RUN single.py
+All symbolic identities passed.
+11a3 rank bounds [0, 0] torsion order 5 finite points [(0, -1), (0, 0), (1, -1), (1, 0)]
+24a1 rank bounds [0, 0] torsion order 8 finite points [(-3, 0), (-1, -2), (-1, 2), (0, 0), (1, 0), (3, -6), (3, 6)]
+32a1 rank bounds [0, 0] torsion order 4 finite points [(0, 0), (2, -4), (2, 4)]
+32a2 rank bounds [0, 0] torsion order 4 finite points [(-1, 0), (0, 0), (1, 0)]
+48a1 rank bounds [0, 0] torsion order 4 finite points [(-1, 0), (0, 0), (3, 0)]
+64a1 rank bounds [0, 0] torsion order 4 finite points [(-2, 0), (0, 0), (2, 0)]
+PASS single.py
+RUN ranks.py
+Both mixed cubics, root differences and isogeny passed.
+triple 255/2050312 -8193152/258315 -120547/7590 ratios -4/45 -6480/289
+square flags [False, False, False]
+mixed II (19, 16)
+E -1 (19, 28)
+E 1 (19, 20)
+triple -18262840455/8542647152 23616519680/52002574233 -141795157/66336720 ratios -16250/1207 -112622614/201977
+square flags [False, False, False]
+mixed II (31, 28)
+E -1 (11, 16)
+E 1 (29, 20)
+PASS ranks.py
+RUN sage_audit.py
+bad verified 17
+good verified 287
+73 [11, 59, 60, 63] 1
+109 [15, 16, 82, 88] -1
+137 [12, 13, 46, 54, 80, 82, 86, 111] 1
+197 [71, 99, 147, 189] 1
+bad verified 23
+good verified 285
+31 [11, 27] -1
+67 [9, 10, 35, 39, 59, 60] -1
+131 [22, 31, 54, 68, 72, 73] -1
+263 [23, 32, 54, 62, 72, 98, 124, 150, 156, 190, 207, 234, 235, 244] 1
+PASS sage_audit.py
+RUN sage_hilbert.py
+2 64 {1}
+5 10 {1}
+13 26 {-1}
+19 38 {1}
+PASS sage_hilbert.py
