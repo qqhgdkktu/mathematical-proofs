@@ -1,0 +1,20 @@
+PASS 48 column and 64 Pauli Gram entries over Gaussian polynomials
+PASS Pauli representation, Bell reflection, normalized vectors, tangents (8) and (9)
+PASS Clifford invariants of ranks 0 to 3, local dimension 5
+PASS threshold bracket, constants, seven pair and triple bounds, trial bound < 0.8
+PASS all 16 orbit entries of the four-site test, tangent polynomial and Hessian bound
+PASS lower rate at theta = 37/2500 exceeds 0.720879
+PASS transition upper bound < 0.726124 < exp(-0.32)
+PASS 1153 exact Bernstein coefficients, maximum index 28
+PASS small-grid checks for symmetric compression through m=7
+PASS all 512 patterns of forbidden matchings on the 3 by 3 bipartite graph
+PASS numerical Gram and first moment 1 0.66666666667
+PASS numerical Gram and first moment 2 0.66666666667
+PASS numerical Gram and first moment 3 0.66666666667
+PASS numerical Gram and first moment 1 0.67
+PASS numerical Gram and first moment 2 0.67
+PASS numerical Gram and first moment 3 0.67
+PASS numerical Gram and first moment 1 0.67513087057
+PASS numerical Gram and first moment 2 0.67513087057
+PASS numerical Gram and first moment 3 0.67513087057
+PASS shared

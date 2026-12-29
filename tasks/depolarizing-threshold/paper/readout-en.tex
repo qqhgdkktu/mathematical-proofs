@@ -1,0 +1,603 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,array}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\usepackage[english]{babel}
+\definecolor{blue}{HTML}{153F5E}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Measurement restrictions on decoding the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={C11. Bounds for arbitrary blocklength and encoding}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}C11\quad Qubit depolarizing channel}
+\fancyhead[R]{\small\color{blue}Measurement restrictions on decoding}
+\fancyfoot[L]{\small\color{blue}Mikita Aharodni\quad / \quad 29 December 2026}
+\fancyfoot[R]{\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.18}
+\newcounter{notepart}
+\newcommand{\sect}[1]{\stepcounter{notepart}\pdfbookmark[1]{#1}{part\arabic{notepart}}{\Large\bfseries\color{blue}#1\par}\vspace{3pt}}
+\newcommand{\tit}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\begin{document}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\op}[1]{\left\|#1\right\|_\infty}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Fe}{F_{\rm e}}
+\newcommand{\Tc}{T_t}
+\newcommand{\qstar}{q_{\circ}}
+\newcommand{\tstar}{t_{\circ}}
+\newcommand{\J}{\mathcal J}
+\pdfbookmark[0]{Measurement restrictions on decoding the qubit depolarizing channel}{title}
+{\LARGE\bfseries\color{blue}Measurement restrictions on decoding\\the qubit depolarizing channel\par}
+{\large\color{teal}Mikita Aharodni\quad / \quad 29 December 2026\par}
+\vspace{2mm}
+We consider \href{https://openquantumproblems.com/p/C11}{problem C11} for the qubit depolarizing channel
+\[
+  T_t(X)=tX+(1-t)\tr(X)I/2,\qquad t=1-4q/3,\quad 0\le q\le 3/4 .
+\]
+Here $q$ is the total probability of the three nonidentity Pauli errors. Is the quantum capacity positive for every $q<1/4$? We derive restrictions on the measurements a successful decoder can use. \textbf{The general problem remains open.}
+
+\tit{Main result.} Send one logical qubit through an arbitrary encoder, $n$ independent uses of the channel and an arbitrary decoder. Choose one logical basis and pull its projective measurement back through the decoder to the physical outputs. If the measurement and noise satisfy any row of the table, the entanglement fidelity for transmitting half of a Bell pair obeys, for every $n$,
+\[
+\boxed{\quad \Fe\le (1-r^2)(1/2+r)=0.7580756164\ldots,\qquad
+          r=(\sqrt{13}-1)/6 .\quad} \tag{1}
+\]
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.612\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+Measurement on the physical outputs & Sufficient noise level\\
+\midrule
+Both effects remain positive under partial transposition on every subset of qubits. & $q\ge\qstar=0.2436518470\ldots$\\[4pt]
+Both effects remain positive under partial transposition on every union of whole blocks of a fixed partition into blocks of size at most $b$, for $b\ge 2$. & $q\ge q_b$ from §9, with $q_2<0.247377$\\[4pt]
+Bell measurements on disjoint pairs, with local choices of basis and classical processing. & $q\ge 0.225345$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row, $1/4-q_b=(1/14+o(1))5^{-b}$. Measurements within each block are unrestricted. The same bound also holds for adaptive protocols that measure a fresh block of unused qubits at each step and carry only classical information between steps. In the last row every block used must be a pair. Section 3 gives the precise conditions.
+
+\tit{Scope.} The second row gives no uniform interval as $b\to\infty$. Sections 15–16 explain why this loss is inherent in the comparison method studied here.\par\smallskip \tit{Disclosure.} OpenAI Codex was used extensively for the research, proofs, computations, translation and writing. This work has had no independent human review or formal verification.
+
+\newpage
+\sect{1. A general test for a single measurement}
+Let $\Phi$ be the physical channel and $\Psi$ a complementary channel. Both arise by partial trace from the same isometry $V$ into the receiver's system $B$ and the environment $E$. A star denotes the trace adjoint. The encoder and decoder are completely positive and trace preserving. Each may use its own ancillary systems. We allow neither preshared entanglement nor feedback.
+
+For a Hermitian operator $X$ on $B$ with $-I\preceq X\preceq I$, call $C=C^\dagger$ on $E$ an estimator with bounded second moment if
+\[
+ \Psi^*(C)=\Phi^*(X),\qquad \Psi^*(C^2)\preceq D I .\tag{2}
+\]
+Usually $D=1$. The bound on the second moment need only hold on all output states of the complementary channel. The spectrum of $C$ may extend beyond $[-1,1]$. This construction is related to the signed lifts of observables in Hirche [1, §3].
+
+\tit{Two bases.} Encode $\ket0,\ket1$ as $\rho_0,\rho_1$. Write $a_i=\tr X\Phi(\rho_i)$ and $z=(a_0-a_1)/2=1-2p$, where $p$ is the mean error probability when the measurement $(I\pm X)/2$ distinguishes equiprobable inputs. Define $x$ by the analogous half-difference for the inputs $\ket\pm=(\ket0\pm\ket1)/\sqrt2$. For this second test the receiver may use any joint binary measurement. Then
+\[
+                 \boxed{z^2\le D(1-x^2).}\tag{3}
+\]
+Indeed, let $f=\|\sqrt{\Psi(\rho_0)}\sqrt{\Psi(\rho_1)}\|_1$. Take purifications $h_0,h_1$ of the two states with inner product $f$. In $\langle h_0,C h_1\rangle$ subtract $a_0$ and $a_1$ in turn from $C$. Since $(C-a_i)h_i\perp h_i$, orthogonal projection and concavity of the square root give
+\[
+ |a_0-a_1| f\le\big(\sqrt{D-a_0^2}+\sqrt{D-a_1^2}\big)\sqrt{1-f^2}
+       \le 2\sqrt{D-z^2}\sqrt{1-f^2}.
+\]
+For the encoder $\mathcal E$, Uhlmann's theorem, or equivalently maximization of the trace over unitaries, identifies $\|\Phi\mathcal E(\ket0\bra1)\|_1$ with the root fidelity of the two complementary outputs of the composite channel $\Phi\mathcal E$. Tracing out the encoder's environment can only increase this quantity, giving $f$. Norm duality yields $|x|\le\|\Phi\mathcal E(\ket0\bra1)\|_1$. Squaring the preceding inequality gives $z^2\le D(1-f^2)$ and proves (3).
+
+\newpage
+\sect{2. A sharper bound for a Bell pair}
+
+Let $X=\mathcal D^*(Z)$, where $\mathcal D$ is the decoder and $Z=\ket0\bra0-\ket1\bra1$ in the chosen logical basis. The measurement is on the output of the very decoder whose fidelity we evaluate. Write $\ket{\Omega_2}$ for the normalized Bell vector. Then
+\[
+ \Fe=\langle\Omega_2|(\id\otimes\mathcal D\Phi\mathcal E)
+   (|\Omega_2\rangle\langle\Omega_2|)|\Omega_2\rangle .
+\]
+Take isometric dilations of the three channels and retain all environments. The full output vectors for $\ket0,\ket1$ have the form
+\[
+ \psi_0=\ket0 w_0+\ket1 e_0,\qquad
+ \psi_1=\ket1 w_1+\ket0 e_1 .
+\]
+Put $u=(w_0+w_1)/2$ and $v=(w_0-w_1)/2$. Then $F=\Fe=\|u\|^2$, $G=\|v\|^2=1-p-F$ and $p=(\|e_0\|^2+\|e_1\|^2)/2$. The operator $C$ in (2) acts only on the physical channel's environment and can still be measured on the full output after encoding and decoding. Hence
+\[
+\begin{aligned}
+  z &= 2\Re\langle v,Cu\rangle+
+       (\langle e_0,Ce_0\rangle-\langle e_1,Ce_1\rangle)/2,\\
+  D &\ge\|Cu\|^2+\|Cv\|^2+(\|Ce_0\|^2+\|Ce_1\|^2)/2 .
+\end{aligned}
+\]
+Applying Cauchy–Schwarz in both directions gives $|\langle v,Cu\rangle|^2\le
+FG(\|Cu\|^2+\|Cv\|^2)/(F+G)$. Ratios with $F+G=0$ are taken to be zero here and in (4). Two more applications of Cauchy–Schwarz, first to the error branches and then to the sum, yield
+\[
+       (1-2p)^2\le D\left(p+\frac{4FG}{F+G}\right)
+              =D\left(1-\frac{(F-G)^2}{F+G}\right). \tag{4}
+\]
+For $D=1$ we obtain $\Fe\le(1-p)(1/2+\sqrt p)$. Maximizing over $\sqrt p\in[0,1]$ gives (1). If $\Fe\ge1-\varepsilon$ with $0<\varepsilon<1/2$, then $p\le\varepsilon$ in either logical basis. Thus both half-differences for the two decoded bases are at least $1-2\varepsilon$. By (3),
+\[
+               D\ \ge\ \frac{(1-2\varepsilon)^2}{4\varepsilon(1-\varepsilon)} .
+               \tag{5}
+\]
+This also follows directly from (4), since $F-G\ge1-2\varepsilon$ and $F+G\le1$.
+
+\newpage
+\sect{3. Combining measurements}
+
+A measurement with finitely many outcomes has effects $M_i\succeq0$ with $\sum_i M_i=I$. Put $E_i=\Phi^*(M_i)$. We will construct Hermitian operators $C_i$ on the environment satisfying
+\[
+ \sum_i C_i=I,\qquad \Psi^*(C_i)=E_i,\qquad
+ [\Psi^*(C_i C_j)]_{ij}\preceq\diag(E_i). \tag{6}
+\]
+The last inequality concerns the entire block matrix. Contract it against a real column $(f_i)_i$ and its transpose, with $|f_i|\le1$. This gives (2) with $D=1$ for $X=\sum_i f_iM_i$ and $C=\sum_i f_i C_i$.
+
+\tit{Adaptive choice.} At each node of a decision tree, a measurement consumes a whole block chosen from the unused physical outputs. The next block, its constituent qubits and the measurement may depend on all preceding outcomes. Only classical information passes between nodes. The leaves return numbers in $[-1,1]$. If (6) holds at each node, the resulting observable satisfies (2) with $D=1$.
+
+For the induction step, let $R_i$ be the estimator for branch $i$ on the remaining systems, with identity factors on any systems left unused. Set $C=\sum_i C_i\otimes R_i$. First moments multiply. Contracting (6) against the column of operators $R_i$ gives
+\[
+ (\Psi^*\otimes\Psi_{\rm rest}^*)(C^2)
+  \preceq \sum_i E_i\otimes\Psi_{\rm rest}^*(R_i^2)
+  \preceq I .
+\]
+Here we apply the completely positive map on the remaining systems after the contraction. The induction starts with scalar leaves. No product assumption on the input across blocks is needed.
+
+\tit{A fixed partition.} For any number of sites, a more general property suffices when the partition is fixed. Require $M_i^{\Gamma_S}\succeq0$ for every $i$ and every union $S$ of whole blocks. The superscript $\Gamma_S$ denotes transposition on these tensor factors in a product of orthonormal bases. We call this the blockwise positive partial transpose (PPT) condition. It includes all measurements separable across the given partition and allows repeated local operations with classical communication.
+
+\newpage
+\sect{4. Two multiplication orders and a general criterion}
+
+Suppose each block admits a unital linear map $L$ with $L(X^\dagger)=L(X)^\dagger$ and maps $P,H$ such that $P$ and $H\circ\top$ are completely positive, where $\top$ denotes full transposition on the block. Assume
+\[
+  \Psi^*L=\Phi^*=P+H,\qquad
+  K(X,Y):=\Psi^*(L(X)^\dagger L(Y))
+   \ \preceq_{\rm form}\ P(X^\dagger Y)+H(YX^\dagger). \tag{7}
+\]
+The order on forms means the order on their block matrices in any full complex basis. A change of coefficients extends the comparison to any list of matrices. We show that (7) gives (6) for every blockwise PPT measurement, with $C_i=(\bigotimes L)(M_i)$.
+
+The right side of (7) has a representation $U^\dagger G(X)^\dagger G(Y)U$. Here $G(X)=(X\otimes I)\oplus(X^\top\otimes I)$, and $U$ is the column of Stinespring operators for $P$ and $H\circ\top$. It is an isometry because $P(I)+H(I)=I$. Indeed, $(X^\top)^\dagger Y^\top=(YX^\dagger)^\top$. Each summand may be conjugated by a unitary or repeated, with the corresponding adjustment of $U$.
+
+Both forms are positive Gram matrices, so tensor products preserve the comparison. Contract the resulting inequality with the coefficients of the $M_i$ in the product basis. Each summand of $\bigotimes G$ acts on $M_i$ by partial transposition, up to identity factors and unitary changes of basis. By hypothesis the operators $B_i=(\bigotimes G)(M_i)$ form a measurement. Its matrix $[B_iB_j]$ is bounded above by $\diag(B_i)$, since
+\[
+ \left\|\sum_i B_i h_i\right\|^2\le\sum_i\langle h_i,B_i h_i\rangle
+\]
+by the isometry $h\mapsto(\sqrt{B_i}h)_i$ and its adjoint. Compression by $\bigotimes U$ gives (6).
+
+\tit{Adding noise.} If the fidelity bound holds for some $t>0$, it holds for $0\le t'\le t$. Include $T_{t'/t}$ in the encoder before each physical channel use. This leaves the decoder's measurement unchanged.
+
+\newpage
+\sect{5. Single qubits and the sharp estimator threshold}
+
+Write $\sigma_1,\sigma_2,\sigma_3$ for the Pauli matrices $X,Y,Z$ and $\sigma_0$ for the identity. Set
+\[
+ a=(1+3t)/4,\quad h=(1-t)/4,\quad
+ \alpha=a+h,\quad \beta=2h,\quad d=1-t^2/\alpha .
+\]
+Use the isometry $V\psi=\sqrt a\,\psi\otimes\ket0+\sqrt h\sum_{j=1}^3\sigma_j\psi\otimes\ket j$. For $n\in\mathbb R^3$ define $\sigma_n=\sum n_j\sigma_j$ and $J(n)_{ij}=\sum_\ell\epsilon_{ij\ell}n_\ell$, with $\epsilon_{123}=1$. We reserve vector subscripts on $\sigma$ for these sums. Define the complex-linear map $L$ by $L(I)=I$ and
+\[
+ L(\sigma_n)=\begin{pmatrix}0&u n^\top\\u n&-\ii v J(n)\end{pmatrix},
+ \qquad v=t/d,\qquad u=2\sqrt{ah}\,v/\alpha .
+\]
+Direct multiplication gives $\Psi^*L(\sigma_n)=(2u\sqrt{ah}+2hv)\sigma_n=t\sigma_n$ and
+\[
+\begin{aligned}
+ K(\sigma_n,\sigma_m)&=\lambda(n\cdot m)I+\ii\gamma\sigma_{n\times m},\\
+ \lambda&=\alpha u^2+\beta v^2=t^2/d,\qquad
+ \gamma=2uv\sqrt{ah}+h(u^2+v^2).
+\end{aligned}
+\]
+Here we used $4ah/\alpha+2h=d$. Let $\tstar$ be the unique positive root of $t^3+3t^2-t-1=0$. The values used on the first page are $\tstar=0.675130870566646\ldots$ and $\qstar=3(1-\tstar)/4$.
+
+For $2/3\le t\le\tstar$ we have $t\le\gamma\le\lambda\le1$. Indeed, $\lambda\le1$ is equivalent to nonpositivity of the cubic above, and $\lambda-\gamma=(\sqrt a\,u-\sqrt h\,v)^2$. Also $v\ge10/7$, $h\ge0.081$, $a\ge0.75$ and $\alpha\le0.838$ give $\gamma\ge v^2(h+4ah/\alpha)>0.75$.
+
+\tit{Sharpness for (2).} If $\Psi^*(C)=tZ$, then $2\sqrt{ah}\Re C_{03}-2h\Im C_{12}=t$. By Cauchy–Schwarz,
+\[
+ t^2\le d\big[\alpha(\Re C_{03})^2+2h(\Im C_{12})^2\big]
+       \le d\,\tr(\Psi^*(C^2))/2 .
+\]
+For $t>\tstar$ this contradicts $D=1$. At $t=1$ the complementary channel is constant, so even the required first moment is impossible. Sharpness here concerns the lift of the measurement. The optimal threshold for codes remains undetermined.
+
+\newpage
+\sect{6. A bound for an arbitrary measurement}
+
+Replace $\lambda$ by 1 in the form of §5. This increases the form in the positive semidefinite order, since it adds $(1-\lambda)I$ on the Pauli triple and zero on every other block. Define
+\[
+ r_+=(\gamma+t)/2,\qquad r_-=(\gamma-t)/2,\qquad r_0=1-\gamma .
+\]
+These numbers are probabilities. Let $\tau(A)=\sigma_2 A^\top\sigma_2$, so $\tau(\sigma_j)=-\sigma_j$ for $j>0$. Put
+\[
+ \begin{aligned}
+ G(A)&=A\oplus\tau(A)\oplus(A\otimes I_2\otimes I_2),\\
+ U\psi&=\sqrt{r_+}\psi\oplus\sqrt{r_-}\psi
+           \oplus\sqrt{r_0}\ket{\Omega_2}\otimes\psi .
+ \end{aligned}
+\]
+Then $U^\dagger G(A)U=T_t(A)$, and $U^\dagger G(A)^\dagger G(B)U$ is the enlarged form. On two nonidentity Pauli matrices the first two summands contribute $\gamma\sigma_i\sigma_j$ in total, and the third contributes $(1-\gamma)\delta_{ij}I$. This proves (7) and the first row of the table.
+
+\tit{Without the PPT assumption.} Let $X$ be any Hermitian contraction on $n$ outputs. Then $C=L^{\otimes n}(X)$ satisfies (2) with
+\[
+ \boxed{\quad D=D_r(X):=\sum_{S\subseteq[n]}
+     r^{|S|}(1-r)^{n-|S|}\op{X^{\Gamma_S}}^2,\qquad r=r_- .\quad} \tag{8}
+\]
+Each direct summand of $G^{\otimes n}(X)$ has the norm of the corresponding partial transpose. For every unit input, the squared norm of the associated component of the isometry is the product of the chosen probabilities. Sum over the choices of $r_+$ and $r_0$ outside $S$.
+
+For example, if $\Fe\ge0.99$ and $X=\mathcal D^*(Z)$, then (5) requires $D_r(X)\ge 2401/99>24$. For exponentially small error this quantity must grow exponentially for every choice of logical basis.
+
+\tit{Limitation.} The two-qubit $\mathrm{SWAP}$ operator has norm 1, but transposition on one site raises its norm to 2. Thus (8) need not be bounded by 1 even for a two-qubit measurement. In the next section we construct lifts directly on a block.
+
+\newpage
+\sect{7. Three lifts for a general block}
+
+Here $k=\sqrt{a/h}\ge3$ and $t=(k^2-1)/(k^2+3)$. We consider maps sending $I$ to $I$ and each $\sigma_j$ with $j>0$ to
+\[
+  B_j(u,w,v)=
+ \begin{pmatrix}0&u e_j^\top\\ w e_j&-\ii vJ(e_j)\end{pmatrix},
+ \qquad \sqrt{ah}(u+w)+2hv=t .
+\]
+Here $e_j$ is a coordinate unit vector, and all three parameters are real. The last equality enforces the exact first moment. We use the three choices
+\[
+ C\colon(u,w,v)=(k-1)(1,1,1)/2,\quad
+ M\colon(k,1/k,-1),\quad M^\sharp\colon(1/k,k,-1).
+\]
+In particular, $(I\otimes M(\sigma_j))V=(\sigma_j\otimes I)V$. The transformation $L(X)\mapsto L(X^\dagger)^\dagger$ interchanges $M$ and $M^\sharp$. The two orders of action also appear in [2, §8].
+
+\tit{Reducing the Gram matrices.} In the list of block columns $(I\otimes B_j)V$, subtract $Vt\sigma_j$ from each column with $j>0$. This induces a common invertible congruence on the Gram matrices. The resulting columns are orthogonal to the column $V$. On the triple of indices tensored with the input space, set $\Pi=[\sigma_i\sigma_j]_{i,j=1}^3/3$ and $\Lambda=I-\Pi$, complementary projections. For $G(X,Y)=T_t(X^\dagger Y)$ the same subtraction gives $I$ on the zeroth block and $v_0\Lambda+v_1\Pi$ on the triple, where
+\[
+       v_0=1-t=4h,\qquad v_1=(1-t)(1+3t)=16ah .
+\]
+Normalize the two subspaces by dividing the columns by $\sqrt{v_0}$ and $\sqrt{v_1}$, respectively. For any two lifts $B,B'$ in the list, the mixed Gram matrix then has coefficients $b_0b'_0,b_1b'_1$ on $\Lambda,\Pi$, where
+\[
+                   b_0=(kw-v)/2,\qquad b_1=(kt-u)/(4kh).
+\]
+On $\Lambda$ we have $\sum_j\sigma_j y_j=0$. This leaves $(\sqrt a\,w-\sqrt h\,v)y_p$ in environment label $p>0$ and zero in label 0. On $\Pi$ take $y_j=\sigma_j y/\sqrt3$. We obtain $\sqrt{3h}(u-kt)y$ in label 0 and $-k\sqrt{h/3}(u-kt)\sigma_p y$ in labels $p>0$. The images of the two sectors are orthogonal. This gives the mixed terms with their signs fixed.
+
+\newpage
+\sect{8. A comparison for arbitrary block size}
+
+In the normalization of §7 define
+\[
+ A=(k^2+1)/2,\quad B=(k^2+1)(k^2-3)/(4k^2),\quad
+ c=(k-1)^2/4,\quad e=c(k+3)/(2k).
+\]
+The coefficient pairs for $C,M,M^\sharp$ are $(c,e),(1,-1),(A,B)$, respectively. After the same subtraction and normalization, the form $G^{\rm rev}(X,Y)=T_t(YX^\dagger)$ has coefficients $(A,-B)$. This also follows from $\sigma_j\sigma_i=2\delta_{ij}I-\sigma_i\sigma_j$.
+
+For a block of $l$ sites with $\Phi=T_t^{\otimes l}$, begin with the common lift
+\[
+ L=(1+\eta)C^{\otimes l}
+       -\tfrac{\eta}{2}\big(M^{\otimes l}+(M^\sharp)^{\otimes l}\big).
+\]
+It is unital, preserves adjoints and satisfies $\Psi^*L=\Phi$. Compare its form $K$ from (7) with
+\[
+        (1+\epsilon)G^{\otimes l}-\epsilon(G^{\rm rev})^{\otimes l} . \tag{9}
+\]
+The normalizing transformation in §7 is invertible and common to all terms. In the sector with $i$ copies of $\Lambda$, $j$ copies of $\Pi$ and the remaining indices zero, the comparison reduces to
+\[
+ \boxed{\quad
+ \left[(1+\eta)c^i e^j-\tfrac{\eta}{2}\big((-1)^j+P\big)\right]^2
+      \le 1+\epsilon(1-(-1)^jP),\qquad P=A^iB^j .\quad} \tag{10}
+\]
+Equality holds in the all-zero sector. This reduces the entire comparison with (9) exactly to the cases $i,j\ge0$, $i+j\le l$. Section 10 adds two corrections to the lift.
+
+\tit{Realizing (7).} For $\epsilon\ge0$ with $\epsilon A^l\le1+\epsilon$, let $U_0(X)=\tr(X)I/2^l$, $H=\mu U_0-\epsilon\Phi$ and $P_{\rm map}=\Phi-H$, where
+\[
+       \epsilon(1+t)^l\le\mu\le(1+\epsilon)(1-t)^l .
+\]
+This choice is possible since $A=(1+t)/(1-t)$. In the unnormalized convention, the smallest eigenvalue of the Choi matrix of $T_t$ is $(1-t)/2$, and the norm of the Choi matrix of $T_t\circ\top$ is $(1+t)/2$. Thus $P_{\rm map}$ and $H\circ\top$ are completely positive. Cyclicity of the trace cancels the $U_0$ terms in (7), giving exactly (9).
+
+\newpage
+\sect{9. The sharp threshold for the form (9)}
+
+On a block of size $b\ge2$ allow \emph{any} unital, adjoint-preserving linear map $L$ with $\Psi^*L=\Phi$. For $k\ge3$ set
+\[
+ \omega=\frac{k^2+3}{4k^2},\qquad Z_b=\frac{A-1}{A^b-1},\qquad
+ R=\frac{3(k^2-1)^2}{16k^2}.
+\]
+There is such a map with $K$ bounded above by (9) for $l=b$ and some $\epsilon\ge0$ if and only if
+\[
+ \boxed{\quad \sqrt{1+2\omega Z_b}+\omega\sqrt{1-Z_b}\ \ge\ R.\quad} \tag{10a}
+\]
+Let $k_b$ denote the unique solution of the equality for $k>3$. The noise threshold is $q_b=3/(k_b^2+3)$. In particular,
+\[
+  q_2=0.24737646649\ldots,\qquad q_3=0.24943907530\ldots,\qquad
+  q_4=0.24988619681\ldots .
+\]
+Sharpness refers to the right side of (9). The thresholds for general comparisons (7) and for codes themselves may differ.
+
+\tit{Necessity.} Positivity of (9) on $\Lambda^{\otimes b}$ gives $\epsilon\le1/(A^b-1)$. Retain one qubit, average over the other inputs and environments, then average over rotations as in §15. In the notation of §7 the resulting map has parameters $u+\ii y,u-\ii y,v$ with $u,y,v$ real. Restricting (9) leaves a single site with the same $\epsilon$. The imaginary part can only increase the squared moduli of the two coefficients in §7. Dropping it and eliminating $v$ by the first moment gives
+\[
+\begin{aligned}
+ b_0&=ku-(k^2-1)/4,& b_0^2&\le 1-\epsilon(A-1),\\
+ b_1&=(kt-u)/(4kh),& b_1^2&\le 1+\epsilon(1+B).
+\end{aligned}
+\]
+Since $b_1+\omega b_0=R$ and $1+B=2\omega(A-1)$, condition (10a) must hold with $z=\epsilon(A-1)$ in place of $Z_b$.
+
+For $0\le z\le Z_b\le1/6$ and $0<\omega\le1/3$, the derivative of the left side with respect to $z$ is $\omega[(1+2\omega z)^{-1/2}-(1-z)^{-1/2}/2]>0$. The derivative with respect to $\omega$ is positive as well. Hence we may take $z=Z_b$. As $k$ increases, $\omega,Z_b$ decrease and $R$ increases without bound. At $k=3$ we have $R=1+\omega$, strictly below the left side. This proves uniqueness of the root. The threshold $q_b$ increases with $b$.
+
+\newpage
+\sect{10. A lift at equality}
+
+Set $k=k_b$ and write
+\[
+ \epsilon=\frac1{A^b-1},\quad p_0=\sqrt{1-\epsilon(A-1)},\quad
+ p_1=\sqrt{1+\epsilon(1+B)},\quad H=\frac{k+1}{2}.
+\]
+The map $W=(M+M^\sharp)/2-C$ has zero first moment and $W(I)=0$. Its coefficients in §7 are $(H,-\omega H)$. Put
+\[
+ \xi=(c-p_0)/H,\qquad \zeta=2\epsilon-\xi .
+\]
+Then $e+\xi\omega H=p_1$ because $e+\omega c=R=p_1+\omega p_0$. We first add a correction at each individual site, then a correction on the whole block. Take
+\[
+\begin{aligned}
+ L_0&=(1+2\epsilon)C^{\otimes b}-\epsilon\big(M^{\otimes b}+(M^\sharp)^{\otimes b}\big)
+   +\zeta\sum_{s=1}^b C^{\otimes(s-1)}\otimes W\otimes C^{\otimes(b-s)},\\
+ L&=L_0-\frac{a_0}{H^b}W^{\otimes b}.
+\end{aligned}
+\]
+The identity, adjoints and first moment are preserved. In a sector with $i$ copies of $\Lambda$ and $j$ copies of $\Pi$ write $m=i+j$, $s=(-1)^j$, $P=A^iB^j$, $D=c^ie^j$ and $T=1+\epsilon(1-sP)$. By §7 the coefficient of $L_0$ and our choice of $a_0$ are
+\[
+ \ell_{ij}=D(1+2\epsilon)+\zeta D\left(\frac{iH}c-\frac{j\omega H}e\right)
+                      -\epsilon(P+s),\qquad a_0=\ell_{b0}.
+\]
+We need to show
+\[
+       \left[\ell_{ij}-[m=b]a_0(-\omega)^j\right]^2\le T, \tag{10b}
+\]
+where $[m=b]$ is an indicator. Equality holds for $m=0$. In the single-site sectors the coefficients are $c-\xi H=p_0$ and $e+\xi\omega H=p_1$, again giving equality. For $i=b$ both sides vanish.
+
+\tit{Parameter bounds.} Let $x=k-3$. Subtract $1+\omega$ from both sides of (10a) at equality and bound the square roots above by their tangent lines at 1. This gives
+\[
+ g(k):=\frac{(k^2-9)(3k^2+1)}{16k^2}\le\frac{\omega Z_b}2\le\frac1{36}.
+\]
+Since $g'(k)=3k/8+9/(8k^3)\ge7/6$, we have $x\le1/42$, hence $A-1\le4.08$. Then $g(k)\le(A-1)\epsilon/6$ gives $x\le0.6\epsilon$.
+
+\newpage
+\sect{11. Bounds on the remaining sectors}
+
+We have $\epsilon\le1/24$, $b\epsilon\le1/12$, $b^2\epsilon\le1/6$ and
+\[
+ 1\le e\le c\le1+0.61\epsilon,\qquad H\le2.012,\qquad 0\le\zeta\le\epsilon .
+\]
+For the last bound, use $1-p_0=\epsilon(A-1)/(1+p_0)$, $p_0\ge\sqrt{5/6}$ and $(A-1)/(2H)=(k-1)/2\ge1$ to get $\epsilon\le\xi\le1.4\epsilon$. Using $\exp y\le1+y+y^2$ for $0\le y\le1$ gives
+\[
+ D\le1+i(c-1)+j(e-1)+0.38m^2\epsilon^2\le1+0.65m\epsilon .
+\]
+Applying the tangent bounds again to the square roots in $p_0,p_1$ yields
+\[
+\begin{aligned}
+ c-1+\zeta H&=p_0-1+2\epsilon H\le [2H-(A-1)/2]\epsilon\le 2\epsilon,\\
+ e-1-\zeta\omega H&=p_1-1-2\epsilon\omega H
+ \le\omega(A-1-2H)\epsilon\le0.41\epsilon^2 .
+\end{aligned}
+\]
+Substitution into the formula for $\ell_{ij}$ for $m\ge1$ gives
+\[
+ \ell_{ij}\le 1+\epsilon(2+2i-P-s)+4m^2\epsilon^2. \tag{10c}
+\]
+In units of $m^2\epsilon^2$, the errors from $D$, the second single-site bound, $2\epsilon(D-1)$ and $\zeta i H(D/c-1)$ are at most $0.38$, $0.41$, $1.30$ and $2.012\cdot0.65$, respectively. The term $-\zeta j\omega H(D/e-1)$ is nonpositive.
+
+For $i=b$, using $D\ge1$, $\zeta\ge0$ and (10c) gives
+\[
+       0\le a_0\le2b\epsilon+4b^2\epsilon^2\le(7/3)b\epsilon\le7/36 .
+\]
+For $i<b$ we have $\epsilon P\le(1+\epsilon)\max(1/A,B/A)<0.36$. The formula in §10 gives
+\[
+  \ell_{ij}\ge 1-0.36-\epsilon-0.68m\epsilon(1+0.65m\epsilon)>1/2 .
+\]
+Thus the coefficient remains positive even after the last correction.
+
+\tit{Even $j$, $m\ge2$, $i<b$.} The correction can only decrease the coefficient. Since $T\ge0.64$, we have $\sqrt T-T=\epsilon(P-1)\sqrt T/(1+\sqrt T)\ge0.44\epsilon(P-1)$. By (10c) it suffices to show $0.44(P-1)\ge 2i+2/3$, as $4m^2\epsilon\le2/3$. For $i=0,1$ use $P\ge25/9,125/9$, respectively. For $i\ge2$ the bound $P\ge5^i$ suffices.
+
+\newpage
+\sect{12. Completion of the proof and asymptotics}
+
+\tit{Odd $j$ and $m\ge2$.} The final correction is at most $(7/3)m\epsilon 3^{-j}$, since it vanishes for $m<b$. By (10c), to bound the coefficient above by 1 it suffices to show
+\[
+        P\ge 3+2i+2/3+(7/3)(i+j)3^{-j}.
+\]
+If $i=0$, then $j\ge3$ and $(5/3)^3>3+2/3+7/27$. For $i\ge1$ we have $P\ge5^i(5/3)$ and $(i+j)3^{-j}\le(i+1)/3$. Thus the coefficient is at most $1\le\sqrt T$. This proves all inequalities (10b).
+
+\tit{Smaller blocks and higher noise.} At equality $\epsilon A^b=1+\epsilon$, so §8 realizes (7). For a smaller block, pad the observables with identities and average over the extra sites as in §15. For smaller $t\ge0$, precede each channel at the boundary with an additional depolarizing channel and use the identity on the extra environment. The same unital completely positive map acts on both sides of the comparison, giving (9) at the smaller $t$. On passing to a minimal environment, compression of the estimators preserves the comparison by the Schwarz inequality. This proves the second row of the table for all stated block sizes.
+
+\tit{Width of the interval.} From $x\le0.6/(5^b-1)$ we get $A^b/5^b\to1$ and $Z_b=(4+o(1))5^{-b}$. Expanding both sides of (10a) at equality after subtracting $1+\omega$ gives
+\[
+    \frac76x+O(x^2)=g(k_b)=\frac{\omega Z_b}2+O(Z_b^2).
+\]
+Consequently,
+\[
+ \boxed{\quad k_b-3=(4/7+o(1))5^{-b},\qquad
+          1/4-q_b=(1/14+o(1))5^{-b}.\quad}
+\]
+
+\tit{An explicit estimate.} For every $b\ge2$ the interval has width at least $0.06\cdot5^{-b}$. Indeed, $A/5\le\exp(0.6x)$ by the logarithmic derivative. Since $bx\le0.05$, we have $A^b\le1.031\cdot5^b$ and $Z_b\ge3.87\cdot5^{-b}$. Rationalizing the differences of square roots in (10a) gives
+\[
+  g(k_b)=\omega Z_b\left(\frac2{1+\sqrt{1+2\omega Z_b}}-
+              \frac1{1+\sqrt{1-Z_b}}\right)\ge0.45\omega Z_b
+\]
+by $Z_b\le1/6$ and $\omega\le1/3$. For $3\le k\le3+1/42$ we have $g'(k)\le1.18$ and $\omega\ge0.33$. Hence
+\[
+ \frac14-q_b=\frac{x(k_b+3)}{4(k_b^2+3)}\ge0.1235x
+ \ge\frac{0.1235\cdot0.45\cdot0.33\cdot3.87}{1.18}5^{-b}>0.06\cdot5^{-b}.
+\]
+
+\newpage
+\sect{13. A separate test for the Bell measurement}
+
+For pairs, fixing the measurement in advance allows a lower noise threshold. We determine the sharp threshold for (6) for the four outcomes of a Bell measurement. Covariance, including the corresponding rotation of the environment, allows local changes of basis. The decision-tree argument in §3 applies.
+
+Identify the Pauli labels with $G=\mathbb F_2^2$ and let $\chi_i(x)$ be the commutation sign of $\sigma_i,\sigma_x$. Set $\ket{\beta_x}=(I\otimes\sigma_x)\ket{\Omega_2}$. Up to phases we may use the errors $\sigma_i^\top\otimes\sigma_j$. Each takes $\ket{\beta_x}$ to $\ket{\beta_{x+s}}$, where $s=i+j$, with a factor $\chi_i(x)$ times two phases depending separately on $(i,j)$ and $(s,x)$. Absorb the first phase in the environment. For input $\beta_x$ the environment state is the direct sum over $s$ of $|f_{x,s}\rangle\langle f_{x,s}|$, where
+\[
+ f_{x,s}(i)=\chi_i(x)k^{[i=0]+[i+s=0]}/(k^2+3).
+\]
+Brackets $[\,\cdot\,]$ denote indicators. At the receiver, the mean of the character $\chi_p$ for $p\ne0$ is $t^2\chi_p(x)$.
+
+Change from the effects in (6) to the basis of four characters. The trivial character corresponds to $I$. Assign the other characters Hermitian matrices that send $\ket i$ to $h_\nu\ket{i+p}$ in each sector $s$. Five real numbers $h_\nu$ suffice, as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Sector & $i\in\{0,p\}$ & $i\notin\{0,p\}$\\
+\midrule
+$s=0$ & $h_1$ & $h_2$\\
+$s=p$ & $h_3$ & $h_4$\\
+$s\notin\{0,p\}$ & $h_5$ & $h_5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tit{Completeness of the table.} First impose only the necessary compressions of (6) to the inputs $\beta_x$. Average over phases of the flags $s$, translations of $x$ accompanied by character signs on the environment coordinates, complex conjugation, permutations of the three nonzero labels and the exchange $i\leftrightarrow i+s$. Convexity bounds the Gram matrix of the average by the average Gram matrix. Translations leave only transitions $i\leftrightarrow i+p$ for the estimator of $p$. The other symmetries give precisely the table. For these estimators and their products, all off-diagonal compressions in the Bell basis vanish because distinct $x$ give distinct receiver labels $x+s$ for a common $s$. Thus the compressed tests are also sufficient.
+
+\newpage
+\sect{14. The threshold from a cubic discriminant}
+
+Set $y=k^2$, $N=y+3$ and $m=(2y,2,2y,2,8k)^\top$. Multiplying the five types of transitions in §13 gives
+\[
+ D=\diag(y^2+1,2,2y,2,4y+4),\qquad
+ O=\begin{pmatrix}
+  1&y&0&0&0\\ y&1&0&0&0\\
+  0&0&0&0&2k\\0&0&0&0&2k\\0&0&2k&2k&2y+2
+ \end{pmatrix}.
+\]
+For input $x=0$ the mean is $m^\top h/N^2$. The diagonal and off-diagonal entries on the three nontrivial characters are $h^\top Dh/N^2$ and $h^\top Oh/N^2$. Other inputs require only sign changes. Thus (6) is equivalent to the existence of $h$ satisfying
+\[
+ m^\top h=(y-1)^2,\quad h^\top (D+xO)h\le N^2+x(y-1)^2,\quad -1\le x\le2 .
+\]
+Here $x$ now denotes a real parameter. The endpoints correspond to the two eigenspaces. We may minimize the quadratic form separately for each $x$ subject to the mean constraint. Indeed, the set of pairs of upper bounds on the two endpoint values is convex and closed, since a positive combination controls $h^\top D h$. If the target pair lies outside it, strict separation gives a nonnegative combination witnessing a violation. Interior $x$ suffice, since mixing in a small weight of $D$ preserves a strict violation.
+
+In the interior $R=D+xO$ is positive definite by convexity, since $D$ is positive definite and the endpoint Gram forms are positive semidefinite. By Cauchy–Schwarz the test is equivalent to $\det((y-1)^4 R-(N^2+x(y-1)^2)mm^\top)\le0$. Divide the determinant by $8y(y-1)^{16}(x-2)(x+1)$ to define $p_y(x)$. Its cubic coefficient is $-2(y-1)^5(y+1)$. We require $p_y\ge0$. Both endpoint values are positive for $y\ge9$.
+
+The script \texttt{bell.py} verifies that the discriminant of $p_y$ is $(y-1)^{10}D_{18}(y)$, where $D_{18}$ has exactly one root $y_*$ on $[9,\infty)$ and
+\[
+          3.21137868<\sqrt{y_*}<3.21137869 .
+\]
+All coefficients of $(1+z)^{18}D_{18}((9z+10)/(1+z))$ are negative. In $D_{18}(10+z)$ only the constant term is negative, and all others are positive. At $y=9$ take $h=(1,1,1,1,1)^\top$, giving $m^\top h=64$, $h^\top Dh=144$ and $h^\top Oh=64$. At $y=16$, $p_y(0)<0$. The minimum can change sign only at an interior multiple root. Thus the sharp threshold for (6) on a Bell pair is $q=3/(y_*+3)=0.22534444\ldots$. The argument in §12 extends feasibility to smaller $t$. This threshold concerns the stated condition on the environment estimators.
+
+\newpage
+\sect{15. Why a common lift loses the uniform interval}
+
+Suppose (7) holds for a whole block of length $b$ at $t>2/3$. Allow arbitrary admissible $L,P,H$, without imposing the formulas of §8. With natural logarithms we have
+\[
+ \boxed{\quad t-2/3\le\frac{4}{21\,\mathrm e\,b\log 3}
+              \left(\frac{3(1-t)}{2\cdot 3^{1/4}}\right)^b .\quad} \tag{11}
+\]
+The base is less than $0.38$. Thus a single triple of maps for all observables of a block cannot yield a fixed $t>2/3$ as $b\to\infty$.
+
+\tit{One site.} Retain in (7) the three Pauli matrices at site $i$. Average the other inputs against $I/2$. Average the three environment estimators over the outputs of the complementary channels on $I/2$ at the other sites. This operation is unital and completely positive, so by the matrix Schwarz inequality the new Gram matrix is bounded above by the averaged one. First moments are preserved. Denote the resulting one-site restriction of $H$ by $H_i$.
+
+Average over simultaneous rotations of the qubit and the environment's Pauli labels. The vector of labels transforms by the corresponding rotation in $SO(3)$, while the zeroth label stays fixed. Convexity preserves (7) on the triple. The averaged $H_i$ acts there by the scalar $s_i=\sum_{j=1}^3\tr(\sigma_j H_i(\sigma_j))/6$. Invariant tensors of ranks two and three are proportional to $\delta$ and $\epsilon$, respectively. Thus the estimators have the form in §5 with upper parameter $u+\ii w$, lower parameter $u-\ii w$ and real $v$. We obtain
+\[
+\begin{gathered}
+ 2\sqrt{ah}\,u+2hv=t,\qquad
+ \lambda=\alpha(u^2+w^2)+\beta v^2,\quad
+ \gamma=2uv\sqrt{ah}+h(u^2+w^2+v^2),\\
+ \lambda\le1,\qquad\lambda+2\gamma\le1+2t-4s_i .
+\end{gathered}
+\]
+The first bound uses a diagonal block. For the second, use the subspace $\Pi$ in §7 and the coefficient $t-2s_i$ of the product of distinct Pauli matrices on the right of (7). By §5 we must have $t\le\tstar$, which also rules out $t=1$.
+
+\newpage
+\sect{16. The cost of reversing the order}
+
+Set $\Delta=t-2/3\in(0,0.01)$. From $\alpha u+\beta v\le\sqrt\lambda\le1$ and the first moment we obtain
+\[
+ u\le\frac{1-t}{\alpha-2\sqrt{ah}}=\frac4{(k-1)^2}.
+\]
+Comparing squares gives $k\ge3+6\Delta$. Hence
+\[
+ kt-u\ge2+7\Delta+6\Delta^2-(1+3\Delta)^{-2}
+             \ge1+13\Delta-21\Delta^2 .
+\]
+Squaring gives $(kt-u)^2\ge1+26\Delta$, since $(13-21\Delta)^2>42$. Eliminating $v$ gives
+\[
+  \lambda+2\gamma=(u-kt)^2+w^2+3t^2\ge1+2t+28\Delta .
+\]
+Section 15 now implies $-s_i\ge7\Delta$ at every site.
+
+\tit{A joint bound.} For $Q=H\circ\top$, write $J_Q=(\id\otimes Q)(|\Omega_{2^b}\rangle\langle\Omega_{2^b}|)$ for its normalized Choi matrix, and similarly for the other maps. The Choi matrix of the restriction of $Q$ averaged over the other sites is the marginal of $J_Q$ on pair $i$. The identity $\sum_{j=1}^3\sigma_j\otimes\sigma_j=2\,\mathrm{SWAP}-I$ gives $3s_i=\tr J_Q-4\tr(J_Q P_{-,i})$, where $P_{-,i}$ projects onto the singlet of this pair. Put
+\[
+ Z=\left[2(I-\ket{\Omega_2}\bra{\Omega_2})\right]^{\otimes b}.
+\]
+Transposing all input halves gives $Z^\Gamma=\bigotimes_i(I+2P_{-,i})$. Since $J_\Phi-J_Q^\Gamma=J_P\succeq0$, we have
+\[
+ \sum_{\ell=0}^b w_\ell 3^\ell=\tr(J_Q Z^\Gamma)\le\tr(J_\Phi Z)
+                   =[3(1-t)/2]^b ,
+\]
+where $w_\ell$ is the trace weight of $J_Q$ on the subspace with exactly $\ell$ singlets. Now
+\[
+ 7\Delta\le-\frac1b\sum_i s_i
+   = \frac4{3b}\sum_\ell w_\ell(\ell-b/4)
+   \le \frac{4\cdot3^{-b/4}}{3b\,\mathrm e\log3}\sum_\ell w_\ell3^\ell .
+\]
+The last step uses the maximum of $x3^{-x}$ on $x\ge0$. This proves (11). Condition (6) allows a fresh choice of estimators for each specific measurement. Bound (11) does not cover that freedom.
+
+\newpage
+\sect{17. Transmitting a larger system}
+
+Consider any logical dimension $d\ge2$ and a chosen basis. Suppose the measurement in that basis on the decoder's output admits (6) when pulled back to the physical outputs. Let $\psi_j$ be the image of the $j$th basis vector under an isometric dilation of the full transmission, $w_j=(\bra j\otimes I)\psi_j$ and $p_j=\|w_j\|^2$. The mean success probability $c$, mean vector $u$ and entanglement fidelity $F$ satisfy
+\[
+ c=\frac1d\sum_j p_j,\qquad
+ u=\frac1d\sum_j w_j,\qquad F=\|u\|^2\le c .
+\]
+We will show that
+\[
+ \boxed{\quad F\le\frac12+\frac1{d-1}.\quad} \tag{12}
+\]
+This is useful for large $d$. For $d=2$ we have (1).
+
+The first moment and the diagonal blocks in (6) give $\langle\psi_j,C_j\psi_j\rangle=p_j$, $\|C_j\psi_j\|^2\le p_j$ and $\sum_i\|C_i\psi_j\|^2\le1$. All $C_i$ act on the environment of the physical channel and commute with the projection onto $j$ at the logical output. Hence $\sum_i\|C_i w_j\|^2\le1$ and, by convexity, $\sum_i\|C_i u\|^2\le1$.
+
+In each first moment decompose the first argument as $\ket j u+(\psi_j-\ket j u)$. The mean squared norm of the remainders is $1-F$. Cauchy–Schwarz gives
+\[
+ c\le \sqrt{c(1-F)}+\frac1d\Re\sum_j\langle C_j u,w_j\rangle
+   \le \sqrt{c(1-F)}+\frac Fd+\sqrt{\frac{c-F}{d}} .
+\]
+The last bound uses $\sum_j C_j=I$ and $\sum_j\|w_j-u\|^2=d(c-F)$. Double both sides and use $2\sqrt{c(1-F)}\le c+1-F$ and $2\sqrt{(c-F)/d}\le c-F+1/d$ to obtain (12).
+
+\tit{Scope.} The logical basis measurement need not decompose into measurements of individual logical qubits. The first two rows of the table require each effect of this measurement to be PPT across the indicated blocks. The bound alone does not establish exponential decay of $F$ in the number of logical qubits.
+
+\newpage
+\sect{18. Different partitions and approximate estimators}
+
+Let $2/3\le t\le\tstar$. As an alternative choice of $u,v$ in §5, take
+\[
+ u=\frac{2\sqrt{ah}\,t+\sqrt{\alpha\beta(d-t^2)}}{\alpha d},
+ \qquad v=\frac{t-2\sqrt{ah}\,u}{\beta}.
+\]
+This is the larger root in $u$ of $\lambda=1$ with the prescribed first moment. As in §16, $u\le4/(k-1)^2\le kt$ and $\lambda+2\gamma=(kt-u)^2+3t^2\ge1+2t$. Also $\gamma\le\lambda=1$. Thus §6 applies with $r=(\gamma-t)/2$. At $t=2/3$ we have $u=v=1$. Differentiating the first and second moment conditions with respect to $t$ there gives $u'=-6$ and
+\[
+                       r=7(t-2/3)+O((t-2/3)^2).
+\]
+
+Suppose a Hermitian contraction $X_j$ satisfies $\op{X_j^{\Gamma_S}}\le1$ for every subset $S$ outside a designated set of $m_j$ sites. Partial transposition on one qubit increases the norm by at most a factor of two. Indeed, each of the four blocks has norm at most the original norm, and Cauchy–Schwarz suffices. Hence (8) allows $\sqrt{D_j}=(1+3r)^{m_j/2}$. Whenever the hypotheses of any row of the table hold, we may take $\sqrt{D_j}=1$. The designated set or partition may depend on $j$.
+
+Let $X=\mathcal D^*(Z)$ and $X'=\sum_j a_j X_j$ with real coefficients. Write
+\[
+  \eta=\inf_{c\in\mathbb R}\op{\Phi^*(X-X')-cI},\qquad
+  A_*=\sum_j |a_j|\sqrt{D_j}.
+\]
+Then $\Fe\ge1-\varepsilon$ with $0\le\varepsilon<1/2$ requires
+\[
+        \boxed{\quad 1-2\varepsilon-\eta
+                    \le2A_*\sqrt{\varepsilon(1-\varepsilon)}.\quad} \tag{13}
+\]
+Indeed, the environment estimator $C'=\sum_j a_j C_j$ has second moment at most $A_*^2 I$ by the triangle inequality for $(I\otimes C')V$. The half-difference of means in §1 changes by at most $\eta$. The derivation of (3) uses only the first two moments and works for $X'$ without a norm bound. Substitute $x\ge1-2\varepsilon$ to conclude. If $\eta=0$ and $A_*\le1$, the proof of (4) also applies, since the scalar shift cancels in the half-difference. Thus even a convex mixture of measurements from different rows of the table suffices.
+
+\newpage
+\sect{19. What has been checked and what remains open}
+
+\tit{Implications for C11.} For a qubit transmitted with sufficiently small error, the measurement in every logical basis must violate the applicable measurement conditions in the table. A single basis satisfying one of those conditions at the stated noise level rules out high fidelity. A fixed $b$ allows arbitrary total code length. As $b$ itself grows, the interval shrinks. Equation (11) rules out a uniform interval for the comparison (7).
+
+In (13) the decomposition may be chosen separately for each observable. To establish zero capacity at a fixed $q<1/4$, it would suffice to find constants $\eta_0<1$ and $A_0<\infty$ such that at every length, for every decoder, at least one logical basis admits $\eta\le\eta_0$ and $A_*\le A_0$. Positive capacity allows transmission of one qubit with vanishing error. For example, from a code for many qubits, retain just one logical pair and feed maximally mixed states into the remaining inputs. Tracing out the other pairs cannot decrease fidelity with the retained target pair. The required uniform bound in (13) for all decoders remains open.
+
+\tit{Checks.} The script \texttt{exact.py} checks Pauli matrix identities and mixed forms in a polynomial ring over the Gaussian integers. The script \texttt{sharp\_check.py} compares radicals in (10a) by checking signs before squaring and comparing rational quantities. The script \texttt{bell.py} computes the determinant and discriminant in §14 over the integers. The scripts \texttt{ppt.py} and \texttt{dense.py} separately test small isometry matrices and spectra numerically. These tests check formulas. The extension to arbitrary length is proved analytically.
+
+\tit{References and relation to prior work.}
+
+[1] C. Hirche. \href{https://arxiv.org/abs/2610.03706}{Quantum estimation, channel orders, and private capacity}, §3, Theorem 3.2. Lifting Hermitian observables with a bound on the second moment.
+
+[2] R. Yan, T. Gan. \href{https://hexagonmath.org/pdf/2612.06437v1\#page=22}{Quantum transmission near the cloning threshold of the qubit depolarizing channel}, §§8–9. Comparison of two outputs on Pauli matrices and a bound on witness length. Here we impose a different restriction on the decoder and allow unbounded length.
+
+[3] \href{https://openquantumproblems.com/p/C11}{Open Quantum Problems, C11}. Problem statement and convention for the total error probability. No separate priority assessment has been made for the results presented here.
+\end{document}

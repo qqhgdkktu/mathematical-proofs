@@ -1,0 +1,923 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+\usepackage[english]{babel}
+\definecolor{blue}{HTML}{153F5E}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Common linear lifts of measurements for the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={C11. Research preprint, 29 December 2026}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}C11\quad Qubit depolarizing channel}
+\fancyhead[R]{\small\color{blue}Common linear lifts of measurements}
+\fancyfoot[L]{\small\color{blue}Mikita Aharodni\quad / \quad Preprint\quad / \quad 29 December 2026}
+\fancyfoot[R]{\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.17}
+\newcounter{notepart}
+\newcommand{\sect}[1]{\stepcounter{notepart}\pdfbookmark[1]{#1}{part\arabic{notepart}}{\Large\bfseries\color{blue}#1\par}\vspace{2pt}}
+\newcommand{\tit}[1]{\textbf{\color{blue}#1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\begin{document}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\op}[1]{\left\|#1\right\|_\infty}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Fe}{F_{\rm e}}
+\newcommand{\Tc}{T_t}
+\newcommand{\qstar}{q_{\circ}}
+\newcommand{\tstar}{t_{\circ}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Lmap}{\mathcal L}
+\newcommand{\Cost}{\mathcal C}
+\newcommand{\Err}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diagop}{\operatorname{diag}}
+\pdfbookmark[0]{Common linear lifts of measurements for the qubit depolarizing channel}{title}
+{\LARGE\bfseries\color{blue}Common linear lifts of measurements\\for the qubit depolarizing channel\par}
+{\large\color{teal}Mikita Aharodni\quad / \quad 29 December 2026\par}
+\vspace{2mm}
+Suppose a receiver measures some physical qubits individually along Pauli axes and the rest in pairs in a Bell basis, then applies an arbitrary function with values in $[-1,1]$ to the outcomes. Is there a linear map that takes the resulting observable $X$ to a Hermitian operator on the environment with the same expectation and a bounded second moment?
+
+We consider $n$ independent uses of $T_t(X)=tX+(1-t)\tr(X)I/2$, $0\le t<1$. The total Pauli error probability is $q=3(1-t)/4$. Let $b\le n/2$ bound the number of pairs. For a common linear lift, let $C$ denote the largest square root of the second moment over all test observables and all input states.
+
+\tit{First result.} The minimum cost $C$ for exact preservation of expectations has the following asymptotic behavior. Here $\tstar=0.67513087056\ldots$ is the positive root of $t^3+3t^2-t-1=0$.
+\begin{center}\small
+\begin{tabular}{@{}p{0.39\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Channel parameter & Optimal cost of a common lift\\
+\midrule
+$0\le t\le 2/3$ & $1$ for every $n,b$\\[3pt]
+$2/3<t\le\tstar$ & $1$ if $b=0$, and $\log C=\Theta_t(b)$ as $b\to\infty$\\[3pt]
+$\tstar<t<1$ & $\log C=\Theta_t(n)$ even for $b=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exponential lower bounds persist at every fixed uniform error below one. It suffices to allow pairs only between the two halves of the system.
+
+\tit{Second result.} For $2m$ qubits and $2/3<t\le0.670$, each perfect matching admits its own exact lift with $C=1$. A lift must cover every allowed setting on its matching and every subsequent classical function. At fixed error tolerance $0\le\delta_0<1$ and fixed finite cost bound $C_0\ge1-\delta_0$, the minimum list size for all matchings is $\exp(\Theta(m\log m))$ (Sections 14--16).
+
+\tit{Scope.} Choosing a lift separately for each observable gives a different problem. Restricting the average code input can also circumvent the first obstruction. These results leave the quantum capacity question in C11 [5] open.\par\smallskip{\small\textbf{Disclosure.} The author made extensive use of OpenAI Codex for research, proof development, computation, translation, and writing. There has been no independent human review or formal verification.\par}
+
+\newpage
+\sect{1. Requirements on a common lift}
+
+Write $\Phi=T_t^{\otimes n}$ and let $\Psi$ be its complementary channel. For a Stinespring isometry $V$ into the receiver and environment systems,
+\[
+  \Phi^*(X)=V^\dagger(X\otimes I)V,\qquad
+  \Psi^*(C)=V^\dagger(I\otimes C)V .
+\]
+The star denotes the adjoint under the trace pairing. We use the minimal isometry specified in Section 3. A larger environment cannot improve the result, since compression to the minimal environment preserves the first moment and does not increase the second.
+
+Let $\cP_n$ be the class of observables obtained by measuring each site along one of the three Pauli axes and returning any real number in $[-1,1]$ as a function of all outcomes. The class $\cB_{n,b}$ also allows the individual measurements on at most $b$ disjoint pairs to be replaced by Bell basis measurements. The two qubits of each pair may undergo independent Clifford rotations, which permute the Pauli axes up to signs. Each pair is measured jointly, with no overlap. All settings in a single experiment are fixed in advance.
+
+Let $F$ be any adjoint-preserving linear map from receiver matrices to environment matrices. We impose no positivity, unitality, symmetry, or consistency across $n$. A real-linear rule from Hermitian matrices to Hermitian matrices extends to such a complex-linear map. Define
+\[
+\begin{aligned}
+ \Cost_{n,b}(F)&=\sup_{X\in\cB_{n,b}}\op{\Psi^*(F(X)^2)}^{1/2},\\
+ \Err_n(F)&=\sup_{X\in\cP_n}\inf_{a\in\mathbb R}
+         \op{\Psi^*F(X)-\Phi^*(X)-aI}.
+\end{aligned} \tag{1}
+\]
+The error $\Err_n$ allows a separate scalar shift for each observable and tests accuracy only on single-site measurements with classical postprocessing. By convexity, functions with values in $\{\pm1\}$ suffice in both definitions. For the first line we use the identity
+\[
+             \op{\Psi^*(C^\dagger C)}^{1/2}=\op{(I\otimes C)V}.
+\]
+An exact lift satisfies $\Psi^* F=\Phi^*$ without a shift. Exactness without a shift on $\cP_n$ already implies this identity on all matrices, by the Pauli basis. Testing $I$ shows that every such lift has cost at least one.
+
+\newpage
+\sect{2. Two lower bounds}
+
+For each $2/3<t<1$ there are constants $c,K>0$ depending only on $t$ such that
+\[
+ \boxed{\quad 1-\Err_n(F)\le K\exp(-cb)(1+\Cost_{n,b}(F)).\quad} \tag{2}
+\]
+For $t>\tstar$ we have the stronger bound
+\[
+ \boxed{\quad 1-\Err_n(F)\le K\exp(-cn)(1+\Cost_{n,0}(F)).\quad} \tag{3}
+\]
+In (2) we may choose any two disjoint groups of $b$ sites and allow pairs only across the two groups. For $b=0$ the first bound is trivial. As $b$ grows, the worst-case error of any sequence of bounded-cost lifts has limit inferior at least one. The zero map has error at most one.
+
+\tit{Reduction to a subsystem.} Restrict the lift to selected sites by padding its argument with identities. On the other environment systems, average its value against the outputs of the complementary channels on maximally mixed inputs. This unital completely positive operation preserves exact equality of expectations whenever it holds. It increases neither the cost, by the Schwarz inequality, nor the error. For the first bound it suffices to work on $2b$ sites in two equal groups. For the second we can discard one site if $n$ is odd.
+
+\tit{Proof strategy.} We average the common lift over the symmetries of the problem. For the averaged lift, testing a product of simple observables amounts to applying a linear functional to a polynomial. We need two polynomial norms, corresponding to the action of an operator and of its adjoint. They impose different constraints on the complex parameters at a single site.
+
+Sections 3--8 establish a local separation between these constraints. Sections 9--12 amplify it to an exponential bound by polynomial approximation and a threshold test on a sequence of binary measurements. Neither complex constraint alone yields the conclusion. The key is that an adjoint-preserving lift gives bounds in terms of both norms of the same polynomial.
+
+\tit{Implication for the channel problem.} A common lift of uniformly bounded cost preserving the expectations of all observables at all lengths would rule out reliable transmission of a qubit [1, Sections 1--2]. Bounds (2)--(3) exclude this route to a general converse. A nonlinear choice of the environment operator for each specific measurement could still suffice for such a converse.
+
+\newpage
+\sect{3. Independent rotations and two groups of sites}
+
+For a single qubit set
+\[
+  k=\sqrt{\frac{1+3t}{1-t}},\quad N=k^2+3,\quad
+  V_1\psi=\frac1{\sqrt N}\left(k\psi\otimes\ket0+
+       \sum_{j=1}^3\sigma_j\psi\otimes\ket j\right).
+\]
+Here $\sigma_j$ are the Pauli matrices $X,Y,Z$. Direct calculation gives $t=(k^2-1)/N$. The environment state for input $I/2$ is diagonal with entries $(k^2,1,1,1)/N$ and has full rank. Thus $C\mapsto (I\otimes C)V_1$ is injective. For $n$ sites we take $V=V_1^{\otimes n}$ with the tensor factors reordered.
+
+Consider two groups of $m$ sites each. Average $F$ over independent Clifford rotations at each site and independent permutations within each group. A qubit rotation $U$ acts on the environment by $1\oplus O$, where $O$ is the corresponding proper signed permutation of the three axes. We have $(U\otimes(1\oplus O))V_1=V_1 U$. By this identity and convexity, averaging increases neither quantity in (1), even when pairs are restricted to lie across the groups.
+
+Let $\cV$ be the space of all complex-linear single-site maps with this covariance. At this stage we do not require them to preserve adjoints. On the identity, $L\in\cV$ has the form $\diag(\xi_0,\xi_1,\xi_1,\xi_1)$. On the three Pauli matrices it has the form
+\[
+ L(\sigma_j)=
+ \begin{pmatrix}0&u e_j^\top\\ w e_j&-\ii v J_j\end{pmatrix},\qquad
+ (J_j)_{ab}=\epsilon_{abj},\quad \epsilon_{123}=1 ,
+ \tag{4}
+\]
+where $e_j$ is a coordinate vector. Indeed, changing the signs of any two axes rules out an invariant vector, leaves only diagonal terms in a rank-two tensor, and requires three distinct indices in a rank-three tensor. Proper signed permutations then give the identity tensor and the fully antisymmetric tensor, respectively, up to scale.
+
+Independent averaging at the sites is a tensor product of projections onto $\cV$. After permutation averaging the lift belongs to
+$\operatorname{Sym}^m(\cV)\otimes\operatorname{Sym}^m(\cV)$. It therefore pairs with polynomials in two variables $L_1,L_2\in\cV$, homogeneous of degree $m$ in each variable. For a product of linear forms we apply one form to each site of the corresponding group. Permuting the sites does not change the result. Write $\langle P,F\rangle$ for this pairing.
+
+\newpage
+\sect{4. Two norms on polynomials}
+
+Introduce the set of single-qubit matrices
+\[
+ \cA=\{I,X,Y,Z\}\cup\{\cos\theta\,I+\ii\sin\theta\, Z:\theta\in\mathbb R\}.
+\]
+For the first norm take as generators all linear forms
+\[
+ \bra\eta(I\otimes L_j(A))V_1\ket\psi,\qquad
+        A\in\cA,\quad j=1,2 ,
+\]
+with both vectors of unit length in their respective spaces. If pairs are allowed, include the bilinear forms
+\[
+ \bra\eta(I\otimes (L_1\otimes L_2)(J))V_1^{\otimes2}\ket\psi,\qquad
+ J=2\ket{\Omega_2}\bra{\Omega_2}-I
+   =\frac{-I\otimes I+\sum_{j=1}^3\sigma_j\otimes\sigma_j^\top}{2}.
+\]
+Here $\Omega_2=(\ket{00}+\ket{11})/\sqrt2$. For the second norm use the same matrices with the adjoint of the isometry on the left, as in
+$\bra\psi V_1^\dagger(I\otimes L_j(A))\ket\eta$. The generators are polynomials in the maps, with no complex conjugation of the maps themselves.
+
+Define $\|P\|_+$ as the infimum of $\sum_\nu |a_\nu|$ over expansions of $P$ as a sum of products of generators of the first type with coefficients $a_\nu$. First define the norm separately in each bidegree, then sum over bidegrees. The unit is the empty product. Define $\|P\|_-$ similarly for the second type. By injectivity in Section 3, the linear generators separate points and hence generate all polynomials. Products of fixed bidegree form a bounded set in a finite-dimensional space, so both norms are nondegenerate. They are submultiplicative, and completion gives two commutative unital Banach algebras.
+
+In bidegree $(m,m)$, if the original lift has cost $C$, the averaged lift satisfies
+\[
+        |\langle P,F\rangle|\le2C\min\{\|P\|_+,\|P\|_-\}. \tag{5}
+\]
+Indeed, a product of generators of one type gives a matrix element for a tensor product of unitary matrices diagonal in allowed bases. Its Hermitian real and imaginary parts have norm at most one and are functions of the same outcomes. For the second norm we also use $F(X^\dagger)=F(X)^\dagger$. Equation (5) requires no products mixing the two types of generators.
+
+\newpage
+\sect{5. Characters and the normalized boundary}
+
+For either sign, let $K_\pm$ be the set of pairs $(L_1,L_2)$ at which every generator of the corresponding type has modulus at most one. These sets are compact by the separation property of the linear generators. Their points give all nonzero continuous multiplicative linear functionals on the completions in Section 4. Indeed, evaluation at such a pair is continuous by definition of the norm. Conversely, every character has norm one and is determined by its values on the linear coordinates.
+
+In particular, every polynomial $P$ satisfies the spectral radius formula
+\[
+       \lim_{n\to\infty}\|P^n\|_\pm^{1/n}=\max_{K_\pm}|P| . \tag{6}
+\]
+We recall the argument. If $\lambda-P$ is noninvertible, the ideal it generates lies in a maximal ideal. The latter is closed because a neighborhood of the unit consists of invertible elements. The quotient is a complex Banach division algebra. Every element has a spectral value, since otherwise its resolvent would be entire and tend to zero at infinity, contradicting Liouville's theorem after application of continuous linear functionals. Thus each element is a scalar. This gives a character taking the value $\lambda$ on $P$. On a circle centered at zero with radius larger than the right side of (6), the resolvent is continuous, and the integral of $z^n(z-P)^{-1}$ times $1/(2\pi\ii)$ equals $P^n$ by the Neumann series and contour deformation. This gives the upper bound. Evaluations give the lower bound.
+
+For a map $L$ define the linear forms $f,z$ by
+\[
+        \Psi_1^*L(I)=f I,\qquad \Psi_1^*L(\sigma_j)=z\sigma_j.
+\]
+Both have norm at most one in each algebra, as seen by taking matrix elements on $\ket0$ with $I,Z$. Each compact set is invariant under multiplication of the two maps by independent phases. On the part where $|f_1|=|f_2|=1$, adjust these phases so that $f_1=f_2=1$.
+
+On this part of $K_+$ we have $L_j(I)=I$. Indeed, projecting $(I\otimes L_j(I))V_1$ orthogonally onto the range of $V_1$ gives $V_1$, while the original operator has norm at most one. Now apply injectivity. Each $z_j$ is real because $|\cos\theta+\ii z_j\sin\theta|\le1$ for small $\theta$ of either sign. For $K_-$ the same conclusions follow by replacing $L$ with $L^\sharp$, where $L^\sharp(X)=L(X^\dagger)^\dagger$. This sends $K_-$ to $K_+$ and changes $(u,w,v)$ to $(\bar w,\bar u,\bar v)$.
+
+\newpage
+\sect{6. Single-site constraints}
+
+Through the end of Section 7 we work on $K_+$ with $f_1=f_2=1$. Consider first one of the two maps. For $x=(u,w,v)$ from (4) define vectors in $\mathbb C^4$ by
+\[
+ p=\frac{(k,1,1,1)}{\sqrt N},\qquad
+ g_i(x)=\frac{(u,v,v,v)+(kw-v)e_i}{\sqrt N},\quad i=1,2,3 ,
+\]
+where the coordinates now run from 0 to 3. The Pauli multiplication rule gives
+\[
+  (I\otimes L(\sigma_i))V_1\psi
+    =\sum_{\ell=0}^3(g_i)_\ell\,\sigma_\ell\sigma_i\psi\otimes\ket\ell,\qquad\sigma_0=I .
+\]
+Thus, setting $A=\|g_i\|^2$ and $B=\langle g_i,g_j\rangle$ for $i\ne j$, we obtain
+\[
+\begin{gathered}
+ z=\langle p,g_i\rangle=\frac{k(u+w)+2v}{N},\qquad
+ A=\frac{|u|^2+k^2|w|^2+2|v|^2}{N}\le1,\\
+ B=\frac{|u|^2+|v|^2+2k\Re(\bar w v)}{N},\quad
+ \Psi_1^*(L(\sigma_i)^\dagger L(\sigma_j))=B\sigma_i\sigma_j\quad(i\ne j).
+\end{gathered} \tag{7}
+\]
+We write $A(x,y)$ and later $Q(x,y)$ for the polarizations of the quadratic forms, conjugate-linear in the first argument.
+
+\tit{No pairs.} Set
+\[
+ d=1-\frac{2t^2}{1+t}=\frac{2(3k^2+1)}{N(k^2+1)},\quad
+ z_*=\sqrt d,\quad
+ x_*=\frac{1}{z_*}\left(\frac{2k}{k^2+1},\frac{2k}{k^2+1},1\right).
+\]
+We have $A(x_*)=1$, and Cauchy--Schwarz gives
+\[
+ 1\ge\Re A(x_*,x)=\frac{z}{z_*}
+    -\frac{k(k^2-1)}{(k^2+1)Nz_*}\Re(u-w). \tag{8}
+\]
+Consequently, for $z>z_*$ we have a strictly positive lower bound on $\Re(u-w)$ proportional to $z-z_*$. The sign reverses on $K_-$. Equality $z_*=t$ occurs at $\tstar$. Thus when $t>\tstar$, we already have separation at both sites without pair measurements.
+
+\newpage
+\sect{7. Separation using pairs across the two groups}
+
+Let $2/3<t\le\tstar$. Then $3<k<3.1$. Set
+\[
+ s=\frac{2(k+1)}{N}<t,\quad
+ \lambda=\frac{4(k+1)^2}{(k-1)N},\quad
+ Q=\lambda A+2sB-|z|^2,\quad e=(1,1,1).
+\]
+Monotonicity on $[3,3.1]$ gives $0.65\le s\le2/3$ and $\lambda\ge2.53$. By (7), $A(e)=1$, $B(e)=z(e)=s$, and
+\[
+ Q(e,x)=\mu z-h(u-w),\qquad
+ \mu=(\lambda+s^2)/s,\qquad h=(k-1)(\lambda+s(k+2))/N .\tag{9}
+\]
+The two maps may differ. Index their parameters by $1,2$. Testing the bilinear generator on the input $\Omega_2$ gives
+\[
+ A_1A_2+2B_1B_2\le1+2z_1 z_2.
+\]
+Indeed, the squared norm equals $(1+3A_1A_2+6B_1B_2-6z_1z_2)/4$. For the six mixed pairs we use
+$\langle\Omega_2|U\otimes\bar U|\Omega_2\rangle=1$ with $U=\sigma_i\sigma_j$.
+
+Section 8 establishes the estimate
+\[
+           (B-s)^2\le Q(x-e)+(\lambda-1)(1-A).\tag{10}
+\]
+Set $y_j=B_j-s$. Expanding the products in the pair constraint gives
+\[
+ \sum_{j=1}^2\big[Q(x_j)-Q(e)+(\lambda-1)(1-A_j)\big]
+ \le -(1-A_1)(1-A_2)-2y_1y_2-(z_1-z_2)^2.
+\]
+Substitute (10) and $-2y_1y_2\le y_1^2+y_2^2$. Canceling the quadratic terms gives $\sum_j\Re Q(e,x_j-e)\le0$. Thus for
+$\bar z=(z_1+z_2)/2$ and $c=(u_1-w_1+u_2-w_2)/2$ we have
+\[
+ \boxed{\quad \Re c\ge(\mu/h)(\bar z-s)\quad\text{on }K_+,\qquad
+      \Re c\le-(\mu/h)(\bar z-s)\quad\text{on }K_- .\quad} \tag{11}
+\]
+Here and in (8) we assume $f_1=f_2=1$. In the case without pairs and with $t>\tstar$, apply (8) at both sites to obtain (11) with $z_*$ in place of $s$ and a different positive constant.
+
+\newpage
+\sect{8. An estimate for two distinct local maps}
+
+For one map from Section 6 let $\bar g=(g_1+g_2+g_3)/3$ and set
+\[
+ r=\|\bar g\|,\qquad d_1^2=\tfrac13\sum_i\|g_i-\bar g\|^2,\qquad d_1\ge0 .
+\]
+Then $A=r^2+d_1^2$, $B=r^2-d_1^2/2$, and $|z|\le r$. At $x=e$ denote the corresponding lengths by $r_0,d_0$, so $r_0^2+d_0^2=1$. Comparing differences of lengths with norms of differences gives
+\[
+ Q(x-e)\ge a(r-r_0)^2+b_0(d_1-d_0)^2,\quad
+ a=\lambda+2s-1,\qquad b_0=\lambda-s .
+\]
+In particular, $a\ge2.83$, $b_0\ge1.86$, $a\ge b_0$, and $\sqrt a+\sqrt{b_0}>3$.
+
+\tit{Case $A=1$.} Set $D=r^2-r_0^2=d_0^2-d_1^2$. Then
+\[
+\begin{aligned}
+ a(r-r_0)^2+b_0(d_1-d_0)^2
+    &=D^2\left(\frac a{(r+r_0)^2}+\frac{b_0}{(d_1+d_0)^2}\right)\\
+    &\ge D^2(\sqrt a+\sqrt{b_0})^2/4
+     \ \ge\ (3D/2)^2=(B-s)^2 .
+\end{aligned}
+\]
+The first inequality uses Cauchy--Schwarz and the triangle inequality for two unit vectors in the plane.
+
+\tit{Case $0<A<1$.} Set $r=\sqrt A\,r'$, $d_1=\sqrt A\,d'$, and $B'=B/A$. Let $L'$ denote the left side of the preceding calculation at the pair $r',d'$. Expanding the squares gives
+\[
+\begin{aligned}
+ a(r-r_0)^2+b_0(d_1-d_0)^2
+ &= A L'+(1-A)(ar_0^2+b_0d_0^2)\\
+ &\quad-2\sqrt A(1-\sqrt A)(a r'r_0+b_0d'd_0)\\
+ &\ge A L'-(1-A)(a-b_0).
+\end{aligned}
+\]
+Here $2\sqrt A(1-\sqrt A)\le1-A$, and the last parenthesis is at most $a$. Since $\lambda-1-(a-b_0)\ge0.53>s^2$, adding $(\lambda-1)(1-A)$ gives the lower bound
+$A(B'-s)^2+(1-A)s^2\ge(B-s)^2$. Continuity covers $A=0$, proving (10).
+
+\newpage
+\sect{9. Polynomials separating the two compact sets}
+
+Denote the threshold in (11) by $s_0$. With pairs take $s_0=s$, and without pairs for $t>\tstar$ take $s_0=z_*$. First restrict to $f_1=f_2=1$. On these compact sets $\bar z$ is real and lies in $[-1,1]$. Choose
+\[
+  s_0<z_0<z_1<t,\qquad
+  \xi_1=(1+z_1)/2<\alpha<\tau=(1+t)/2 .
+\]
+For every $\epsilon>0$ there is a polynomial $S(\bar z,c)$ in two complex variables with the following properties.
+\begin{itemize}
+ \item If $\bar z\le z_1$, the distance from $S$ to $[0,1]$ is at most $\epsilon$ on both compact sets.
+ \item If $\bar z\ge z_1$, we have $|S|\le\epsilon$ on $K_+$ and $|1-S|\le\epsilon$ on $K_-$.
+\end{itemize}
+Here $\bar z$ denotes the arithmetic mean, without conjugation. Choose a closed disk containing all possible $c$. By (11), when $\bar z\ge z_0$ the relevant parts of this disk are separated by a strip $|\Re c|<h_0$ for some $h_0>0$. Use a single polynomial $P(c)$ to approximate zero on the right part and one on the left to within $\epsilon/3$.
+
+Cauchy's integral formula suffices for this step. Integrate the Cauchy kernel over a contour enclosing the left part and separating it from the right, and approximate the integral uniformly by a finite sum of simple fractions. Each pole can be moved along a path outside the two parts of the disk. If a step is shorter than the distance from the new pole to the compact set, the expansion in inverse powers of the difference from the new pole converges uniformly. Applying this also to powers of the fractions moves all poles outside the disk in finitely many steps, where a power series in $c$ applies. Choose the errors to sum to less than the prescribed tolerance.
+
+On $[-1,1]$, use a real polynomial $\chi$ to approximate the function that is zero up to $z_0$, one from $z_1$ onward, and linear in between. Take the error smaller than $\epsilon/(3(1+\max|P|))$, with the maximum over the entire disk. We may then use
+\[
+                   S=\tfrac12+\chi(\bar z)(P(c)-\tfrac12).
+\]
+In the transition region $z_0\le\bar z\le z_1$, the polynomial $P$ already approximates one endpoint of the interval to within $\epsilon/3$.
+
+\newpage
+\sect{10. Extending the bound to the entire compact set}
+
+In the expressions for $\bar z,c$ temporarily replace $L_j$ by $L_j/f_j$. Set $\xi=(1+\bar z)/2$, $f=f_1 f_2$, and define the polynomials
+\[
+          A=f^D\xi S,\qquad B=f^D\xi(1-S),\qquad C=f^D(1-\xi).
+\]
+The symbols $A,B,C$ now denote new quantities. For $D\ge1+\deg S$ the denominators cancel and we obtain well-defined polynomials of bidegree $(D,D)$, including at points where $f=0$.
+
+For $p,q,r\ge0$ with $p+q+r=1$ and $p+q\ge\alpha$ define
+\[
+ \Theta(p,q,r)=\exp\big(-p\log p-q\log q-r\log r\big)|A|^p|B|^q|C|^r,
+\]
+with the conventions $0^0=1$, $0\log0=0$. We show that for suitable $\epsilon,D$ there is some $\theta<1$ such that
+\[
+ \boxed{
+ \begin{aligned}
+ \Theta(p,q,r)&\le\theta&&\text{on }K_+\ \text{if }p\ge q,\\
+ \Theta(p,q,r)&\le\theta&&\text{on }K_-\ \text{if }q\ge p .
+ \end{aligned}} \tag{12}
+\]
+First suppose $f_1=f_2=1$. When $\bar z\le z_1$, we have $|A|+|B|\le\xi(1+2\epsilon)$ and $|C|=1-\xi$. For $b_1>1$, the weighted arithmetic--geometric mean inequality gives
+\[
+ \Theta\le b_1^{-\alpha}\big(1-\xi+b_1\xi(1+2\epsilon)\big).
+\]
+The right side attains its maximum over $\xi$ at $\xi=\xi_1$. With $\epsilon=0$ its derivative at $b_1=1$ equals $\xi_1-\alpha<0$. Choose $b_1$ slightly above one and then choose $\epsilon$ sufficiently small.
+
+When $\bar z\ge z_1$ on $K_+$ and $p\ge q$, we have $p\ge\alpha/2$, $|A|\le\epsilon$, $|B|\le1+\epsilon$, and $|C|\le1$. Thus $\Theta\le3(1+\epsilon)\epsilon^{\alpha/2}<1$ for small $\epsilon$. On $K_-$ interchange $A,B$. By phase invariance the same bounds hold for $|f|=1$.
+
+The function $\Theta$ is jointly upper semicontinuous in points and frequencies, including when both base and exponent vanish. By compactness the strict bound persists in a neighborhood of $|f|=1$. Outside this neighborhood $|f|$ is bounded away from one. Increasing $D$ multiplies $\Theta$ by the corresponding power of $|f|$, which suffices for (12).
+
+\newpage
+\sect{11. High-degree polynomials}
+
+Let each group contain $m=Dl+h$ sites, where $0\le h<D$. Set
+\[
+ R_+=f^h\sum_{j\ge\alpha l}\binom lj (A+B)^j C^{l-j}.
+\]
+Expand into multinomial terms. For terms with at least as many factors of $A$ as of $B$, use the $+$ norm from Section 4. For the remaining terms use the $-$ norm. In each part, the sum of the norms weighted by the multinomial coefficients is at most $\eta^l$ for all sufficiently large $l$, for any fixed $\theta<\eta<1$.
+
+\tit{Proof.} The number of terms is polynomial in $l$. For the largest term, pass to a subsequence along which the exponents $i,j,k'$ divided by $l$ converge to $p,q,r$. If necessary, first take a subsequence realizing the limit superior. For the chosen norm and its compact set $K$ we have
+\[
+ \limsup_{l\to\infty}
+      \|A^i B^j C^{k'}\|^{1/l}
+            \le\max_K |A|^p|B|^q|C|^r .
+\]
+Indeed, fix a large integer $a$. Factor out as many copies of $U=A^{\lfloor ap\rfloor}B^{\lfloor aq\rfloor}C^{\lfloor ar\rfloor}$ as possible, up to $\lfloor l/a\rfloor$. The number of copies divided by $l$ tends to $1/a$, since the nonzero exponents required per copy are at most $ap,aq,ar$, respectively. Bound the remainder by a power of $M=\max(1,\|A\|,\|B\|,\|C\|)$. Formula (6) gives the upper bound
+\[
+        (\max_K |U|)^{1/a} M^{1-(\lfloor ap\rfloor+\lfloor aq\rfloor+\lfloor ar\rfloor)/a}.
+\]
+As $a\to\infty$ the positive limiting exponents give uniform convergence on the compact set. Factors with zero limiting exponent are absent from $U$. This proves the claimed estimate. The multinomial coefficient contributes the exponential factor in (12) in the limit, and $\|f^h\|_\pm\le1$.
+
+Thus $|\langle R_+,F\rangle|\le4\Cost_{2m,b}(F)\eta^l$ by (5), with $b=m$ or $b=0$ as appropriate. The polynomial $R_-$ obtained by simultaneously replacing $z_j$ by $-z_j$ and $(u_j,w_j,v_j)$ by $(-u_j,-w_j,-v_j)$ satisfies the same bound. This substitution corresponds to precomposition with $X\mapsto\sigma_2 X^\top\sigma_2$. It preserves both norms because it reverses the signs of the Pauli matrices and fixes $J$ when applied at both sites of a pair.
+
+\newpage
+\sect{12. The observable represented by the difference}
+
+Form $l$ pairs, one site from each group, leaving $m-l$ sites in each group unused. Independently in each pair, choose one site uniformly at random and measure $Z$ there. Return $+1$ if at least $\alpha l$ outcomes are positive, $-1$ if at least $\alpha l$ are negative, and zero otherwise. The two events are disjoint because $\alpha>1/2$. Averaging the return value over the choices of sites implements the procedure as a single function of measurements in the $Z$ basis. This gives an observable $H\in\cP_{2m}$.
+
+For $L_1^{\otimes m}\otimes L_2^{\otimes m}$, the expectation of the lift of $H$ on the all-zero input equals $(R_+-R_-)(L_1,L_2)$. Indeed, a trial gives weight $f\xi$ for a positive outcome and $f(1-\xi)$ for a negative one. The unused sites contribute $f^{m-l}$, and $S$ cancels in $A+B$. On the all-one input the answer has the opposite sign. These are polynomial identities, so they hold also at $f=0$ and, by polarization, for the averaged map $F$. Products of two pure tensor powers span the space at the end of Section 3.
+
+For $\Phi^*$ itself the expectation on the all-zero input equals
+\[
+ \Pr\{\operatorname{Bin}(l,\tau)\ge\alpha l\}-
+ \Pr\{\operatorname{Bin}(l,1-\tau)\ge\alpha l\}
+ \ \ge\ 1-2\exp(-c_0l),\qquad c_0>0 .
+\]
+A standard exponential binomial tail bound suffices since $1-\tau<\alpha<\tau$. The sign again reverses on the all-one input. Taking half the difference of the two expectations removes the arbitrary scalar shift in (1). Section 11 gives
+\[
+ \Err_{2m}(F)\ge1-2\exp(-c_0l)-8\Cost_{2m,b}(F)\eta^l .
+\]
+By Section 3 we may return to the original lift. Increasing $K$ in (2)--(3) covers the finitely many remaining values of $m$. For (2) take $m=b$ when $t\le\tstar$. For $t>\tstar$, (3) also implies (2). The reduction in Section 2 completes the proof.
+
+\tit{Why linearity matters.} In Section 11 the costs of different experiments control two representations of a single functional. If the lift can vary with the observable, polarization no longer provides this identification.
+
+\newpage
+\sect{13. Upper bounds and sharp orders of growth}
+
+We show that exact lifts attain the orders of growth in (2) and (3). For $0\le t\le2/3$ ordinary antidegradability suffices. At $t=2/3$ take $L(I)=I$, $u=w=v=1$ in (4). Direct matrix multiplication gives a unital representation of the qubit matrix algebra, and (7) gives the first moment. Thus $\Psi^*L^{\otimes n}(X^2)=\Psi^*(L^{\otimes n}(X)^2)=\Phi^*(X^2)$ for every Hermitian $X$. For smaller $t$, insert additional depolarization before this channel and compress the environment as in Section 1.
+
+\tit{Products of individual measurements.} For $t\le\tstar$ choose in (4)
+\[
+       u=w=\frac{2k}{k^2+1}\frac{t}{d},\qquad v=\frac{t}{d},
+       \qquad L(I)=I ,
+\]
+with $d$ from Section 6. Then $z=t$ and $A=t^2/d\le1$. For a Pauli observable $P$ along any Bloch axis, the list $U_0=I,U_1=P$ satisfies
+\[
+ [\Psi_1^*(L(U_i)^\dagger L(U_j))]_{ij}
+           \preceq [T_t(U_i^\dagger U_j)]_{ij}.
+\]
+Only the entry with $i=j=1$ differs, where $AI\preceq I$. For an arbitrary axis use linearity and (7). Both matrices are positive semidefinite, so the comparison is preserved under tensor products. Contracting with the coefficients of any allowed function of the outcomes gives cost at most one.
+
+\tit{Pairs.} For a measurement in any orthonormal basis of a pair with projectors $P_i$, the right Gram matrix is $\diag(T_t^{\otimes2}(P_i))\succeq(1-t)^2 I/4$ by the term that replaces both qubits. The left Gram matrix for $L^{\otimes2}$ is bounded above by $M_t I$ uniformly over all bases by compactness. Thus we can multiply the right side of the comparison by $K_t=\max(1,4M_t/(1-t)^2)$ for each pair. Taking tensor products gives $C\le K_t^{b/2}$ for the common lift $L^{\otimes n}$.
+
+For $t>\tstar$ the same formulas define an exact lift with finite coefficients. A finite comparison factor for each individual measurement follows by using its projectors and the lower bound $(1-t)I/2$. This gives $C\le\exp(O_t(n))$. Together with Sections 2--12, this proves the table on the first page.
+
+\newpage
+\sect{14. How many different lifts are needed?}
+
+Fix $2/3<t<1$, a cost bound $0\le C_0<\infty$, and an error tolerance $0\le\delta_0<1$. A lift covers a measurement if, for every function of its outcomes with values in $[-1,1]$, both quantities in (1) evaluated on this function are within their respective bounds. Here the error is tested on the particular measurement in question. We may choose a lift from a list based on the measurement, but that lift must work for all subsequent functions.
+
+\tit{One basis at a time.} The full family $\cB_{n,\lfloor n/2\rfloor}$ already requires a list of size $\exp(\Omega(n))$. By (2), fix $r\ge2$ large enough that no lift covers all allowed bases on $2r$ sites. Let $a$ be their number. Split the system into $\lfloor n/(2r)\rfloor$ groups of size $2r$, fixing the remaining settings. Choose one of the $a$ bases in each group. In the table of combinations covered by one lift, each column contains at most $a-1$ choices. Otherwise restriction to that group as in Section 2 would cover all $a$ choices. Thus the list size is at least
+\[
+        \left(\frac a{a-1}\right)^{\lfloor n/(2r)\rfloor}.
+\]
+For a general budget $b$, restriction to $2b$ sites gives $\exp(\Omega(b))$ as $b\to\infty$. For $2/3<t\le\tstar$ a single basis admits cost one by [1, Sections 3, 5--6, 13--14]. Define the lift linearly on the measured commutative algebra using its effects, then use an exact lift from Section 13 on an adjoint-closed complement.
+
+\tit{One matching at a time.} Take two groups of $m$ sites. A perfect matching joins the groups. On each edge allow either two independent Pauli measurements or any Bell basis from Section 1. One lift must cover all settings of the matching. For any list of size $N_m$ covering all matchings we prove
+\[
+         \boxed{\quad\log N_m\ge c_1m\log m\quad} \tag{13}
+\]
+for large $m$, with $c_1>0$ depending on $t,C_0,\delta_0$. This lower bound does not assume existence. For $2/3<t\le0.670$, [1, Sections 8--12] gives a lift with $C_0=1$, $\delta_0=0$ for each matching using blocks of size two. Scaling it by $1-\delta_0$ suffices for $C_0\ge1-\delta_0$. Thus $m!$ lifts suffice, giving the matching logarithmic order. For unrestricted pairings the upper bound is $(2m)!/(2^m m!)$. For a majority test on the all-zero and all-one inputs the receiver has expectation gap $2-o(1)$ as in Section 12. The lifted gap is at most $2C_0$ by Cauchy--Schwarz. Thus $C_0+\delta_0\ge1-o(1)$, precluding coverage for large $m$ if $C_0<1-\delta_0$.
+
+\newpage
+\sect{15. Forbidden matchings}
+
+By the bipartite version of (2), fix $r\ge2$ so that $K\exp(-cr)(1+C_0)<1-\delta_0$. For any one lift on $2m$ sites and any $r$ sites on each side, there is at least one perfect matching between these selected sites that is contained in no matching covered by the lift. Otherwise, any partial matching on them could be extended to a perfect one, with individual measurements on the extra edges. Averaging over the remaining sites as in Section 2 would give the impossible full coverage on these $2r$ sites.
+
+For each pair of such $r$-subsets choose one forbidden matching. Construct a hypergraph whose vertices are the $m^2$ possible edges of the bipartite graph. Its hyperedges are the chosen sets of $r$ edges. The matchings covered by the lift are independent sets of this hypergraph.
+
+\tit{Counting the remaining constraints.} Let $U$ be a remaining set of $M\ge m^{2-\beta}$ hypergraph vertices, with $\beta=1/(3r^2)$. Set $p=M/m^2$. There are at least $m^{2r}p^{r^2}$ ordered choices of $r$ left and $r$ right vertices with repetitions for which all $r^2$ edges lie in $U$. Indeed, for a random left $r$-tuple the expected fraction of common neighbors is the mean of the $r$th powers of the normalized right degrees, at least $p^r$. Applying convexity once more to this fraction proves the claim.
+
+Repetitions account for $O_r(m^{2r-1})$ choices, whereas $m^{2r}p^{r^2}\ge m^{2r-1/3}$. Each complete bipartite subgraph is counted $(r!)^2$ times and contains its chosen forbidden matching. The matching determines both endpoint sets. Hence for all sufficiently large $m$ the number of hyperedges inside $U$ is at least
+\[
+       \frac{m^{2r-1/3}}{2(r!)^2}\ge\gamma M^r,\qquad
+       \gamma=\frac{m^{-1/3}}{2(r!)^2}.
+\]
+The estimate holds for every sufficiently large remaining set, independently of how the forbidden matchings were chosen.
+
+\newpage
+\sect{16. Counting admissible matchings}
+
+We prove an elementary hypergraph fact. If a hypergraph on $M$ vertices has at least $\gamma M^r$ hyperedges of size $r$, every independent set $I$ can be enclosed in a set of at most $(1-\gamma)M$ vertices by specifying at most $r-1$ vertices and the message length. The hypergraph is known at reconstruction.
+
+For $r=1$, simply discard all forbidden vertices. For $r\ge2$, call a vertex large if it belongs to at least $\gamma M^{r-1}$ hyperedges. There are at least $\gamma M$ large vertices. Otherwise the sum of degrees would be less than $2\gamma M^r$, although it equals $r$ times the number of hyperedges. If $I$ contains no large vertex, discard all large vertices and end the message. Otherwise, specify one large vertex in $I$. Remove it from each hyperedge containing it and consider the resulting sets of size $r-1$ on the same $M$ vertices. There are at least $\gamma M^{r-1}$ such sets, and $I$ is still independent. Induction completes the proof.
+
+Apply this fact to Section 15. Start with all edges and repeatedly restrict to the smaller set until fewer than $m^{2-\beta}$ edges remain. It takes $O_r(m^{1/3}\log m)$ steps, each requiring $O_r(\log m)$ bits. Hence every covered matching lies in one of at most
+\[
+              \exp\big(O_r(m^{1/3}(\log m)^2)\big)
+\]
+graphs, each having fewer than $m^{2-\beta}$ edges. In each graph the number of perfect matchings is at most the product of the left degrees, which is at most $m^{(1-\beta)m}$ by the arithmetic--geometric mean inequality.
+
+There are $m!$ matchings in total, so
+\[
+       \log N_m\ge\log(m!)-(1-\beta)m\log m
+                     -O_r(m^{1/3}(\log m)^2)
+              \ge \tfrac{\beta}{2}m\log m
+\]
+for large $m$. This proves (13).
+
+\tit{What the count measures.} We count the distinct linear lifts from which a choice must be made. This gives no bound on the time, memory, or program length required to compute a lift from a given matching.
+
+\newpage
+\sect{17. Arbitrary decoding under an input constraint}
+
+Let $\Delta$ be dephasing in a specified product of single-qubit bases on the input of the physical channel $\Phi=T_t^{\otimes n}$. For $0\le t\le\tstar$ and every $n$ there is a single unital, adjoint-preserving linear map $L_n$ such that for \emph{every} Hermitian observable $X$ of the receiver,
+\[
+  \boxed{\quad \Psi^*L_n=\Phi^*,\qquad
+    \Delta\Psi^*(L_n(X)^2)\preceq\Delta\Phi^*(X^2).\quad} \tag{14}
+\]
+The threshold is sharp for this comparison. For $t>\tstar$, even a single $Z$ violates the necessary bound on the maximally mixed input by [1, Section 5]. At greater lengths, pad it with identities and average over the other sites as in Section 2.
+
+\tit{Consequence for transmission.} Write $\Fe$ for entanglement fidelity, the overlap with the original Bell pair after transmitting one half of it. For an encoder $\mathcal E$ set $\sigma=\mathcal E(I/2)$ and define
+\[
+ c(\sigma)=\min\{\tr D:\ D\succeq\sigma,\quad \Delta D=D
+               \text{ for some product basis}\}.
+\]
+For every decoder and every choice of logical axis, [1, (3)--(5)] hold with constant $c(\sigma)$. Indeed, those formulas need only a bound on the average of two second moments. In [1, Section 1], insert the respective moment into each square root before applying concavity. In [1, Section 2], the weighted sum of squared norms is precisely this average. For $C=L_n(X)$ using a minimizing basis and $-I\preceq X\preceq I$, the average is at most
+\[
+ \tr[\Psi(D)C^2]\le\tr[D\Phi^*(X^2)]\le\tr D.
+\]
+Thus by [1, (5)], exponentially small infidelity requires exponential growth of $c(\sigma)$.
+
+If $\sigma$ is diagonal in such a basis, then $c(\sigma)=1$ and
+\[
+             \boxed{\quad \Fe\le(1+3\tstar)/4=0.7563481529\ldots .\quad}
+\]
+Indeed, the discrimination errors along the three logical axes sum to $2(1-\Fe)$ by the Pauli expansion of the Bell projector. If $\Fe>(1+3\tstar)/4$, the smallest error would satisfy $p\le2(1-\Fe)/3<(1-\tstar)/2$. By [1, Section 2] we have $\Fe\le(1-p)(1/2+\sqrt p)$. The right side increases on this interval and equals $(1+3\tstar)/4$ at its right endpoint by the cubic equation defining $\tstar$. This is a contradiction.
+
+\newpage
+\sect{18. Simultaneous transitions at two or three sites}
+
+We now prove (14). Antidegradability suffices for $t\le2/3$. By covariance we may use the computational basis. For $2/3\le t\le\tstar$, set $p=t/\alpha$ and $z=\beta/\alpha=1-p$, where $\alpha=(1+t)/2$, $\beta=(1-t)/2$, $a=(1+3t)/4$, and $h=(1-t)/4$. The isometry of Section 3 takes the form
+\[
+\begin{aligned}
+ V_1\ket x&=\sqrt\alpha\ket x\ket{A_x}
+             +\sqrt\beta\ket{1-x}\ket{B_x},\\
+ \ket{A_x}&=(\sqrt a\ket0+(-1)^x\sqrt h\ket3)/\sqrt\alpha,\quad
+ \ket{B_x}=(\ket1+\ii(-1)^x\ket2)/\sqrt2.
+\end{aligned}
+\]
+Under the rotation $\diag(1,\exp(\ii\theta))$, the environment vectors $A_x$ are fixed and $B_x$ acquire the phase $\exp(\ii(2x-1)\theta)$. On the receiver side, conjugation by this rotation multiplies $R=\ket1\bra0$ by $\exp(\ii\theta)$.
+
+\tit{Both orders of multiplication.} For $m=2,3$ we construct an environment estimator $K_m$ of $R_m=R^{\otimes m}$ with the same phases under independent rotations, satisfying
+\[
+\begin{gathered}
+ \Psi_m^* K_m=t^mR_m,\qquad
+ \Psi_m^*(K_m^\dagger K_m)\preceq\Phi_m^*(R_m^\dagger R_m),\\
+ \Psi_m^*(K_m K_m^\dagger)\preceq\Phi_m^*(R_m R_m^\dagger).
+\end{gathered} \tag{15}
+\]
+In the plane spanned by $A_0,A_1$, choose vectors $C_x$ such that $\langle C_x,A_x\rangle=1$ and $\langle C_x,A_{1-x}\rangle=1/2$. Since $\langle A_0,A_1\rangle=p$,
+\[
+ \norm{C_x}^2=1+\frac{(p-1/2)^2}{1-p^2},\qquad
+ d=z\norm{C_x}^2=\frac{5/4-p}{1+p}.
+\]
+Set $U=\ket{C_1}\bra{B_0}$, $W=\ket{B_1}\bra{C_0}$, and $\lambda=t/(2\sqrt{\alpha\beta})$. With $f_{2,j}=(2,4,2)_j/3$ and $f_{3,j}=(0,4,4,0)_j/3$ indexed from zero, take
+\[
+ K_m=\lambda^m\sum_{S\subseteq[m]} f_{m,|S|}\,U_S\otimes W_{S^{\rm c}}.
+\]
+The subscripts indicate the sites where copies of the operator act. Both $U$ and $W$ have first moment $\sqrt{\alpha\beta}\,R$. The required first moment follows from $\sum_j\binom mj f_{m,j}=2^m$. Distinct terms have pairwise orthogonal initial spaces and pairwise orthogonal ranges.
+
+\newpage
+\sect{19. Combining transitions}
+
+By rotation symmetry both sides of each second-moment comparison in (15) are diagonal. On an input string of weight $j$ the ratio of diagonal entries in the first comparison is
+\[
+ (4z)^{-j}\lambda^{2m}\sum_{s=0}^{m-j}\binom{m-j}{s}d^s f_{m,s}^2 .
+\]
+Indeed, on bits $0,1$ the operator $U^\dagger U$ gives $\beta\norm{C_1}^2,0$, respectively, while $W^\dagger W$ gives $\alpha,\alpha/4$. For the second comparison replace $j$ by $m-j$ using $f_{m,s}=f_{m,m-s}$. Since $p\ge4/5$ and $t\le\tstar<0.6752$, we have $d\le1/4$, $z\ge19/100$, and $\lambda^2=t^2/(1-t^2)\le21/25$. Substitution gives the seven upper bounds
+\[
+ \begin{array}{c|cccc}
+ m\backslash j&0&1&2&3\\ \hline
+ 2&2401/2500&392/475&196/361&\\
+ 3&3087/3125&9261/11875&4116/9025&0
+ \end{array}
+\]
+All are strictly below one. For each $m\ge2$ write $m$ as a sum of twos and threes and take tensor products of the resulting estimators. On individual sites we may interchange $0$ and $1$ in both systems. This gives (15) for any product of $R$ and $R^\dagger$. For the adjoint transition use the adjoint estimator.
+
+\tit{All observables.} Under independent rotations the matrix units split into frequency vectors in $\{0,1,-1\}^n$. Each component has the form $R_s\otimes D$, where $R_s$ specifies a transition on the $m$ nonzero-frequency sites and $D$ is diagonal on the remaining sites. Apply the tensor product of the maps from Section 13 to $D$. Its image is normal because it lies in the commutative algebra generated by the copies of $L(Z)$. For $D^\dagger D$ the comparison in (15) follows by taking tensor products of the Gram matrices on $I,Z$.
+
+On $R_s$ use (15) for $m\ge2$ and the map of Section 13 for $m=1$. The latter preserves frequencies and gives $\Psi^*(L(R)^\dagger L(R)+L(R)L(R)^\dagger)\preceq I$ by adding the squares for two Pauli matrices. The resulting linear map preserves the identity, adjoints, and first moments. After $\Delta$, cross terms between distinct frequencies in the square vanish, since an adjoint times a term of different frequency has a nonzero frequency somewhere. For $m=1$, combine opposite frequencies of the Hermitian observable. Normality of the estimator for $D$ gives a common factor, so the comparison for the sum of the two squares suffices. Compare all remaining terms separately. This proves (14).
+
+\newpage
+\sect{20. The cost of a single multiqubit transition}
+
+Retain the notation of Section 18. For $0<t<1$ and $R_m=\ket{1^m}\bra{0^m}$, let $\eta_m$ be the smallest common factor multiplying the right sides of both second-moment inequalities in (15) while the first moment stays fixed. We optimize over all matrices $K_m$, including non-Hermitian ones. This value is finite because $U,W$ yield the desired first moment and both right sides are positive definite. The environment output for $I/2^m$ has full rank, so the sublevel sets are compact and the minimum is attained. Schwarz gives $\eta_m\ge(t^2/\alpha)^m>0$. Tensor products yield $\eta_{m+l}\le\eta_m\eta_l$, whence
+\[
+       \rho(t):=\lim_{m\to\infty}\eta_m^{1/m}
+                      =\inf_{m\ge1}\eta_m^{1/m}.
+\]
+The last equality follows by division with remainder by any fixed block size.
+
+On the plane $\mathcal A_0=\operatorname{span}(A_0,A_1)$ define
+\[
+ \begin{aligned}
+ P_i&=\ket{A_i}\bra{A_i},\quad
+ W_\theta=(1-\theta)P_0+\theta P_1/z,\quad
+ M_\theta=(1-\theta)W_\theta,\quad 0\le\theta\le1,\\
+ R^{[r]}&=\int_0^1 M_\theta^{\otimes r}\dd\theta,\qquad
+ \omega_r=A_0^{\otimes r},\qquad
+ S_r=\langle\omega_r,(R^{[r]})^{-1/2}\omega_r\rangle,\qquad
+ B_*=2\lambda^2\sqrt z .
+ \end{aligned}
+\]
+The bracketed superscript distinguishes the integral from the matrix unit $R_m$. The integral is positive definite. Only its restriction to the symmetric subspace of dimension $r+1$ enters $S_r$.
+
+\tit{Theorem.} For each $r\ge1$ we have
+\[
+ \boxed{\quad \frac{B_*}{S_r^{1/r}}\le \rho(t)
+        \le \frac{B_*}{S_r^{1/r}}\big((r+1)\sqrt{2r+1}\big)^{1/r} .\quad} \tag{16}
+\]
+Thus the logarithms of the two bounds differ by $O(\log(r+1)/r)$ uniformly in the channel parameter. We will also derive a variational formula that permits a single trial vector in place of computing the inverse square root. The cost here concerns only the lift of a single multisite transition.
+
+\newpage
+\sect{21. Full decomposition of the transition operator}
+
+Average $K_m$ over the independent rotations of Section 18, weighting by the inverse phase of the transition $R_m$. This preserves the first moment and, by convexity, the bounds on both squares. At each site only transitions from $B_0$ to the plane $\mathcal A_0$ or from this plane to $B_1$ remain.
+
+Let $S\subseteq[m]$, $a=|S|$, and $b=m-a$. The corresponding term has input $B_0$ on $S$ and output $B_1$ on $S^{\rm c}$. The remaining degrees of freedom form an arbitrary matrix $C_S:\mathcal A_0^{\otimes b}\to\mathcal A_0^{\otimes a}$. In the output planes interchange $A_0,A_1$ by a unitary involution. This is only a convention for expressing the coefficients $C_S$. For $a=0$ or $b=0$ the zeroth tensor power is $\mathbb C$. Then
+\[
+        \sum_{S\subseteq[m]}\langle\omega_a,C_S\omega_b\rangle=(2\lambda)^m .\tag{17}
+\]
+Indeed, each of the $m$ transitions contributes a factor $\sqrt{\alpha\beta}$, and after the interchange the output vector in every plane is tested against $A_0$.
+
+Distinct $S$ have orthogonal initial spaces and orthogonal ranges. For input $x\in\{0,1\}^m$ and $A_x=\bigotimes_i A_{x_i}$, the ratio for the first square in (15) is
+\[
+  \sum_{S\subseteq\{i:x_i=0\}}
+          z^{a-|x|}\|C_S A_{x_{S^{\rm c}}}\|^2 .
+\]
+For the second square, complement the input and use $S^{\rm c}$ and $C_S^\dagger$. This reduction is exact because all second moments are diagonal. Average the first ratio over independent bits with probability $\theta$ of a one, and the second over the complements of the same strings. For any admissible factor $\eta$ we get
+\[
+ \begin{aligned}
+ \sum_S (z(1-\theta))^a\tr(C_S W_\theta^{\otimes b}C_S^\dagger)&\le\eta,\\
+ \sum_S (z(1-\theta))^b\tr(C_S^\dagger W_\theta^{\otimes a}C_S)&\le\eta.
+ \end{aligned} \tag{18}
+\]
+Restricting the transition to products of single-qubit matrices would be an additional assumption. Equations (17)--(18) use the full matrix spaces.
+
+\newpage
+\sect{22. A lower bound from equal block sizes}
+
+Take an optimal estimator on $m$ sites in the form of Section 21. Tensor it with a copy of its adjoint in which $0,1$ are interchanged on every site of the second system. Apply the interchange to both physical bits and environment labels as in Section 19. This gives a transition on $2m$ sites with factor $\eta_m^2$. In the second factor the interchange and adjoint send $(S,C_S)$ to $(S^{\rm c},C_S^\dagger)$.
+
+Keep only terms with exactly $m$ sites of the first type among the $2m$ sites. This cannot increase either square. If $d_a$ is the sum of the terms on the left of (17) with $|S|=a$ for the original transition, the new first moment in the normalization of (17) is
+\[
+             b_*=\sum_{a=0}^m |d_a|^2\ge (2\lambda)^{2m}/(m+1).
+\]
+Average over all permutations of the $2m$ sites. With $N_m'=\binom{2m}{m}$, we obtain the same matrix $C_S=(b_*/N_m')C$ for every $S$, with $\langle\omega_m,C\omega_m\rangle=1$. The selection is allowed to change the first moment. In (18) we use only the upper bounds on the squares. Integrating over $\theta$ and averaging the two lines gives
+\[
+ \eta_m^2\ge \frac{b_*^2 z^m}{N_m'}
+       \cdot\frac{\tr(C R^{[m]} C^\dagger)+\tr(C^\dagger R^{[m]}C)}2 .
+\]
+In an eigenbasis of $R^{[m]}$ with eigenvalues $s_i$, the second fraction equals $\sum_{ij}|C_{ij}|^2(s_i+s_j)/2$. It is at least $S_m^{-2}$. Indeed, by the arithmetic--geometric mean inequality and Cauchy--Schwarz,
+\[
+  1=|\langle\omega_m,C\omega_m\rangle|^2
+       \le \sum_{ij}|C_{ij}|^2\sqrt{s_i s_j}
+            \left(\sum_i\frac{|(\omega_m)_i|^2}{\sqrt{s_i}}\right)^2 .
+\]
+Together with $N_m'\le4^m$ this proves
+\[
+                \boxed{\quad \eta_m\ge
+                          \frac{B_*^m}{(m+1)S_m} .\quad} \tag{19}
+\]
+A lower bound on a single term of the sequence does not yet bound its infimum. This is why the next step is needed.
+
+\newpage
+\sect{23. Compression to symmetric tensors}
+
+Let $m=rl$ and let $P$ be the orthogonal projection onto symmetric tensors of degree $m$. We prove
+\[
+        P (R^{[r]})^{\otimes l} P\preceq
+               (2m+1)P R^{[m]}P . \tag{20}
+\]
+In the expansion of $M_\theta^{\otimes m}$ in terms $z^{-|x|}|A_x\rangle\langle A_x|$, the coefficient of a string of weight $j$ is $\theta^j(1-\theta)^{2m-j}$. Integration gives $1/((2m+1)\binom{2m}j)$.
+
+Now allow a different parameter $\theta_i$ in each of the $l$ blocks. Upon compression by $P$, all vectors $PA_x$ of a given weight coincide. The sum of coefficients at weight $j$ is the coefficient of $s^j$ in
+\[
+       \prod_{i=1}^{l}(1-\theta_i)^r(1-\theta_i+\theta_i s)^r .
+\]
+We show that this coefficient is at most $\binom mj/\binom{2m}j$ for all parameters. Allow even a separate parameter at each of the $m$ sites. If any $\theta_i=1$ the product vanishes. Otherwise substitute $u_i=\theta_i/(1-\theta_i)$ to write the coefficient as
+\[
+      e_j(u_1,\ldots,u_m)\prod_{i=1}^m(1+u_i)^{-2},
+\]
+where $e_j$ is the elementary symmetric polynomial. A maximum exists by compactness of the original cube. Among maximizers choose one with the fewest positive $u_i$. Any two positive $u_i,u_k$ must agree. Indeed, at fixed $(1+u_i)(1+u_k)$ the numerator has the form $a+b(u_i+u_k)+c u_i u_k$, affine in the sum. The sum is smallest at equality and largest when one parameter vanishes. For unequal positive values one could thus improve the maximum or reduce the number of nonzero sites.
+
+For $j>0$ there remain $h\ge j$ equal positive parameters, and the coefficient is at most
+\[
+ \binom hj\theta^j(1-\theta)^{2h-j}
+      \le \frac{\binom hj}{\binom{2h}j}
+      \le \frac{\binom mj}{\binom{2m}j}.
+\]
+Here we used the binomial probability bound and monotonicity of $(h-i)/(2h-i)$ in $h$ for $0\le i<j$. The case $j=0$ is immediate. Integrate each $\theta_i$ separately. The formula for $R^{[m]}$ now gives (20).
+
+It follows from (20) that $S_m\le\sqrt{2m+1}\, S_r^l$. Indeed, the inverse square root reverses order on positive definite matrices, and its value on a compression is bounded above by the compression of its value. Both properties follow by integrating resolvents $(A+sI)^{-1}$ with weight $1/(\pi\sqrt s)$ and using the Schur complement formula for the inverse. Substitute into (19), take $m$th roots, and let $l$ tend to infinity. This gives the lower bound in (16).
+
+\newpage
+\sect{24. A bound from one trial vector}
+
+Let $v\in\mathcal A_0^{\otimes r}$ with $\langle v,\omega_r\rangle=1$. Set
+\[
+  H(v)=\|v\|^2\max_{0\le\theta\le1}\langle v,M_\theta^{\otimes r}v\rangle.
+\]
+Every such vector satisfies
+\[
+                  \rho(t)\le B_* H(v)^{1/(2r)} . \tag{21}
+\]
+Indeed, let $m=rl$, $w=v^{\otimes l}$, and $N'=\binom{2m}m$. On $2m$ sites keep only $|S|=m$ in Section 21 and take
+\[
+               C_S=\frac{(2\lambda)^{2m}}{N'}\ket w\bra w.
+\]
+Use any ordering within each of the two index sets. The first moment is exact by (17). The two left sides in (18) coincide and equal
+\[
+     \frac{(2\lambda)^{4m} z^m}{N'}\|w\|^2
+                      \langle w,M_\theta^{\otimes m}w\rangle .
+\]
+To pass from averages to individual strings, average the operator over permutations. By convexity the new squares are bounded by the averages of the original squares, and their ratios to the target diagonal entries are now constant at each weight. With $\theta$ uniform, each weight has probability $1/(2m+1)$, so it suffices to multiply the maximum of the preceding expression by $2m+1$. Since $N'\ge4^m/(2m+1)$, this gives $\eta_{2m}\le(2m+1)^2 B_*^{2m}H(v)^l$. Taking roots and passing to the limit yields (21).
+
+For the upper bound in (16), choose a unit eigenvector $a$ of $R^{[r]}$ in the symmetric subspace with eigenvalue $s$ and $|\langle a,\omega_r\rangle|^2/\sqrt{s}\ge S_r/(r+1)$. Rescale it to $\langle v,\omega_r\rangle=1$. Then $\|v\|^2\langle v,R^{[r]}v\rangle\le(r+1)^2/S_r^2$. As in Section 23, $M_\theta^{\otimes r}\preceq(2r+1)R^{[r]}$ follows directly from the string coefficients, even without compression. This proves (16). In particular,
+\[
+        \rho(t)=B_*\inf_{r\ge1,\,\langle v,\omega_r\rangle=1}
+                            H(v)^{1/(2r)} .
+\]
+By the choice above we may restrict the infimum to symmetric vectors $v$.
+
+\newpage
+\sect{25. A numerical interval with an exact certificate}
+
+We first derive a simple bound for $2/3\le t\le\tstar$. In (21) take $r=1$ and $\langle v,A_1\rangle=\sqrt{2z}$, $\langle v,A_0\rangle=1$. The expression being maximized is $1-\theta^2$, so
+\[
+  \rho(t)\le 2\lambda^2\sqrt{z+\frac{(p-\sqrt{2z})^2}{1+p}}<0.8.
+\]
+Indeed, $0.193\le z\le0.2$, $p\le0.807$, $\sqrt{2z}>0.621$, and the radicand is less than $0.22$. For $t=167/250$, or $q=0.249$, we have the narrower interval
+\[
+            \boxed{\quad 0.720879<\rho(t)<0.726124<\e^{-0.32} .\quad} \tag{22}
+\]
+
+\tit{Lower bound.} For $0<\theta<1$ we may replace $R^{[m]}$ in Section 22 by $M_\theta^{\otimes m}$, omitting the integration. In the limit (19) gives $\rho\ge B_*/\langle A_0,M_\theta^{-1/2}A_0\rangle$. Take $\theta=37/2500$. If $a=(1-\theta)^2$, $b=\theta(1-\theta)/z$, $h=b(1-p^2)$, and $d=ah$, the denominator is $(h+\sqrt d)/\sqrt{d(a+b+2\sqrt d)}$ by the square root formula for a two-by-two matrix.
+
+\tit{Upper bound.} For a real symmetric tensor $v$, write $u_j=\langle v,A_x\rangle$ for $|x|=j$. Any vector with $u_0=1$ will do. Expansion in the orthonormal basis $A_0,(A_1-pA_0)/\sqrt{1-p^2}$ gives
+\[
+ g=\|v\|^2=\sum_{h=0}^r\frac{\binom rh}{(1-p^2)^h}
+           \left(\sum_{j=0}^h\binom hj(-p)^{h-j}u_j\right)^2 .
+\]
+The expression maximized in (21) is $\sum_j\binom rj z^{-j}u_j^2\theta^j(1-\theta)^{2r-j}$. Multiply it by $(\theta+1-\theta)^r$. This gives a convex combination of the numbers
+\[
+ b_k=\frac{\sum_{j=0}^r\binom rj\binom r{k-j}z^{-j}u_j^2}{\binom{3r}k},
+ \qquad 0\le k\le 3r ,
+\]
+with out-of-range binomial coefficients set to zero as usual. For $r=384$, the file \texttt{u384.txt} specifies the integers $2^{800}u_j$. The program \texttt{transition.py} uses rational arithmetic to check all 1153 inequalities $B_*^{2r} g b_k < (0.726124)^{2r}$. The final comparison with the exponential follows by summing the series through degree seven.
+
+\newpage
+\sect{26. Contribution of off-diagonal input entries}
+
+Let $2/3\le t\le\tstar$. For every $\rho(t)<r_*<1$ there is a finite $K$ depending only on $t,r_*$ such that for any fixed product basis and every length we can achieve (14) together with
+\[
+  \boxed{\quad
+   \big|\langle x|\Psi^*(L_n(X)^2)|y\rangle\big|\le
+        \min(1,K r_*^{\,d(x,y)/2})\quad} \tag{23}
+\]
+for all Hermitian contractions $X$. Here $d(x,y)$ is the number of differing bits. In particular, for $q=0.249$ we may take $r_*=\exp(-0.32)$.
+
+For $m\ge2$ in Section 19, take the optimal estimators from Section 20, averaged over rotations with the appropriate frequency. By Sections 18--19 these give a factor $\eta_m\le1$ for both squares. Set $\tilde\eta_m=\eta_m$ for $m\ge2$ and $\tilde\eta_0=\tilde\eta_1=1$. By the definition of the limit, $\tilde\eta_m\le\min(1,K r_*^m)$ for all $m$ with sufficiently large $K$.
+
+Decompose $X=\sum_s X_s$ into the frequencies of Section 19. Write $C_s=L_n(X_s)$, $m(s)=|\{i:s_i\ne0\}|$, and $g_x(s)=\langle x|\Psi^*(C_s^\dagger C_s)|x\rangle$. By the proof of (14), combining opposite frequencies when $m=1$, we obtain
+\[
+       \sum_s g_x(s)/\tilde\eta_{m(s)}
+                 \le\langle x|\Phi^*(X^2)|x\rangle\le1 .
+\]
+A nonzero $(x,y)$ entry of $\Psi^*(C_s^\dagger C_v)$ requires frequency $v-s=x-y$. Each $s$ corresponds to at most one $v$ and conversely. Also $m(s)+m(v)\ge d(x,y)$. By Cauchy--Schwarz, the modulus of the term is at most $\sqrt{g_x(s)g_y(v)}$. Factor out the maximum of $\sqrt{\tilde\eta_{m(s)}\tilde\eta_{m(v)}}$ and apply Cauchy--Schwarz to the sum again. This gives (23).
+
+\tit{Application.} In Section 17 one may use the smaller of $c(\sigma)$ and the minimum over product bases of
+\[
+            \sum_{x,y}|\sigma_{xy}|\min(1,K r_*^{\,d(x,y)/2}).
+\]
+Both bounds require only the average encoded state. They impose no conditions on the individual codewords or the choice of decoder. The rate $\rho$ is exact for the comparison of the two orders of multiplication in Section 20. We make no claim of optimality for the exponent in (23).
+
+\newpage
+\sect{27. When complete dephasing gives a simpler bound}
+
+Consider any state $\omega$ of a reference qubit and the $n$ channel input qubits. In a product basis write $\omega=\sum_{x,y}\omega_{xy}\otimes\ket x\bra y$. Now $\omega_{xy}$ are matrices on the reference, $\sigma_{xy}=\tr\omega_{xy}$, and $p_x=\tr\omega_{xx}$. For comparison with Section 26, this representation gives the simple bound
+\[
+  \Fe\le\frac12+\frac12\sum_{x\ne y}\|\omega_{xy}\|_1 t^{d(x,y)}
+     \le\frac12+\frac12\sum_{x\ne y}\sqrt{p_xp_y}\,t^{d(x,y)} . \tag{24}
+\]
+Here $\Fe$ is the overlap with a Bell pair after the channel and any decoder.
+
+Indeed, the completely dephased state $\sum_x\omega_{xx}\otimes\ket x\bra x$ is separable, so its overlap after transmission is at most $1/2$. The overlap changes by at most half the trace norm of the difference of the output states before decoding. At a single site, $T_t$ preserves the trace norm of a diagonal matrix unit and multiplies an off-diagonal unit by $t$. Taking products gives the first inequality in (24). For the second, factor the positive semidefinite matrix $\omega=ZZ^\dagger$ into blocks. Then $\|\omega_{xy}\|_1=\|Z_x Z_y^\dagger\|_1\le\|Z_x\|_2\|Z_y\|_2$.
+
+If $\sigma$ is supported on $M$ strings of minimum distance $d$, Cauchy--Schwarz gives
+\[
+             \Fe\le\tfrac12+\tfrac12 (M-1)t^d .
+\]
+The corresponding trace norm bound $(M-1)t^d$ on the difference of the two channel outputs on this subspace holds for a reference of any dimension. In particular, for $t=0.668$, the conditions $\limsup(\log M)/d<-\log(0.668)\simeq0.4035$ and $d\to\infty$ suffice for $\Fe\le1/2+o(1)$. On such sparse subspaces this simple estimate improves on the sufficient condition with exponent $0.16$ from Section 26.
+
+\tit{How the conditions differ.} The sum obtained from (23) uses the modulus of each block's trace. Equation (24) uses its trace norm. For example, when one half of a Bell pair is encoded using logical words $0^n,1^n$, the average is diagonal and every off-diagonal block has zero trace, although the two nonzero off-diagonal blocks each have trace norm $1/2$. For one use with the identity encoder, (24) and Section 17 give $(1+t)/2$ and $(1+3\tstar)/4$, respectively.
+
+\newpage
+\sect{28. A comparison of Fisher information}
+
+For a channel $\Lambda$, a state $\tau$, and a matrix $H$ whose block from $\ker\tau$ to $\ker\tau$ vanishes, define in an eigenbasis of $\Lambda(\tau)$ with eigenvalues $\nu_i$
+\[
+           \J_\Lambda(\tau,H)
+              =\sum_{\nu_i+\nu_j>0}\frac{2|\Lambda(H)_{ij}|^2}{\nu_i+\nu_j}.
+\]
+This is the quadratic form for the symmetric logarithmic derivative. The output block between kernel vectors also vanishes, because every adjoint Kraus operator sends them into $\ker\tau$. For $H=H^\dagger$ the form equals
+$\sup_{X=X^\dagger}(2\tr\Lambda(H)X-\tr\Lambda(\tau)X^2)$
+by optimizing each entry. For complex $H$ the values for the two Hermitian parts add. Substituting $L_n(X)$ from (14) gives, for $t\le\tstar$,
+\[
+                 \boxed{\quad\J_\Phi(\tau,H)\le\J_\Psi(\tau,H)\quad} \tag{25}
+\]
+for every $\tau$ diagonal in a product of single-qubit bases.
+
+Take a unit vector $u$ and an arbitrary vector $v$ on the input with an additional system $R$. Let $\tau=\tr_R uu^\dagger$ and $H=\tr_R vu^\dagger$. Group the receiver and $R$ on one side and the environment on the other. The Schmidt decomposition of the image of $u$ across this partition gives
+\[
+  \J_{\Phi\otimes\id_R}(uu^\dagger,vu^\dagger)
+                  +\J_\Psi(\tau,H)\le 2\|v\|^2 .
+\]
+Each coefficient $2|v_{ij}|^2$ of the image of $v$ enters with weights $\nu_j/(\nu_i+\nu_j)$ and $\nu_i/(\nu_i+\nu_j)$, where the $\nu_i$ are squared Schmidt coefficients. If both indices lie outside the support, the contribution is zero. For full-rank $\tau$ and a minimal purification, the state of the receiver together with $R$ has full rank by the complete replacement term in $\Phi$. Equality then holds.
+
+If $R$ is independently erased in its entirety with probability $1/2$ and a flag is returned, the resulting form is the average of $\J_{\Phi\otimes\id_R}$ and $\J_\Phi$. By (25) it is at most $\|v\|^2$. This excludes a strict quadratic witness [3] with one such erasure and the specified reduced state. Conversely, for full-rank $\tau$ any $H$ is realized by choosing $v$ for a minimal purification. A strict violation of (25) then yields a witness after removing the component along $u$ and normalizing. This component gives equal contributions on the two sides of (25), and the cross terms vanish because the orthogonal part gives a traceless matrix. The argument does not cover multiple independent erasures.
+
+\newpage
+\sect{29. Can the lift ignore the input basis?}
+
+The lift in Section 17 depends on the product basis. We show that this dependence persists even with much weaker second-moment requirements. It suffices to test the moments on products of Pauli eigenstates. In addition to single-site measurements on the output, we use one specific type of four-site measurement.
+
+Identify four-bit strings with subsets of $\{1,2,3,4\}$. Define the involution $\pi$ by the interchanges
+\[
+ \varnothing\ \longleftrightarrow\ [4],\qquad
+ \{i\}\ \longleftrightarrow\ \{i+1\}^{\rm c},\quad i=1,2,3,4 ,
+\]
+with cyclic addition. All six two-element sets are fixed. For each pair, take the sum and difference of the two basis vectors, each divided by $\sqrt2$. Include the six fixed strings. This gives a single orthonormal measurement basis. In particular it realizes any observable
+\[
+     U_\epsilon\ket x=\epsilon_{[x]}\ket{\pi(x)},\qquad
+                   \epsilon_{[x]}\in\{-1,1\}
+\]
+with one sign per orbit. Allow all independent local Clifford rotations and all orderings of the four sites.
+
+On $n$ sites allow up to $b\le n/4$ such disjoint groups of four, individual Pauli measurements, and an arbitrary function of the outcomes with values in $[-1,1]$. Let $\Cost'_{n,b}(F)$ be the maximum of $\|(I\otimes F(X))V\psi\|$ over such $X$ and the products of Pauli eigenstates $\psi$ described above. Keep $\Err_n$ from (1). Even in the error definition it suffices to test half the range of the error expectations on the same inputs.
+
+\tit{Theorem.} For every $2/3<t<1$ there are $K,c>0$ depending only on $t$ such that
+\[
+          \boxed{\quad 1-\Err_n(F)
+               \le K\e^{-cb}(1+\Cost'_{n,b}(F)).\quad} \tag{26}
+\]
+We still require one linear lift for all inputs and all specified measurements. In particular, for an exact common lift the cost grows at least exponentially in $b$, although a single predetermined product basis in (14) admits cost one for all measurements when $t\le\tstar$.
+
+\newpage
+\sect{30. The four-site test on the all-zero input}
+
+First take $n=4b$ and one group of sites. Average over all permutations and independent Clifford rotations. In Section 4 use a single map $L$, retain the single-site generators, and add
+\[
+           \bra\eta(I\otimes L^{\otimes 4}(U_\epsilon))
+                       V_1^{\otimes 4}\ket{0000}
+\]
+for all sign choices, together with the corresponding generators for the second norm. At a single site restrict $\psi$ to Pauli eigenvectors. Since they span the space, the injectivity in Section 3 suffices. For a product of generators the input is always admissible. The proofs of (5)--(8) still apply, including the conclusion $L(I)=I$ on the part where $f=1$.
+
+On this part of $K_+$ use (7) to compute the squared norms of $(I\otimes L(X))V_1\ket0$ for the four matrix units $X$. We obtain
+\[
+\begin{array}{c|cccc}
+ \text{Operator}&\ket1\bra0&\ket0\bra1&\ket0\bra0&\ket1\bra1\\ \hline
+ \text{Norm}^2
+       &a=\frac{A+B}2&b_1=\frac{A-B}2&d_0=\frac{1+A+2z}4&d_1=\frac{1+A-2z}4
+\end{array}
+\]
+The images of opposite transitions are orthogonal by rotation symmetry about the $Z$ axis. In particular, the cross term between the two directions of a pair vanishes.
+
+Averaging the squared norm for $U_\epsilon$ over independent signs eliminates cross terms between distinct orbits. With $d=d_0d_1$ we obtain
+\[
+       P(a,b_1,d)=a^4+b_1^4+4d(a^2+b_1^2)+6d^2\le1. \tag{27}
+\]
+In the first pair all bits change in the same direction. In each of the next four pairs a $0$ and a $1$ remain fixed, while two bits change in the same direction. Each fixed string contributes $d^2$. The inequality uses only the input $\ket{0000}$, and the measurement itself is the same for every sign choice.
+
+\newpage
+\sect{31. A tangent bound for the four-site test}
+
+The polynomial $P$ is convex on the nonnegative octant. In the interior the diagonal entries of its Hessian are $12a^2+8d$, $12b_1^2+8d$, and $12$. The mixed entries with the third coordinate are $8a,8b_1$, and the entry between the first two is zero. After eliminating the first two diagonal entries the Schur complement is at least $12-2\cdot64/12>0$. Continuity covers the boundary.
+
+Let $2/3<t\le\tstar$. At the point $x=e$ of Section 7 we have $A=1$, $B=z=s$, $a_0=(1+s)/2$, $b_{10}=(1-s)/2$, $d_*=a_0 b_{10}=(1-s^2)/4$, and $P=1$. To compute the tangent plane use the identity
+\[
+ P=A^4+4(A^2+a b_1)(d-a b_1)+6(d-a b_1)^2 .
+\]
+By convexity in $a,b_1,d$, equation (27) implies
+\[
+  4(A-1)+4(1+d_*)\left(d-d_*-\tfrac12(A-1)+\tfrac s2(B-s)\right)\le0 .
+\]
+Substituting $d=((1+A)^2-4z^2)/16$ and discarding a nonnegative square gives
+\[
+ \left(\frac4{1+d_*}-1\right)(A-1)
+                         +2s(B-s)-(z^2-s^2)\le0 .
+\]
+For $s\le2/3$ the first parenthesis is at most $103/41<2.53\le\lambda$ from Section 7. Since $A\le1$, we have $Q(x)\le Q(e)$. The quadratic form $Q$ is nonnegative by the decomposition at the start of Section 8. Thus $\Re Q(e,x-e)\le0$, and (9) gives
+\[
+               \Re(u-w)\ge(\mu/h)(z-s).
+\]
+The sign reverses on $K_-$. For $t>\tstar$, (8) already suffices.
+
+Sections 9--12 now apply with one variable $L$. In the formulas take $\bar z=z$, $c=u-w$, $f$ in place of $f_1 f_2$, and degree $4b=Dl+h$. For $R_-$ repeat the same proof with signs $-z,-c$ on the part where $f=1$, since $x\mapsto-x$ preserves all required local conditions (7), (27). The norms themselves need not be invariant under this substitution. In Section 12 measure $l$ single sites. Both test strings are admissible, giving (26). For $n>4b$, averaging over the extra inputs uses a mixture of admissible product states. This completes the proof.
+
+\newpage
+\sect{32. List size when the input basis is known}
+
+Let $2/3<t\le\tstar$. Allow the choice of lift to depend on which of the $3^n$ products of Pauli eigenbases diagonalizes the average state. Require exactness on all observables and a second moment of at most one for every Hermitian contraction on all strings of the specified basis. Section 17 gives a list of $3^n$ lifts. By (26), the list must have exponential size even with any fixed error tolerance below one and any fixed cost bound.
+
+Indeed, choose a fixed multiple $h$ of four large enough that (26) at $n=h$, $b=h/4$ is impossible under the given bounds. If a single lift on $n$ sites covers a family of input bases, the projection of this family onto any $h$ sites must omit at least one of the $3^h$ choices.
+
+The input reduction is important here. If all choices occurred, each would have an extension to a covered basis. The same average input on the remaining sites, the maximally mixed state, is a uniform mixture of strings in every such extension. Hence the reduced map from Section 2 is the same for all choices and covers all required inputs on the $h$ sites, contradicting (26). For approximate expectations, it suffices to bound half the range of the error over pairs of strings in a covered basis. Section 12 compares precisely two strings in the same basis, and uniform averaging on the remaining sites preserves this bound.
+
+Partitioning into disjoint groups of $h$ sites shows that the list size $N'_n$ satisfies
+\[
+            \boxed{\quad
+             \left(\frac{3^h}{3^h-1}\right)^{\lfloor n/h\rfloor}
+                         \le N'_n\le3^n .\quad}
+\]
+The upper bound assumes a cost allowance of at least one. The lower bound holds for every fixed finite cost allowance whenever a covering exists.
+
+\tit{Relevance to C11.} To prove zero quantum capacity one could choose an estimator separately for each pair consisting of the average state and one logical observable. Even an exponential list size for linear lifts does not preclude this. Formula (26) identifies the difficulty introduced by requiring the estimators to be consistent across different tasks.
+
+\newpage
+\sect{33. How to verify the results}
+
+The argument has three parts. The lower bounds (2), (3), and (26) use Sections 3--12 and 29--31. The counts in Sections 14--16 and 32 use only these lower bounds and the subsystem reduction. The transmission bounds, (14), (23), and (25), use Sections 13 and 17--28 and the first two sections of [1]. The remaining arguments can be checked independently.
+
+\tit{Computations.} The file \texttt{identities.py} checks the Pauli matrix coefficients over integer polynomials with the relation $\ii^2=-1$, the tangent identities (8), (9), the dimensions of the invariant spaces, the constants, and all 16 strings in (27). The file \texttt{transition.py} uses only integers and rational numbers for (22). Other checks in \texttt{check.py} and \texttt{dense.py} cover small examples of compression, forbidden matchings, and a full real basis of Hermitian observables on one, two, and three qubits. The last matrix checks are numerical. They do not replace the proofs for arbitrary length.
+
+\tit{Finding the vector in Section 25.} Let $G$ be the matrix of the form $g$ and let $D$ be diagonal with $D_{jj}=\binom rj z^{-j}/\binom{2r}j$. We solved $(G+D)u=e_0$ at high precision. The vector was then normalized by its first coordinate and rounded to a grid of spacing $2^{-800}$. Verification requires neither optimality nor an accurate solution of this system. The supplied integers suffice.
+
+\tit{References.}
+
+[1] M. Aharodni. \emph{Measurement restrictions on decoding the qubit depolarizing channel}. Companion preprint, 29 December 2026, included as \texttt{readout-en.pdf} in the same archive.
+
+[2] C. Hirche. \href{https://arxiv.org/abs/2610.03706}{Quantum estimation, channel orders, and private capacity}, Section 3. Signed lifts of observables and second-moment comparisons.
+
+[3] D. Goel. \href{https://hexagonmath.org/pdf/2612.01781v1\#page=5}{A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation}, Section 2. Quadratic criterion and its application to individual witnesses.
+
+[4] R. Yan, T. Gan. \href{https://hexagonmath.org/pdf/2612.06437v1\#page=22}{Quantum transmission near the cloning threshold of the qubit depolarizing channel}, Sections 8--9. Comparisons on Pauli matrices at bounded lengths.
+
+[5] \href{https://openquantumproblems.com/p/C11}{Open Quantum Problems, C11}. Problem statement. The novelty of these results across the literature has not been independently established. The general question in C11 remains open.
+\end{document}

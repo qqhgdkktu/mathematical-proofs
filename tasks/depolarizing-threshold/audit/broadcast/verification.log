@@ -1,0 +1,18 @@
+t lower and upper 0.675907171257034884002349 0.675907171257034884002436
+q lower and upper 0.243069621557223836998173 0.243069621557223836998238
+PASS exact embeddings, moments, polynomial, signs
+marginal columns Matrix([[517/700, 157/700, 1/28, 1/700]]) Matrix([[39/100, 19/100, 3/20, 27/100]]) Matrix([[9/20, 1/4, 1/4, 1/20]]) Matrix([[11*sqrt(21)/700, -19*sqrt(21)/700, sqrt(21)/140, 3*sqrt(21)/700]])
+coefficient matrix Matrix([[34393897/35701250, 57618319*sqrt(21)/2998905000, 0], [57618319*sqrt(21)/2998905000, 856191/71402500, 0], [0, 0, 351703/14280500]]) top minor 65094019470287/17130345141000000
+PASS exact triples
+PASS 58 physical output matrix-unit comparisons to tolerance 1e-12
+n=2    mixed F=0.323359 F_twirl=0.253688 d=0.141162 d_B=0.023923
+n=2 embedded F=0.756930 F_twirl=0.503465 d=0.308914 d_B=0.125050
+n=2  uniform F=0.756930 F_twirl=0.503465 d=0.244434 d_B=0.000000
+n=3    mixed F=0.197406 F_twirl=0.257272 d=0.409922 d_B=0.132079
+n=3 embedded F=0.756930 F_twirl=0.418977 d=0.454903 d_B=0.177641
+n=3  uniform F=0.756930 F_twirl=0.418977 d=0.343940 d_B=0.000000
+n=4    mixed F=0.284144 F_twirl=0.291631 d=0.237848 d_B=0.135914
+n=4 embedded F=0.756930 F_twirl=0.503465 d=0.308914 d_B=0.206680
+n=4  uniform F=0.756930 F_twirl=0.503465 d=0.244434 d_B=0.000000
+PASS permutation identities and finite-state numerical diagnostics
+PASS broadcast
