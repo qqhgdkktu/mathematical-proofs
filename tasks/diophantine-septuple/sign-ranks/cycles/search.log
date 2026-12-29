@@ -1,0 +1,10 @@
+Counter({'R5 candidate': 1888758, 'R4 candidate': 1888758, 'R3 candidate': 1888758, 'P6 candidate': 419724, 'sextuples': 69954, 'parameters': 393})
+H 12 L 2 rows 74760 seed sextuples 3738
+all coefficient tables agree [(3, 240)]
+rational control 1 vertices 67 edges 61
+rational control 11111 vertices 135 edges 115
+rational control 20000 vertices 239 edges 193
+rows 74760 hits Counter()
+rows=74760 raw=17942400 exactAdds=7257740 retained=13356835 compared=1346035197 edges=11017588 triangles=74760 nonseed=0 near=0 k4=0
+9b120437d0c7471ee936e9b28ef57768a59386846e992b22516dcecdbcfad38c  cycles.dat
+a0a457d108c28e4e9d8a6de57242df6a0e8628bf7546f3fb45963ae085dcb11f  cycles-labels.txt

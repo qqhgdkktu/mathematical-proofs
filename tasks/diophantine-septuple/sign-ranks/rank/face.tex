@@ -1,0 +1,332 @@
+\section{An exclusion for one fixed face}\label{rk:fixed}
+
+The two faces in \cite[Appendix C4, \S6]{R217} serve there as
+separate witnesses for an obstruction involving two incident ratios.
+The following result excludes one of those faces by itself.
+
+\begin{theorem}\label{rk:face}
+Put
+\[
+           r=\frac{1081}{119},\qquad s=\frac{289}{23},\qquad
+           u=rs=\frac{799}{7}.
+\]
+The only positive rational numbers $n$ satisfying
+\begin{equation}\label{rk:four-tests}
+          (n^2+d^2)/2\in\Q^{\times 2}
+                  \quad\text{for }d=1,u,r,s
+\end{equation}
+are $1$ and $u$. In particular no cube contains both singletons
+$r,s$, or both their inverses.
+\end{theorem}
+
+Indeed $r,s,u\in\mathcal S$ by direct substitution, so $1,u$ work.
+A cube with this face would give \eqref{rk:four-tests} by taking $n$
+to be the reciprocal of a third singleton. Either of the two indicated
+values of $n$ forces a singleton equal to one. Simultaneous inversion
+preserves the cube conditions.
+
+\subsection{Three rank-one projections}\label{rk:three}
+
+Put $D=2737/2$ and $T=D^2(n^2+u^2/n^2-1-u^2)$. In this section
+$D$ is a scalar. Define the four integers
+\[
+ \begin{aligned}
+ (b_0,b_1,b_2,b_3)
+   &=D^2\bigl((1+u)^2,(1-u)^2,2(1+u^2),1+u^2+r^2+s^2\bigr)\\
+   &=(24829250329,23974186896,48803437225,24851946025).
+ \end{aligned}
+\]
+Then $T+b_0,T+b_1$ are $D^2(n\pm u/n)^2$. The remaining two
+values are
+\[
+  D^2(n^2+1)(n^2+u^2)/n^2,\qquad
+  D^2(n^2+r^2)(n^2+s^2)/n^2 .
+\]
+All four are nonzero squares by \eqref{rk:four-tests} and the fact
+that $u$ is nonsquare. For $i=0,1,2$ use the elliptic curves and points
+\[
+ E_i:\quad y^2=\prod_{j\ne i}(x+b_j),\qquad P_i(T)=(T,\pm y_i).
+\]
+Here and below the product is over the three remaining entries of
+the four-element list. All three groups have rank one.
+
+The script \texttt{rank/check\_face.py} verifies the rank certificate and all
+finite calculations below. Use the split
+two-descent map with the first two root differences in each ordered
+triple, replacing a zero difference by the product of the other two.
+The kernel is $2E_i$ over each field used here, by the usual
+halving criterion for a split cubic. Indeed square root differences
+give a half by the tangent formula of \eqref{rk:half}, and doubling
+has trivial characters. Over $\Q$ the two coordinates are supported
+on $-1,2$ and odd primes dividing differences of the three roots.
+At any other odd prime, a pole gives even orders and at most one
+integral difference can vanish modulo that prime.
+
+At the real place use the sign bit. At an odd prime use valuation
+parity and the quadratic character of the unit part. At $2$ use
+valuation parity and the two bits for the unit modulo $8$.
+The dimensions of the local images are respectively $1,2,3$.
+Indeed the real group has two components, and at finite places the
+group has full rational two-torsion and a finite-index open subgroup
+isomorphic to an open additive subgroup of the local field. For
+each place in the support, the check exhibits the requisite number
+of independent vectors using the roots and rational test abscissae
+where the cubic value is a local square. Hence the local images are
+complete without a search-completeness assumption on the test points.
+Pulling all their binary annihilators back to the supported global
+columns gives
+\[
+ \begin{array}{c|rrr}
+ i&\text{columns}&\text{constraint rank}&
+                 \text{free rank upper bound}\\ \hline
+ 0&26&23&1\\
+ 1&24&21&1\\
+ 2&22&19&1
+ \end{array}
+\]
+where the free rank bound subtracts two for torsion. The nonzero
+formal logarithms of $P_i(0)$ at $29$ below give the lower bounds.
+
+\subsection{A finite list of correction differences}\label{rk:corrections}
+
+For $y^2=x^3+ax^2+bx+c$ write a homogeneous lift as $(z,x)$ with
+affine coordinate $x/z$ and infinity $(0,1)$. Put
+\[
+ \delta(z,x)=\bigl(4z(x^3+ax^2z+bxz^2+cz^3),
+                 (x^2-bz^2)^2-4cz^3(2x+az)\bigr).
+\]
+For a finite prime $q$ write $m_q$ for the minimum of the two
+coordinate valuations. Use
+\[
+ H_q(v)=\lim_{k\to\infty}4^{-k}m_q(\delta^k(v)),\qquad
+ \mu_q=H_q-m_q .
+\]
+The limit exists by telescoping since the one-step content on
+primitive lifts is bounded by compactness. The correction $\mu_q$
+vanishes at a pole and at odd primes of good reduction. At $2$,
+$n,r,s,u$ are all $\pm1$ modulo $8$. The first two values $T+b_j$
+are one odd square and one multiple of $16$, and the other two are
+odd squares. Thus $T$ is integral at $2$, and the cubic derivative
+is odd in every triple. The doubled lift then has odd last and
+even first coordinate, so $\mu_2=0$.
+
+For integral $T$ at odd $q$, sort the three orders of $T+b_j$
+as $d_1\le d_2\le d_3$. They are even. If $d_1=d_2$ then
+$\mu_q=d_1$. Otherwise let $b_H,b_M$ be the entries with high and
+middle orders and set $e=v_q(b_H-b_M)-d_1$. We have
+\begin{equation}\label{rk:mu}
+                  \mu_q=d_2-\frac{(d_2-d_1)^2}{2e}.
+\end{equation}
+To verify this, translate the nearest root to zero and divide the
+abscissa by $q^{d_1}$. Integral translation acts unimodularly on
+lifts and intertwines duplication. The scaling contributes $d_1$
+to the correction, since after $k$ doublings the common factor is
+$q^{d_1(4^k-1)}$ with at most a further $d_1$ in the minimum.
+The scaled point is smooth if $d_1=d_2$, hence all its successive
+doubles are smooth and primitive on primitive lifts.
+
+Otherwise the scaled equation is $y^2=x(x+A)(x+B)$ with $A$ a unit
+and $v_q(B)=e$. At the node put $h=\min(v_q(x),e)$, initially
+$d_2-d_1$. The duplication numerator $(x^2-AB)^2$ and denominator
+$4x(x+A)(x+B)$ give content $2h$ and next truncated order
+$2\min(h,e-h)$, with order zero assigned to smooth points and poles.
+At $2h=e$ a numerator cancellation does not change the truncated
+order. Thus the scaled correction obeys
+$4\mu(h)=2h+\mu(2\min(h,e-h))$ with $\mu(0)=0$.
+Its unique bounded solution is $h-h^2/(2e)$, proving \eqref{rk:mu}.
+
+For each odd bad prime choose an entry $b_j$ maximizing
+$H=v_q(T+b_j)$ among all four. Every other order is then
+$\min(H,v_q(b_j-b_k))$ by maximality. Try even $H$ from zero through
+two above the largest distance and discard any tuple with an odd
+order. Beyond the cutoff only the largest order changes, which leaves
+all corrections unchanged. Include the zero vector for a pole.
+Retain only the pair
+\[
+                 (\mu_{1,q}-\mu_{0,q},\ \mu_{2,q}-\mu_{0,q})
+\]
+where the first index denotes the curve. There are three choices
+at $3$, two at each prime in the list
+\[
+                 5,11,13,17,31,43,53,397,
+\]
+and one elsewhere,
+giving $768$ vectors across the primes. This is a covering list.
+At $T=0$ the only nonzero triples $(\mu_{0,q},\mu_{1,q},\mu_{2,q})$
+are $(1,1,0)$ at $5$, $(1,1,4/3)$ at $17$ and $(1,1,1)$ at $23$.
+
+\subsection{Heights on the common parameter line}\label{rk:heights}
+
+We use the elliptic part of the homogeneous height construction in
+\cite[\S\S4,6]{R225}. We recall the normalization and
+precision argument. Fix $p=29$ or $61$, both of good reduction for
+the three models, with $\log_p p=0$. On a given curve let
+$N=\#E(\F_p)$, prime to $p$. Write $(Z_N(T),X_N(T))$ for the
+normalized homogeneous $N$-multiple of $(1,T)$. In detail, for lifts
+$v=(z,x)$, $w=(z',x')$ put $d=xz'+zx'$, $r=zz'$, $s=xx'$ and
+use the symmetric biquadratic matrix with entries
+\[
+ \begin{aligned}
+ \mathcal B_{11}&=(xz'-zx')^2,\\
+ \mathcal B_{12}&=(s+br)d+2asr+2cr^2,\\
+ \mathcal B_{22}&=(s-br)^2-4cr(d+ar).
+ \end{aligned}
+\]
+Set $v_0=(0,1)$, $v_1=(1,T)$, $v_{2j}=\delta(v_j)$, and
+$v_{2j+1}\odot v_1=\mathcal B(v_{j+1},v_j)$ for $j\ge1$,
+where $u\odot v=(uv^{\mathsf t}+vu^{\mathsf t})/2$.
+Since the first entry of $v_1$ is one, the first row determines
+both coordinates by integral polynomials. The check also computes
+every required multiple independently by division polynomials.
+
+For $P=P(T)$ with $T$ integral at $p$ there is a quadratic height
+$h_p$ with
+\begin{equation}\label{rk:height}
+ h_p(P)=\frac{\log_p X_N(T)}{N^2}
+       -\sum_{q\ne p} H_q(1,T)\log_p q+\eta(P),
+ \qquad \eta(P)\in p^2\Z_p.
+\end{equation}
+For $v_p(T)=k\ge1$, taking signs on the branch near $P(0)$,
+\begin{equation}\label{rk:error}
+             \eta(P(T))-\eta(P(0))\in p^{k+1}\Z_p .
+\end{equation}
+Here all three marked ordinates at $T=0$ are units.
+
+For completeness, for rational lifts $u,v$ of $P+Q,P-Q$ and
+$l,m$ of $P,Q$, let $u\odot v=\lambda\mathcal B(l,m)$.
+The addition law of \cite[\S4]{R225} gives
+\[
+ H_q(u)+H_q(v)=2H_q(l)+2H_q(m)+v_q(\lambda).
+\]
+Indeed doubling all four lifts raises the scalar to its fourth power
+by the normalized biquadratic identity. Taking the content of the
+quadratic form of the symmetric product adds the two contents by
+Gauss's lemma. Iterating and taking the limit gives the assertion,
+since the biquadratic form on primitive inputs has bounded content.
+In particular $H_q(v_N)=N^2H_q(v_1)$.
+
+For a rational point $P$ in the formal kernel at $p$ with lift
+$(z,x)$ put
+\[
+ L(P)=\log_p x-\sum_{q\ne p}H_q(z,x)\log_p q.
+\]
+Scaling cancels by the product formula. The preceding addition law
+gives the parallelogram defect
+\[
+ L(P+Q)+L(P-Q)-2L(P)-2L(Q)
+       =\log_p\mathcal B_{22}((z,1),(z',1)),
+\]
+using lifts normalized to last coordinate one. For points of depth
+at least $m\ge1$ the first coordinates are integral series in the
+formal parameter starting in degree two. Thus the defect has order
+at least $4m$, and a change of the inputs by points of depth
+$k\ge m$ changes it by terms of order at least $k+3m$.
+Summing at $jP,P$ with weights $p-j$ for $1\le j<p$ gives the same
+bounds for $L(pP)-p^2L(P)$. It follows by telescoping that
+$\lim_{j\to\infty}p^{-2j}L(p^jP)$ exists and is quadratic, since
+the scaled defects tend to zero. The error from $L(P)$ has order
+at least $4m-2$ and its variation has order at least $k+3m-2$.
+Extend the quadratic form from the finite-index kernel to the
+rational group tensored with $\Q$. Applying the bounds to $NP$
+at $m=1$ and dividing by $N^2$ proves \eqref{rk:height} and
+\eqref{rk:error}. For the latter, $T$ is a local coordinate at the
+marked point since its ordinate is a unit.
+
+For a $p$-adic unit $x$ put
+$\ell_p(x)=(1-x^{p-1})/p\bmod p$, equal to $\log_p(x)/p\bmod p$.
+On curve $i$ define in $\F_p$, using its own $N$,
+\[
+ \begin{aligned}
+ A_i(T)&=N^{-2}\ell_p(X_N(T)),&
+ W_i(T)&=\frac{Z_N(T)}{p^2X_N(T)},\\
+ h_i&=A_i(0)-\sum_{q\ne p}\mu_{i,q}(0)\ell_p(q).
+ \end{aligned}
+\]
+Every candidate $n$ is a unit at $p$ since $2$ is a nonsquare
+and $n\in\mathcal S$. Thus $T$ is integral there. The last lift
+coordinate is a unit and the first is divisible by $p^2$, since
+$NP_i(T)$ reduces to infinity and the multiplication lift is primitive
+at good reduction. All denominators of the listed corrections are
+prime to the chosen $p$. The computed triples in curve order are
+\[
+ \begin{array}{c|ccc}
+ p&N&W_i(0)&h_i\\ \hline
+ 29&(40,24,32)&(6,23,9)&(4,13,19)\\
+ 61&(56,64,64)&(1,19,49)&(1,32,22)
+ \end{array}
+\]
+
+The formal parameter $-x/y$ of $NP_i(T)$ has square congruent
+to $1/x$ modulo $p^3$, with both zero at infinity. Its formal
+logarithm agrees with the parameter modulo $p^2$. Therefore, writing
+$\lambda_i$ for the elliptic logarithm normalized by $dx/(2y)$,
+\[
+ \left(\frac{\lambda_i(P_i(T))}{\lambda_i(P_i(0))}\right)^2
+          \equiv W_i(T)/W_i(0)\pmod p .
+\]
+The nonzero $W_i(0)$ prove that the base points are nontorsion,
+completing the rank certificates. By rank one the same exact square
+of the logarithm ratio multiplies $h_p(P_i(0))$ to give $h_p(P_i(T))$.
+Put $V_i(T)=A_i(T)-h_iW_i(T)/W_i(0)$. Subtract
+\eqref{rk:height} for curves $i$ and $0$ after dividing by $p$.
+The common minima $m_q(1,T)$ cancel, including at the unknown
+denominator primes. Hence
+\begin{equation}\label{rk:congruences}
+ V_i(T)-V_0(T)=
+     \sum_{q\ne p}\bigl(\mu_{i,q}(T)-\mu_{0,q}(T)\bigr)\ell_p(q)
+                  \quad\text{in }\F_p,\qquad i=1,2.
+\end{equation}
+Enumerate $n$ modulo $p^3$ among units passing \eqref{rk:four-tests}
+modulo $p$, and require all $T+b_j$ to be squares modulo $p^3$.
+For each distinct $T$ compute the two left sides in
+\eqref{rk:congruences}. A single vector of rational correction
+differences must survive at both primes. The successive tests give
+\[
+ \begin{array}{c|rrr}
+ p&\text{distinct } T\bmod p^3&\text{distinct images}&
+                   \text{surviving vectors}\\ \hline
+ 29&841&29&20\\
+ 61&3752&92&1
+ \end{array}
+\]
+The only survivor is the vector at $T=0$. At $29$ every tested
+residue for this vector has $T\equiv0\pmod{29^2}$.
+
+\subsection{Excluding points at greater depth}\label{rk:depth}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{rk:face}]
+Use $p=29$. In the disk $T=pz$ choose the local branch through
+$P_i(0)$ and define
+\[
+ G_i(z)=\frac{\log_p X_N(pz)}{pN^2}
+        -\frac{h_p(P_i(0))}{p}
+           \left(\frac{\lambda_i(P_i(pz))}
+                       {\lambda_i(P_i(0))}\right)^2 .
+\]
+These are integral power series in $z$ with all coefficients of
+degree at least three divisible by $p$. For the first term expand
+the logarithm of a unit polynomial at $pz$ and divide by $p$.
+For the second, integrate $dT/(2y_i)$ on the branch. Before dividing
+by the base logarithm, the term of degree $j\ge1$ lies in
+$(p^j/j)\Z_p$. The base logarithm has order one by $W_i(0)\ne0$.
+The ratio is therefore affine modulo $p$ and its square is at most
+quadratic. These estimates also give convergence on $\Z_p$.
+
+Consequently the derivative at zero of $G_i-G_0$ modulo $p$ is its
+symmetric difference at $\pm1$ divided by two. The same calculation
+of the left sides of \eqref{rk:congruences}, now evaluated at
+$T=\pm p$, gives the two residues $27,28$.
+
+Suppose a rational solution has $T\ne0$, with $k=v_p(T)\ge2$.
+Subtract \eqref{rk:height} at the base point from its value at $T$,
+then take the difference between curves $i$ and $0$. The finite terms
+cancel exactly, since the correction vector is the base vector and
+the minima are common. By rank one and \eqref{rk:error},
+\[
+        (G_i-G_0)(T/p)-(G_i-G_0)(0)\in p^k\Z_p .
+\]
+After division by $T/p$ the right side vanishes modulo $p$, and the
+left side reduces to the derivative at zero. This contradicts both
+computed derivatives. Thus $T=0$, or equivalently
+$(n^2-1)(n^2-u^2)=0$, which proves the theorem.
+\end{proof}

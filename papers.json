@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-sign-ranks",
+    "type": "manuscript",
+    "title": "Joint rank bounds and norm obstructions for rational Diophantine tuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A sufficient construction of a rational Diophantine septuple would use four positive rationals of product one. Each singleton and pair product r must differ from one and make (1 + r²)/2 a rational square. For any such configuration, the sum of the rational Mordell–Weil ranks of six genus-17 Jacobians, counted by position, is at least 192, improving the previous bound of 154. The bound rises to 224 or 240 under additional squareclass hypotheses. A separate proof excludes the singleton pair 1081/119 and 289/23 at every height. For general tuples, a test on conics gives triples of norm classes with rational realizations of every pair and simultaneous solutions over every completion, but no rational triple. The paper also gives an infinite family of obstructed pairs, determinant inequalities and a proof of generic rank three for an elliptic fibration of Gibbs sextuples. Two finite searches found no extension in the tested sets. The general existence question remains open.",
+    "keyword": "rational Diophantine tuples, elliptic curves, Mordell–Weil rank, norm classes, local-global obstructions",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/sign-ranks/sign-ranks.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-joint-descent",
     "type": "manuscript",
     "title": "Совместный спуск для рациональных диофантовых семёрок",

@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174F64}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Joint rank bounds and norm obstructions for rational Diophantine tuples},pdfauthor={Mikita Aharodni}]{hyperref}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Rational Diophantine tuples}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink}\sffamily NUMBER THEORY \quad / \quad RESEARCH PREPRINT \hfill 29 DECEMBER 2026\par}
+\vspace{6pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries Joint rank bounds and norm obstructions for rational Diophantine tuples\par}
+\vspace{10pt}\noindent{\large Mikita Aharodni\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.} Can seven distinct nonzero rationals have all pairwise products one less than a square? We study simultaneous conditions for constructions of such a tuple. A sufficient construction uses four positive rationals of product one whose singletons and pair products $r$ differ from one and make $(1+r^2)/2$ a square. For any such configuration, the sum of the Mordell--Weil ranks over $\mathbb{Q}$ of six genus-17 Jacobians, counted by position, is at least $192$, improving the previous bound of $154$. A common cancellation class raises the bound to $224$ when nonzero and $240$ when independent of the singleton classes. We compare rational halves on inverted pairs of cubics and exhaust a finite space of parity data. We also exclude the fixed pair $1081/119,289/23$ at every height. For general tuples, tangent classes on conics give a simultaneous sign test for prescribed fourth-power classes of $1+x_i^2$. We exhibit triples realizable pairwise over the rationals and simultaneously over every completion, but not simultaneously over the rationals. A related family of obstructed pairs has unbounded prime support. We give determinant inequalities without prescribed classes. Finally, the elliptic fibration for Gibbs sextuples over a triangle of regular quadruples has generic rank three and cyclic torsion of order four. Two finite extension searches are reported separately. The existence of a rational Diophantine septuple remains open.
+\par\medskip
+\tableofcontents
+\clearpage
+\input{intro}
+\clearpage
+\input{rank/rank}
+\clearpage
+\input{rank/face}
+\clearpage
+\input{signs/signs}
+\clearpage
+\input{geometry/geometry}
+\clearpage
+\input{cycles/cycles}
+\input{closing}
+\clearpage
+\input{references}
+\end{document}
