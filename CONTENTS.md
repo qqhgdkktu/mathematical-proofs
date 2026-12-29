@@ -55,7 +55,7 @@ The classification recovers 17 planar inventories and 426 layouts. Exactly 92 st
 
 [Counting theorems](tasks/tree-balance/proof.md) · [Python implementation](tasks/tree-balance/balance.py) · [Tests](tasks/tree-balance/check.py)
 
-For rooted unlabelled binary shapes with unordered children, the count at fixed excess above the minimum of the Sackin–Colless difference is eventually polynomial in the number of leaves. Maximizer counts at fixed positive and negative offsets from powers of two are polynomial in the exponent. The [scope note](tasks/tree-balance/) distinguishes both from earlier direct counting results.
+For rooted unlabelled binary shapes with unordered children, the count at fixed excess above the minimum of the Sackin–Colless difference is eventually polynomial in the number of leaves. Maximizer counts at fixed positive and negative offsets from powers of two are polynomial in the exponent. The [earlier draft](https://github.com/vltanh/phylogenetics-open-questions/blob/b8a8db48d67b7c5d78af957a56ead8d14f898edc/answers/packages/knuver2026.1-extremal-shape-count/docs/paper.tex#L157-L175) gives both degrees. The [scope note](tasks/tree-balance/) identifies the additional exponent on the minus side for offsets that are not powers of two.
 
 ## General relativity
 

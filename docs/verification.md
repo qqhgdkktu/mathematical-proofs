@@ -23,7 +23,7 @@ python3 -B tasks/brinkmann-pp-waves/verify.py
 
 - [Translation groups](../tasks/equational-20911/) uses the written proof for general orders. The checks exercise small loops and permutations of the alternating group on five letters.
 - [Cube sections](../tasks/erdos-769/) has 92 local witnesses. The optional comparison uses Ivaj’s pinned source inventories. The later global enumeration was not rerun here.
-- [Tree balance](../tasks/tree-balance/) compares the joint distribution with all 4,012 shapes through 14 leaves. The proofs supply the general polynomial laws.
+- [Tree balance](../tasks/tree-balance/) compares the joint distribution with all 4,012 shapes through 14 leaves. Backward extrapolation checks the additional minus endpoint for offsets 3, 5, 6 and 7. See the [proof and comparison with the earlier ranges](../tasks/tree-balance/proof.md) for the general argument.
 - [Plane waves](../tasks/brinkmann-pp-waves/) checks curvature and the Euler–Lagrange equations, including the zero-amplitude limit.
 
 ## Strong edge coloring

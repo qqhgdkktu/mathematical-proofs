@@ -12,7 +12,7 @@ Each internal vertex contributes one to the depth of every leaf below it. Thus i
 B(T)=(S(T)-C(T))/2=\sum_v \min(a_v,b_v).
 ```
 
-This is the statistic $`N_b`$ of [Knüver and Fischer, Lemma 1](https://arxiv.org/pdf/2509.04995v3). We give two counting results. The first fixes a distance in score from the minimum. The second counts maximizers while fixing a distance in leaf count from a power of two.
+This is the statistic $`N_b`$ of [Knüver and Fischer, Lemma 1](https://arxiv.org/pdf/2509.04995v3). We study two counting questions. The first fixes a distance in score from the minimum. The second counts maximizers while fixing a distance in leaf count from a power of two.
 
 ## 1. Fixed excess above the minimum
 
@@ -56,6 +56,10 @@ A(2^m+d)\quad\text{and}\quad A(2^m-d)
 ```
 
 are polynomials in $`m`$ of degrees exactly $`2d-1`$ and $`d-1`$, respectively, with positive leading coefficients.
+
+**Comparison with earlier work.** The [Formal Phylogenetics draft, 4 December 2026](https://github.com/vltanh/phylogenetics-open-questions/blob/b8a8db48d67b7c5d78af957a56ead8d14f898edc/answers/packages/knuver2026.1-extremal-shape-count/docs/paper.tex#L157-L175) counts the same maximizers by minimizing $`C-S`$. It gives the same degrees, with starting exponents $`1+\lfloor\log_2 d\rfloor`$ for the plus sign and $`1+\lceil\log_2 d\rceil`$ for the minus sign. When $`d`$ is a power of two these agree. Otherwise our minus range adds exactly $`m=r`$. Both polynomials on that side agree at all larger integers, so they are identical. The issue is whether the same polynomial gives the actual count at the additional argument.
+
+For example, when $`d=3`$, the minus counts at $`m=3,4,5`$ are 2, 4 and 7. Their quadratic extrapolates back to 1 at $`m=2`$, agreeing with the single leaf. The proof below treats every offset. In the split argument the minus case uses only $`H>d`$, including $`H/2<d<H`$.
 
 ### Optimal splits
 

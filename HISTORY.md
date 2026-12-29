@@ -5,7 +5,7 @@
 - Added the [Ore-degree eight argument](tasks/erdos-nesetril/ORE-EIGHT.md), including two clique tests and a separate counting check.
 - Added the [translation-group restriction](tasks/equational-20911/) for two order-five equations, with finite diagnostics. Both existence questions remain open.
 - Added the [local classification of three cube sections](tasks/erdos-769/), with witnesses and controls.
-- Added two [tree-shape counting theorems](tasks/tree-balance/) for review and a stand-alone Python implementation.
+- Added [tree-shape counts](tasks/tree-balance/) and a stand-alone Python implementation. Corrected the novelty assessment in [9bb3ca6](https://github.com/qqhgdkktu/mathematical-proofs/commit/9bb3ca62a70617cf1c3e01dd6a1029d91e0ee566) after locating the [4 December draft](https://github.com/vltanh/phylogenetics-open-questions/blob/b8a8db48d67b7c5d78af957a56ead8d14f898edc/answers/packages/knuver2026.1-extremal-shape-count/docs/paper.tex#L157-L175). It already states both polynomial degrees for maximizing shapes. The revised note identifies one additional minus exponent for each non-power-of-two offset and retains the separate fixed-excess result for review.
 - Added a [worked example of Brinkmann waves](tasks/brinkmann-pp-waves/) with symbolic curvature and geodesic checks.
 
 ## 2026-12-26

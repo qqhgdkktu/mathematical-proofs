@@ -137,6 +137,14 @@ class Check(TestCase):
                 self.assertGreater(high_coefficients(d, sign)[degree], 0)
                 for m in range(d.bit_length(), 11):
                     self.assertEqual(high_count(m, d, sign), count[2**m + sign*d])
+        # Recover the value at r from d later samples of a polynomial
+        # of degree d-1. All samples use the independent all-splits table.
+        for d in (3, 5, 6, 7):
+            r = d.bit_length()
+            earlier = sum((-1)**(j - 1) * comb(d, j) * count[2**(r+j) - d]
+                          for j in range(1, d + 1))
+            self.assertEqual(earlier, count[2**r - d])
+            self.assertEqual(earlier, high_count(r, d, -1))
         m = 10**6
         self.assertEqual(high_count(m, 2, 1), m - 1 + comb(m + 1, 3))
         self.assertEqual(high_count(m, 4, -1), comb(m, 3))
