@@ -1,0 +1,5 @@
+four triangle obstructions, all permutations, two controls, invalid input OK
+rational pair 4/3 -5/12 dot 4/9 ((15, 5), (39, 26)) accepted
+rational pair 12/5 -5/12 dot 0 ((65, 13), (39, 26)) accepted
+119,1330 pass separately at 3,7,11,19,23 and fail jointly at 3,19
+invalid tangent rejected

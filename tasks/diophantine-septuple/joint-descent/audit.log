@@ -1,0 +1,19 @@
+direct vertices 23511
+direct prefixes 1 23511 1272825 2199880 1434580 777410 346762 113326
+origin local, vertices, square norms 24554 23511 3643
+edges including forced, forced 1272825 36823
+prefix [(0, 1), (1, 23511), (2, 1272825), (3, 2199880), (4, 1434580), (5, 777410), (6, 346762), (7, 113326)] nonsquares [(0, 50270), (1, 3472), (2, 58032), (4, 1232), (6, 320)]
+lists 50664 orbits 11025 sizes [(1, 1), (3, 6), (5, 82), (6, 15), (7, 10921)]
+identical rows 113326 coefficients 3005
+canonical orbits 11025
+recomputed all 2969 descents by signed divisors
+nonempty 10051
+cyclic group 3 independent 10051 linked 10051
+cyclic group 7 independent 1230 linked 643
+cyclic group 11 independent 1230 linked 223
+cyclic group 19 independent 1230 linked 47
+cyclic group 23 independent 138 linked 4
+remaining [((13, 2), (3145, 185), (40885, 370)), ((34, 34), (222, 2), (1887, 17)), ((323, 34),), ((35815, 145), (40885, 370), (346579, 2146))]
+direct residue products 3 remaining 32
+direct residue products 7 remaining 0
+AUDIT OK

@@ -1,0 +1,14 @@
+m 665 counts [512, 64, 64, 16, 8, 8] classes [(5, 14, 19, -1), (5, -14, -1, 19), (1, 1330, 1, 1), (1, -1330, 1, 1), (7, 38, 5, 1), (7, 2, 95, -1), (7, -38, 1, 5), (7, -2, -1, 95)]
+m 1615 counts [512, 64, 64, 16, 4, 4] classes [(1, 3230, 1, 1), (1, -3230, 1, 1), (1, 170, 19, -1), (1, -170, -1, 19)]
+odd unit tests 258
+base local examples at all 66 primes <=320, including bad primes and 2
+rational edge 119 (56644, -57120) denominator 676
+rational edge 1330 (63680400, 12822530) denominator 48841
+rational edge 3230 (63473763600, 2697168221230) denominator 835267801
+sign table 665 row=q, column=ell ABCD [[2, 0, 1, 1], [0, 2, 1, 1], [1, 1, 2, 0], [1, 1, 0, 2]]
+sign table 1615 row=q, column=ell ABCD [[2, 0, 1, 1], [0, 2, 1, 1], [1, 1, 2, 0], [1, 1, 0, 2]]
+family instance (5, 7, 17, 19) () () K 119 1330 3230
+family instance (389, 367, 617, 859) () () K 226439 245266834 412342334
+family instance (5, 7, 17, 19) (71, 431) (479, 839) K 3641519 534501730 39722412353630
+triangle with common nonsquare d 2329 k [1, 959, 3097570] K 119 1330 26030
+FAMILY OK
