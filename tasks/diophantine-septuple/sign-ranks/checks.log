@@ -1,0 +1,165 @@
+RUN rank/joint_rank.py
+delta cases no_low one_low min_face max_face relaxed
+0 524 194 192 28 35 192
+1 524 224 226 34 39 222
+3 520 224 240 35 40 222
+8 4108 242 240 37 43 240
+PASS rank/joint_rank.py
+RUN audit.py
+delta | relaxed sum | no low | one low | min of largest
+0 192 194 192 35
+1 222 224 226 39
+3 222 224 240 40
+8 240 242 240 43
+PASS audit.py
+RUN rank/check_points.py
+quartic faces 72 half doublings 216 paired characters 648
+partial configuration at indices 3 and 5 verified
+PASS rank/check_points.py
+RUN rank/check_face.py
+descent [(26, 23, 1), (24, 21, 1), (22, 19, 1)]
+direct correction controls 968
+active prime counts [(3, 3), (5, 2), (11, 2), (13, 2), (17, 2), (31, 2), (43, 2), (53, 2), (397, 2)]
+initial correction vectors 768
+prime 29 N (40, 24, 32) W (6, 23, 9) h (4, 13, 19)
+T residues, images, surviving vectors (841, 29, 20)
+base vector forces T = 0 mod 29^2, derivatives (27, 28)
+prime 61 N (56, 64, 64) W (1, 19, 49) h (1, 32, 22)
+T residues, images, surviving vectors (3752, 92, 1)
+Only the base correction vector remains.
+PASS rank/check_face.py
+RUN signs/pairs.py
+positive lifts at 7 (1, 0) [(1, 0), (5, 2), (5, 5)]
+positive lifts at 7 (0, 1) [(0, 6), (1, 0), (5, 2)]
+positive lifts at 7 (0, -1) [(0, 1), (1, 0), (5, 5)]
+signed triple (0, -1) (0, 1) (1, 0) 28 all negative
+signed triple (1, 0) (0, 1) (0, 1) 28 all negative
+rational solution control, sqrt(D) mod 7 2 signs 1 1 1
+rational solution control, sqrt(D) mod 7 5 signs 1 -1 -1
+2-adic parameter for first pair 6 (86569, 2080) 16241604
+all 48 second labels at 7
+all 120 second labels at 11
+all 360 second labels at 19
+all 528 second labels at 23
+family base (1089, 53900) (85377600, -147070451) (7834121102500, -4762012361139) norm 28919052139103401
+all 48 second labels at 7
+all 360 second labels at 19
+all 528 second labels at 23
+Finite checks passed. The unbounded arguments are in sign-ranks.pdf.
+PASS signs/pairs.py
+RUN signs/triples.py
+index 0 positive directions [0, 3, 5] [1, 4, 7]
+index 1 positive directions [0, 7] [3, 4]
+index 2 positive directions [2, 4, 7] [0, 3, 6]
+index 3 positive directions [6, 7] [2, 3]
+index 4 positive directions [1, 3, 6] [2, 5, 7]
+index 5 positive directions [5, 6] [1, 2]
+index 6 positive directions [0, 2, 5] [1, 4, 6]
+index 7 positive directions [4, 5] [0, 1]
+checked conic vectors 1152
+checked signed complete graphs up to five vertices 6504
+example A
+norms [1, 2, 61441, 55402] dyadic cases [(0, 0, 0, 0), (0, 1, 0, 0)] excluded by 61441
+edge 1 0 h (1, 1) T (1, 0, -1) directions [0, 7]
+edge 2 0 h (225, -104) T (1, 0, -15) directions [0, 7]
+edge 3 0 h (81, -221) T (1, 0, -9) directions [0, 1]
+edge 1 2 h (121, 329) T (1, 0, -11) directions [0, 3, 5]
+edge 1 3 h (-140, 302) T (5, -12, -230) directions [2, 4, 7]
+edge 2 3 h (41209, 41301) T (1, 0, -203) directions [0, 3, 6]
+omit None solutions up to common translation 0
+omit 0 solutions up to common translation 0
+omit 1 solutions up to common translation 2
+omit 2 solutions up to common translation 2
+omit 3 solutions up to common translation 2
+local finite checks at odd primes {'frames': 220, 'varying_x': 82, 'special': 2}
+example B
+norms [1, 2, 3808177, 35160266] dyadic cases [(0, 0, 0, 0), (0, 1, 0, 0)] excluded by 3808177
+edge 1 0 h (1, 1) T (1, 0, -1) directions [0, 7]
+edge 2 0 h (1849, -624) T (1, 0, -43) directions [0, 1]
+edge 3 0 h (5929, -85) T (1, 0, -77) directions [0, 2, 5]
+edge 1 2 h (1225, 2473) T (1, 0, -35) directions [0, 3, 6]
+edge 1 3 h (5844, 6014) T (5, -12, -162) directions [6, 7]
+edge 2 3 h (11015761, -3542531) T (1, 0, -3319) directions [0, 7]
+omit None solutions up to common translation 0
+omit 0 solutions up to common translation 2
+omit 1 solutions up to common translation 2
+omit 2 solutions up to common translation 2
+omit 3 solutions up to common translation 2
+local finite checks at odd primes {'frames': 224, 'varying_x': 80, 'special': 1}
+Finite checks passed. Unbounded proofs and assumptions are in sign-ranks.pdf.
+PASS signs/triples.py
+RUN geometry/check.py
+Vandermonde constant and shared-origin costs verified
+z 0 verified K 36623000000000000 L 1700100000000000000
+z 1 verified K 11372000000000 L 319620000000000
+z 2 verified K 125460000000 L 19928000000000
+z 3 verified K 17720000000 L 47257000000000
+n 7 verified angular constant 600000000000000000000
+n 8 verified angular constant 2000000000000000000000000000000000
+PASS geometry/check.py
+RUN cycles/cycles_rank.py
+finite 7 3 141 size 128 ['f']
+finite 7 4 181 size 64 ['f']
+finite 13 2 202 size 32 ['f']
+finite 31 2 37 size 16 ['g']
+finite 31 4 213 size 8 ['h']
+dual at 0 1 1 1
+dual at 1/3 4/3 64/243 64/3
+survivors [0, 5, 105, 108, 152, 157, 241, 244]
+0 []
+5 ['-1', '3']
+105 ['-1', 't', 't+1', '3t-1']
+108 ['3', 't', 't+1', '3t-1']
+152 ['t', 't-1', '3t+1']
+157 ['-1', '3', 't', 't-1', '3t+1']
+241 ['-1', 't-1', 't+1', '3t-1', '3t+1']
+244 ['3', 't-1', 't+1', '3t-1', '3t+1']
+at r 1/9 A 204049/900 sections [(Fraction(640, 3), Fraction(-40768, 9)), (Fraction(1152, 25), Fraction(103488, 125)), (Fraction(-45, 4), Fraction(-147, 4))]
+good reduction 11 has order 16
+class at 11 0 (1, 1, 1, 1)
+class at 11 6 (1, 0, 1, 0)
+class at 13 0 (0, 1, 1, 0)
+class at 13 3 (1, 1, 1, 0)
+reduction 17 24 [(15, 4), (15, 13), (15, 4)] survivors 9
+reduction 19 24 [(11, 11), None, (11, 11)] survivors 3
+good reduction 23 has order 28
+reduction 37 48 [(3, 21), (3, 16), (3, 16)] survivors 1
+PASS cycles/cycles_rank.py
+RUN cycles/cycles_witness.py
+r A B E(X,y) 1/9 -60/37 37/6 -11552/845 -15030064/164775
+six -30/37 37/40 1209/1480 -315/296 88/185 -219336/222605
+1 2 1/2
+1 3 43/74
+1 4 101/74
+1 5 29/37
+1 6 283/211
+2 3 53/40
+2 4 1/8
+2 5 6/5
+2 6 314/1055
+3 4 107/296
+3 5 218/185
+3 6 466/1055
+4 5 26/37
+4 6 302/211
+5 6 769/1055
+R3 R4 R5 [['345'], ['1234', '1235', '1245'], []] Gibbs, no order-three triple
+two sixth roots and C_3748 example verified
+PASS cycles/cycles_witness.py
+RUN cycles/cycles_id.py
+three sections, divisors, cubic roots verified
+last three radicands residual -(8*T - 9*Z + w)*(-3*Z*w**2 + 12*Z + w**3 - 36*w)
+all 15 squares, R4 cycle, Gibbs P6 verified
+quartic and inverse reconstruction verified
+degree-one rigidity verified
+inverse alternatives and positive leading coefficient verified
+regenerated R120 F1 line SHA-256 e424e44cd03c0bbcbd44b8d17237cd8ba15a3010efd8b3aace24a13c7414a83b
+R120 chart and sixth entry verified
+sixth-entry leading coefficient verified
+PASS cycles/cycles_id.py
+RUN cycles/tangent.py
+F mod 5 8
+F mod 7 8
+polynomial checks OK
+PASS cycles/tangent.py
+Certificates passed. The proofs and search limits are in sign-ranks.pdf.

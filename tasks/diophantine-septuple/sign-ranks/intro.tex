@@ -1,0 +1,74 @@
+\section{The question and the results}\label{intro}
+
+A rational Diophantine tuple consists of distinct nonzero rationals
+such that $1+xy$ is a rational square for every pair of different
+entries. The square zero is allowed. The question is whether seven
+entries are possible \cite{Epoch}. Infinitely many sextuples are
+known \cite{DKMS}. The difficulty in adding a seventh entry is that
+all the square conditions must hold at the same time. This paper
+studies that compatibility in three settings.
+
+\paragraph{A sufficient construction.}
+Call four positive rationals $u,v,w,z$ a cube if their product is
+one and for every singleton or pair product $r$ one has $r\ne1$
+and $(1+r^2)/2$ a rational square. Equivalently the seven nonempty
+subset products of $u,v,w$ satisfy this test, by inversion. In the
+slope coordinates of \cite{R192}, as used in \cite[Section 8]{R295},
+put $a=uv$ and
+\[
+  \phi(m)=\frac{a^2-m^2}{a(1+m^2)},\qquad
+  m\in\{1,u,v,1/w,1/z\}.
+\]
+Adjoin $a,-1/a$ to these five values. The cross-products work since
+\[
+ \begin{aligned}
+ 1+a\phi(m)&=\frac{1+a^2}{1+m^2},&
+ 1-\phi(m)/a&=\left(\frac ma\right)^2\frac{1+a^2}{1+m^2},\\
+ 1+\phi(m)\phi(n)&=\frac{(1+a^2)(1+(mn/a)^2)}
+                              {(1+m^2)(1+n^2)} .
+ \end{aligned}
+\]
+For distinct arguments $m,n$ the value $mn/a$ also passes the
+square test. The only positive square passing it is 1, as recalled
+in Section~\ref{rk:section}. Thus no two singleton values coincide,
+and none are reciprocal. All five arguments are distinct and avoid
+$a$, and $\phi$ decreases strictly between $a$ and $-1/a$.
+This would give a septuple, including one zero edge. We do not
+assume that every septuple comes from a cube.
+
+For each of the six pairs of singleton positions one obtains a
+genus-17 curve. Appendix C4 of \cite{R217} gives a lower bound of
+154 for the sum of the six Jacobian ranks. Theorem~\ref{rk:main}
+raises this to 192. The key is to compare halves on two different
+cubics through inversion of their scales. The resulting characters
+are simultaneous constraints on the same six cancellation classes.
+They admit an exhaustive calculation over small binary vector spaces
+with no height cutoff. Section~\ref{rk:fixed} separately excludes
+the face $1081/119,289/23$ by a common height calculation.
+
+\paragraph{Conditions on unrestricted tuples.}
+Theorem~\ref{sg:conic} attaches a positive squareclass to each
+edge of a tuple with prescribed values of $1+x_i^2$ modulo fourth powers.
+It extends the use of rotations in \cite{R295} and the simultaneous
+descent on square products of norms in \cite{Joint}. The real choice of
+half-angles ties together all incident edges. With a support condition
+at 7, four vertices always suffice to witness a sign inconsistency.
+Sections~\ref{sg:section} and~\ref{pr:section} give explicit failures
+of rational compatibility, including a family for which the second
+norm has unbounded prime support. Independently of these classes,
+Section~\ref{geo:section} gives determinant and size inequalities.
+For example, for $0<x_1<\cdots<x_7$ and $B$ the product of the
+reduced denominators, $B x_7>168000000000\,x_1^{15}$.
+
+\paragraph{A family of six entries.}
+A triangle of regular quadruples leads to an elliptic fibration in
+\cite[Section 6]{R120}. The calculation there concerns individual
+fibres. In Section~\ref{cy:surface} we determine the generic
+Mordell--Weil rank by proving matching lower and upper bounds,
+and describe which sextuples the parametrization covers. This
+provides a supply of exact test cases. The extension searches in
+Section~\ref{cy:search} concern finite subsets.
+
+Notation is local to each section. All ranks are over $\Q$ unless
+a function field is specified. We use the usual elliptic curve
+group law, reduction, formal group and descent facts \cite{Silverman}.

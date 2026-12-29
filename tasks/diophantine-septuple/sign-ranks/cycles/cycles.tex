@@ -1,0 +1,591 @@
+\section{The Gibbs surface over a triangle of regular quadruples}\label{cy:surface}
+
+For a list of at most six entries write $s_j$ for its elementary symmetric
+functions, taking $s_j=0$ beyond the length of the list. We use Gibbs's
+polynomial \cite{Gibbs}
+\[
+ P_6=(s_1-s_5)^2-4(1+s_6)(1+s_2+s_4+s_6).
+\]
+On lists of lengths three, four and five its vanishing is the usual
+regularity condition. For example, on $a,b,x,y$ it reads
+$(a+b-x-y)^2=4(1+ab)(1+xy)$. We call a Diophantine sextuple with
+$P_6=0$ a Gibbs sextuple.
+
+Consider a pair $a,b$ and three further entries $x_0,x_1,x_2$ such that
+each $\{a,b,x_i,x_j\}$ with $i<j$ is regular. This triangle forces
+$ab=-3/4$ \cite[Lemma 1]{R170}. The resulting quintuple and an elliptic
+fibration for its Gibbs sixth entries appear in
+\cite[Propositions 3 and 4]{R120}. That work reports ranks on individual
+fibres and leaves the generic rank uncomputed. We identify the same
+fibration in different coordinates, prove that its rank over the rational
+function field is three and give a converse covering both sixth roots.
+The triangle here uses regular fourth entries over a pair. The cycles
+of \cite[Section 3]{R236} use sixth entries over a quadruple.
+
+\subsection{The parametrization and its converse}\label{cy:param}
+
+Use the functions
+\[
+ G(u)=u-3/u,\qquad e_T(u)=\frac{8(T-u)}{u^2+12},
+ \qquad \rho(r)=\frac{r+1}{1-3r}.
+\]
+Take $r\in\Q\setminus\{0,\pm1,\pm1/3\}$ and put
+\[
+ C=\frac{9r(r^2-1)}{9r^2-1},\quad Z=G(C),\quad R=3(C+3/C),
+ \quad w_i=G(3\rho^i(r))\quad (0\le i<3).
+\]
+
+\begin{theorem}\label{cy:cover}
+Let $A,B\in\Q^\times$ satisfy
+\[
+ T=G(A),\qquad V=4T-3Z=G(B).
+\]
+Put
+\[
+ a=A/2,\quad b=-3/(2A),\quad x_i=e_T(w_i),\quad d=e_T(V).
+\]
+Whenever these six entries are distinct and nonzero, they form a
+Gibbs sextuple with the indicated triangle and with regular triple
+$\{x_0,x_1,x_2\}$. Conversely every rational Gibbs sextuple with such a marked triangle
+arises this way, allowing an interchange of $x_1,x_2$.
+\end{theorem}
+
+\begin{proof}
+The transformation $\rho$ has order three and preserves $C$. Substitution
+gives
+\[
+ F(w)=\prod_{i=0}^2(w-w_i)=w^3-3Zw^2-36w+12Z,
+ \qquad \operatorname{disc} F=1296(Z^2+12)^2.
+\]
+Thus the $w_i$ are distinct. For $u=w_i$ or $V$, the number $u^2+12$
+is a square since $G(s)^2+12=(s+3/s)^2$. We have $1+ab=1/4$ and
+\[
+ 1+a e_T(u)=\frac{(u-2A)^2}{u^2+12},\qquad
+ 1+b e_T(u)=\frac{(u+6/A)^2}{u^2+12}.
+\]
+Multiplying the three factors $(w_i^2+12)X-8(T-w_i)$ and dividing by
+their leading coefficient $2304(Z^2+12)$ gives
+\[
+ \prod_{i=0}^2(X-x_i)=X^3-TX^2+(T^2/4-1)X-L,
+ \qquad L=\frac{2F(T)}{9(Z^2+12)}.
+\]
+In particular $1+x_i x_j=(x_k-T/2)^2$ for distinct $i,j,k$, proving
+both regularity assertions since $a+b=T/2$. For the remaining three
+pairs use
+\[
+ \begin{aligned}
+ &(w^2+12)(V^2+12)+64(T-w)(T-V)\\
+ &\qquad =[w^2+(4T-6Z)w-12]^2-(8T-9Z+w)F(w).
+ \end{aligned}
+\]
+To check $P_6=0$, take the coefficients of
+\[
+ (1+TX/2-3X^2/4)
+ (1+TX+(T^2/4-1)X^2+LX^3)(1+dX).
+\]
+Substitution of $L$ and $d=8(T-V)/(V^2+12)$ gives zero identically
+for $V=4T-3Z$, independently of the square condition on $V^2+12$.
+
+For the converse, the two other cycle entries are the distinct regular
+fourths over $a,b,x_i$. Their sum is $2(a+b)+2(1+2ab)x_i$. Comparing
+the three sums gives $ab=-3/4$, so $A=2a$ and $T=2(a+b)=G(A)$.
+Their squared difference is $16(1+ab)(1+ax_i)(1+bx_i)$, which is
+nonzero. Choose signs of $p,s$ with $p^2=1+ax_0$ and $s^2=1+bx_0$.
+Since $s^2\ne p^2$, put
+\[
+ v=\frac{2(A+3/A)}{s-p},\qquad w=2A+pv.
+\]
+Then $sv=w+6/A$ and $3p^2+A^2s^2=A^2+3$ yields $v^2=w^2+12$.
+It follows that $x_0=e_T(w)$. The two relative signs give distinct
+$w$ since $ps\ne0$. They give the two roots of
+\[
+ x_0 w^2+8w+12x_0-8T=0,
+ \qquad w\longmapsto \frac{Tw+12}{w-T}
+\]
+where the displayed involution interchanges the roots. In particular
+$w\ne T$. If $w=\pm2$, then $x_0=T/2\mp1$, making zero a regular
+fourth over $a,b,x_0$, an impossibility. Thus $r=(w+v)/6$ satisfies the
+stated exclusions and $G(3r)=w$. For each choice the formulas recover
+the two original regular fourths. Indeed they solve that quadratic
+and their sum is $T-x_0$, so multiplicities agree.
+
+Both choices now give candidates $e_T(4T-3Z)$, using
+$Z=w(w^2-36)/(3(w^2-4))$. To see why these exhaust the roots even at
+a coincidence, put $t=T/2$ and $L=x_0x_1x_2$. The leading coefficient
+of the Gibbs equation in the sixth entry, multiplied by $16$, is
+\[
+ (16t^2+12)L^2+(24t^3+16t)L+(3t^2+1)^2.
+\]
+It is positive since its discriminant in $L$ is $-48(t^2+1)^2$.
+Both candidates solve the equation by the polynomial identity above.
+They are distinct as rational functions of $A,w$. For instance
+$A=-60/37$, $w=-26/3$ gives $-219336/222605$, while the other root
+$w=-454/403$ gives $-9521123812200/19365938833201$. Hence the
+factorization as the leading coefficient times the two monic linear
+factors is an identity of rational functions. All denominators in that
+identity remain nonzero at the allowed inputs. The actual $d$ is
+therefore one of the two candidates. For that choice at least one of
+$V-2A,V+6/A$ is nonzero. The square tests with $a,b$ force $V^2+12$
+to be a square, equivalently $V=G(B)$ with $B\in\Q^\times$.
+\end{proof}
+
+\subsection{A Weierstrass model and the earlier quartic}\label{cy:model}
+
+Set $H=4A-B$, $q=H-3Z$ and $W=2H-3Z$. Clearing the equation
+$4G(A)-G(B)=3Z$ gives
+\[
+ 4qA^2-(Hq+45)A+12H=0.
+\]
+The discriminant is $(Hq-27)(Hq-75)$. Since $R^2=9Z^2+108$, setting
+$Y=4(8qA-Hq-45)$ yields
+\[
+ Y^2=(W^2-R^2)(W^2-R^2-192).
+\]
+The substitutions $X=-48(W+R)/(W-R)$, $y=48RY/(W-R)^2$ give
+\[
+ E_r\colon\quad y^2=X(X^2+(R^2+96)X+2304).
+\]
+The inverse on the open chart is
+\[
+ \begin{aligned}
+ W&=R(X-48)/(X+48), & Y&=y(W-R)^2/(48R),\\
+ H&=(W+3Z)/2, & A&=(Hq+45+Y/4)/(8q),\qquad B=4A-H.
+ \end{aligned}
+\]
+If $q=0$, use $A=4H/15$ and the sign $Y=-180$ forced by the forward
+map. If $W=R$, then $H=3C$, $q=9/C$ and the repeated root is $A=C$,
+giving $d=0$. Each fixed allowed $r$ gives a nonsingular curve since
+$(R^2+96)^2-4\cdot2304=R^2(R^2+192)>0$.
+
+To compare with \cite[Sections 3 and 6]{R120}, take its variables $k,t$
+and put $r=1/t$, $A=-k$, $N=t(t^2-1)(t^2-9)$. The two entries there
+called $d,d'$ are $b,a$. Its regular triple agrees up to permutation
+with our $x_i$, by substitution in its chart. Its quartic $F_1$ and
+sixth root $e_1$ satisfy
+\[
+ \begin{aligned}
+ F_1(k,t)&=(kN)^2(V^2+12),\\
+ F_1(k,t)e_1&=-8kN\big(3k(1-t^2)+t^3-9t\big)
+                  \big(kt^3-9kt+9t^2-9\big)\\
+             &=F_1(k,t)e_T(V).
+ \end{aligned}
+\]
+The signed square root of $V^2+12$ is $2B-V$. Thus the quartic and
+$E_r$ are birational over the identified base fields. Both have rational
+points, so the same rank computation applies to their Jacobians.
+As a further comparison, $r=1/2$, $A=-48/241$, $B=964/15$ gives the
+$t=2$ example of $C_{3748}$ in \cite[Appendix A]{R200}, displayed in
+\cite[Section 1]{R226}.
+
+\subsection{The generic rank}\label{cy:ranksec}
+
+\begin{theorem}\label{cy:rank}
+Over $K=\Q(r)$ the curve $E_r$ has rank exactly three and cyclic
+torsion of order four generated by $S=(-48,48R)$. The three sections $Q_i=Q(\rho^i(r))$, $0\le i<3$, where
+\[
+ Q(t)=\left(\frac{3(t^2-1)(9t^2-1)}{t^2},
+       \frac{6(3t^2-1)(3t^2+1)^2}{t^3}\right),
+\]
+generate a subgroup of finite index prime to six modulo torsion.
+\end{theorem}
+
+\begin{proof}
+Substitution verifies the three sections and the section
+$S=(-48,48R)$ with $2S=(0,0)$. We first prove independence by a single
+specialization. At $r=1/9$ the coefficient of $X^2$ is $204049/900$,
+and the three points in order are
+\[
+ (640/3,-40768/9),\quad (1152/25,103488/125),\quad
+ (-45/4,-147/4).
+\]
+The following computations use good reduction. In each row
+$n=\#E_{1/9}(\F_p)$, and the final column lists the three multiples
+by $n/3$ in terms of the indicated point $P$ of order three.
+\[
+ \begin{array}{c|c|c|c}
+ p&n&P&([n/3]Q_i)_{i=0}^2\\ \hline
+ 17&24&(15,4)&(P,-P,P)\\
+ 19&24&(11,11)&(P,O,P)\\
+ 37&48&(3,21)&(P,-P,-P)
+ \end{array}
+\]
+Good reduction at $11$ and $23$ gives orders $16$ and $28$.
+Injection on torsion of order prime to the residue characteristic
+bounds the specialized torsion order by four. Indeed each of the
+primes $11,23$ is excluded by the other count. Specialization at the
+good place $r=1/9$ itself injects on all torsion since the residue
+characteristic is zero. This proves the torsion assertion.
+
+The three coefficient rows are independent over $\F_3$. A combination
+lying in $3E_r(K)$ specializes to a triple multiple, which is killed
+in each row after multiplication by $n/3$. Thus all three coefficients
+are divisible by three. Since the torsion subgroup is contained in
+$3E_r(K)$, this proves independence modulo torsion and will give the
+index assertion at three.
+
+For the upper bound we give the descent details. For
+$E\colon y^2=x(x^2+\alpha x+\beta)$ put
+\[
+ E'\colon y^2=x(x^2-2\alpha x+\alpha^2-4\beta).
+\]
+The standard two-isogeny descent \cite[Chapter X]{Silverman}
+uses on each curve the class of $x$ modulo squares, assigning $1$ to
+$O$ and the class of the linear coefficient to $(0,0)$. These are
+homomorphisms by the chord law. For clarity, the isogeny $\phi$ to
+$E'$ has abscissa $x+\alpha+\beta/x=y^2/x^2$ and ordinate
+$y(1-\beta/x^2)$. The reverse isogeny $\psi$ uses the analogous map
+on $E'$ followed by division of the coordinates by $4,8$. Their
+composition is doubling. The kernel of each square-class map is
+the image of the incoming isogeny. Indeed a nonzero square abscissa
+$X$ on $E'$ makes the quadratic for its preimage have discriminant
+$Y^2/X$, and $y=\pm x\sqrt X$ gives a lift with the required sign.
+The point $(0,0)$ lifts precisely when $\alpha^2-4\beta$ is square.
+The reverse argument is identical after scaling.
+
+If the image dimensions over $\F_2$ are $d,d'$, then
+\[
+ [E(K):2E(K)]=
+ \frac{2^{d+d'}}{[\ker\psi:\ker\psi\cap\phi E(K)]}.
+\]
+The denominator is $2$ or $1$ according as $\alpha^2-4\beta$ is
+nonsquare or square, while $|E[2](K)|$ is respectively $2$ or $4$.
+Thus the rank is $d+d'-2$ when the group is finitely generated.
+Here the $j$-invariant
+$256(\alpha^2-3\beta)^3/(\beta^2(\alpha^2-4\beta))$
+is nonconstant, so the trace is trivial and finite generation follows
+from Lang--Néron \cite{LangNeron}.
+
+Write
+\[
+ \begin{aligned}
+ D&=r(r^2-1)(9r^2-1),& f&=3r^2+1,\\
+ g&=3r^6+75r^4-15r^2+1,& h&=243r^6-405r^4+225r^2+1 .
+ \end{aligned}
+\]
+We have $R=f^3/D$ and $f^6+192D^2=gh$. The polynomials $f,g,h$ are
+irreducible. For $g,h$ the cubics in $r^2$ have no rational roots by
+the rational root test. The norm of a root is negative, so it cannot
+be a square in its cubic field.
+
+Scale the abscissae by $D^2$ and the ordinates by $D^3$. The linear
+coefficients of the two models over $\Z[r]$ are $2304D^4$ and $f^6gh$.
+At any irreducible of this unique factorization domain away from the
+linear coefficient an abscissa has even valuation. At a pole the
+cubic term dominates and at a zero the linear term dominates. This
+also treats constant primes. Thus the first image is supported on
+\[
+ -1,\ 2,\ 3,\ r,\ r-1,\ r+1,\ 3r-1,\ 3r+1.
+\]
+At each of $f,g,h$ a representative formed from these generators must
+reduce to a square in the residue field. To see this, return to the
+unscaled model, where $\beta=2304$ is square. A pole or zero of the
+abscissa leaves a square leading unit by the same dominant-term
+argument. For units at $f$ the reduction is $y^2=x(x+48)^2$,
+whose double root $-48=(12r)^2$ is square. At $g$ or $h$ the
+reduction is $y^2=x(x-48)^2$. Its double root cannot lift since
+$(x-48)^2+(R^2+192)x$ would have valuation one.
+
+At the following simple roots modulo $p$, Hensel lifting embeds the
+corresponding residue field of $K$ into $\Q_p$. The eight generators
+are units there. In column $m$ put bit $j$ equal to one for a
+nonsquare reduction of generator $j$, numbering from zero in the
+order above with bit zero least significant. A surviving exponent
+vector must have even dot product with this row.
+\[
+ \begin{array}{c|r|r|r|r}
+ \text{factor}&p&r\bmod p&m&\text{classes left}\\ \hline
+ f&7&3&141&128\\
+ f&7&4&181&64\\
+ f&13&2&202&32\\
+ g&31&2&37&16\\
+ h&31&4&213&8
+ \end{array}
+\]
+Consequently $d\le3$.
+
+The second image is supported on $-1,f,g,h$. At $r=0,1/3$ the scaled
+dual curve reduces to $y^2=x(x-f^6)^2$. The double root is square,
+so a square residue is necessary as before. At $0$ all three factors
+are $1$, excluding the minus sign. At $1/3$ their values are
+$4/3,64/243,64/3$, all of class $3$. Hence an even number of factors
+must occur and $d'\le2$. This gives the upper bound $3$.
+
+It remains to check the index at two. At $r=1/9$ let $e$ be a root of
+the reduced cubic modulo a good prime $p$. Shifting $e$ to zero gives
+the same square-class homomorphism, now on the reduced group. Record
+a one for nonsquare $X-e$ and zero for square, in order
+$Q_0,Q_1,Q_2,S$. None of these differences vanishes in the tests
+\[
+ \begin{array}{c|c|c}
+ p&e&\text{row}\\ \hline
+ 11&0&(1,1,1,1)\\
+ 11&6&(1,0,1,0)\\
+ 13&0&(0,1,1,0)\\
+ 13&3&(1,1,1,0)
+ \end{array}
+\]
+The rows are independent over $\F_2$, so the four points span
+$E_r(K)/2E_r(K)$, of dimension four. Together with the three
+independent classes modulo three this proves the index assertion.
+\end{proof}
+
+\subsection{Density and the regularity profile}\label{cy:densitysec}
+
+On a triple $\{a,b,c\}$ the distinguished point is the point at $X=1$
+on $Y^2=(X+ab)(X+ac)(X+bc)$, with either sign of $Y$. When
+$u=1+ab$, $v=1+ac$, $w=1+bc$ are nonzero, triple contact of the
+tangent gives the order-three criterion
+\[
+ (uv+uw+vw)^2=4uvw(u+v+w).
+\]
+
+\begin{theorem}\label{cy:dense}
+The family has a two-dimensional image closure in ordered sextuple
+coordinates. Its rational Gibbs sextuples with exactly one regular
+triple, exactly three regular quadruples, no regular quintuple, no
+vanishing pair test and no triple with distinguished point of order
+three are Zariski dense in that closure. There are infinitely many
+such sextuples already at $r=1/9$.
+\end{theorem}
+
+\begin{proof}
+Use the irreducible elliptic surface with generic fibre $E_r$.
+The stated conditions, beyond the identities of Theorem~\ref{cy:cover},
+exclude finitely many polynomial equalities on the open chart.
+A witness at $r=1/9$, $A=-60/37$, $B=37/6$ is
+\[
+ \left(-\frac{30}{37},\frac{37}{40},\frac{1209}{1480},
+ -\frac{315}{296},\frac{88}{185},-\frac{219336}{222605}\right).
+\]
+Direct substitution gives the regular subsets with index sets
+$345$, $1234$, $1235$, $1245$ and none of size five. All fifteen
+pair tests are nonzero and all twenty order-three tests fail. The
+script \texttt{cycles\_witness.py} checks these conditions.
+
+Multiples of a nontorsion section give infinitely many distinct
+curves on the surface, each with dense rational points, so their
+union is dense. The map to ordered sextuples has finite fibres on
+the open chart. Indeed $a$ fixes $A,T$, the quadratic in the proof
+of Theorem~\ref{cy:cover} gives at most two $w_0$, and $G(3r)=w_0$
+gives at most two $r$ for each. Finally $G(B)=4T-3Z$ gives at most
+two $B$. Hence the image closure has dimension two. The witness
+shows that the desired open set meets the fibre at $1/9$, and this
+fibre has positive rank by the independence computation. Infinitely
+many rational points survive on it, even after identifying
+permutations and global sign.
+\end{proof}
+
+\subsection{Uniqueness for fractional linear functions}\label{cy:rigiditysec}
+
+The simple expression $4T-3Z$ suggests looking for another sixth root
+in the same form. In the following test the variable is $T$ over
+$\Q$, before imposing either of the two square conditions on $T$.
+
+\begin{theorem}\label{cy:rigidity}
+Fix an allowed $r$. Suppose $P,Q\in\Q[T]$ are relatively prime,
+of degree at most one, with $P/Q$ nonconstant. If for every $w=w_i$
+the expression
+\[
+ (w^2+12)(P^2+12Q^2)+64(T-w)(TQ-P)Q
+\]
+is a square in $\Q(T)$, then $P/Q=4T-3Z$.
+\end{theorem}
+
+\begin{proof}
+A polynomial square in $\Q(T)$ has a polynomial square root. In the
+affine case scale to $P=aT+b$, $Q=1$. The discriminant in $T$ must
+vanish at all three $w_i$. Reduce $-1/16$ times that discriminant
+modulo $F(w)$, writing the result $jw^2+kw+l$. All three coefficients
+vanish. Expansion gives $j+l/4=32(a-4)^2$ and, at $a=4$,
+$k=1536(b+3Z)$. This gives the asserted function, which works by
+the last three square identities in Theorem~\ref{cy:cover}.
+
+Otherwise scale to $Q=T+c$, $P=aT+b$. Write the polynomial as
+$64T^4+c_3T^3+c_2T^2+c_1T+c_0$. Its square root up to sign must be
+$8T^2+eT+t$ with $e=c_3/16$, $t=(c_2-e^2)/16$. The remainder of
+$c_1-2et$ modulo $F(w)$ is $uw^2+vw+z$, where
+$u+z/4=32(a+c)$ and $v=32(a^2+b)$. Vanishing gives $b=ac$, a
+contradiction.
+\end{proof}
+
+This argument requires identities over $\Q(T)$. It leaves open
+special values, functions on the elliptic curve and arbitrary
+extensions of the sextuple.
+
+\subsection{A torsion restriction for tangent triples}\label{cy:tangentsec}
+
+We next treat a different way to obtain several entries over a triple,
+by successive translations on its induced curve. The relation
+$b+c=a(1-bc)$ occurs when $c=(a-b)/(1+ab)$.
+The diagonal square class $-2$ is known on the proportional locus
+of \cite[Proposition 2.2(3)]{R238}. The following argument starts
+from the relation on the three entries, identifies the possible
+two-torsion root and proves the diagonal obstruction directly.
+
+\begin{theorem}\label{cy:tangent}
+Let $\{a,b,c\}$ be a rational Diophantine triple with $b+c=a(1-bc)$.
+On $Y^2=(X+ab)(X+ac)(X+bc)$ let $S$ be the distinguished point.
+It cannot have order three. If it has order four, then $2S=(-bc,0)$.
+For $Q$ on this curve over $\Q$, suppose all $Q+jS$, $0\le j<4$,
+are finite and all $x_j=X(Q+jS)/(abc)$ pass the three square tests
+with $a,b,c$. Then, in the order-four case,
+\[
+ (1+x_0x_2)(1+x_1x_3)<0.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $u=a^2$, $v=bc$, $k=1+v$, $h=abc$, $R_0=1+ab$,
+$T_0=1+ac$. Then $R_0T_0=1+u$, $R_0+T_0=2+u(1-v)$.
+When $k=0$ the point has order two. Otherwise $k,R_0,T_0$ are all
+nonzero squares.
+
+For order three, the tangent criterion gives
+\[
+ -u^2v^4+4uv^3+6uv^2+8uv+4u+4v+3=0.
+\]
+Its discriminant in $u$ is $16(v+1)^4(v^2+1)$. Choose the sign of
+$w^2=1+v^2$ so that
+$uv^4=2v^3+3v^2+4v+2+2(v+1)^2w$.
+With $z=v/(w+1)$ we have $v=2z/(1-z^2)$ and $w=(1+z^2)/(1-z^2)$.
+Substitution gives
+\[
+ u=\frac{(1-z)(1+3z)(1+z)^2}{4z^4},\qquad
+ (b-c)^2=\frac{(1-3z)(z^2-2z-1)^2}{4z^4(1+z)}.
+\]
+Since $a(b-c)\ne0$, multiplication shows
+$(1-z^2)(1-9z^2)=d^2\ne0$. Thus $(9z^2,9zd)$ is a rational point
+with nonzero ordinate on $F_0\colon y^2=x(x-1)(x-9)$.
+
+In fact $F_0(\Q)=F_0[2]$. In the two-isogeny descent of
+Theorem~\ref{cy:rank}, only classes $1,3$ are possible on $F_0$ by
+the real sign and the valuation bound. Class $3$ would give
+$n^2=3m^4-10m^2l^2+3l^4$ with coprime integers $m,l$ by writing
+$x=3m^2/l^2$. Modulo $3$ we obtain $3\mid ml$, making the right
+side $3$ modulo $9$. The companion $y^2=x(x+4)(x+16)$ has at most
+the four classes $\pm1,\pm2$, so the rank is zero. Good reduction
+at $5$ and $7$ gives order $8$ in both cases and excludes odd
+torsion. If a point halves $(e,0)$ for roots $e,f,g$ of the cubic,
+translation by $(e,0)$ negates that point, so
+$(x-e)^2=(e-f)(e-g)$. For $e=1,9$ the right side is nonsquare.
+For $e=0$ the candidates $x=\pm3$ both give negative cubic values.
+This proves the assertion and excludes order three.
+
+If $2S=(-ab,0)$, the same translation test gives
+$(T_0-R_0)(k-R_0)=R_0^2$, or $k(T_0-R_0)=R_0T_0$.
+Squaring yields
+\[
+ u^2v^4-2u^2v^2-4uv^3-8uv^2-4uv-2u-1=0.
+\]
+The discriminant in $u$ is $4(v+1)^4(4v^2+1)$. Choose $w^2=4v^2+1$
+so that $uv^2(v^2-2)=2v(v+1)^2+1+(v+1)^2w$.
+For $z=2v/(w+1)$ we have $v=z/(1-z^2)$ and
+\[
+ u=\frac{(1-z^2)(1+z)^2}{z^2(2z^2-1)},\qquad
+ 1+u=\frac{(z^2-z-1)^2}{z^2(2z^2-1)}.
+\]
+Both $u$ and $1+u$ are nonzero squares. Thus $2z^2-1,z^2,1$
+are three rational squares in arithmetic progression with nonzero
+square difference $1-z^2$.
+
+For completeness, this contradicts Fermat's right-triangle theorem.
+Indeed three such squares $x^2,y^2,z^2$ give legs $z+x,z-x$ and
+hypotenuse $2y$ with square area, taking nonnegative roots. Scale
+to a primitive integer triangle of smallest hypotenuse with square
+area. Its coprime parameters $m>n$ of opposite parity give square
+area $mn(m+n)(m-n)$. All four factors are pairwise coprime, so
+$m=A^2,n=B^2,m+n=C^2,m-n=D^2$. The odd integers $C,D$ give new
+integer legs $(C+D)/2,(C-D)/2$, hypotenuse $A$ and area
+$(B/2)^2$. This gives a smaller triangle, a contradiction.
+Exchanging $b,c$ also excludes $2S=(-ac,0)$.
+
+It remains to consider $2S=(-v,0)$. Translation now gives
+$v^2(1+u)=k^2$, or $h^2=1+2v$. In $U=X+v$ the curve becomes
+\[
+ Y^2=U(U^2+JU+k^2),\qquad J=u(1-v)-2v,\qquad J+2k=k/v^2 .
+\]
+Write $U_j=U(Q+jS)$, with indices modulo four. None of the $U_j$
+equals $0$ or $k$ since the orbit is finite in the affine chart.
+Translation by $2S$ and the two chords from $Q$ to $\pm S$ give
+\[
+ U_{j+2}=\frac{k^2}{U_j},\qquad
+ \frac{(U_1-k)^2}{U_1}=U_1+U_3-2k
+      =\frac{4k(J+2k)U_0}{(U_0-k)^2}.
+\]
+Put $D_j=v(U_j-k)^2/U_j$. These are nonzero squares since
+$U_j/v=1+a x_j$. Substitution gives
+\[
+ h^2(1+x_jx_{j+2})=2k-D_j,\qquad D_0D_1=4k^2 .
+\]
+As $k$ is a nonzero square, $2k$ cannot equal either $D_j$. The
+ratio of the second diagonal test to the first is $-2k/D_0<0$.
+\end{proof}
+
+This excludes the indicated translation construction. No restriction
+on arbitrary seventh entries follows from it.
+
+\subsection{Two bounded extension searches}\label{cy:search}
+
+The first experiment extends the type of check in
+\cite[Section 7]{R120}. We describe the finite sets explicitly because
+the rank calculation does not bound the contribution of special fibres.
+
+For a positive integer $H$, take reduced $0<r<1$ of denominator at most
+$H$, excluding $1/3$. Among
+\[
+ |\rho^i(r)|,\quad 1/(3|\rho^i(r)|),\qquad 0\le i<3,
+\]
+keep $r$ only if it is the least by multiplicative height
+$\max(|\operatorname{num}|,\operatorname{den})$, breaking ties by value.
+For each such $r$, form
+\[
+ n_0 Q_0+n_1 Q_1+n_2 Q_2+jS,\qquad
+ |n_i|\le2,\quad 0\le j<4,
+\]
+where $S=(-48,48R)$ on $E_r$ and the coefficient triple is nonzero
+with first nonzero entry positive. Take both signs of the ordinate in
+the inverse map. Omit infinity, $X=-48$, $q=0$, $AB=0$ and $T=Z$.
+Use each $T$ at most once per $r$ and discard repeated or zero entries.
+
+For $H=50$ the $393$ parameters gave $69\,954$ distinct sextuples,
+checked up to permutation and global sign. We tried both regular
+thirds, fourths and fifths on subsets of sizes two, three and four,
+and the other Gibbs sixth on each five-subset. After discarding zero
+and entries already present, the respective counts with multiplicity
+across subsets were
+\[
+ 1\,888\,758,\quad 1\,888\,758,\quad 1\,888\,758,\quad 419\,724 .
+\]
+No candidate passed five or more of the six new square tests.
+
+For the second experiment $H=12$ gave $3\,738$ sextuples. Mark each
+of their twenty triples $a,b,c$, write $k=abc$, and denote the other
+entries by $z_1,z_2,z_3$. On $Y^2=(X+ab)(X+ac)(X+bc)$ take $P_0=(0,k)$,
+the points $P_i$ at $X=kz_i$ and the distinguished point $S_1$ at $X=1$,
+choosing nonnegative ordinates for the latter four. Use the $240$
+coefficient lists
+\[
+ P=\sum_{i=0}^3 n_i P_i+j S_1,\qquad
+ \sum_{i=0}^3 |n_i|\in\{1,3\},\quad |j|\le2,
+\]
+with first nonzero $n_i$ positive. For each marked triple take the
+distinct finite $X(P)/k$ outside $\{0,a,b,c\}$ as vertices.
+
+Test a vertex pair $x,y$ by requiring $1+xy$ to reduce to a square,
+including zero, at each of the first $24$ usable primes in $[503,1009]$.
+A prime is usable if the three marked entries have distinct nonzero
+finite reductions and the input points and $z_i$ have finite reduction.
+These give good reduction of the induced curve. When a vertex reduces
+to infinity the prime imposes no test on that pair. Distinct reductions
+certify distinct vertices, and all collisions used for deduplication
+or exclusion are resolved by rational arithmetic. The surviving graph
+contains every true edge, which is enough for the negative test.
+
+Across $74\,760$ marked triples, counted with multiplicity, there were
+$13\,356\,835$ retained vertices and $1\,346\,035\,197$ pair comparisons.
+The $11\,017\,588$ surviving edges are provisional. The only triangle
+in each graph was the original $\{z_1,z_2,z_3\}$. In particular no four
+vertices had even five of the six edges. The scripts in
+\texttt{cycles/} regenerate both experiments from the formulas above.
+Neither search covers unrestricted rational points on the induced
+curves or all possible extensions.

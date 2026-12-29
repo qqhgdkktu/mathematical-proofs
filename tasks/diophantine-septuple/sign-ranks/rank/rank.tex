@@ -1,0 +1,788 @@
+\section{Joint rank bounds for six Jacobians}\label{rk:section}
+
+Put $\mathcal S=\{x\in\Q_{>0}:(1+x^2)/2\in\Q^{\times 2}\}$.
+A cube in this section consists of four positive rationals of product
+one such that every singleton and every product of two distinct
+positions belongs to $\mathcal S\setminus\{1\}$. A face is an unordered
+pair of positions. On a given face denote the two singletons by $a,b$,
+the other two by $c,d$, and put $p=ab$. Write $J_{ab}$ for the Jacobian
+of the smooth projective model of
+\[
+  2y_s^2=1+s^2t^2,\qquad s\in F=\{1,a,b,p\}.
+\]
+There are six positions $ab$ for these Jacobians. We count their
+Mordell--Weil ranks over $\Q$ with multiplicities, even when factors
+from different positions are isogenous.
+
+We use additive notation in the $\F_2$-space $W$ of prime parities at
+the odd primes. For $r\in\Q^\times$ let $D(r)$ denote its image in $W$.
+For $r,s\in\Q^\times$ define $G(r,s)$ by the parities of
+\[
+  C(i,j)=\frac{|i|+|j|-|i+j|}{2},
+  \qquad i=v_q(r),\quad j=v_q(s)
+\]
+at odd primes $q$. Equivalently, writing $|r|=A/B$, $|s|=M/N$ in
+lowest terms, $G(r,s)=D(\gcd(A,N)\gcd(B,M))$. Put
+\begin{equation}\label{rk:star}
+ \Delta=D(a)+G(a,b)+G(a,c)+G(a,d).
+\end{equation}
+This class is independent of the chosen singleton $a$. Indeed at a
+prime with orders $i,j,k,l$ of sum zero the right hand side is the
+parity of
+\[
+ \frac{|i|+|j|+|k|+|l|-|i+j|-|i+k|-|i+l|}{2}.
+\]
+The three absolute pair sums are unchanged as a multiset when the
+base position is changed. The displayed integer is zero unless two
+orders are strictly positive and two strictly negative. In that case
+it is the smallest of the four absolute orders. To see this, up to
+permutation and negation the orders have one of the forms
+$(x,y,z,-x-y-z)$ or $(x+y+z,x,-x-y,-x-z)$ with $x,y,z\ge0$.
+
+\begin{theorem}\label{rk:main}
+For every cube,
+\[
+  \sum_{\text{six faces }ab}\operatorname{rk} J_{ab}\ \ge\ 192.
+\]
+Every summand is at least $28$ and some summand is at least $35$.
+The sum is at least $224$ if $\Delta\ne0$, and at least $240$ if
+$\Delta$ lies outside the span of the singleton classes.
+\end{theorem}
+
+The earlier sum bound in \cite[Appendix C4]{R217} is $154$. We use the
+same decomposition and compare the Kummer characters of rational halves
+on two different elliptic factors at a time. The resulting binary
+matrices depend only on $D$ and $G$. No restriction on heights, prime
+support or exponents enters the comparison.
+
+\subsection{The factors and their natural points}\label{rk:factors}
+
+If $x=A/B\in\mathcal S$ in lowest terms, then
+$A^2+B^2=2H^2$ for an integer $H$. Reduction modulo $4$ and $8$ shows
+that $A,B,H$ are odd. Thus $x^2\equiv1\pmod{16}$ and $x\equiv\pm1
+\pmod8$. Also, $\mathcal S$ has no square other than $1$, by the
+rank-zero congruent-number curve for $1$ as in
+\cite[Appendix Z1, \S4]{R217}. Consequently the classes of any three
+singletons are independent. Their seven nonempty subset products are
+the seven labels up to inversion, so none of their classes vanishes.
+In particular all absolute scales on a face are distinct. In computations
+we may sign $a,b,c,d$ independently to make them $1$ modulo $8$. The
+product remains one since it is $\pm1$ and congruent to $1$ modulo $8$.
+Signs do not change $D$, $G$ or the equations with squared scales.
+
+For $r\ne0,\pm1$ let $C_r$ denote the smooth quartic with affine
+equation $y^2=(1+x^2)(1+r^2x^2)$ and origin $(0,1)$, and put
+$R(r)=\operatorname{rk} C_r$. For a triple $T\subset F$ put
+\[
+ E_T:\quad Y^2=\prod_{s\in T}(X+2s^2).
+\]
+The remaining three factors will be denoted by
+\[
+ \begin{aligned}
+  B_{ab}&:\quad y^2=\prod_{s\in F}(x+s^2),\\
+  E_\epsilon&:\quad y^2=x\bigl(x+(1-\epsilon p)^2\bigr)
+                         \bigl(x+(a-\epsilon b)^2\bigr),
+                    \qquad \epsilon=\pm1 .
+ \end{aligned}
+\]
+For a quartic we always mean the rank of its Jacobian. By the
+decomposition in \cite[Appendix C4, \S2]{R217},
+\begin{equation}\label{rk:split}
+ \begin{aligned}
+ \operatorname{rk}J_{ab}
+   ={}&2R(a)+2R(b)+R(p)+R(a/b)\\
+      &+2\sum_{\substack{T\subset F\\ |T|=3}}\operatorname{rk} E_T
+       +\operatorname{rk} B_{ab}
+       +\operatorname{rk} E_++\operatorname{rk} E_- .
+ \end{aligned}
+\end{equation}
+Here $E_+$ and $E_-$ refer to the chosen signed $a,b$. Switching a
+sign can interchange them. For clarity, the four independent sign
+changes of the $y_s$ split the differentials by subsets of $F$.
+The six pairs yield the first line of \eqref{rk:split}.
+Each triple gives a genus-two quotient
+$y^2=2\prod_{s\in T}(1+s^2t^2)$ with elliptic abscissae $2/t^2$
+and $2t^2$. The second triple of scales becomes $p/T=\{p/s:s\in T\}$
+after rescaling. The full subset gives a genus-three quotient
+$y^2=\prod_{s\in F}(1+s^2t^2)$ with abscissae $t^{-2}$ and
+$(t^{-1}\pm pt)^2$ for the last three factors. Their pulled-back
+differentials are proportional to $t\,dt/y$ and $(-1\pm pt^2)\,dt/y$.
+These contributions have total dimension $6+8+3=17$.
+
+For each triple the rows
+\[
+             z\in\{1,p,1/c,1/d\}
+\]
+give points over $X=2z^2$ since $2(z^2+s^2)$ is a square for all
+$s\in F$. For $T=\{1,a,p\}$ one may also take $z=a$, and for
+$T=\{1,b,p\}$ one may take $z=b$. These are the two self-cubics of
+\cite[Appendix C4, \S1]{R217}.
+
+We recall two elementary facts used below. On a split cubic
+$y^2=\prod_i(x-e_i)$ each class $[x-e_i]$ is a homomorphism
+to $\Q^\times/\Q^{\times 2}$ with value $1$ at infinity and
+$\prod_{j\ne i}(e_i-e_j)$ modulo squares at $(e_i,0)$.
+This follows by intersecting with a line and evaluating the resulting
+cubic at $e_i$. We sometimes project these characters to $W$.
+On an integral model $y^2=x^3+Ax^2+Bx+C$ at $2$, the kernel of
+reduction to infinity has formal parameter $u=-x/y$. Inversion sends
+$u$ to $-u$, so the doubling series is $2u+O(u^3)$ with integral
+coefficients. The depth $v_2(u)=-v_2(x)/2>0$ increases by $v_2(m)$
+under multiplication by a nonzero integer $m$. In particular this
+kernel is torsion-free, and the quotient of successive positive depths
+has order two. We use the usual subgroup of points of nonsingular
+reduction, including infinity.
+
+\subsection{A comparison of rational halves}\label{rk:halves}
+
+Choose
+\[
+ R_z(s)^2=2(z^2+s^2),\qquad R_z(s)\equiv2\pmod8,\qquad
+ L_z(s,t)=R_z(s)+R_z(t).
+\]
+The congruence fixes the sign. For $T=\{s,t,r\}$ the three equations
+obtained by permuting the entries of
+\begin{equation}\label{rk:half}
+ X(H_T(z))+2s^2=L_z(s,t)L_z(s,r)
+\end{equation}
+are consistent by subtraction. They give a point $H_T(z)$ with
+ordinate the product of the three pairwise sums. Its double has
+abscissa $2z^2$. Indeed, if the three $R_z$ values are $u,v,w$, the
+tangent slope is $u+v+w$ and
+$X(H_T(z))=2z^2+uv+uw+vw$.
+
+Translate and scale at $2$ by
+$X'=(X+2s^2)/16$, $Y'=Y/64$. The new roots are integral and even.
+Every half in \eqref{rk:half} has odd $X'$ and reduces to the unique
+finite smooth point of $Y'^2=X'^3$ over $\F_2$. Thus reduction gives
+one nonzero binary character on the subgroup generated by the halves.
+This subgroup is torsion-free. Any torsion would be killed by two
+since the formal kernel is torsion-free, whereas all three finite
+points of order two reduce to the singular point.
+
+\begin{lemma}\label{rk:inversion}
+Let $T=\{s,t,r\}$ and $T^*=p/T$. Use any of the rows above for $T$,
+including $1$, and the corresponding rows $p/z$ for $T^*$. Put
+\[
+ M_z=\bigl(G(s,1/z)+G(r,1/z),\ G(t,1/z)+G(r,1/z)\bigr)\in W^2 .
+\]
+Then
+\[
+ \operatorname{rk} E_T+\operatorname{rk} E_{T^*}
+ \ \ge\ 2+\dim_{\F_2}\langle M_z:z\ne1\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+All scales and rows are signed to be $1$ modulo $8$. Hence
+$R_{p/z}(p/s)=pR_z(s)/(zs)$ with the indicated sign. Multiplying
+the sums gives
+\begin{equation}\label{rk:inversion-product}
+ \begin{aligned}
+ L_z(s,t)L_{p/z}(p/s,p/t)&=\frac{2p(s+t)}{st} V_z(s,t),\\
+ V_z(s,t)&=z+\frac{st}{z}+\frac{R_z(s)R_z(t)}{2z}.
+ \end{aligned}
+\end{equation}
+For an odd prime $q$ write $i=v_q(s),j=v_q(t),h=v_q(z)$. We claim
+\begin{equation}\label{rk:min}
+ v_q(V_z(s,t))\equiv \min(h,i+j-h,i,j)\pmod2 .
+\end{equation}
+Set $X=z+st/z$, $Y=R_z(s)R_z(t)/(2z)$. Then
+$Y^2=X^2+(s-t)^2$. The two orders of $X\pm Y$ have equal parity,
+that of their minimum $\min(v_q(X),v_q(s-t))$. This minimum agrees
+with the right side of \eqref{rk:min} unless $i=j=h$ and both $X$
+and $s-t$ have higher order. Indeed cancellation in $X$ requires
+$2h=i+j$, and if $i\ne j$ then $\min(i,j)<h$ in that case.
+
+In the exceptional case divide $s,t,z$ by $q^h$ and the two $R_z$
+values by the same factor. For the resulting units $s,t,z$ we have
+$s\equiv t$ and $z^2\equiv-st\pmod q$. Both new square roots have
+positive order. Their sum and difference have product $2(s^2-t^2)$
+of order $v_q(s-t)$, so the sum has strictly smaller order than
+$s-t$. Thus
+\[
+               4zV_z(s,t)=L_z(s,t)^2-2(s-t)^2
+\]
+has even order in the scaled variables. Restoring the common factor
+proves \eqref{rk:min}.
+
+The minimum in \eqref{rk:min} is $\min(h,i)+\min(j-h,0)$. Subtracting
+its value at $h=0$ gives parity $h+C(i,-h)+C(j,-h)$. Therefore the
+product on the left of \eqref{rk:inversion-product}, divided by its
+value at $z=1$, has odd-prime class
+\[
+               D(z)+G(s,1/z)+G(t,1/z).
+\]
+Apply this to both factors of \eqref{rk:half}. The terms $D(z)$
+and $G(s,1/z)$ each occur twice. The sum of the two Kummer
+characters at the corresponding roots, on the difference of the
+paired row $(H_T(z),H_{T^*}(p/z))$ and the paired base row, is
+therefore $G(t,1/z)+G(r,1/z)$. Taking two roots gives $M_z$.
+
+Work in the product of the two individual subgroups generated by the
+halves. The row differences have zero reduction character in each
+factor. The elements $(H_T(1),0)$ and $(0,H_{T^*}(p))$ give two
+independent reduction bits. Consequently the combined binary
+image has dimension at least $2+\dim\langle M_z:z\ne1\rangle$.
+Both subgroups are torsion-free, proving the bound.
+\end{proof}
+
+For the face $ab$ abbreviate
+\[
+ \begin{aligned}
+ U&=D(a)+G(a,b),& V&=D(b)+G(a,b),\\
+ U'&=D(c)+G(c,d),& V'&=D(d)+G(c,d).
+ \end{aligned}
+\]
+Use $\dim\langle\cdot\rangle$ for binary dimension, including for
+vectors in $W^2$. Define
+\begin{equation}\label{rk:rows}
+ \begin{aligned}
+ A_{ab}&=\dim\langle (U,V), (G(a,c),G(b,c)),(G(a,d),G(b,d))\rangle,\\
+ B'_{ab}&=\dim\langle (U,D(p)), (G(a,c),U'),(G(a,d),V'),(D(a),U)\rangle .
+ \end{aligned}
+\end{equation}
+In Lemma~\ref{rk:inversion} take $r=1$, first with $(s,t)=(a,b)$
+and then with $(s,t)=(a,p)$. The nonbase rows are $p,1/c,1/d$ and
+in the second case also $a$. The identity
+$C(i,-i-j)=|i|-C(i,j)$ gives exactly \eqref{rk:rows}. Hence
+\begin{equation}\label{rk:triples}
+       \sum_{\substack{T\subset F\\ |T|=3}}\operatorname{rk} E_T
+            \ \ge\ 4+A_{ab}+B'_{ab}.
+\end{equation}
+Here $A_{ab}\ge1$ since $U+V=D(p)\ne0$. Its three rows sum to
+$(\Delta,\Delta)$, giving $A_{ab}\ge2$ if $\Delta\ne0$.
+The first and last rows for $B'_{ab}$ are nonzero and distinct,
+since equality would give $D(b)=0$. Thus $B'_{ab}\ge2$.
+
+\subsection{Two points on the remaining quartic}\label{rk:quartic}
+
+\begin{lemma}\label{rk:quartic-rank}
+If $|a|,|b|,|ab|\in\mathcal S\setminus\{1\}$, then the Jacobian of
+$B_{ab}$ has rank at least two.
+\end{lemma}
+
+\begin{proof}
+Sign $a,b$ as above. Write
+\[
+ K=(a^2-1)(b^2-1),\quad N=K(p^2-1),\quad
+ L=a(b^2-1),\quad M=b(a^2-1).
+\]
+In particular $LM=pK$ and $L+M=(p-1)(a+b)$. The map
+\[
+ X=K+\frac{N}{x+1},\qquad Y=\frac{Ny}{(x+1)^2}
+\]
+is birational from $B_{ab}$ to
+$Y^2=X(X+L^2)(X+M^2)$. The point $T=(pK,pK(L+M))$ doubles to $(0,0)$.
+Let $h_s^2=(1+s^2)/2$ and choose $H=\pm h_a h_b h_p\equiv1\pmod4$.
+A point at infinity and a point over $x=1$ give
+\[
+                   P=(K,N),\qquad Q=(K h_p^2,NH).
+\]
+For $P-T$ the slope is $-(p(a+b)+p+1)$, giving
+$X(P-T)=p(a+1)^2(b+1)^2$ of order four at $2$. For $P-Q$
+the slope is $-2(1+H)$ of order two. Since $X(P),X(Q),L^2,M^2$
+are divisible by $2^8$ in $\Z_2$, we also have $v_2(X(P-Q))=4$.
+
+Put $k=\min(v_2(L),v_2(M))\ge4$. Divide $X,Y$ by $2^{2k},2^{3k}$
+to use an integral model at $2$. Both $P-T$ and $P-Q$ are formal
+of exact depth $k-2$. Their difference $Q-T$ has depth at least
+$k-1$ and is nonzero, since equality of $X(Q)$ and $X(T)$ would
+force $(p-1)^2=0$. A primitive dependence modulo torsion between
+$P-T$ and $Q-T$ would hold exactly in the formal kernel. The coefficient
+of the shallower point would be even and that of the deeper point odd.
+But the first Kummer character of $Q-T$ is the class of
+$K h_p^2\cdot pK$, hence has nonzero image $D(p)$. This contradicts
+the relation. Since $T$ is torsion, $P,Q$ are independent.
+\end{proof}
+
+\subsection{The two extra cubics and the ratio factor}\label{rk:extra}
+
+\begin{lemma}\label{rk:compatibility}
+Write $e=0$ if $\Delta=0$ and $e=1$ otherwise. Both $E_+$ and
+$E_-$ have positive rank, and $\operatorname{rk}E_+\ge1+e$.
+If $e=1$ then at least one of $\operatorname{rk}E_-$ and $R(a/b)$
+is at least two.
+\end{lemma}
+
+\begin{proof}
+Put $n=1/c$. For $z=1,n$ use
+\[
+ \begin{aligned}
+  X&=z+\epsilon p/z,& A&=1-\epsilon p,& B&=a-\epsilon b,\\
+  Y^2&=(1+z^2)(1+p^2/z^2),&
+  Z^2&=(z^2+a^2)(1+b^2/z^2).
+ \end{aligned}
+\]
+Take positive $Y,Z$, which are rational by the row tests. Then
+$Y^2=X^2+A^2$, $Z^2=X^2+B^2$. The point
+$P_z=(X^2,XYZ)$ on $E_\epsilon$ has a rational half $H_z$ up to sign
+with
+\[
+ x(H_z)=(X+Y)(X+Z)>0.
+\]
+Indeed the other two root differences are $(X+Y)(Y+Z)$ and
+$(X+Z)(Y+Z)$, and the same tangent calculation as in
+\eqref{rk:half} applies.
+
+For either $\epsilon$ we have
+\begin{equation}\label{rk:extra-character}
+                 D(x(H_n))+D(x(H_1))=\Delta .
+\end{equation}
+To see this apply \eqref{rk:min} to the pairs $(1,\epsilon p)$
+and $(a,\epsilon b)$. The parity proof there works with either sign
+of the two square roots, since the two orders of $X\pm Y$ have equal
+parity and likewise for $X\pm Z$. It does not need the sign
+normalization modulo $8$. The two occurrences of $D(n)$ cancel.
+The remaining class is
+$G(p,c)+G(a,c)+G(b,c)$, which is $\Delta$ by
+$G(p,c)=D(c)+G(c,d)$.
+
+On dividing $x,y$ by $4,8$ the new equation is integral at $2$.
+For $\epsilon=1$ both offsets $(A/2)^2,(B/2)^2$ are multiples of
+$16$. The two points $P_z$ have unit coordinates and smooth reduction.
+Their doubles have formal depth one, by the tangent formula with
+odd numerator and denominator of order one. As for \eqref{rk:half},
+the smooth subgroup is torsion-free. A primitive rank-one relation
+$mP_1=kP_n$ would therefore hold exactly and have both coefficients
+odd by the equal depths of the doubles.
+
+For $\epsilon=-1$ both $A/2,B/2$ are units. Translation by
+$T_0=(0,0)$ sends the scaled abscissa $x'$ to
+$(A/2)^2(B/2)^2/x'$. Thus $P_z-T_0$ is formal of positive depth
+$v_2((z-p/z)/2)$, finite since $p$ is nonsquare. In particular
+$P_z$ is nontorsion. If the two depths agree, a primitive dependence
+of the translates again has odd coefficients and holds exactly.
+Since the coefficients are odd it gives $mP_1=kP_n$.
+
+In either case such an equality would make $mH_1-kH_n$ a rational
+point killed by two, after choosing signs of the halves. Its first
+Kummer character is positive. Among the points killed by two, that
+character is positive only at infinity and $(0,0)$, where it is
+trivial. Thus \eqref{rk:extra-character} would imply $\Delta=0$.
+
+It remains to consider unequal depths for $\epsilon=-1$. They are
+unequal exactly when
+\[
+                v_2(p-1)\ne v_2(c/d-1),
+\]
+since $p/n^2=c/d$. Put $t=b/a$. The elliptic curve
+$y^2=x(x+1)(x+t^2)$ is isogenous to $C_{a/b}$ by the nonconstant
+map $(z,y)\mapsto(z^2,tzy)$ from the quartic, up to translation.
+Use points $Q_z$ with abscissae $z^2$ for $z=b,bc$, since both $|z|$
+and $|z/t|$ are in $\mathcal S$. Put $T=(t,t(1+t))$ of order four.
+Both ordinates have order one at $2$, as does $y(T)$. Choose the
+signs so $v_2(y(Q_z)+y(T))=2$. The two chord denominators for
+$Q_z-T$ have orders $v_2(p-1)$ and $v_2(c/d-1)$, respectively, both
+at least three. Hence the translates are formal of these depths minus
+two. Their first Kummer characters both have nonzero image $D(t)=D(p)$.
+Unequal depths force independence by the same primitive-relation
+argument as in Lemma~\ref{rk:quartic-rank}. This proves the claim.
+\end{proof}
+
+\subsection{The label bounds and a possible rank-one partition}\label{rk:labels}
+
+For the label curves we use \cite[Appendix C1, \S\S1--4]{R217} and
+for the ratio we use \cite[Appendix C4, \S4]{R217}. In our notation
+these give
+\begin{equation}\label{rk:labels-input}
+ \begin{aligned}
+ R(a)&\ge r_a=\max\{2,\dim\langle D(a),G(a,b),G(a,c),G(a,d)\rangle\},\\
+ R(p)&\ge P^0_{ab}=\dim\langle D(p),U,U'\rangle,\\
+ R(a/b)&\ge Q_{ab}=\dim\langle D(p),G(a,c)+G(b,c)\rangle .
+ \end{aligned}
+\end{equation}
+The first inequality holds at each singleton. For the partition
+the two natural coordinates on $C_p$ are $1/a,c$, giving
+$G(p,1/a)=U$ and $G(p,c)=U'$. For the ratio $a/b$ the coordinates
+are $b,bc$. The cancellation row simplifies by
+\[
+ C(i-j,j)+C(i-j,j+k)\equiv C(i,k)+C(j,k)\pmod2,
+\]
+by expansion. Replacing a partition by its complementary pair
+inverts its label and gives the same dimension $P^0_{ab}$.
+By the height gap of \cite[Appendix C1, \S3]{R217} at most one
+of the three partitions has rank one. Thus set
+$P_{ab}=\max(2,P^0_{ab})$ except on the two faces of a possible
+rank-one partition, where $P_{ab}=P^0_{ab}=1$.
+
+We record the additional input used to sharpen the bound for
+$\Delta\ne0$. It is a consequence of the sign condition in
+\cite[Appendix C7, \S5]{R217}. We give the details to specify exactly
+which choices must be retained.
+
+\begin{lemma}\label{rk:low}
+Suppose the partition $ab\mid cd$ has rank one. After ordering within
+each pair,
+\[
+ G(a,b)=D(a),\qquad G(a,c)=\Delta,\qquad G(b,c)=0,\qquad
+                   \Delta\ne D(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Use positive labels in this proof. Simultaneous inversion preserves
+$D,G$ and the ranks, so assume $p>1$. Let $P$ denote the point over
+$1$ with positive ordinate on $C_p$. By primitivity, the torsion
+description and the first character in
+\cite[Appendix C1, \S\S1,3]{R217}, the four singletons may be written
+\[
+     (1/x,px,y,1/(py)),\qquad
+     x=|x(mP)|,\quad y=|x(nP)|,
+\]
+with distinct odd indices $m,n>1$. Here $x(Q)$ denotes the quartic
+coordinate. Indeed the alternative absolute coordinate of a translate
+by rational two-torsion is $1/(p|x(Q)|)$ and simply swaps entries
+within a pair.
+
+At each prime the orders of $p,x,y$ have one weak sign. For a prime
+dividing the numerator of $p$ use the quartic addition law
+\[
+ x(Q_1+Q_2)=
+ \frac{x(Q_1)y(Q_2)+x(Q_2)y(Q_1)}
+      {1-p^2x(Q_1)^2x(Q_2)^2}.
+\]
+It preserves integral inputs here. At a pole of $p$ use
+$(x,y)\mapsto(1/x,y/(px^2))$ to $C_{1/p}$. This sends $P$ to the
+corresponding point over $1$ and the origin to a point killed by two,
+so commutes with odd multiplication. For a unit $p$ a positive
+coordinate order persists under all positive multiples by the
+addition law. A negative coordinate order persists under odd
+multiples by applying the same argument to the self-map
+$(x,y)\mapsto(1/(px),y/(px^2))$, which again sends the origin to a
+point killed by two. Opposite orders at $m,n$ would then contradict
+each other at $mn$.
+
+It follows that $G(a,b)=D(x)=D(a)$ and $G(a,d)=G(b,c)=0$.
+Equation \eqref{rk:star} now gives $G(a,c)=\Delta$. Put $h=\gcd(m,n)$.
+For an odd $j$, let $x_j=|x(jP)|$. By the denominator formula
+and strong gcd identity in \cite[Appendix C1, \S\S1--2, (1), (4)]{R217},
+the reduced denominator of the cubic abscissa of $2jP$ is the
+square of $\operatorname{num}(x_j)\operatorname{den}(x_j)$ in this
+orientation, and these denominator square roots satisfy the strong
+gcd identity. Indeed sign coherence removes the cancellation factor
+in that formula. As $x,y$ have the same weak sign of order at each
+prime, the cancellation in $(1/x,y)$ is the gcd of their two
+denominator square roots. Thus $\Delta=D(x_h)$. If $h=1$ this is
+zero. Otherwise $px_h\in\mathcal S$ by the first character of the
+odd multiple, and $px_h\ne1$ since $P$ is nontorsion and index
+$h>1$ cannot lie over a coordinate of index one modulo torsion.
+Thus $D(x_h)\ne D(p)$ in either case.
+\end{proof}
+
+\subsection{An enumeration over a binary vector space}\label{rk:count}
+
+\begin{proof}[Proof of Theorem~\ref{rk:main}]
+Combine \eqref{rk:split}, \eqref{rk:triples}, Lemmas
+\ref{rk:quartic-rank} and \ref{rk:compatibility}, and
+\eqref{rk:labels-input}. For $e$ as in Lemma~\ref{rk:compatibility},
+\begin{equation}\label{rk:total}
+ \operatorname{rk}J_{ab}\ge
+  2(r_a+r_b+A_{ab}+B'_{ab})+12+P_{ab}+\max(1+e,Q_{ab})+e .
+\end{equation}
+Indeed the four triples counted twice give $8+2(A_{ab}+B'_{ab})$.
+The quartic gives two and the extra cubics give at least $2+e$.
+When $e=1$ and $Q_{ab}=1$, either the ratio or $E_-$ contributes
+one more. No rank increase on the ratio is counted twice.
+
+Number the positions from zero to three. Project the span of all
+classes linearly onto the span of the singleton classes and $\Delta$,
+fixing this latter subspace. This preserves \eqref{rk:star}, the
+conditions of Lemma~\ref{rk:low}, and the distinction $\Delta=0$
+or $\Delta\ne0$. All binary dimensions used for lower bounds can
+only decrease. Use bit vectors $(D_0,D_1,D_2,D_3)=(1,2,4,7)$,
+where the integers encode binary digits and addition is exclusive or.
+Up to permutation, $\Delta$ has one of the values $0,1,3$ in their
+span. If it is independent use one extra bit and set $\Delta=8$.
+
+Choose $G_{01},G_{02},G_{12}$ arbitrarily in the projected space,
+where $G_{ij}$ denotes $G$ on the two indicated singletons. Determine
+$G_{03},G_{13},G_{23}$ from the first three instances of
+\eqref{rk:star}. The fourth then holds since $\sum D_i=0$. This
+gives $8^3$ assignments in each of the first three cases and $16^3$
+in the last. For each assignment allow no rank-one partition, and
+in turn allow any single partition for which $P^0_{ab}=1$ and the
+conditions of Lemma~\ref{rk:low} hold in some within-pair ordering.
+Compute \eqref{rk:total} on the six faces. In \eqref{rk:rows} pairs
+are concatenated binary vectors, so each dimension is ordinary binary
+row rank. The complete calculation is in
+\texttt{rank/joint\_rank.py}. Here are the minima of the indicated
+lower bounds. The row counts include the permitted partition choices.
+\[
+ \begin{array}{c|r|rr|rr}
+ \Delta &\text{cases}&\text{sum, none low}&\text{sum, one low}&
+ \text{smallest face}&\text{largest face}\\ \hline
+ 0&524&194&192&28&35\\
+ 1&524&224&226&34&39\\
+ 3&520&224&240&35&40\\
+ 8&4108&242&240&37&43
+ \end{array}
+\]
+The two rightmost columns are separate minima over all assignments
+in the row. The cases include projected data that may never arise
+arithmetically. Taking the minima still proves the theorem.
+Omitting Lemma~\ref{rk:low} and imposing only the restriction to at
+most one rank-one partition gives the four sum bounds
+$192,222,222,240$. In fact the same four minima result if we also
+drop the restriction on the number of rank-one partitions and use
+$P^0_{ab}$ everywhere. This last calculation is included in
+\texttt{audit.py}. In particular the sum bound of 192 still uses
+the singleton and binary row bounds, but neither partition restriction.
+\end{proof}
+
+\subsection{How many self-cubics can have rank one}\label{rk:directions}
+
+For singletons $n_i,n_j$ call the directed position $i\to j$ low
+if the five points with abscissae $2z^2$ on the cubic with scales
+$(1,n_i,n_i n_j)$ span rank one. The rows here are the three scales
+and the reciprocals of the other two singletons. They are nontorsion
+by the reduction argument following \eqref{rk:half}.
+
+\begin{theorem}\label{rk:eleven}
+At most one of the twelve directed positions is low. In particular at
+least eleven self-cubics have rank at least two, counted by position.
+\end{theorem}
+
+This strengthens the bound of eight in \cite[Appendix C4, \S1]{R217}
+for ambient ranks. The earlier criterion there uses only the three
+self-points. We use the two additional points supplied by the cube.
+
+\begin{proof}
+Rescaling all scales and rows by the same rational unit at $2$ gives
+an isomorphic cubic. In the following comparisons choose the roots
+$R_z(s)$ anew after rescaling, with the usual sign modulo $8$.
+The same rule applies to units congruent to $-1$ modulo $8$, since
+the scales enter the defining squares only through their squares.
+
+At an odd prime $q$ write $v=v_q$ and
+\[
+           d_z(ij)=v(L_z(s_i,s_j))\pmod2 .
+\]
+On a low triple all the halves belong to a torsion-free rank-one
+subgroup. They all give the same nonzero reduction bit at $2$,
+so in this subgroup they are odd multiples of a generator. Thus
+\eqref{rk:half} gives the same Kummer character at a given root on
+all rows. Equivalently, for two rows $z,w$ the value
+\begin{equation}\label{rk:common}
+                 d_z(ij)-d_w(ij)
+\end{equation}
+is independent of the scale pair $ij$ in the triple. For two low
+triples sharing a scale pair and the rows, the common value agrees
+on all five pairs, because $L_z(s_i,s_j)$ does not use a third
+scale. If $v(s_i)\ne v(s_j)$ then
+\begin{equation}\label{rk:unequal}
+         d_z(ij)\equiv\min(v(z),v(s_i),v(s_j))\pmod2 .
+\end{equation}
+Indeed the sum and difference of the two $R_z$ values have product
+$2(s_i^2-s_j^2)$ of even order. Their minimum order is the smaller
+of the two square-root orders, giving \eqref{rk:unequal}.
+
+Suppose two low triples indexed by $A,B,C$ and $A,B,D$ have common
+rows $s_A,s_B,w$ and orders
+\[
+ \begin{aligned}
+ v(s_A)=v(s_B)&=u+v_0,\qquad v(s_C)=v_0,\qquad v(s_D)=u,\\
+ u&>v_0\ge0,\qquad u-v_0\text{ odd},\qquad v(w)\le v_0,
+ \end{aligned}
+\]
+with $v(w)=0$ when $v_0=0$.
+If $v_0>0$, compare the rows $s_A,w$ on $AC$ and $AD$.
+Equation \eqref{rk:unequal} gives $v_0-v(w)$ and $u-v(w)$ of
+different parity, contrary to \eqref{rk:common}.
+
+If $v_0=0$, then $u$ is odd. Using $AC$ in \eqref{rk:unequal}
+shows that each of the rows $s_A,s_B$ agrees with $w$ in $d$
+on all three pairs of $ABD$. Set $t_i=s_i/q^u$ for $i=A,B,D$.
+On every pair $ij$ of $ABD$, $f_{ij}=v(t_i^2-t_j^2)$ must be odd.
+Indeed one endpoint is $A$ or $B$. For its self-row the two
+$R_z$ values have minimum order $u$, since one is twice the endpoint
+scale up to sign. For the $w$ row the minimum order is zero.
+If $f_{ij}$ were even, the product of the sum and difference would
+have even order $2u+f_{ij}$, giving parities $u$ and zero on the
+two rows, a contradiction.
+
+Thus the three $t_i^2$ agree modulo $q$. On the row $s_A$ all
+three $R_z$ values have order $h=u$ and on the row $w$ they have
+order $h=0$. After division by $q^h$ their squares agree modulo
+$q$ within each row. Mark their two possible signs in the residue
+field by $\sigma_i\in\{0,1\}$. Since the sum and difference have
+product of odd order,
+\[
+                 d_z(ij)\equiv h+\sigma_i+\sigma_j\pmod2.
+\]
+Adding over the three pairs gives $h$ modulo two, different for the
+two rows. This finishes the local obstruction.
+
+To apply it, the unique-maximum criterion of
+\cite[Appendix C4, \S1]{R217} says that for low $i\to j$ the maximum
+of $0,v(n_i),v(n_i n_j)$ must be repeated at every odd prime.
+The possible nonzero pairs of orders of $n_i,n_j$ are therefore
+$(h,0),(0,-h),(-h,h)$ with $h>0$. Equivalently the two singletons
+are $A/B,B/C$ with positive pairwise coprime integers $A,B,C$.
+This rules out low opposite orientations on the same pair.
+
+For two consecutive edges the singletons in cyclic order are $U/V,V/W,W/T,T/U$. All pairs of $U,V,W,T$ are coprime
+except possibly $U,T$. For two disjoint directed edges we have the
+same representation, now with at most $V,T$ sharing a prime. Indeed
+the products of the two edges are reciprocal reduced fractions,
+forcing the two outer numerator-denominator matches. In both cases
+the low triples have reciprocal scales. For example division of the
+first triple by $U$ gives $1/U,1/V,1/W$ and its exterior row
+$1/(T/U)$ becomes $1/T$. Cyclically the same applies to the
+other edge. Rename the two triples of denominators $ABC,ABD$,
+where $A,B$ are the shared entries. Both triples have all four
+reciprocal rows.
+
+For a common source the four singletons are
+$A/B,B/C,B/D,CD/(AB)$. Dividing both triples by $A$ gives reciprocal
+scales indexed by $ABC,ABD$ and common rows $1/A,1/B,B/(CD)$.
+A common target reduces to this case by inverting all singletons
+and reversing both edges. For each reversed edge the scales and
+rows are the old ones divided by $n_i n_j$, with the two exterior
+rows interchanged.
+
+In all cases $A,B$ are prime to $CD$ and $C/D$ is nonsquare.
+In the cyclic representation it is a singleton or a product of two
+singletons up to inversion. In the common-source case it is a ratio
+of two distinct singletons. Choose a prime $q$ where the orders
+of $C,D$ have different parity and interchange $C,D$ so that
+$u=v(C)>v_0=v(D)$. Multiply all reciprocal scales and rows by
+$ABCD$. For the cyclic representation take $w=ABCD/C$ of order
+$v_0$, and for a common source take $w=ABCD\cdot B/(CD)$ of
+order zero. These are precisely the orders excluded above.
+\end{proof}
+
+\begin{lemma}\label{rk:single-low}
+If a position $A/B,B/C$ is low, with $A,B,C$ positive pairwise
+coprime as in Theorem~\ref{rk:eleven}, then $(A+B)/2,(A+C)/2,(B+C)/2$
+are integer squares. Every prime of odd order in $ABC$ is $1$
+modulo $8$.
+\end{lemma}
+
+\begin{proof}
+Every prime of $ABC$ splits $2$, by reducing the square-mean tests
+for the three ratios. Temporarily sign $A,B,C$ to be $1$ modulo $8$
+and use scales $s_A=BC,s_B=AC,s_C=AB$. At every odd prime the
+common difference in \eqref{rk:common} is zero on any two self-rows.
+For a prime dividing $ABC$ use \eqref{rk:unequal} on a pair with
+one unit scale and one nonunit scale. When all scales are units,
+any pair with distinct squares modulo the prime has $d_z=0$ on
+all self-rows. If all three squares agree, the three square roots
+in each self-row are units. A pair with even order of the difference
+of scale squares again gives $d_z=0$. Otherwise the three $d_z$
+values sum to zero modulo two by the residue-sign argument above.
+As the number of pairs is odd, this too forces the common difference
+to vanish.
+
+Put $H_{AB}^2=(A^2+B^2)/2$, $H_{AB}\equiv1\pmod4$, and similarly
+for the other pairs. For $AB$ the sums on its two self-rows are
+$2C(B+H_{AB})$ and $2C(A+H_{AB})$. Their product has even order
+at every odd prime. Now
+\[
+  (A+H_{AB})(B+H_{AB})=(A+B)(A+B+2H_{AB})/2.
+\]
+The two integers $2H_{AB}\pm(A+B)$ have no common odd divisor by
+coprimality and their product is $(A-B)^2$. Hence $(A+B)/2$ has
+only even orders. It is $1$ modulo $4$, so is a positive integer
+square. The same holds for the other pairs.
+
+Suppose $q\equiv7\pmod8$ has odd order in $C$. Write
+$U^2=(A+B)/2$, $T=(A-B)/2$. The primitive triangle
+$U^4+T^2=H_{AB}^2$ gives $U^2=m^2-n^2$, $T=2mn$ for coprime
+$m>|n|$. Here $m$ is odd and $n$ even since $U^2\equiv1\pmod4$,
+so $H_{AB}=m^2+n^2$ with the required sign. Both $m\pm n$ are
+odd coprime squares. No prime $3$ modulo $4$ divides $m$, since
+$m^2=n^2+U^2$ and $\gcd(m,n)=1$. Thus
+$B+H_{AB}=2m(m-n)$ has even order at $q$. On the pair $AB$ the
+$A$ row now has odd $d_z$. Equality with the $C$ row gives
+\[
+                 B H_{AC}+A H_{BC}\equiv0\pmod q .
+\]
+But $A,B$ are both squares modulo $q$ by the arithmetic means
+with $C$, since $2$ splits. Also $A+C+2H_{AC}$ and $B+C+2H_{BC}$
+are squares by the preceding parametrization. The two nonzero
+squares $1+2H_{AC}/A$ and $1+2H_{BC}/B$ would multiply to $-1$
+modulo $q$, a contradiction. This excludes every prime $7$ modulo
+$8$ to odd order, and all other prime divisors are $1$ modulo $8$.
+Thus the positive integers originally given are themselves $1$
+modulo $8$, so no temporary sign change was needed.
+\end{proof}
+
+\begin{corollary}\label{rk:all-twelve}
+If $\Delta=0$ and some partition has rank one, all twelve directed
+positions have rank at least two.
+\end{corollary}
+
+\begin{proof}
+In Lemma~\ref{rk:low}, $\Delta=D(x_h)=0$ forces $x_h=1$ and
+$h=1$. The strong gcd identity then shows that the supports of
+$x,y$ are disjoint. By the cancellation bound of
+\cite[Appendix C4, \S3]{R217} both cross gcds on the pair
+$1/x,px$ exceed one. These are precisely the numerator and
+denominator of $x$ by sign coherence. At primes in the support of
+$x$ the orders of the four singletons are
+$(-t,s+t,0,-s)$ with $t=v_q(x)\ne0$ and $s=v_q(p)$ of the same
+weak sign. Both signs of $t$ occur. For an edge from the first to
+the second pair, the maximum of the three scale orders is unique
+when $t>0$ for the source $1/x$ and when $t<0$ for the source $px$.
+For the reversed edges use the opposite signs. Thus none is low.
+The two directions within either pair are already excluded by
+\cite[Appendix C4, \S3]{R217}.
+\end{proof}
+
+\subsection{The exceptional relation and the limits of the class test}\label{rk:limits}
+
+The signed Abel relation of \cite[Appendix C8, \S\S3--6]{R217}
+can occur only on a singleton $a$ with $\Delta=D(a)$.
+Indeed on $C_a$ take the classes modulo torsion of the four points
+over $b,c,d,1/a$. If their signed sum is zero, the odd Kummer
+projection used in the proof of (8) in that appendix gives
+$G(a,b)+G(a,c)+G(a,d)=0$. Now use \eqref{rk:star}.
+This identifies the only possible exceptional position, and
+excludes all four positions when $\Delta$ is zero, a partition
+class or independent of the singleton classes. In particular at
+every nonexceptional position where the four classes span a group
+of rank two, some independent pair has index at least four in that
+group by \cite[Appendix C8, \S6]{R217}.
+
+\begin{lemma}\label{rk:partial}
+For any finite set of places there are infinitely many configurations
+of four positive rationals of product one with independent first
+three singleton classes and $\Delta=0$, passing the four singleton
+tests and one partition test over $\Q$, and both remaining tests
+over every specified completion.
+\end{lemma}
+
+\begin{proof}
+On $E:y^2=x(x+1)(x+49)$ take $P=(1,10)$. Twice $P$ has abscissa
+$144/25$, so is a nonzero formal point at $5$ and has infinite
+order. For positive odd $j$ put $m_j=\sqrt{x(jP)}>0$. The three
+Kummer characters of $jP$ agree with those of $P$, so $m_j$ is
+rational and $m_j,7/m_j\in\mathcal S$. Put $r=m_3=1081/119$.
+
+Choose arbitrarily large positive odd $j$ with $jP$ sufficiently
+close to $P$ at every specified finite place and at every prime in
+the support of $r$ or $7$. This follows by reducing $P$ modulo
+open subgroups of finite index of the compact local groups and
+taking $j$ congruent to one modulo twice the product of those
+indices. Then $m_j$ is a unit at every prime in the support of $r$
+or $7$, and $m_j^2$ is arbitrarily close to one at the specified
+finite places. Use the configuration
+\[
+                      (r,7/r,1/m_j,m_j/7).
+\]
+The missing tests concern $r/m_j$ and $rm_j/7$ up to inversion.
+At $m_j^2=1$ their radicands are nonzero squares since $r,r/7$
+belong to $\mathcal S$. Openness of the local square subgroup and
+positivity at the real place suffice. No prime has all four orders
+nonzero, so $\Delta=0$. The class of $r$ contains primes outside
+$7$ and the nonsquare class of $m_j$ has disjoint support from both.
+Indeed $m_j=1$ for $j>1$ is impossible by the infinite order of
+$P$, and $m_j\in\mathcal S$ has no other square possibility.
+These facts give independence and also show that all seven labels
+are nonunit. Distinct positive indices give distinct abscissae.
+
+For example $m_5=150925559/27174841$ gives $\Delta=0$ and fails
+both remaining global tests. The construction in this lemma makes
+no assertion that those tests hold globally.
+\end{proof}

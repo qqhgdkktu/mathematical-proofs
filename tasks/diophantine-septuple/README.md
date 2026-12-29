@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–29 December 2026 · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–29 December 2026 · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,14 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Joint ranks and norm classes
+
+In the four-factor construction any solution forces the sum of the ranks of six genus-17 Jacobians, counted by position, to be at least **192**. The former bound was [154](https://rstation.ai/problems/diophantine_septuple/papers/217/v1). With additional hypotheses on the common class the sum is at least 224 or 240. The fixed pair of singletons 1081/119 and 289/23 is excluded at every height.
+
+The paper also gives two triples of norm classes for which every pair has a rational realization, all local simultaneous tests pass and no rational triple exists. There are new determinant inequalities and a proof of generic rank three for the [Gibbs fibration](https://rstation.ai/problems/diophantine_septuple/papers/120/v2). The two extension searches are finite.
+
+[English preprint](sign-ranks/sign-ranks.pdf) · [TeX](sign-ranks/sign-ranks.tex) · [Reproduction](sign-ranks/) · [Second enumeration](sign-ranks/audit.py)
 
 ## Simultaneous descent
 
@@ -191,6 +199,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**29 декабря 2026 года.** [Сумма рангов и классы норм](sign-ranks/). Для специальной четвёрки необходимая нижняя граница суммы рангов шести якобианов выросла со 154 до 192. Две программы подтвердили расчёт. В той же работе доказано, что общий ранг исследуемого семейства эллиптических кривых для шестёрок Гиббса равен трём. Вопрос о семёрке остаётся открытым.
 
 **29 декабря 2026 года.** [Совместный спуск](joint-descent/). Для любой гипотетической семёрки найдутся элемент x и простое p ≥ 41, для которых показатель p в 1 + x² не делится на четыре. Две программы сверили 113 326 списков. Для классов 119² и 1330² совместная разрешимость во всех пополнениях не приводит к рациональному решению.
 

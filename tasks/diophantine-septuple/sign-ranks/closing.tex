@@ -1,0 +1,31 @@
+\section{Scope and reproducibility}\label{end}
+
+The six Jacobian positions of Theorem~\ref{rk:main} count isogenous
+factors with multiplicity. There is no upper bound here contradicting
+192. The excluded face rules out the simultaneous use of two prescribed singletons.
+The sign obstruction concerns specified norm classes and does not
+cover every possible choice of seven classes. The determinant estimates
+allow large heights. On the Gibbs surface a generic rank computation
+does not determine the rank on every fibre or all ways to extend an
+individual sextuple. We obtain neither an example of a rational
+Diophantine septuple nor a proof of nonexistence.
+
+The supplement contains the source, exact checks and instructions.
+For the sum bound, \texttt{rank/joint\_rank.py} assigns three edge
+values freely and recovers the other three by the star identities.
+An independent calculation in \texttt{audit.py} instead selects a
+subset of the six edges for each binary coordinate, with odd degrees
+prescribed by $D_i+\Delta$ in that coordinate. There are eight
+choices per coordinate. It computes dimensions from subgroup
+cardinalities and also permits exchange of the two pairs in the
+rank-one test. Both calculations give the same four minima.
+The other programs check finite certificates, identities and
+examples. The arguments covering all heights and all primes are in
+the text. Instructions for the two larger searches are in
+\texttt{cycles/README.md}.
+
+\paragraph{Authorship and review.}
+Mikita Aharodni directed the research. OpenAI Codex assisted with
+the mathematical arguments, independent computational checks,
+programs and writing. This preprint has had an AI-assisted audit.
+The new results have no Lean formalization or external peer review.

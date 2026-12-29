@@ -1,0 +1,585 @@
+\section{Primitive determinants and bounds for the entries}\label{geo:section}
+
+The estimates in this section apply to arbitrary rational tuples, without
+conditions on their norm classes. We use two consequences of the square
+conditions. The first couples different factorizations of a product of two
+differences. The second uses a determinant of nonnegative square roots on
+a complete bipartite graph. In particular, if seven distinct entries are positive
+and at most $X$, the product of their absolute reduced numerators exceeds
+$1.7001\cdot 10^{18}X^{-21}$. The size of the denominators remains unrestricted.
+
+\subsection{Ratios associated with two pairs}\label{geo:ratios}
+
+Let $x_i=a_i/b_i$ be $n\ge4$ distinct rational numbers in lowest terms,
+with $b_i>0$. We allow one entry to be zero. Assume that for $i\ne j$
+the nonnegative root $r_{ij}=\sqrt{1+x_i x_j}$ is rational, possibly zero.
+Write
+\[
+ u_i=(b_i,a_i),\qquad W_{ij}=|\det(u_i,u_j)|,\qquad
+ H_{ij}=\frac{W_{ij}}{\gcd(W_{ij},2)} .
+\]
+An edge $ij$ denotes an unordered pair of vertices. For disjoint edges
+$e=ij$ and $f=kl$ put
+\[
+ P=r_{ik}r_{jl},\qquad Q=r_{il}r_{jk},\qquad
+ R_{ef}=\frac{P+Q}{|P-Q|}.
+\]
+The identity $P^2-Q^2=(x_i-x_j)(x_k-x_l)$ gives $R_{ef}\ge1$ and
+shows that the quotient is well defined, including when one product vanishes.
+
+\begin{theorem}\label{geo:correlation}
+For every edge $e$ there is a positive semidefinite real matrix $C_e$
+on the vertices outside $e$, with diagonal entries at most $\log H_e$.
+Each $C_e$ is a sum of matrices $(\log p)zz^{\mathsf T}$ with $p$ prime
+dividing $H_e$ and $z$ having entries in $\{0,1,-1\}$. Simultaneously
+for all disjoint $e=ij$ and $f=kl$,
+\[
+ \log R_{ef}=-C_e[k,l]-C_f[i,j].
+\]
+For $m=\lfloor(n-2)/2\rfloor$ one has
+\[
+ \frac{\prod_e H_e^m}{\prod_{\{e,f\}}R_{ef}}\in\Z_{>0},
+\]
+where the denominator runs over unordered pairs of disjoint edges.
+\end{theorem}
+
+\begin{proof}
+Fix a prime $p$. Set $w_{ij}=v_p(W_{ij})$ and
+$t_{ik}=v_p(u_i\cdot u_k)$, using $v_p(0)=\infty$.
+Two primitive vectors determine the same direction modulo $p^h$ precisely
+when their determinant vanishes modulo $p^h$. This follows by scaling
+a unit coordinate to one. Thus $w_{ij}$ is the depth of agreement of
+two directions, and $t_{ik}$ is the corresponding depth for $u_i$
+and $u_k^\perp=(-a_k,b_k)$. Taking perpendiculars preserves depths.
+For any three directions, if two depths differ then the third equals
+the smaller of the two, by transitivity of agreement at each level.
+
+Put
+\[
+ d_e(k,l)=\max\{0,w_{ij}-\max(t_{ik},t_{il})\},\qquad
+ d=d_e(k,l)+d_f(i,j).
+\]
+The definition is independent of the order of $i,j$, since
+$t_{ik}<w_{ij}$ implies $t_{jk}=t_{ik}$, and likewise for $l$.
+We claim that if $d>0$ then $P,Q$ are nonzero with equal valuation and
+\[
+ v_p\big((P/Q)^2-1\big)=d.
+\]
+If $d=0$ then $v_p(P-Q)=v_p(P+Q)$.
+
+Indeed, put $h=\min(t_{ik},t_{il},t_{jk},t_{jl})$. It is finite since
+the two directions in either edge are distinct. Both $w_e,w_f$ are at
+least $h$. Multiplying $P^2,Q^2$ by $b_i b_j b_k b_l$ gives the two
+diagonal products in the array of four dot products. The difference
+of the scaled products has valuation $w_e+w_f$.
+If both depths exceed $h$, all four entries of the valuation array
+equal $h$, giving the claim. If both equal $h$, the difference has
+valuation $2h$ and there is no cancellation.
+
+In the remaining case take $w_e>h=w_f$, exchanging edges if necessary.
+After swapping columns the first column has depths $h,h$. Write
+$s=\min(t_{il},t_{jl})\le w_e$ for the smaller depth in the second.
+If $s<w_e$, both depths in that column are $s$, and the excess valuation
+of the difference is $w_e-s=d$. If $s=w_e$, the other depth can be
+larger, even infinite. The smaller valuation of the two scaled products
+is still $h+w_e$, the valuation of their difference.
+In each case without cancellation in $P^2-Q^2$, the valuations of $P-Q$
+and $P+Q$ both equal $\min(v_p(P),v_p(Q))$. This proves the claim.
+
+For a fixed $e=ij$ call a vertex $k$ active when $t_{ik}<w_e$. For
+active vertices the quotients $r_{ik}/r_{jk}$ have the same finite
+valuation. Divide each quotient by one of them as reference. The resulting
+units are congruent to $\pm1$ modulo $p$ for odd $p$, by the claim applied
+to the vertex and the reference. At $2$ use their signs modulo $4$.
+Write $\sigma_e(k)$ for the resulting sign, taking it to be zero on
+inactive vertices. An edge without active vertices requires no reference.
+If $d_e(k,l)>0$, the sign $\sigma_e(k)\sigma_e(l)$ records whether
+$P/Q$ is congruent to $+1$ or $-1$ in the indicated modulus. When both
+edges contribute, they test the same quotient.
+
+For odd $p$ this gives
+\[
+ \begin{aligned}
+ v_p(P-Q)-v_p(P+Q)
+  ={}&d_e(k,l)\sigma_e(k)\sigma_e(l)\\
+    &+d_f(i,j)\sigma_f(i)\sigma_f(j).
+ \end{aligned}
+\]
+The contribution at $e$ is the $k,l$ entry of a matrix $C_{e,p}$.
+It is the sum of $zz^{\mathsf T}$ over levels $h'=1,\ldots,w_e$ with
+$z_k=\sigma_e(k)\mathbf{1}_{t_{ik}<h'}$.
+
+At $p=2$, if $d>0$ then $d\ge3$ since a unit square is $1$ modulo $8$.
+The valuations of $P/Q\pm1$ are $1,d-1$ in some order. We therefore
+need total weight $d-2$. In the preceding formula replace $d_e(k,l)$ by
+\[
+ \max\{0,w_e-2-\max(t_{ik},t_{il})\}
+ +\mathbf{1}_{\,t_{ik}=t_{il}\le w_e-2,\ w_f>t_{ik}},
+\]
+and make the analogous replacement at $f$. If both contributions were
+positive, all four $t$ values equal $h$ and each weight drops by one.
+If exactly one was positive, it drops by two. The indicator can be
+nonzero only in the first case. Both weights remain zero when $d=0$.
+The first term uses levels $1$ through $w_e-2$, with no levels if
+$w_e\le2$. For the indicator, group vertices at each depth
+$t_{ik}=t\le w_e-2$ by direction modulo $2^{t+1}$. On each group take
+one vector agreeing with $\sigma_e$ there and zero elsewhere.
+These additional vectors have disjoint supports. This defines $C_{e,2}$.
+
+The diagonal of $C_{e,p}$ is at most $v_p(H_e)$ in all cases. Taking
+$C_e=\sum_p(\log p)C_{e,p}$ and using unique factorization of $R_{ef}$
+proves the matrix identity. For a vector with $q$ nonzero coordinates,
+\[
+ -\sum_{k<l} z_kz_l=\frac{q-(\sum_k z_k)^2}{2}\le\lfloor q/2\rfloor .
+\]
+At $2$ the extra vectors together contribute at most one level by disjointness.
+Thus at every prime the valuation of the product of all $R_{ef}$ is at
+most $m\sum_e v_p(H_e)$. This proves integrality.
+\end{proof}
+
+\subsection{A gap involving the Vandermonde product}\label{geo:gap-section}
+
+For a list $x$ put
+\[
+ B=\prod_i b_i,\qquad V(x)=\prod_{i<j}|x_i-x_j|,\qquad
+ T=\prod_{i<j}(1+x_i x_j),\qquad G=\prod_{i<j}\gcd(W_{ij},2).
+\]
+
+\begin{theorem}\label{geo:gap}
+For odd $n\ge5$,
+\[
+ B V(x)>2^{n(n-2)/2}G^{1/(n-1)}T^{(n-2)/(n-1)} .
+\]
+If $0<x_1<\cdots<x_n$ and $z_i=x_1/x_i$, then
+\[
+ Bx_n>2^{n(n-2)/2}G^{1/(n-1)}
+ \frac{x_1^{\binom{n-1}{2}}}{V(z_1,\ldots,z_{n-1})}.
+\]
+In particular $Bx_7>168000000000\,x_1^{15}$ for $n=7$.
+\end{theorem}
+
+\begin{proof}
+When $T=0$ the first inequality is immediate. Otherwise $P,Q>0$ are
+unequal on every pair of disjoint edges, so
+\[
+ R_{ef}=\frac{(P+Q)^2}{|(x_i-x_j)(x_k-x_l)|}
+       >\frac{4PQ}{|(x_i-x_j)(x_k-x_l)|}.
+\]
+On each four-set every edge occurs twice among the cross products and
+once among the two differences. Thus for $D=\binom{n-2}{2}$,
+\[
+ 2^{6\binom n4}(T/V(x))^D
+  <\prod_{\{e,f\}}R_{ef}\le(B^{n-1}V(x)/G)^m .
+\]
+Here $m=(n-3)/2$ and $D=m(n-2)$. Rearranging gives the first assertion.
+
+For positive entries use $T\ge(\prod_i x_i)^{n-1}$ and
+$V(x)=(\prod_i x_i)^{n-1}V(z)/x_1^{\binom n2}$.
+Bound each $z_i-z_n$ by $z_i$ and cancel to get the second assertion.
+
+The maximum of $V$ for six points on $[0,1]$ is
+$1/\sqrt{259356749904}$. To see this, first work on $[-1,1]$.
+The two extreme points must be the endpoints. The log product is
+strictly concave in the ordered interior variables by the endpoint
+terms. For the monic polynomial $f$ of the points the stationary
+equations at interior roots $t$ are $f''(t)/(2f'(t))=0$. Take
+\[
+ f(t)=(t^2-1)(t^4-\tfrac23 t^2+\tfrac1{21}).
+\]
+Its second derivative is $30$ times the quartic, which has four
+distinct interior roots. If these are $\pm\sqrt a,\pm\sqrt b$, the
+discriminant of $f$ is $16ab(a-b)^4\cdot4(1-a)^4(1-b)^4$.
+Dividing by $2^{30}$ gives the squared maximum on $[0,1]$.
+Also $G\ge2^5$ since seven primitive directions occupy at most three
+classes modulo $2$, with at least five coincident pairs. The stated
+constant follows.
+\end{proof}
+
+The first inequality also has the homogeneous form
+\[
+ \prod_{i<j} W_{ij}>2^{n(n-2)/2}G^{1/(n-1)}
+ \left(\prod_{i<j}(u_i\cdot u_j)\right)^{(n-2)/(n-1)}.
+\]
+This form is unchanged by a simultaneous real orthogonal transformation,
+retaining $G$ from the original primitive vectors.
+
+\subsection{Using the origin twice}\label{geo:origin-section}
+
+Now assume there are seven nonzero entries. Put $A=\prod_i|a_i|$,
+$U=\prod_i|x_i|=A/B$ and $G_0=\prod_i\gcd(a_i,2)$, with $B,V,T,G$
+still formed on these seven entries. Adjoin $x_0=0$ and set $r_{00}=1$.
+Let $P_1$ be the product of the $R_{ef}$ on disjoint edges avoiding $0$,
+and $P_2$ the corresponding product with exactly one endpoint $0$.
+We may also form
+\[
+ P_3=\prod_{1\le i<j\le7}R_{0i,0j}
+    =\prod_{1\le i<j\le7}\frac{1+r_{ij}}{|1-r_{ij}|}.
+\]
+
+\begin{theorem}\label{geo:origin}
+One has
+\[
+ \frac{(\prod_{1\le i<j\le7} H_{ij})^4
+       (\prod_{i=1}^7 H_{0i})^6}{P_1 P_2^2 P_3^2}\in\Z_{>0}.
+\]
+Consequently,
+\[
+ A^{30} V(x)^{24} U^{18}>2^{714}G^4G_0^6T^{21}
+                       \ge 2^{754}T^{21}.
+\]
+\end{theorem}
+
+\begin{proof}
+Include coordinate $0$ in the matrix for each edge $0i$.
+The proof of Theorem~\ref{geo:correlation} applies without change
+to the two edges $0i,0j$. The only new dot product is $u_0\cdot u_0=1$
+and the difference of the two squared products is nonzero.
+
+For a vector in the local matrix at a nonzero edge, let $q\le5$ count
+its nonzero entries among the five remaining nonzero vertices,
+let $s$ be their sum and let $a$ be its coordinate at $0$. The contribution
+to the valuation of the weighted product $P_1P_2^2P_3^2$ is
+\[
+ (q-s^2)/2-2as\le\lfloor q/2\rfloor+2\mathbf{1}_{a\ne0}\le4
+\]
+by completing the square and using parity. For an edge $0i$ the
+ordinary estimate is doubled, giving at most $2\lfloor7/2\rfloor=6$.
+The extra vectors at $2$ together contribute at most one level because they
+have disjoint supports and at most one of them uses coordinate $0$.
+This proves the integer assertion.
+
+For $T>0$ the same arithmetic and geometric mean comparison as before gives
+\[
+ P_1>2^{210}T^{10}V^{-10},\qquad
+ P_2>2^{210}T^5V^{-5}U^{-15},\qquad
+ P_3>2^{42}T^{1/2}U^{-6}.
+\]
+Indeed each nonzero pair lies in five four-sets using $0$,
+and $0i$ lies in fifteen. For $P_3$ use
+$(1+r_{ij})^2>4r_{ij}$. Compare the weighted product with
+$B^{24}V^4 A^6/(G^4G_0^6)$ and substitute $B=A/U$.
+For $T=0$ the resulting strict inequality is automatic.
+
+Let $a,b,c$ count the entries of positive, zero and negative $2$-adic
+valuation respectively. Two units must be opposite modulo $4$, hence
+$b\le2$. If there are two units $u,v$ and a pole $x$, the pole has
+even order $-2h$. Multiplying $1+xu,1+xv$ by $2^{2h}$ would give odd
+squares whose difference has valuation one. Thus $b=2$ forces $c=0$.
+The exponent of $2$ in $G^4G_0^6$ is
+$4(\binom a2+\binom b2+\binom c2)+6a$, at least $40$ under these
+conditions and $a+b+c=7$.
+\end{proof}
+
+\subsection{Determinants of nonnegative roots}\label{geo:kernel-section}
+
+Consider two lists $x=(x_1,\ldots,x_k)$ and $y=(y_1,\ldots,y_k)$ of
+nonzero rationals with distinct entries within each list. Only the
+$k^2$ cross conditions $1+x_i y_j=r_{ij}^2$ are required, with nonnegative
+rational roots $r_{ij}$. In this subsection $A,B$ denote the products of the absolute
+reduced numerators and of the denominators over both lists, counting
+multiplicity. Write
+\[
+ \begin{aligned}
+ U&=A/B,& c_k&=\prod_{h=1}^k\left|\binom{1/2}{h}\right|,\\
+ D&=\det(r_{ij}-1)_{1\le i,j\le k},&
+ W&=c_k U V(x)V(y).
+ \end{aligned}
+\]
+Let $\rho,M$ be the minimum and maximum of $1$ and all the cross
+radicands. Write $m_j,M_j$ for the same extrema using just column $j$,
+still including $1$, and $T_*=\prod_{i,j}(1+x_i y_j)$.
+
+\begin{theorem}\label{geo:determinant}
+For $k\ge1$ one has
+\[
+ 0<\frac{W^2}{M^{k(2k-1)}}\le D^2,\qquad
+ D^2\rho^{k(2k-1)}\le W^2,\qquad
+ W^2\prod_j m_j^3\le D^2T_*^2\le W^2\prod_j M_j^3.
+\]
+Also $BD^2/2^{2k-2}$ is a positive integer in the square class of $B$.
+In particular, writing $\operatorname{sf}(B)$ for the squarefree part,
+\[
+ A U V(x)^2 V(y)^2
+ \ge 2^{2k-2} c_k^{-2}\operatorname{sf}(B)\,\rho^{k(2k-1)} .
+\]
+The power of $\rho$ may be replaced by $T_*^2/\prod_j M_j^3$,
+or by the corresponding expression for the transposed matrix.
+\end{theorem}
+
+\begin{proof}
+First suppose the radicands are positive. For lists $X,Y$ of length
+$m$ define
+\[
+ F_m^\alpha(X,Y)=\det\big((1+X_iY_j)^\alpha\big),\qquad
+ \Delta(X)=\prod_{i<j}(X_j-X_i).
+\]
+Sort $X$ increasingly and keep any order on $Y$. Divide each row by
+its entry in the first column. Working from the last row upwards,
+subtract the preceding row and then expand along column one.
+Differentiating $((1+tY_j)/(1+tY_1))^\alpha$ and integrating over
+each row interval gives, for $Y'=(Y_2,\ldots,Y_m)$,
+\[
+ \begin{aligned}
+ F_m^\alpha(X,Y)
+ &=\alpha^{m-1}\prod_{j>1}(Y_j-Y_1)
+   \int L_m^\alpha F_{m-1}^{\alpha-1}(t,Y')\,dt,\\
+ L_m^\alpha
+ &=\prod_{i=1}^{m}(1+X_iY_1)^\alpha
+    \prod_{i=1}^{m-1}(1+t_iY_1)^{-\alpha-1}.
+ \end{aligned}
+\]
+Here $X_i<t_i<X_{i+1}$ independently, and $F_1^\alpha=L_1^\alpha$.
+At every level the integrand has constant sign on the interior by
+induction, since all the bases are positive and the row variables
+remain ordered. Replacing all $L$ factors by one in the iterated
+integral gives absolute value
+\[
+ |\Delta(X)\Delta(Y)|\prod_{h=1}^{m-1}\left|\binom{\alpha}{h}\right|.
+\]
+Indeed $\int\Delta(t)\,dt=\Delta(X)/(m-1)!$ on the indicated box.
+Integrate the monomial determinant for $\Delta(t)$ by rows and restore
+the column of ones to see this identity.
+
+Adjoin a zero to each list, place $Y_1=0$ and take $m=k+1$,
+$\alpha=1/2$. Subtracting the row of ones from all the other rows
+shows that $|F_{k+1}^{1/2}|=|D|$. The initial $L$ factor is one.
+At each subsequent level the current size $m$ and exponent $\alpha$
+satisfy $\alpha=m-k-1/2<0$. All bases stay between $\rho$ and $M$,
+and
+\[
+ M^{\alpha-m+1}\le L_m^\alpha\le\rho^{\alpha-m+1}.
+\]
+This follows immediately for $-\alpha-1\le0$. Otherwise pair each
+$1+t_iY_1$ with its larger adjacent endpoint for the upper estimate,
+and with its smaller endpoint for the lower. Monotonicity permits
+distinct endpoints in either pairing. Each paired exponent becomes
+$-1$ and the remaining exponent is $\alpha$. Since
+$\alpha-m+1=1/2-k$ at each of the $k$ levels and replacing the $L$
+factors by one gives magnitude $W$, we obtain the first two bounds.
+
+For the column estimates compare the same iterated integral with
+initial exponent $-1$. The ratio of the absolute constant factors
+outside the integrals is $c_k$. At each level the ratio of the two
+$L$ factors is
+\[
+ \left(\frac{\prod_i(1+X_iY_1)}{\prod_i(1+t_iY_1)}\right)^{3/2}.
+\]
+Interlacing puts the fraction between the minimum and maximum of the
+corresponding original column, including the zero row. The adjoined
+column contributes one. The determinant at exponent $-1$ has magnitude
+$U V(x)V(y)/T_*$. Indeed multiplication by the product of all bases
+gives a polynomial alternating in each list and of degree at most
+$m-1$ in each variable for an initial list of length $m$. It is a
+constant times $\Delta(X)\Delta(Y)$. Expanding at $X=0$, the lowest
+nonzero terms use the distinct exponents $0,\ldots,m-1$ in the
+geometric series, giving constant $(-1)^{\binom m2}$. This proves
+the column estimates. If any radicand vanishes, first replace $x$
+by $(1-\varepsilon)x$ and then let $\varepsilon$ decrease to zero.
+The integral argument required only real entries.
+
+For the arithmetic assertion write $x_i=a_i/b_i$, $y_j=a'_j/b'_j$
+in lowest terms. The denominator of $r_{ij}$ has square dividing
+$b_i b'_j$. The product of such denominators along any permutation
+has square dividing $B$, and so does their least common multiple.
+Hence $BD^2$ is integral.
+
+To obtain the factor at $2$, let $\pi=\sqrt2$ and work over
+$\mathcal R=\Z_{(2)}[\pi]$, allowing odd denominators. Write
+$h_i=\pi^{v_2(b_i)}$, $w_i=v_2(a_i)$ and use primes on these symbols
+for the second list. The scaled entries satisfy
+\[
+ N_{ij}=h_i h'_j(r_{ij}-1)\equiv\pi^{w_i+w'_j}\pmod{2\mathcal R}.
+\]
+In fact if $v=v_2(x_i y_j)<0$, it must be even and
+$v_2(r_{ij}-1)=v/2$. For $v=0$ the root is even or zero and the
+difference is odd. In both cases $N_{ij}$ is $\pi^{w_i+w'_j}$
+times an odd rational unit. For $v>0$ the root is odd and $v\ge3$
+since odd squares are $1$ modulo $8$. Both sides then vanish modulo
+$2\mathcal R$.
+
+Thus $N$ is an outer product plus twice a matrix over $\mathcal R$.
+At most one column of the outer product can occur in a nonzero
+determinant term after multilinear expansion. It follows that
+$\det N\in2^{k-1}\mathcal R$. Squaring and using
+$(\det N)^2=2^{v_2(B)}D^2$ and $\mathcal R\cap\Q=\Z_{(2)}$ gives
+the claimed divisibility. The positive integer $BD^2/2^{2k-2}$ is
+therefore at least $\operatorname{sf}(B)$. Combining this with the
+upper estimates for $D^2$ and $U=A/B$ proves the result.
+\end{proof}
+
+\subsection{Bounds in terms of the largest absolute entry}\label{geo:radius-section}
+
+Return to seven distinct nonzero entries $x_i$. Use the notation of
+Theorem~\ref{geo:origin}. Let $X=\max_i|x_i|$, let $z$ be the smaller
+of the positive and negative entry counts, and put
+$\rho=\min(\{1\}\cup\{1+x_ix_j:i<j\})$.
+
+\begin{theorem}\label{geo:radius}
+For the constants in the following table,
+\[
+ A X^{21}>\max\{K_z T^{7/10},\,L_z\rho^{35/2}\}.
+\]
+\[
+ \begin{array}{crr}
+ z& K_z & L_z\\ \midrule
+ 0&3.6623\cdot10^{16}&1.7001\cdot10^{18}\\
+ 1&1.1372\cdot10^{13}&3.1962\cdot10^{14}\\
+ 2&1.2546\cdot10^{11}&1.9928\cdot10^{13}\\
+ 3&1.7720\cdot10^{10}&4.7257\cdot10^{13}
+ \end{array}
+\]
+For $X<1$ one may replace $T$ by $(1-X^2)^{z(7-z)}$ and $\rho$
+by $1-X^2$. For entries of one sign $T\ge1$ and $\rho=1$ at every $X$.
+\end{theorem}
+
+\begin{proof}
+Reverse all signs if necessary and sort the entries with $z$ negatives
+first. Set $F(x)=V(x)^4 U^3$. For each omission $o$ of a single vertex,
+let $I_o$ consist of the first three remaining vertices and $J_o$ of the
+last three. Put
+\[
+ H(x)=U^3\prod_o V(x_{I_o})V(x_{J_o}).
+\]
+Theorem~\ref{geo:origin} gives $A^{30}F(x)^6>2^{754}T^{21}$.
+In Theorem~\ref{geo:determinant} take $k=3$, for which $c_3=1/256$.
+Apply the last bound separately to each split $I_o,J_o$, using
+$\operatorname{sf}(B)\ge1$ on that split and the common lower
+bound $\rho$. Multiplication gives $A^6 H(x)^2\ge2^{140}\rho^{105}$.
+
+The degrees of $F,H$ are $105,63$ respectively. For either polynomial
+in absolute values, denoted here by $f$, the function $\log f$ is
+concave on the ordered region with the specified signs. Indeed it is
+a sum of positive multiples of logarithms of positive affine functions.
+At a rational test point $t$ in this region let $g=\nabla\log f(t)$.
+Write $[l_i,h_i]=[-1,0]$ for a negative position and $[0,1]$ for a
+positive one. Then for $y=x/X$,
+\[
+ \begin{aligned}
+ R&=\sum_i\max\{g_i(l_i-t_i),g_i(h_i-t_i)\},\\
+ f(y)&\le f(t)\exp(R)\le f(t)/(1-R)\qquad(0\le R<1).
+ \end{aligned}
+\]
+The rational test points in the accompanying file
+\texttt{geometry/check.py} give $0\le R<10^{-5}$.
+Writing $F_z^*,H_z^*$ for the two resulting rational upper bounds,
+the file verifies
+\[
+ K_z^{30}(F_z^*)^6<2^{754},\qquad L_z^6(H_z^*)^2<2^{140}.
+\]
+This proves the claim by homogeneity when $\rho>0$. If $\rho=0$
+then $T=0$ as well and the strict bound follows from $A X^{21}>0$.
+\end{proof}
+
+For example, since $402^7<L_0$, seven entries of one sign require
+\[
+ \max_i|a_i|>402 X^{-3},\qquad \max_i b_i>402 X^{-4}.
+\]
+The second bound uses $|a_i|\le X b_i$. In particular, even with no
+bound on denominators, seven positive entries at most one require a
+numerator of at least $403$.
+
+We can also identify the limit of one method of estimating the
+exponent of $X$. Suppose the products $P_1,P_2,P_3$ receive fixed
+exponents $c,d,e$ and we bound the contribution at each level
+independently, allowing every sign pattern. For bounds $m,m_0$
+at a nonzero edge and at an edge through $0$, respectively, we need
+\[
+ m\ge2c+d,\qquad m\ge-2c+3d,\qquad m_0\ge d+2e .
+\]
+For the first two bounds take five signs of sum one or three,
+respectively, and the opposite sign at $0$. For the third take
+six signs of sum two and the opposite sign at $0$. Multiplying these
+bounds by $6,1,1$ and adding gives $7m+m_0\ge10c+10d+2e$.
+Under proportional shrinking of a fixed nonzero distinct real
+configuration, each $R_{ef}$ has order $X^{-2}$. The products of
+the primitive $H_{ij}$ off the origin and through it have respective
+sizes $A^6 X^{-21}$ and $A$ up to bounded positive factors, by the
+identities used above. Thus when $6m+m_0>0$ the resulting exponent
+of $X^{-1}$ in a lower bound for $A$ is at most
+\[
+ \frac{210c+210d+42e-21m}{6m+m_0}\le21 .
+\]
+The weights in Theorem~\ref{geo:origin} attain this exponent.
+This comparison makes no assumption that a family of shrinking
+rational tuples exists.
+
+\subsection{An angular estimate for real directions}\label{geo:angle-section}
+
+The product of the $R_{ef}$ can also be bounded independently of
+the entries. In this last estimate the directions alone suffice.
+Take $n$ distinct rays in a closed quadrant, choose a nonzero vector
+$v_i$ on each and use $r_{ij}=\sqrt{v_i\cdot v_j}$ in the definition
+of $R_{ef}$. Rotations and individual positive rescalings leave these
+ratios unchanged.
+
+\begin{theorem}\label{geo:angular}
+For $n=7,8$, put $m=\lfloor(n-2)/2\rfloor$, $C_7=6\cdot10^{20}$
+and $C_8=2\cdot10^{33}$. Then
+\[
+ \prod_{\{e,f\}}R_{ef}>C_n^m.
+\]
+Consequently $\prod_e H_e>C_n$ in Theorem~\ref{geo:correlation}.
+In particular the case $n=8$ applies after adjoining zero to a septuple.
+\end{theorem}
+
+\begin{proof}
+Rotate the first ray to slope zero and sort the others by slope.
+For a four-set with slopes $0\le a<b<c<t$, the three opposite
+edge products of roots are the square roots of
+\[
+ (1+ab)(1+ct),\qquad (1+ac)(1+bt),\qquad (1+at)(1+bc).
+\]
+They decrease from left to right. The ratio of any later one to an
+earlier one decreases as $t$ increases. Hence all three $R$ values
+decrease. We can move the last ray to the vertical for a lower bound,
+taking a limit if necessary.
+
+Use $N=n-1$, $v_0=(1,0)$, $v_N=(0,1)$, $v_i=(1,t_i)$ for
+$0<i<N$ and $0<t_1<\cdots<t_{N-1}$. Write $F_{ij}=v_i\cdot v_j$
+and $y_i=\log t_i$ for interior $i$. For a matching $P$ of a four-set
+$I$, put $U_P=\sqrt{\prod_{e\in P} F_e}$. The sum of the three
+$\log R$ values on $I$ is
+\[
+ \sum_{\{P,Q\}}2\log(U_P+U_Q)
+   -\sum_{i<j,\ i,j\in I}\log|\det(v_i,v_j)| .
+\]
+Indeed $|U_P^2-U_Q^2|$ is the product of the absolute determinants
+in the third matching.
+
+Here are the details of an integer certificate for the lower bound.
+Set $S=200$, $D=S\binom{n-2}{2}$ and
+$h(a,b)=(a+b)\log(a+b)-a\log a-b\log b$, with $0\log0=0$.
+For each pair of matchings choose nonnegative integers $a,b$ summing
+to $S$, assigning weight zero to a vanishing $U$. Weighted arithmetic
+and geometric means give
+\[
+ 2S\log(U_P+U_Q)\ge2h(a,b)+a\sum_{e\in P}\log F_e
+                                      +b\sum_{e\in Q}\log F_e ,
+\]
+where a term of weight zero is omitted. Sum these terms and denote the
+resulting coefficient of $\log F_{ij}$ by $A_{ij}$. For interior pairs
+$i<j$, choose integers $0\le\nu\le A_{ij}$ and $B'\ge0$ separately.
+Two more applications of the same inequality give
+\[
+ \begin{aligned}
+ A_{ij}\log(1+t_it_j)&\ge h(\nu,A_{ij}-\nu)+\nu(y_i+y_j),\\
+ -D\log(t_j-t_i)&\ge h(D,B')+B'y_i-(D+B')y_j .
+ \end{aligned}
+\]
+The second uses $t_j=(t_j-t_i)+t_i$. The terms involving the endpoints
+contribute $(A_{iN}-D)y_i$ for each interior $i$.
+
+The function \texttt{angular} in \texttt{geometry/check.py} constructs
+these weights, checks their ranges, and verifies that the coefficient of
+every $y_i$ is zero. The remaining constant is a sum $\sum_{d>0} c_d\log d$
+with integers $c_d$. The last check is the integer inequality
+\[
+ \prod_{c_d>0}d^{c_d}>C_n^{Sm}\prod_{c_d<0}d^{-c_d}.
+\]
+The rational slopes used to choose the weights need not minimize the
+product. This proves the real estimate. The rational directions
+$(b_i,a_i)$ lie in a common closed quadrant after rotation, because
+their first coordinates are positive and all pairwise angles are at
+most $\pi/2$. The last assertion follows by integrality in
+Theorem~\ref{geo:correlation}.
+\end{proof}

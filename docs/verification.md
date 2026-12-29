@@ -174,6 +174,19 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Joint ranks and norm classes, 29 December 2026
+
+The [English preprint](../tasks/diophantine-septuple/sign-ranks/sign-ranks.pdf) and [programs](../tasks/diophantine-septuple/sign-ranks/) cover separate arithmetic results. From the repository root, use Python 3.10 or later with assertions enabled. The last command also requires SymPy.
+
+```sh
+cd tasks/diophantine-septuple/sign-ranks
+shasum -a 256 -c SHA256SUMS
+python3 -B verify.py
+python3 -B verify.py --symbolic
+```
+
+Two enumerations give 192, 224, 224 and 240 for the four positions of the common class in Theorem 2.1. Dropping both restrictions on rank-one partitions gives 192, 222, 222 and 240. The sum counts six positions of a sufficient construction. The [short replay](../tasks/diophantine-septuple/sign-ranks/checks.log) also covers the fixed face, sign tables, determinant constants and the generic rank calculation. For the finite searches use the [separate instructions](../tasks/diophantine-septuple/sign-ranks/cycles/README.md) with gmpy2, C++17 and GMP. The paper records the arguments with no height cutoff. No Lean formalization or external peer review is claimed.
+
 ### Simultaneous descent, 29 December 2026
 
 The [Russian preprint](../tasks/diophantine-septuple/joint-descent/joint-descent.pdf) is accompanied by [source, input data and logs](../tasks/diophantine-septuple/joint-descent/). From the repository root, use Python 3.10 or later with assertions enabled and a C++17 compiler with 128-bit integer support.
