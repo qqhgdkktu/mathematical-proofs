@@ -18,7 +18,9 @@ In the four-factor construction any solution forces the sum of the ranks of six 
 
 The paper also gives two triples of norm classes for which every pair has a rational realization, all local simultaneous tests pass and no rational triple exists. There are new determinant inequalities and a proof of generic rank three for the [Gibbs fibration](https://rstation.ai/problems/diophantine_septuple/papers/120/v2). The two extension searches are finite.
 
-[English preprint](sign-ranks/sign-ranks.pdf) · [TeX](sign-ranks/sign-ranks.tex) · [Reproduction](sign-ranks/) · [Second enumeration](sign-ranks/audit.py)
+[English preprint](sign-ranks/sign-ranks.pdf) · [TeX](sign-ranks/sign-ranks.tex) · [Reproduction](sign-ranks/) · [Second enumeration](sign-ranks/audit.py) · [rStation 299 v1](https://rstation.ai/problems/diophantine_septuple/papers/299/v1)
+
+The author’s copy restores the odd-exponent qualification at the end of the proof of Lemma 2.7. All bounds are unchanged.
 
 ## Simultaneous descent
 

@@ -176,6 +176,8 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ### Joint ranks and norm classes, 29 December 2026
 
+The [archived version and automated review](https://rstation.ai/problems/diophantine_septuple/papers/299/v1) record the original submission. The author’s copy clarifies odd exponents in the proof of Lemma 2.7. Both enumerations and all eleven short checks reproduce the archived results unchanged.
+
 The [English preprint](../tasks/diophantine-septuple/sign-ranks/sign-ranks.pdf) and [programs](../tasks/diophantine-septuple/sign-ranks/) cover separate arithmetic results. From the repository root, use Python 3.10 or later with assertions enabled. The last command also requires SymPy.
 
 ```sh

@@ -6,6 +6,8 @@ Mikita Aharodni · 29 December 2026 · Research preprint in English
 
 The [problem](https://epoch.ai/frontiermath/open-problems/diophantine-septuple) asks for seven distinct nonzero rationals with every pairwise product one less than a rational square. Zero is allowed as a square. **The existence question remains open.**
 
+**Author’s copy.** The [public review of rStation 299 v1](https://rstation.ai/problems/diophantine_septuple/papers/299/v1) points out an omitted qualification at the end of the proof of Lemma 2.7. Every prime occurring to odd order in ABC is 1 modulo 8. The argument allows primes congruent to 7 modulo 8 at even exponents. The lemma already states the qualification. Theorem 2.1 and the computations are unchanged.
+
 ## The lower bound of 192
 
 Let four positive rationals have product one. Require every singleton and every pair product r to differ from one and make (1 + r²)/2 a rational square. This would suffice to construct a septuple. Each of the six pair positions determines a genus-17 Jacobian. Theorem 2.1 raises the necessary lower bound for the sum of their rational Mordell–Weil ranks from [154 in Appendix C4](https://rstation.ai/problems/diophantine_septuple/papers/217/v1) to **192**. Isogenous factors in different positions count with multiplicity. There is no height cutoff. The bound does not apply to a general septuple.
