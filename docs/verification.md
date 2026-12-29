@@ -31,6 +31,21 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+### Five basis words on five qubits
+
+[English preprint](../tasks/depolarizing-threshold/reports/five-words-en.pdf) · [Russian proof](../tasks/depolarizing-threshold/reports/five-words-ru.pdf) · [Verification directory](../tasks/depolarizing-threshold/audit/five-words/) · [Recorded checks](../tasks/depolarizing-threshold/audit/five-words/logs/)
+
+Use Python 3.12 with assertions enabled, NumPy 2.3.5, python-flint 0.9.0 and a C++17 compiler with signed 128-bit integers. All certificate data are in the repository. From its root run
+
+    cd tasks/depolarizing-threshold/audit/five-words
+    python3 -m pip install -r requirements.txt
+    python3 -B audit.py
+    python3 -B verify.py --jobs 4
+    python3 -B pair/verify.py pair/pair.json.gz
+    python3 -B pair/alternate.py pair/pair.json.gz
+
+The audit compares all 159,936 active supports and reconstructs the coefficients. The main verifier checks 110 certificates with 60,984 positive blocks. The separate pair check is essential for the other 332 sectors. Expect 512 pieces, largest dimension 747. The last two programs must print the same SHA-256 for the exact numerator of P. They share the spin basis. The proof also uses the [three-use endpoint](../tasks/depolarizing-threshold/COVER-AUDIT.md) and [four-use equality](../tasks/depolarizing-threshold/BLOCK-AUDIT.md). These are internal checks. No external peer review or Lean proof of this extension is claimed.
+
 ### Four basis words on five qubits
 
 [English preprint](../tasks/depolarizing-threshold/reports/four-words-en.pdf) · [Russian proof and replay instructions](../tasks/depolarizing-threshold/audit/four-words/) · [Expected output](../tasks/depolarizing-threshold/audit/four-words/results.txt)

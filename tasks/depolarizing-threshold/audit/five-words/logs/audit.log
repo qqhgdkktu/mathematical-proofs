@@ -1,0 +1,5 @@
+PASS pair parameters, endpoint perturbation and strict ordering
+159936 fully active unordered supports, disjoint orbits 104
+PASS Cramer labels, operators, orbits and directional tests 442
+PASS direct tensor expansion and monomial indices 110 nonzero coefficients 1769880
+PASS positive, indefinite, singular and tampered controls
