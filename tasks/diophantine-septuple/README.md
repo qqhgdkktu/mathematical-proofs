@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–30 December 2026 · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–30 December 2026 · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,12 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Independent square classes
+
+For any rational Diophantine sextuple, three exact square tests and any fixed finite list of local tests leave infinitely many false candidates with independent remaining square classes. A fourth exact test gives finiteness. For an order-three triple with product q we study the proposed fourth entry −q. A specialization rules out nontrivial rational sections in a specified coordinate. Two descents exclude all rational points on the open loci for 1538 parameters despite solubility over every completion. The change of variable in Section 8 gives 3076 signed chart parameters. A separate bounded search over 8746 triples finds no successful two-torsion shift. The general septuple problem remains open.
+
+[English preprint](square-classes/square-classes.pdf) · [TeX](square-classes/square-classes.tex) · [Reproduction](square-classes/) · [Transcript](square-classes/checks.log)
 
 ## Coupled diagonals
 
@@ -209,6 +215,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**30 декабря 2026 года.** [Независимые квадратные классы и два спуска](square-classes/). Для любой шестёрки три точных условия и конечное число местных проверок пропускают бесконечно много ложных кандидатов. В конструкции порядка три исключены 1 538 значений параметра без ограничения высоты второй координаты. Общая задача открыта.
 
 **30 декабря 2026 года.** [Две диагонали и дополнительный квадрат](coupled-diagonals/). Для орбиты порядка четыре с ненулевыми диагоналями необходим ранг якобиана не меньше 11. Дополнительный квадрат исключает бесконечно много троек уже по модулю 73. Две кривые рода 17 имеют точки над всеми пополнениями и не имеют рациональных точек. Общий вопрос остаётся открытым.
 

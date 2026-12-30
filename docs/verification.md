@@ -174,6 +174,10 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Independent square classes, 30 December 2026
+
+See the [instructions](../tasks/diophantine-septuple/square-classes/) and [transcript](../tasks/diophantine-septuple/square-classes/checks.log). From the package root, use Python 3 for patterns.py and checks/anchor/section20.py, SymPy for fibres.py and the documented SageMath environment with C++17 for the full check. Run the separate shift scan at 2048. The 1538 all-height exclusions concern open loci at fixed parameters. The shifted calculation is bounded. The proof was checked with AI assistance. No external peer review or Lean formalization is claimed.
+
 ### Coupled diagonals, 30 December 2026
 
 The [preprint](../tasks/diophantine-septuple/coupled-diagonals/coupled-diagonals.pdf) studies order-four orbits. Use Python 3.10 or later with assertions enabled. Run the final two commands in a SageMath environment with SymPy, cypari2 and GAP.

@@ -1,0 +1,14 @@
+independent square classes [-1, 2, 20, 19, 21, 17, 23]
+before local tests 2048
+prime 2 upper bound on number of classes 512
+prime 3 upper bound on number of classes 128
+prime 5 upper bound on number of classes 64
+prime 7 upper bound on number of classes 16
+prime 17 upper bound on number of classes 8
+prime 19 upper bound on number of classes 4
+prime 23 upper bound on number of classes 4
+survivors [(1, 1, 1), (357, -3230, -3990), (437, 3990, 4830), (156009, -357, -437)]
+2-torsion [(1, 1, 1), (357, -3230, -3990), (437, 3990, 4830), (156009, -357, -437)]
+reduction 11 8
+reduction 13 20
+rank zero and torsion four

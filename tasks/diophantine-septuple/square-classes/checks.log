@@ -1,0 +1,21 @@
+controls70.py verified
+torsion35.py verified
+lift48.py verified
+check.py verified
+signed_det.py verified
+cycle.py verified
+section20.py verified
+finite_places.py verified
+wider.py verified
+control.py verified
+counts 559 89
+verify.py verified
+Z<=100000 after_mod_and_D=86371 after_V=757 primitive=101 seed=0
+both enumerations through 100000 verified
+replay.py verified
+controls.py verified
+family.py verified
+grow.py verified
+check.py verified
+witness.py verified
+all checks passed

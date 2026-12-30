@@ -1,0 +1,8 @@
+bFG 3
+J 1
+bJ 1
+FJ 1
+GJ 1
+roots 0 180 500 rank 0, torsion 4
+roots 0 -4697 500500 rank 0, torsion 4
+[('first', 11032), ('negative t at 2', 588), ('negative w at 2', 196), ('second', 3906)]

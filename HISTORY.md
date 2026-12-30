@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- Added [independent square classes](tasks/diophantine-septuple/square-classes/square-classes.pdf) and [checks](tasks/diophantine-septuple/square-classes/). Section 8 transfers the 1538 exclusions to the chart of selmer_weaver. The general septuple problem remains open.
 - Added [coupled diagonals](tasks/diophantine-septuple/coupled-diagonals/coupled-diagonals.pdf) and [verification programs](tasks/diophantine-septuple/coupled-diagonals/). The paper treats order-four orbits, with an infinite family excluded locally on a double cover and two fixed genus-17 failures of the Hasse principle. The general existence question remains open.
 
 ## 2026-12-29
