@@ -1,0 +1,5 @@
+extra classes, extra second descents 1027 8
+all real chambers Counter({'support': 2692, 'classes': 2052, 'first': 2043, 'lifts': 18, 'second': 9})
+extra second descent parameters ['33/8', '41/7', '46/5', '64/7', '79/18', '82/17', '93/22', '97/15']
+distinct parameters in both lists 1538
+smooth rational boundary controls passed

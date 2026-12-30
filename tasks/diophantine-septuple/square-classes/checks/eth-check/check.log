@@ -1,0 +1,26 @@
+mask survivors 4630
+safe 3083 [2198, 2101, 680, 0]
+no poles 256 [127, 137, 40, 0]
+no zeros 680 [66, 58, 8, 0]
+no poles at 13 1760 [1200, 1167, 375, 0]
+no zeros at 13 2582 [1549, 1470, 455, 0]
+p=13 pole example -4529448/2405 -546975/8288 -7511/6240 -14152/50505 + -107437557081816/4034526861649235
+p=13 zero example -92334528/13685 -73117/3990 -2629125/240856 -667667/969000 + -4485824/367056195
+rejected neighbors 1527 with no recorded obstruction 404
+potential triangles 53048 with no recorded obstruction 1
+real survivors 37032 obstructions through 83 37032
+maximum first failed prime after masking and real test 71
+failed real edges [(5, 7), (6, 7)]
+failed rational edges 7
+first failure above 83 2 5 97
+first failure above 83 2 7 89
+first failure above 83 3 6 101
+first failure above 83 4 5 127
+first failure above 83 5 6 97
+first failure above 83 5 7 101
+first failure above 83 6 7 89
+extra local tests eliminating all real survivors [73, 67, 79, 71, 83, 61, 31, 47, 59, 37, 3, 13]
+after extra tests 0
+real plus all finite primes through cutoff [(67, 150), (71, 22), (73, 17), (79, 3), (83, 0)]
+smallest prime cutoff with real place 83
+boundary rational failures 6

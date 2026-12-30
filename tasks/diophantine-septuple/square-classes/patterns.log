@@ -1,0 +1,6 @@
+t 707/20 three exact roots and seven nonsquare products verified
+10909 masks 64 minimum 151 maximum 193 at t ++-+++
+11003 masks 64 minimum 145 maximum 200 at t ++++++
+11027 masks 64 minimum 151 maximum 200 at t ++++++
+11131 masks 64 minimum 149 maximum 193 at t +--+-+
+all eight remaining sign patterns at t [('++++++', 11003), ('++++-+', 10937), ('++-+++', 10909), ('++-+-+', 10939), ('+-++++', 10979), ('+-++-+', 10973), ('+--+++', 10987), ('+--+-+', 11131)]

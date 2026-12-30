@@ -1,0 +1,34 @@
+optional sextuple control enabled
+input sextuples CSV hash ac73e4bfe8934b9f778c18cbbcd3b5b63f824a00813b8808d1b6e14dc9be065b
+distinct input sextuples up to global sign 4388
+N5 control recovered
+distinct starting 7-sets 127
+AS-001 bad -38269/6480 -196/45
+transition AS-009 AS-008 -17577/1760
+transition AS-009 AS-008 -17577/1760
+transition AS-009 AS-008 -17577/1760
+transition AS-009 AS-008 -17577/1760
+transition AS-009 AS-008 -17577/1760
+transition AS-009 AS-008 -17577/1760
+transition AS-008 AS-009 -19035/9856
+transition AS-008 AS-009 -19035/9856
+transition AS-008 AS-009 -19035/9856
+transition AS-008 AS-009 -19035/9856
+transition AS-008 AS-009 -19035/9856
+transition AS-036 AS-035 -58327/62436
+transition AS-035 AS-036 -3996/5203
+transition AS-035 AS-036 -3996/5203
+AS-100 bad -680504/16215 -71490549/11891000
+rows 127 count of retained halves in optional census Counter({0: 83, 2: 44})
+scores Counter({18: 199834, 'degenerate': 17030, 19: 11722, 20: 14}) distinct successes 4
+successful row -51200/693 -10989/280 -17577/1760 -11825/2016 -497/990 -551/3080 -9163/92160
+successful row -51200/693 -10989/280 -11825/2016 -19035/9856 -497/990 -551/3080 -9163/92160
+successful row -37492/37281 -810144/807067 -58327/62436 -1333/1452 125216/154587 587939/596748 171/172
+successful row -37492/37281 -810144/807067 -1333/1452 -3996/5203 125216/154587 587939/596748 171/172
+olive multiples outside sample [5, 6, 7, 8, 9, 10, 11, 12, 13]
+rows 9 count of retained halves in optional census Counter({0: 9})
+scores Counter({18: 14481, 'degenerate': 1116, 19: 603}) distinct successes 0
+AS-100 R5 complement edges [(1, 4), (1, 7), (3, 5), (3, 6)]
+bases 678 original absolute values 25281 sum absolute values 101036 total signed 252612
+surviving modular filters 4630 histogram of common neighbors Counter({5: 358, 4: 309, 6: 8, 3: 3}) new quintuple sets using sum-only value 1047
+triple counts by edge number Counter({0: 2198, 1: 2101, 2: 680}) 20/21 sets 136 outside known 0 21/21 0

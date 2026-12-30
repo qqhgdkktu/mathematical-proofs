@@ -1,0 +1,5 @@
+21 edges x 23 finite places through 83 OK
+negative radicands [(5, 7), (6, 7)]
+rational failures [(2, 5), (2, 7), (3, 6), (4, 5), (5, 6), (5, 7), (6, 7)]
+positive radicand 2,7 is 14 modulo 89, a nonsquare
+boundary row real and through 79 OK, failures at 83 [(3, 6)]

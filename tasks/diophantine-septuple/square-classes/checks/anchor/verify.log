@@ -1,0 +1,11 @@
+PARI (2, 17, 4)
+distinct parameters 559 excluded 419
+first 1 orientations: 72 of 89 parameters excluded, covering 83 of 101 rows
+first 2 orientations: 144 of 187 parameters excluded, covering 94 of 101 rows
+first 4 orientations: 288 of 379 parameters excluded, covering 101 of 101 rows
+first 6 orientations: 419 of 559 parameters excluded, covering 101 of 101 rows
+uncovered rows []
+All orientations Counter({'support': 380, 'classes': 287, 'first': 284, 'lifts': 6, 'second': 3})
+Height 100. Overlap with 559 36
+Height 100 Counter({'classes': 1025, 'first': 1024, 'lifts': 2, 'second': 1})
+Verified

@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-square-classes",
+    "type": "manuscript",
+    "title": "Independent square classes and two descents for rational Diophantine tuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For any rational Diophantine sextuple, three exact square tests and any fixed finite list of local tests leave infinitely many false candidates with independent remaining square classes. A fourth exact test gives finiteness. For an order-three triple with product q we study the proposed fourth entry −q. A specialization rules out nontrivial rational sections in a specified coordinate. Two descents exclude all rational points on the open loci for 1538 parameters despite solubility over every completion. The change of variable in Section 8 gives 3076 signed chart parameters. A separate bounded search over 8746 triples finds no successful two-torsion shift. The general septuple problem remains open.",
+    "keyword": "rational Diophantine tuples, elliptic curves, square classes, local solubility, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/square-classes/square-classes.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-coupled-diagonals",
     "type": "manuscript",
     "title": "Coupled diagonals and a missing square in order-four Diophantine orbits",
