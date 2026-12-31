@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13–30 December 2026 · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13–31 December 2026 · [Order-three product problem](#order-three-product-problem) · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,12 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Order-three product problem
+
+For the order-three product problem, consider a double cover of the parameter line carrying the four square conditions and a rational point in the prescribed real chart. Its genus is at least 1347. At genus 1107 one sign is excluded by a rank comparison and the other by divisibility by two in a Jacobian. The result leaves attainment, isolated rational solutions and the general septuple problem open.
+
+[English preprint](order-three-gap/order-three-gap.pdf) · [TeX](order-three-gap/order-three-gap.tex) · [Reproduction](order-three-gap/) · [Transcript](order-three-gap/checks.log)
 
 ## Independent square classes
 
@@ -215,6 +221,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**31 декабря 2026 года.** [Граница рода 1347 в задаче о произведении для троек порядка три](order-three-gap/). Для двойного накрытия с четырьмя квадратами и рациональной точкой в указанной области род не меньше 1347. Достижимость этой границы остаётся открытой.
 
 **30 декабря 2026 года.** [Независимые квадратные классы и два спуска](square-classes/). Для любой шестёрки три точных условия и конечное число местных проверок пропускают бесконечно много ложных кандидатов. В конструкции порядка три исключены 1 538 значений параметра без ограничения высоты второй координаты. Общая задача открыта.
 

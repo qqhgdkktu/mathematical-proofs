@@ -1,0 +1,95 @@
+6 9 c 2 variables 298 nullity 23 real choices 14
+consistent signs 14 affine candidates 117440512 surviving 2
+distinct class assignments 2
+curve 9 forced prime 5
+6 -9 c 1 variables 322 nullity 45 real choices 11
+consistent signs 11 affine candidates 387028092977152 surviving 2
+distinct class assignments 2
+curve -9 forced prime 3
+0 11 c 1 variables 262 nullity 0 real choices 10
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+VIII
+2 11 c 1 variables 262 nullity 0 real choices 12
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+curve 11 forced prime 7
+2 -11 c 2 variables 264 nullity 0 real choices 11
+consistent signs 3 affine candidates 3 surviving 2
+distinct class assignments 2
+curve -11 forced prime 5
+5 10 c 2 variables 292 nullity 17 real choices 15
+consistent signs 15 affine candidates 1966080 surviving 2
+distinct class assignments 2
+curve 9 forced prime 5
+5 -10 c 1 variables 301 nullity 27 real choices 11
+consistent signs 11 affine candidates 1476395008 surviving 2
+distinct class assignments 2
+curve -9 forced prime 3
+4 11 c 1 variables 285 nullity 0 real choices 15
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+E2
+4 -11 c 2 variables 307 nullity 0 real choices 11
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+V
+1 12 c 1 variables 324 nullity 0 real choices 13
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+VIII
+1 -12 c 1 variables 338 nullity 2 real choices 11
+consistent signs 2 affine candidates 8 surviving 2
+distinct class assignments 2
+VIII
+7 10 c 2 variables 316 nullity 29 real choices 16
+consistent signs 16 affine candidates 8589934592 surviving 2
+distinct class assignments 2
+curve 9 forced prime 5
+7 -10 c 1 variables 325 nullity 40 real choices 13
+consistent signs 13 affine candidates 14293651161088 surviving 2
+distinct class assignments 2
+curve -9 forced prime 3
+3 12 c 1 variables 303 nullity 2 real choices 14
+consistent signs 2 affine candidates 8 surviving 2
+distinct class assignments 2
+E2
+3 -12 c 2 variables 342 nullity 6 real choices 11
+consistent signs 11 affine candidates 704 surviving 2
+distinct class assignments 2
+V
+6 11 c 2 variables 304 nullity 1 real choices 17
+consistent signs 2 affine candidates 4 surviving 2
+distinct class assignments 2
+growth, Section 6 11
+6 -11 c 1 variables 347 nullity 5 real choices 13
+consistent signs 10 affine candidates 320 surviving 2
+distinct class assignments 2
+growth, Section 6 -11
+0 13 c 1 variables 289 nullity 0 real choices 12
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+VIII
+5 12 c 1 variables 342 nullity 1 real choices 16
+consistent signs 2 affine candidates 4 surviving 2
+distinct class assignments 2
+E2
+5 -12 c 2 variables 382 nullity 0 real choices 13
+consistent signs 2 affine candidates 2 surviving 2
+distinct class assignments 2
+V
+2 13 c 2 variables 281 nullity 4 real choices 15
+consistent signs 15 affine candidates 240 surviving 2
+distinct class assignments 2
+required square 1 [-47, 408, 2240, 6744, 18802, 25592, 6688, -65448, -192609, -249584, -106336, 136208, 247772, 161232, 15584, -47728, -23665, 14680, 25248, 16280, 6322, 1592, 256, 24, 1]
+required square 1 [65, 256, 1304, 1656, 5634, 16096, 43560, 106200, 174975, 154112, -24848, -265904, -361988, -239552, -30512, 110864, 143935, 110336, 61432, 25656, 7938, 1760, 264, 24, 1]
+required square 1 [-79, -664, -464, 280, 12882, 45512, 94768, 161368, 196191, 104688, -113728, -336752, -431460, -333136, -95040, 125840, 208111, 166312, 88592, 33880, 9490, 1928, 272, 24, 1]
+forced 1195 digits 4178 exceptions [337, 1009, 1129, 1201, 1801, 1913, 2521, 2689, 3049, 3361, 3529, 3889, 4001, 4201, 4561, 4729, 5209, 5569, 5881, 6553, 6841, 7561, 7681, 7841, 8089, 8521, 8689, 8761, 8929, 9137, 9241, 9601, 9769]
+2 -13 c 1 variables 289 nullity 10 real choices 12
+consistent signs 12 affine candidates 12288 surviving 3
+distinct class assignments 2
+required square 3 [3839, 5664, -33064, -142016, -416434, -788384, -817352, -251584, 627669, 1334720, 1513712, 1130112, 428596, -276672, -705680, -724352, -461847, -180192, -27848, 12352, 9662, 3168, 600, 64, 3]
+required square 1 [3937, 10536, 30196, 74984, 226902, 503576, 638196, 355096, -293537, -947024, -1159320, -777040, -119404, 354640, 471944, 366544, 222847, 119592, 57636, 23400, 7382, 1688, 260, 24, 1]
+required square 1 [4001, 13656, 67836, 147112, 139126, -14168, -213540, -174824, 249951, 696912, 670840, 164144, -409772, -674512, -556392, -255536, -17345, 68440, 57612, 26920, 8438, 1832, 268, 24, 1]
+forced 1199 digits 4191 exceptions [1009, 1129, 1201, 1801, 2521, 2689, 3049, 3361, 3529, 3889, 4201, 4561, 4729, 5209, 5569, 5881, 6841, 7177, 7561, 7681, 8089, 8329, 8521, 8689, 8761, 8929, 9241, 9601, 9769]
+PASS

@@ -1,0 +1,15 @@
+constant 65 discriminant divisible by 3 True mod 3 factors (degree, multiplicity) [(2, 2), (6, 1), (14, 1)]
+1 0 power 1 d 66196 c 1 row [0, 1, 0, 2, 1, 0, 1, 0, 1, 0, 0]
+x + 2 1 power 4 d 36894 c 2 row [1, 0, 1, 2, 0, 0, 1, 0, 1, 2, 1]
+x + 1 16 power 4 d 9914 c 2 row [2, 1, 0, 2, 0, 1, 2, 0, 0, 1, 2]
+x - 1 208 power 4 d 36894 c 2 row [2, 1, 2, 0, 1, 1, 2, 1, 2, 0, 2]
+x^2 + 2*x - 1 16*x + 32 power 4 d 27746 c 2 row [2, 0, 0, 2, 2, 2, 2, 1, 0, 2, 1]
+rank at least 5 and at least 6 if there is a finite point with 3 dividing the denominator
+constant 4001 discriminant divisible by 3 False mod 3 factors (degree, multiplicity) [(2, 1), (5, 1), (17, 1)]
+1 0 power 1 d 71351 c 1 row [1, 0, 1, 2, 2, 2, 1, 0, 1, 0, 2]
+x + 2 1 power 8 d 70470 c 1 row [1, 1, 0, 0, 0, 2, 2, 1, 0, 1, 0]
+x + 1 32 power 8 d 25888 c 1 row [0, 1, 1, 0, 2, 2, 0, 1, 1, 2, 0]
+x - 1 32 power 8 d 889 c 1 row [2, 1, 0, 1, 1, 2, 1, 1, 0, 1, 1]
+x^2 + 2*x - 1 64*x + 160 power 8 d 33560 c 1 row [1, 0, 1, 2, 1, 1, 1, 0, 2, 0, 0]
+rank at least 5 and at least 6 if there is a finite point with 3 dividing the denominator
+PASS

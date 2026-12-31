@@ -1,0 +1,19 @@
+9 disc 2^136 * 3^4 * 5449 * 6358361 signature (8, 4) class 1 units 18 initial rank 5
+prime 3 degrees [2, 2, 2, 4, 6] local basis 5 joint rank 9
+witnesses [3, x + 9, x^2 - 9*x - 2, x^2 - 8*x - 10, x^2 - 7*x - 4]
+prime 2 degrees [16] local basis 9 joint rank 12
+witnesses [-1, 5, x, x - 1, x + 1, x - 2, x^2 + x + 1, x^3 - 3*x^2 + 3*x + 1, x^4 - 4*x^3 + 8*x^2 - 8*x + 5]
+rank at most 4
+-9 disc -1 * 2^208 * 37 * 109 * 1482908671 signature (6, 5) class 1 units 12 initial rank 2
+prime 2 degrees [16] local basis 9 joint rank 7
+witnesses [2, x, x^2 + x + 1, x^2 - 2*x - 1, x^2 - 4*x - 1, x^4 - 4*x^3 + 8*x^2 - 12*x + 3, x^4 - 4*x^3 + 4*x^2 + 4*x + 7, x^4 - 4*x^3 + 8*x^2 - 12*x - 5, x^4 - 8*x^3 + 20*x^2 - 32*x + 23]
+rank at most 4
+11 disc 2^56 * 36643 * 160201 signature (4, 4) class 1 units 10 initial rank 3
+prime 2 degrees [4, 8] local basis 8 joint rank 5
+witnesses [-1, 2, 5, x + 1, x + 3, x + 1/2, x^4 - 4*x^3 + 8*x^2 - 8*x + 5, x^4 - 6*x^3 + 8*x^2 - 2*x - 3]
+rank at most 4
+-11 disc 2^73 * 601 * 145009 signature (0, 6) class 1 units 8 initial rank 1
+prime 2 degrees [4, 8] local basis 8 joint rank 4
+witnesses [2, 5, x, x + 2, x + 1/2, x^2 + 2*x - 1, x^4 + 12*x^2 - 12*x + 3, x^4 - 8*x^3 - 4*x^2 - 16*x + 15]
+rank at most 3
+PASS

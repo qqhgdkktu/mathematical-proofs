@@ -174,6 +174,10 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Order-three product problem, 31 December 2026
+
+See the [instructions](../tasks/diophantine-septuple/order-three-gap/) and [replay](../tasks/diophantine-septuple/order-three-gap/checks.log). From the package root run `sh verify.sh full` in a SageMath 10.10 environment with SymPy and NumPy. The shorter `sh verify.sh core` reuses the saved projection logs. The computation checks specific descents, local images, class numbers, divisor directions and degrees. The geometric argument and the imported results in rStation 309 are written inputs. No Lean formalization or external peer review is claimed.
+
 ### Independent square classes, 30 December 2026
 
 See the [instructions](../tasks/diophantine-septuple/square-classes/) and [transcript](../tasks/diophantine-septuple/square-classes/checks.log). From the package root, use Python 3 for patterns.py and checks/anchor/section20.py, SymPy for fibres.py and the documented SageMath environment with C++17 for the full check. Run the separate shift scan at 2048. The 1538 all-height exclusions concern open loci at fixed parameters. The shifted calculation is bounded. The proof was checked with AI assistance. No external peer review or Lean formalization is claimed.

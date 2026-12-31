@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2026-septuple-order-three-gap",
+    "type": "manuscript",
+    "title": "A genus bound of 1347 for the order-three product problem",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For the order-three product problem, consider a double cover of the parameter line carrying the four square conditions and a rational point in the prescribed real chart. Its genus is at least 1347. At genus 1107 one sign is excluded by a rank comparison and the other by divisibility by two in a Jacobian. The result leaves attainment, isolated rational solutions and the general septuple problem open.",
+    "keyword": "rational Diophantine tuples, elliptic surfaces, genus, hyperelliptic Jacobians, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/order-three-gap/order-three-gap.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-square-classes",
     "type": "manuscript",
     "title": "Independent square classes and two descents for rational Diophantine tuples",

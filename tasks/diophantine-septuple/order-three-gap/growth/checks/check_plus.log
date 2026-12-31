@@ -1,0 +1,10 @@
+Primitive residue pairs mod 2 surviving mod 2048 {1: {(1, 0)}, -1: set(), 2: set(), -2: set(), 3: set(), -3: {(0, 1)}, 6: set(), -6: set()}
+Class 1 forces a pole at 3
+Quadratic, trace, norm, odd root, precision x^2 - 8*x - 7 76393248 979054848 9 5
+Quadratic, trace, norm, odd root, precision x^2 - 6*x + 1 3868736 -17890304 31 10
+S-unit, norm and real, local, joint ranks 7 2 5 4
+a,m,n,ranks 13 0 13 9 10
+a,m,n,ranks 3 2 7 3 4
+a,m,n,ranks 16 2 20 16 17
+a,m,n,ranks 29 2 33 29 30
+PASS

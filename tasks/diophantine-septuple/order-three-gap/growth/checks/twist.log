@@ -1,0 +1,16 @@
+A = 4 roots = (-30107, 0, 31395) independent = [-1, 2, 3, 5, 11, 13, 17, 191, 7, 23]
+initial 4096
+p 2 extra local x [-30101] remaining 1024
+p 3 extra local x [-30106] remaining 512
+p 5 extra local x [] remaining 256
+p 7 extra local x [] remaining 64
+p 11 extra local x [-30105] remaining 32
+p 13 extra local x [-30106] remaining 16
+p 17 extra local x [-30102] remaining 8
+p 23 extra local x [] remaining 8
+p 191 extra local x [-30100] remaining 8
+non-torsion class (17, -41055, -2415)
+good reduction 19 12
+good reduction 29 32
+b(3Q), J/D mod 37 27 31
+PASS
