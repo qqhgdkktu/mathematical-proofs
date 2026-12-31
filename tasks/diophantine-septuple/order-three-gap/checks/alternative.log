@@ -1,0 +1,63 @@
+4 13 c 1 variables 302 nullity 1 real choices 16
+consistent signs 2 affine candidates 4 surviving 2
+distinct class assignments 2
+E2
+4 -13 c 2 variables 336 nullity 0 real choices 13
+consistent signs 3 affine candidates 3 surviving 2
+distinct class assignments 2
+V
+8 11 c 1 variables 319 nullity 29 real choices 18
+consistent signs 18 affine candidates 9663676416 surviving 2
+distinct class assignments 2
+degree 24 [1, 0, 24, 80, 290, 256, 984, -912, 195, 2560, 5488, 19360, 15948, -16384, -34256, -16544, 8663, 13824, 4344, -2032, -1742, -256, 120, 48, 5]
+forced 1218 digits 4261 exceptions [1801, 2161, 2273, 4993, 5801, 6521, 7793, 8641, 9341, 9601]
+8 -11 c 1 variables 368 nullity 50 real choices 13
+consistent signs 13 affine candidates 14636698788954112 surviving 2
+distinct class assignments 2
+degree 24 [242369, 254272, 42056, 68608, 64810, 160192, 146840, -159744, -440625, -482176, -199216, 116736, 163852, 72576, 4656, -28672, -26353, -4544, 5736, 3072, 42, -320, -72, 0, 1]
+forced 1213 digits 4245 exceptions [353, 577, 1153, 1801, 2161, 4289, 4801, 5197, 6521, 7057, 7297, 7717, 8389, 9337, 9521]
+7 12 c 1 variables 371 nullity 7 real choices 18
+consistent signs 18 affine candidates 2304 surviving 2
+distinct class assignments 2
+growth, Section 6 12
+7 -12 c 1 variables 410 nullity 32 real choices 15
+consistent signs 15 affine candidates 64424509440 surviving 2
+distinct class assignments 2
+growth, Section 6 -12
+1 14 c 2 variables 333 nullity 19 real choices 15
+consistent signs 15 affine candidates 7864320 surviving 2
+distinct class assignments 2
+growth, Section 9
+1 -14 c 1 variables 329 nullity 22 real choices 12
+consistent signs 5 affine candidates 20971520 surviving 2
+distinct class assignments 2
+growth, Section 9
+3 14 c 2 variables 344 nullity 0 real choices 16
+consistent signs 3 affine candidates 3 surviving 2
+distinct class assignments 2
+degree 12 11 7
+3 -14 c 1 variables 384 nullity 20 real choices 13
+consistent signs 13 affine candidates 13631488 surviving 2
+distinct class assignments 2
+degree 12 -11 5
+6 13 c 1 variables 344 nullity 1 real choices 19
+consistent signs 2 affine candidates 4 surviving 2
+distinct class assignments 2
+growth, Section 6 13
+6 -13 c 2 variables 385 nullity 19 real choices 15
+consistent signs 11 affine candidates 5767168 surviving 2
+distinct class assignments 2
+growth, Section 6 -13
+5 14 c 1 variables 366 nullity 17 real choices 18
+consistent signs 18 affine candidates 2359296 surviving 2
+distinct class assignments 2
+E2
+5 -14 c 2 variables 404 nullity 28 real choices 13
+consistent signs 13 affine candidates 3489660928 surviving 2
+distinct class assignments 2
+V
+0 15 c 1 variables 315 nullity 7 real choices 14
+consistent signs 4 affine candidates 512 surviving 2
+distinct class assignments 2
+VIII
+PASS

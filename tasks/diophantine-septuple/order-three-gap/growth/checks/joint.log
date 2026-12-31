@@ -1,0 +1,92 @@
+6 9 c 2 variables 298 nullity 23 real choices 14
+consistent signs 14 affine candidates 117440512 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^16 + 8*t^15 + 8*t^14 - 88*t^13 - 268*t^12 - 40*t^11 + 776*t^10 + 920*t^9 - 90*t^8 - 552*t^7 - 264*t^6 - 264*t^5 - 140*t^4 + 8*t^3 - 8*t^2 + 8*t + 1 [1, 1]
+t^16 + 8*t^15 + 16*t^14 - 32*t^13 - 140*t^12 - 8*t^11 + 432*t^10 + 320*t^9 - 346*t^8 - 232*t^7 + 176*t^6 + 96*t^5 + 116*t^4 + 40*t^3 + 16*t^2 + 1 [1, 1]
+t^16 + 8*t^15 + 24*t^14 + 24*t^13 - 76*t^12 - 360*t^11 - 488*t^10 + 232*t^9 + 1062*t^8 + 600*t^7 - 24*t^6 - 56*t^5 - 204*t^4 - 56*t^3 - 24*t^2 - 8*t + 1 [1, 1]
+Forced primes 1219 digits 4265 exceptions [401, 3217, 3697, 4001, 6521, 7057, 7753, 8737, 9601]
+6 -9 c 1 variables 322 nullity 45 real choices 11
+consistent signs 11 affine candidates 387028092977152 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^16 - 48*t^14 - 160*t^13 + 92*t^12 + 1152*t^11 + 1424*t^10 - 1056*t^9 - 3770*t^8 - 4352*t^7 - 3472*t^6 + 3104*t^5 + 11868*t^4 + 9344*t^3 + 2096*t^2 - 1888*t - 3839 [1, 1]
+t^16 + 8*t^15 + 16*t^14 - 40*t^13 - 196*t^12 - 56*t^11 + 848*t^10 + 1176*t^9 - 986*t^8 - 3624*t^7 - 4560*t^6 - 4152*t^5 - 516*t^4 + 2136*t^3 + 1648*t^2 + 4552*t + 4001 [1, 1]
+t^16 + 8*t^15 + 16*t^14 - 24*t^13 - 132*t^12 - 248*t^11 - 432*t^10 - 152*t^9 + 1894*t^8 + 3928*t^7 + 2096*t^6 - 1800*t^5 - 3396*t^4 - 2152*t^3 + 368*t^2 + 3512*t + 3937 [1, 1]
+Forced primes 1220 digits 4269 exceptions [401, 3821, 3929, 6521, 7793, 7817, 8093, 9601]
+4 7 c 1 variables 225 nullity 0 real choices 10
+consistent signs 2 affine candidates 2 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+3*t^8 + 16*t^7 + 24*t^6 - 22*t^4 - 16*t^3 - 8*t^2 - 1 [3, 3]
+4 -7 c 1 variables 239 nullity 0 real choices 9
+consistent signs 2 affine candidates 2 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^10 + 6*t^9 + 7*t^8 - 16*t^7 - 42*t^6 - 76*t^5 - 166*t^4 - 112*t^3 + 121*t^2 + 166*t + 79 [1, 1]
+t^9 + 6*t^8 + 8*t^7 - 16*t^6 - 50*t^5 - 44*t^4 - 8*t^3 + 16*t^2 - 63*t - 122 [1, -1]
+t + 1 [1, -1]
+5 8 c 1 variables 254 nullity 1 real choices 12
+consistent signs 2 affine candidates 4 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+3*t^8 + 16*t^7 + 24*t^6 - 22*t^4 - 16*t^3 - 8*t^2 - 1 [3, 3]
+5 -8 c 1 variables 278 nullity 9 real choices 11
+consistent signs 11 affine candidates 5632 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^10 + 6*t^9 + 7*t^8 - 16*t^7 - 42*t^6 - 76*t^5 - 166*t^4 - 112*t^3 + 121*t^2 + 166*t + 79 [1, 1]
+t^9 + 6*t^8 + 8*t^7 - 16*t^6 - 50*t^5 - 44*t^4 - 8*t^3 + 16*t^2 - 63*t - 122 [1, -1]
+t + 1 [1, -1]
+3 -10 c 2 variables 288 nullity 2 real choices 10
+consistent signs 2 affine candidates 8 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^4 + 4*t^3 + 4*t^2 - 4*t - 9 [1, 1]
+t^4 + 4*t^3 + 4*t^2 + 4*t + 7 [1, 1]
+3 -8 c 1 variables 262 nullity 0 real choices 9
+consistent signs 2 affine candidates 2 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^4 + 4*t^3 + 4*t^2 - 4*t - 9 [1, 1]
+t^4 + 4*t^3 + 4*t^2 + 4*t + 7 [1, 1]
+2 -9 c 2 variables 277 nullity 0 real choices 9
+consistent signs 2 affine candidates 2 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^4 + 4*t^3 + 4*t^2 - 4*t - 9 [1, 1]
+t^4 + 4*t^3 + 4*t^2 + 4*t + 7 [1, 1]
+4 -9 c 1 variables 318 nullity 0 real choices 10
+consistent signs 2 affine candidates 2 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t^4 + 4*t^3 + 4*t^2 - 4*t - 9 [1, 1]
+t^4 + 4*t^3 + 4*t^2 + 4*t + 7 [1, 1]
+3 10 c 1 variables 289 nullity 2 real choices 13
+consistent signs 2 affine candidates 8 surviving 2
+t^4 + 4*t^3 + 2*t^2 - 4*t - 1 [1, 1]
+3 8 c 1 variables 238 nullity 0 real choices 11
+consistent signs 2 affine candidates 2 surviving 2
+t^4 + 4*t^3 + 2*t^2 - 4*t - 1 [1, 1]
+2 9 c 1 variables 278 nullity 0 real choices 10
+consistent signs 2 affine candidates 2 surviving 2
+t^4 + 4*t^3 + 2*t^2 - 4*t - 1 [1, 1]
+4 9 c 1 variables 305 nullity 0 real choices 12
+consistent signs 2 affine candidates 2 surviving 2
+t^4 + 4*t^3 + 2*t^2 - 4*t - 1 [1, 1]
+0 9 c 2 variables 238 nullity 2 real choices 8
+consistent signs 2 affine candidates 8 surviving 2
+t^8 + 8*t^7 + 24*t^6 + 32*t^5 + 16*t^4 - 8*t^3 - 32*t^2 - 32*t - 1 [1, 1]
+1 10 c 1 variables 260 nullity 1 real choices 10
+consistent signs 2 affine candidates 4 surviving 2
+t + 1 [1, -1]
+t - 1 [1, -1]
+t + 2 [1, -1]
+t^2 + 2*t - 1 [1, 1]
+1 -10 c 2 variables 266 nullity 1 real choices 10
+consistent signs 3 affine candidates 6 surviving 3
+t + 1 [1, 1, -1]
+t - 1 [1, 1, -1]
+t + 2 [1, 1, -1]
+t^2 + 2*t - 1 [1, 1, 1]
+PASS

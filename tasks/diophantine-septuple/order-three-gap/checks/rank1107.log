@@ -1,0 +1,24 @@
+5 signature (10, 7) disc -1 * 2^420 * 3^6 * 167 * 123863 * 203759123837734187
+units 24 initial rank 7
+p 3 degrees [2, 3, 4, 7, 8] local independent 5 of 5 constraints rank 10
+factor 5 degree 8 N 60 s 16 normalized valuations [6, 6]
+factor 5 degree 8 N 59 s 15 normalized valuations [6, 8]
+factor 5 degree 8 N 59 s 14 normalized valuations [23/4, 23/4]
+factor 5 degree 8 N 60 s 15 normalized valuations [6, 29/4]
+factor 5 degree 8 N 58 s 14 normalized valuations [11/2, 11/2]
+factor 5 degree 8 N 59 s 15 normalized valuations [6, 13/2]
+final5 x^8 - 2112*x^7 + 68024*x^6 - 728248*x^5 + 2820154*x^4 - 8852080*x^3 + 18744992*x^2 - 17800920*x + 5850189
+p 2 degrees [8, 16] local independent 14 of 14 constraints rank 17
+rank at most under odd class number 5
+1 signature (10, 7) disc -1 * 2^524 * 347 * 22679 * 207329 * 3806224079011
+units 18 initial rank 5
+factor 1 degree 8 N 62 s 18 normalized valuations [15/2]
+factor 1 degree 8 N 63 s 19 normalized valuations [15/2]
+factor 1 degree 8 N 62 s 17 normalized valuations [7]
+factor 1 degree 8 N 61 s 17 normalized valuations [7]
+factor 1 degree 8 N 61 s 20 normalized valuations [23/3]
+factor 1 degree 8 N 60 s 17 normalized valuations [13/2]
+final1 x^8 + 8/3*x^7 - 164/3*x^6 + 664/3*x^5 - 1294/3*x^4 + 424*x^3 - 236*x^2 + 248*x - 589/3
+p 2 degrees [24] local independent 13 of 13 constraints rank 10
+rank at most under odd class number 7
+PASS

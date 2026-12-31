@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-31
+
+- Added [the genus bound of 1347](tasks/diophantine-septuple/order-three-gap/order-three-gap.pdf) and [the computation package](tasks/diophantine-septuple/order-three-gap/). This raises the genus bound for the pointed quadratic covers in [rStation 309](https://rstation.ai/problems/diophantine_septuple/papers/309/v1) from 387 to 1347 and corrects the description of two intersections at infinity in §3 there. The numerical heights are unchanged.
+
 ## 2026-12-30
 
 - Added [independent square classes](tasks/diophantine-septuple/square-classes/square-classes.pdf) and [checks](tasks/diophantine-septuple/square-classes/). Section 8 transfers the 1538 exclusions to the chart of selmer_weaver. The general septuple problem remains open.

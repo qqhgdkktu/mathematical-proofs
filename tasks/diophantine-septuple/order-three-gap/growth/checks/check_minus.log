@@ -1,0 +1,7 @@
+Quadratic, trace, norm, odd root, precision x^2 - 14*x + 9 261338961216 42353000244224 171 12
+Quadratic, trace, norm, odd root, precision x^2 - 10*x - 21 79778572160 680418512896 3 5
+Quadratic, trace, norm, odd root, precision x^2 - 10*x + 7 7750828288 1108504231936 511 10
+Hensel difference in integral basis [104, -40, -16, -104]
+S-unit, norm and real, scalar, local, joint ranks 9 3 3 7 7
+n, columns, ranks 201 197 196 197
+PASS

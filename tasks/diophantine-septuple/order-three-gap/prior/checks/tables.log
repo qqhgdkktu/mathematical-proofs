@@ -1,0 +1,7 @@
+9 prime 5 columns 1,2,3,5 det 1
+-9 prime 3 columns 1,2,3,4 det 2
+11 prime 7 columns 1,2,3,4 det 4
+-11 prime 5 columns 1,2,4 det 3
+65 prime 3 columns 1,2,3,4,6 det 2
+4001 prime 3 columns 1,2,3,5,6 det 2
+PASS
