@@ -16,7 +16,9 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 For the order-three product problem, consider a double cover of the parameter line carrying the four square conditions and a rational point in the prescribed real chart. Its genus is at least 1347. At genus 1107 one sign is excluded by a rank comparison and the other by divisibility by two in a Jacobian. The result leaves attainment, isolated rational solutions and the general septuple problem open.
 
-[English preprint](order-three-gap/order-three-gap.pdf) · [TeX](order-three-gap/order-three-gap.tex) · [Reproduction](order-three-gap/) · [Transcript](order-three-gap/checks.log)
+[English preprint](order-three-gap/order-three-gap.pdf) · [TeX](order-three-gap/order-three-gap.tex) · [Reproduction](order-three-gap/) · [Transcript](order-three-gap/checks.log) · [rStation 313 v1](https://rstation.ai/problems/diophantine_septuple/papers/313/v1) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2026-12-31/order-three-gap.html)
+
+**Reading note for v1.** The last sentence of §5 refers to the two cases of genus 1035. Section 11 completes the exclusions in the table of §2 and the proof of Theorem 1.1. The bound of 1347 is unchanged.
 
 ## Independent square classes
 

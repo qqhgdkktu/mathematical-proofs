@@ -3,6 +3,7 @@
 ## 2026-12-31
 
 - Added [the genus bound of 1347](tasks/diophantine-septuple/order-three-gap/order-three-gap.pdf) and [the computation package](tasks/diophantine-septuple/order-three-gap/). This raises the genus bound for the pointed quadratic covers in [rStation 309](https://rstation.ai/problems/diophantine_septuple/papers/309/v1) from 387 to 1347 and corrects the description of two intersections at infinity in §3 there. The numerical heights are unchanged.
+- Clarified the final sentence of §5 in the [reading note](tasks/diophantine-septuple/README.md#order-three-product-problem) for [rStation 313 v1](https://rstation.ai/problems/diophantine_septuple/papers/313/v1). Section 5 settles genus 1035. Section 11 finishes Theorem 1.1. The archived PDF and computation package retain their original checksums.
 
 ## 2026-12-30
 
