@@ -1,0 +1,25 @@
+../poles-2027-01-01/octic ../poles-2027-01-01/octic.py PASS
+uniform uniform.py PASS
+descent descent.py PASS
+residue residue.py PASS
+tangent tangent.py PASS
+decic decic.py PASS
+sieve sieve.py PASS
+fortyforms fortyforms.py PASS
+bounds1755 bounds1755.py PASS
+frobenius frobenius.py PASS
+../case1611-2027-01-01/next ../case1611-2027-01-01/next.py PASS
+sections sections.py PASS
+axis complete.py 0 17 PASS
+axis complete.py 0 17 --alternate PASS
+plus complete.py 8 15 PASS
+plus complete.py 8 15 --alternate PASS
+minus complete.py 8 -15 PASS
+minus complete.py 8 -15 --alternate PASS
+left complete.py 2 -17 PASS
+left complete.py 2 -17 --alternate PASS
+right complete.py 2 17 PASS
+right complete.py 2 17 --alternate PASS
+pole47 pole47.py PASS
+tangent40 tangent40.py PASS
+full PASS

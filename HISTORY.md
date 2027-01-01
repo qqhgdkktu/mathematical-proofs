@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2027-01-01
+
+- Published [the genus-seven obstruction and bound of 1755](tasks/diophantine-septuple/order-three-1755/) with [five appendices](tasks/diophantine-septuple/order-three-1755/supplement.zip) and the [last interval replay](tasks/diophantine-septuple/order-three-1755/checks.log). This extends the 1347 bound of rStation 313. The (2,17) case and the septuple question remain open.
+
 ## 2026-12-31
 
 - Added [the genus bound of 1347](tasks/diophantine-septuple/order-three-gap/order-three-gap.pdf) and [the computation package](tasks/diophantine-septuple/order-three-gap/). This raises the genus bound for the pointed quadratic covers in [rStation 309](https://rstation.ai/problems/diophantine_septuple/papers/309/v1) from 387 to 1347 and corrects the description of two intersections at infinity in §3 there. The numerical heights are unchanged.
