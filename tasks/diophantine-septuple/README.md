@@ -16,7 +16,7 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 Two ranks in the order-four census are determined over the rationals. The row (1601, 1289) has rank 2 and (65641, 145609) has rank 0. At (730757, 855685) every 2-Selmer class on a specified isogenous model lifts to level 16. The last rank remains in [0, 2]. The rational septuple problem is open.
 
-[Preprint](c4-ranks/c4-ranks.pdf) · [TeX](c4-ranks/c4-ranks.tex) · [Reproduction](c4-ranks/) · [Level 16](c4-ranks/lift16.log) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/c4-ranks.html)
+[Preprint](c4-ranks/c4-ranks.pdf) · [TeX](c4-ranks/c4-ranks.tex) · [Reproduction](c4-ranks/) · [Level 16](c4-ranks/lift16.log) · [rStation 320 v1](https://rstation.ai/problems/diophantine_septuple/papers/320/v1) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/c4-ranks.html)
 
 ## Sparse directions
 
