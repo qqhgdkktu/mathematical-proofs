@@ -176,7 +176,7 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ### Order-four ranks, 1 January 2027
 
-Run [the two SageMath verifiers](../tasks/diophantine-septuple/c4-ranks/) and compare [the rank and pairing output](../tasks/diophantine-septuple/c4-ranks/check.log) and [the extra pair and isogeny](../tasks/diophantine-septuple/c4-ranks/lift16.log). A separate [GP check](../tasks/diophantine-septuple/c4-ranks/points.gp) confirms the two points and the rank at 1601. The geometric proof is in §§3–6. The rank of (730757, 855685) remains open.
+Run [the two SageMath verifiers](../tasks/diophantine-septuple/c4-ranks/) and compare [the rank and pairing output](../tasks/diophantine-septuple/c4-ranks/check.log) and [the extra pair and isogeny](../tasks/diophantine-septuple/c4-ranks/lift16.log). A separate [GP check](../tasks/diophantine-septuple/c4-ranks/points.gp) confirms the two points and the rank at 1601. The geometric proof is in §§3–6. The rank of (730757, 855685) remains open. The [additional denominator check](../tasks/diophantine-septuple/c4-ranks/#a-denominator-check-after-v1) uses PARI/GP and a separate integer search in Python. It concerns three Kummer triples through denominator 50,000.
 
 ### Sparse directions, 1 January 2027
 
