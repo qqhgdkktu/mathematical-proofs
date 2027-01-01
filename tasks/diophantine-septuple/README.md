@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13 December 2026 – 1 January 2027 · [Genus bound of 1755](#genus-bound-of-1755) · [Order-three product problem](#order-three-product-problem) · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13 December 2026 – 1 January 2027 · [Sparse directions](#sparse-directions) · [Genus bound of 1755](#genus-bound-of-1755) · [Order-three product problem](#order-three-product-problem) · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -12,9 +12,15 @@ $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 
+## Sparse directions
+
+We count reduced directions for rational Diophantine triples of order three that could admit the negative product. Their density is zero. All 60,795,197 directions through height 20,000 are excluded for every rational scale. Two curves of genera 33 and 129 have points over every completion and no rational points. For a different projection the lower genus bound for pointed double covers rises to 1827. The bound 1874 is conditional. The rational septuple problem remains open.
+
+[English preprint](order-three-directions/order-three-directions.pdf) · [TeX](order-three-directions/order-three-directions.tex) · [Reproduction](order-three-directions/) · [Transcript](order-three-directions/checks.log) · [rStation 319 v1](https://rstation.ai/problems/diophantine_septuple/papers/319/v1) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/order-three-directions.html)
+
 ## Genus bound of 1755
 
-For the order-three product problem, a double cover carrying the four nonzero squares and a rational point in the admissible chart has genus at least 1755. A genus-seven obstruction excludes an infinite family including (0,17). At genus 1755 only (2,17) remains up to symmetry. A point would force ranks of at least eight and seven on two genus-nineteen Jacobians. Attainment, isolated solutions and the rational septuple problem remain open.
+For the order-three product problem, a double cover carrying the four nonzero squares and a rational point in the admissible chart has genus at least 1755. A genus-seven obstruction excludes an infinite family including (0,17). This left only (2,17) at genus 1755 up to symmetry, now excluded in [§7 of the new paper](order-three-directions/order-three-directions.md#7-the-other-projection-and-a-class-number-certificate). A point would force ranks of at least eight and seven on two genus-nineteen Jacobians. Attainment, isolated solutions and the rational septuple problem remain open.
 
 [English preprint](order-three-1755/order-three-1755.pdf) · [TeX](order-three-1755/order-three-1755.tex) · [Reproduction](order-three-1755/) · [Transcript](order-three-1755/checks.log) · [rStation 315 v1](https://rstation.ai/problems/diophantine_septuple/papers/315/v1) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/order-three-1755.html)
 
@@ -230,7 +236,9 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
 
-**1 января 2027 года.** [Граница рода 1755 и препятствие рода 7](order-three-1755/). Для двойных накрытий с четырьмя квадратами и рациональной точкой в указанной области исключены (0,17), (8,±15) и (2,−17). При роде 1755 остаётся (2,17). В приложении приведены пять этапов доказательства.
+**1 января 2027 года.** [Направления троек порядка три](order-three-directions/). Для добавления отрицательного произведения исключены все 60 795 197 направлений до высоты 20 000 при любом рациональном масштабе. На отмеченных двойных накрытиях граница рода повышена до 1827. Граница 1874 условна.
+
+**1 января 2027 года.** [Граница рода 1755 и препятствие рода 7](order-three-1755/). Для двойных накрытий с четырьмя квадратами и рациональной точкой в указанной области исключены (0,17), (8,±15) и (2,−17). Оставшийся тогда случай (2,17) исключен в следующей работе. В приложении приведены пять этапов доказательства.
 
 **31 декабря 2026 года.** [Граница рода 1347 в задаче о произведении для троек порядка три](order-three-gap/). Для двойного накрытия с четырьмя квадратами и рациональной точкой в указанной области род не меньше 1347. Достижимость этой границы остаётся открытой.
 

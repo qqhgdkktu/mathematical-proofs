@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2027-septuple-order-three-directions",
+    "type": "manuscript",
+    "title": "Sparse directions and local obstructions for the order-three product problem",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2027,
+          1,
+          1
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "We count reduced directions for rational Diophantine triples of order three that could admit the negative product. Their density is zero. All 60,795,197 directions through height 20,000 are excluded for every rational scale. Two curves of genera 33 and 129 have points over every completion and no rational points. For a different projection the lower genus bound for pointed double covers rises to 1827. The bound 1874 is conditional. The rational septuple problem remains open.",
+    "keyword": "rational Diophantine tuples, local solubility, descent, class number, Hasse principle",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/order-three-directions/order-three-directions.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2027-septuple-order-three-1755",
     "type": "manuscript",
     "title": "A genus-seven obstruction and a genus bound of 1755 for the order-three product problem",
