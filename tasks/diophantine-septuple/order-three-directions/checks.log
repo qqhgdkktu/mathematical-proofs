@@ -1,0 +1,33 @@
+base.log PASS
+check.log PASS
+sum40.log PASS
+audit.log PASS
+gap.log PASS
+local40.log PASS
+Using stored prime counts and section vectors
+core PASS
+gap gap.py PASS
+diagonal diagonal.py PASS
+local40 local40.py PASS
+local34 local34.py PASS
+zeros zero.py small-g.txt small-norms.txt small-79.txt small-170479.txt PASS
+core PASS
+directions 60795197 left 5783 labels 5799
+reference pairs 15628 including small 9511
+boundary classes 5775 at m 1692 at n 4083 directions 5759
+other classes 24 all excluded modulo 256
+specialization 5 7 roots 0 24 119 subsets 63 rank upper 0 torsion (2,2)
+specialization 6 11 roots 0 10285 73117 subsets 127 rank upper 0 torsion (2,2)
+large example 1428005810778624 1938339097713421 [('near', 3), ('pole', 6055), ('units', 6101)] 544
+large example rank upper 0 torsion (2,2)
+checked 1000
+split 1152 4777 t 0 classes -51142562 9554
+checked 2000
+split 3872 4049 t 0 classes -5385170 8098
+checked 3000
+split 32 10993 t 4 classes -11009 1
+checked 4000
+checked 5000
+triples 5601 quartics 195 split 3
+rank upper 0 5802 torsion orders [(2, 6), (4, 5796)]
+OK

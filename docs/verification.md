@@ -174,6 +174,10 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Sparse directions, 1 January 2027
+
+Use the [full archives and commands](../tasks/diophantine-septuple/order-three-directions/) for the class group and section checks. The [transcript](../tasks/diophantine-septuple/order-three-directions/checks.log) contains two core runs and a full replay of the 60,795,197 directions with 5,802 rank bounds. The compact supplement omits three large tables. Neither the analytic proof nor the open septuple question is decided by these computations.
+
 ### Genus-seven obstruction, 1 January 2027
 
 Follow the [package instructions](../tasks/diophantine-septuple/order-three-1755/) to check SHA-256, extract all six directories and run `sh verify.sh full` in `case1725-2027-01-01` using SageMath 10.10 with SymPy and NumPy. Compare the [transcript](../tasks/diophantine-septuple/order-three-1755/checks.log). The two local enumerations share linear algebra. Earlier intervals have separate replays. No external peer review or Lean verification is claimed.
