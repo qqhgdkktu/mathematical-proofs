@@ -1,0 +1,11 @@
+row (730757, 855685) n,s 20650103287241 20459421725000 isogenous False
+row (730757, 855685) n,s 20650103287241 20459421725000 isogenous True
+Sel2 30 - 24 = 6
+Sel2 30 - 26 = 4
+third nontrivial local symbols [599, 385493] parity 0
+third-reverse nontrivial local symbols [2, 5, 23, 239] parity 0
+Auxiliary pair 54970 53 negative local signs [23]
+Auxiliary pair 53 54970 negative local signs [2, 5, 23]
+E: two further Selmer classes give a nonsingular 2 by 2 pairing.
+F: the two images span Sel2 modulo torsion.
+By the argument in the paper, Sel16(F) maps onto Sel2(F). Rank remains in [0,2].

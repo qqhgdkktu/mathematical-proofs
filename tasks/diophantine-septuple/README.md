@@ -2,7 +2,7 @@
 
 **The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
 
-**Mikita Aharodni** · Research preprints, 13 December 2026 – 1 January 2027 · [Sparse directions](#sparse-directions) · [Genus bound of 1755](#genus-bound-of-1755) · [Order-three product problem](#order-three-product-problem) · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
+**Mikita Aharodni** · Research preprints, 13 December 2026 – 1 January 2027 · [Order-four ranks](#order-four-ranks) · [Sparse directions](#sparse-directions) · [Genus bound of 1755](#genus-bound-of-1755) · [Order-three product problem](#order-three-product-problem) · [Independent square classes](#independent-square-classes) · [Coupled diagonals](#coupled-diagonals) · [Joint ranks](#joint-ranks-and-norm-classes) · [Simultaneous descent](#simultaneous-descent) · [Gaussian rotations](#gaussian-rotations) · [Small replacements](#small-replacements) · [Covers and heights](#covers-and-heights) · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
 A rational Diophantine 7-tuple, or $D(1)$-septuple, consists of seven distinct nonzero rational numbers such that the product of any two different entries plus one is a rational square. All 21 pairs must satisfy
 
@@ -11,6 +11,12 @@ $$
 $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
+
+## Order-four ranks
+
+Two ranks in the order-four census are determined over the rationals. The row (1601, 1289) has rank 2 and (65641, 145609) has rank 0. At (730757, 855685) every 2-Selmer class on a specified isogenous model lifts to level 16. The last rank remains in [0, 2]. The rational septuple problem is open.
+
+[Preprint](c4-ranks/c4-ranks.pdf) · [TeX](c4-ranks/c4-ranks.tex) · [Reproduction](c4-ranks/) · [Level 16](c4-ranks/lift16.log) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/c4-ranks.html)
 
 ## Sparse directions
 
@@ -235,6 +241,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 ## По-русски
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+
+**1 января 2027 года.** [Два ранга для орбит порядка четыре](c4-ranks/). В строке (1601, 1289) ранг равен 2, в строке (65641, 145609) нулю. Для (730757, 855685) подъем до уровня 16 на изогенной кривой оставляет интервал от 0 до 2.
 
 **1 января 2027 года.** [Направления троек порядка три](order-three-directions/). Для добавления отрицательного произведения исключены все 60 795 197 направлений до высоты 20 000 при любом рациональном масштабе. На отмеченных двойных накрытиях граница рода повышена до 1827. Граница 1874 условна.
 

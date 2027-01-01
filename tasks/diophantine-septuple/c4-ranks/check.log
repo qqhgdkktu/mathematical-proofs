@@ -1,0 +1,18 @@
+row (1601, 1289) n,s 110471881 20262569 isogenous False
+Sel2 28 - 24 = 4
+1601 two exact points, independent modulo torsion and doubling. rank = 2
+row (65641, 145609) n,s 131964830559326638721 80028979075605186880 isogenous True
+Sel2 40 - 36 = 4
+first nontrivial local symbols [7, 23, 31, 239, 619] parity 1
+reverse nontrivial local symbols [31, 97, 80831] parity 1
+65641 nonzero higher pairing. rank = 0
+row (730757, 855685) n,s 20650103287241 20459421725000 isogenous False
+Sel2 30 - 24 = 6
+third nontrivial local symbols [599, 385493] parity 0
+third-reverse nontrivial local symbols [2, 5, 23, 239] parity 0
+730757 original model: zero higher pairing on the displayed lifts.
+row (730757, 855685) n,s 20650103287241 20459421725000 isogenous True
+Sel2 30 - 26 = 4
+iso nontrivial local symbols [599, 877, 3593, 385493] parity 0
+iso-reverse nontrivial local symbols [7, 673] parity 0
+730757 isogenous model: Sel2 modulo torsion lifts to Sel8. Rank in [0,2].
