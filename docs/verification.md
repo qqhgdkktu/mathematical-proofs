@@ -174,6 +174,10 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Order-four ranks, 1 January 2027
+
+Run [the two SageMath verifiers](../tasks/diophantine-septuple/c4-ranks/) and compare [the rank and pairing output](../tasks/diophantine-septuple/c4-ranks/check.log) and [the extra pair and isogeny](../tasks/diophantine-septuple/c4-ranks/lift16.log). A separate [GP check](../tasks/diophantine-septuple/c4-ranks/points.gp) confirms the two points and the rank at 1601. The geometric proof is in §§3–6. The rank of (730757, 855685) remains open.
+
 ### Sparse directions, 1 January 2027
 
 Use the [full archives and commands](../tasks/diophantine-septuple/order-three-directions/) for the class group and section checks. The [transcript](../tasks/diophantine-septuple/order-three-directions/checks.log) contains two core runs and a full replay of the 60,795,197 directions with 5,802 rank bounds. The compact supplement omits three large tables. Neither the analytic proof nor the open septuple question is decided by these computations.

@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Added [two order-four ranks](tasks/diophantine-septuple/c4-ranks/), their [certificates](tasks/diophantine-septuple/c4-ranks/supplement.zip) and the lifting to level 16 on the last isogenous model. Its rank remains open.
 - Added [sparse directions](tasks/diophantine-septuple/order-three-directions/), the [direction witnesses](tasks/diophantine-septuple/order-three-directions/all-triples-2027-01-01.zip) and the [class number certificate](tasks/diophantine-septuple/order-three-directions/class40-2027-01-01.zip) excluding (2,17). The lower bound is now 1827 for the specified double covers. The further step to 1874 remains conditional.
 - Published [the genus-seven obstruction and bound of 1755](tasks/diophantine-septuple/order-three-1755/) with [five appendices](tasks/diophantine-septuple/order-three-1755/supplement.zip) and the [last interval replay](tasks/diophantine-septuple/order-three-1755/checks.log). This extends the 1347 bound of rStation 313. This left (2,17) open, resolved in the later paper on sparse directions. The septuple question remains open.
 
