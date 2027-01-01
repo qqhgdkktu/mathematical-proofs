@@ -16,7 +16,7 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 For the order-three product problem, a double cover carrying the four nonzero squares and a rational point in the admissible chart has genus at least 1755. A genus-seven obstruction excludes an infinite family including (0,17). At genus 1755 only (2,17) remains up to symmetry. A point would force ranks of at least eight and seven on two genus-nineteen Jacobians. Attainment, isolated solutions and the rational septuple problem remain open.
 
-[English preprint](order-three-1755/order-three-1755.pdf) · [TeX](order-three-1755/order-three-1755.tex) · [Reproduction](order-three-1755/) · [Transcript](order-three-1755/checks.log) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/order-three-1755.html)
+[English preprint](order-three-1755/order-three-1755.pdf) · [TeX](order-three-1755/order-three-1755.tex) · [Reproduction](order-three-1755/) · [Transcript](order-three-1755/checks.log) · [rStation 315 v1](https://rstation.ai/problems/diophantine_septuple/papers/315/v1) · [Author’s page](https://mikitaaharodni.com/papers/diophantine-septuple/2027-01-01/order-three-1755.html)
 
 ## Order-three product problem
 

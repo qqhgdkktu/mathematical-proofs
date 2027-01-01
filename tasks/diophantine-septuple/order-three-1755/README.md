@@ -2,7 +2,7 @@
 
 **Mikita Aharodni · 1 January 2027 · Research preprint**
 
-[English PDF](order-three-1755.pdf) · [Manuscript](order-three-1755.md) · [TeX](order-three-1755.tex) · [Abstract](metadata.json) · [Appendices and code](supplement.zip) · [Replay](checks.log) · [Checksums](SHA256SUMS)
+[English PDF](order-three-1755.pdf) · [Manuscript](order-three-1755.md) · [TeX](order-three-1755.tex) · [Abstract](metadata.json) · [Appendices and code](supplement.zip) · [Replay](checks.log) · [Checksums](SHA256SUMS) · [rStation 315 v1](https://rstation.ai/problems/diophantine_septuple/papers/315/v1)
 
 ## Result
 
@@ -38,3 +38,33 @@ The expected transcript is [checks.log](checks.log). The short command `sh verif
 The Russian proofs are in the five README files. The input paper and its checks are in `order-three-gap-2026-12-31`. Each earlier statement records the unresolved cases at that stage. Appendix E §12 separately assesses the applicability of the arithmetic tensor curve work. The proof uses no conjectural rank bound from that work.
 
 Mikita Aharodni directed the research. OpenAI Codex assisted with the mathematics, writing, computations and internal checks. The replay covers finite arithmetic in Appendix E. The mathematical arguments require review. No external peer review or Lean formalization is claimed.
+
+## Reading guide to rStation 315 v1
+
+The labels A–E refer to the directories in the table above. This guide accompanies the original manuscript and supplement. An open case at an earlier stage is superseded when its row below gives an exclusion. A pair with ± denotes both representatives with the positive case first. Simultaneous negation and interchange are accounted for in §2.
+
+| Sections | Genus | Obstruction or status | Proof |
+|---|---:|---|---|
+| (9,±12) | 1347 | Degree-24 factors, pole at 3 and classes of X ± Y | A, «Одинаковые многочлены», [313](https://rstation.ai/problems/diophantine_septuple/papers/313/v1) §§6, 10–11 |
+| (2,±15) | 1371 | Pole at 7 or 5 on the two auxiliary curves | B §2, 313 Appendix H §§4–8 |
+| (8,13) | 1395 | Only infinities on the twist by 5 | B §2, 313 §11 |
+| (8,−13) | 1395 | Required rank 8 exceeds upper bound 7 | B §2, 313 §§6, 10 |
+| (4,±15) | 1443 | Pole at 7 or 5 as for (2,±15) | B §2, 313 Appendix H §§4–8 |
+| (7,±14) | 1467 | Degree-28 forms with constants 7 and −9 for +, 242369 for − | C §§2–9 |
+| (1,±16) | 1538 | Square condition on L(A + 1) | C §9 |
+| (6,±15) | 1563 | Same degree-28 obstructions as (7,±14) | C §§2–9 |
+| (11,±12) | 1586 | Earlier section exclusion | C §2, [309](https://rstation.ai/problems/diophantine_septuple/papers/309/v1) Theorem 2 |
+| (3,±16) | 1587 | The factor g₂ for each sign | C §§9–10 |
+| (10,13), (9,14) | 1611, 1659 | Fermat’s square-area descent | D §§2–3 |
+| (10,−13), (9,−14) | 1611, 1659 | Only infinities on the genus-17 curve | D §§4–9 |
+| (5,±16) | 1683 | Fourth powers | D §10 |
+| (0,17) | 1725 | Uniform octic tests or the full sieve and 309 Theorem 3 | E §§2–7, 10 |
+| (8,±15) | 1731 | Two decics with only the points at infinity | E §§7–9 |
+| (2,−17) | 1755 | Three squares with nonzero square difference | E §10 |
+| (2,17) | 1755 | Open. A solution forces a pole at 47 and ranks ≥ 8 and ≥ 7 | E §11 |
+
+**Rank count in §4.** All dimensions are over the field with two elements. On the rational Jacobian modulo doubles, rank equals dim im δ + dim ker δ − dim B(ℚ)[2]. The global image has dimension one after removing scalars. The kernel has dimension one by [5, Theorem 11.3] in the paper. One rational two-torsion dimension leaves rank 1 + 1 − 1 = 1.
+
+At 2 the four even orbits modulo complement contribute three two-torsion dimensions. Scalar injectivity rules out a further exchange character. The formal group contributes seven dimensions from the dimension of the Jacobian. The descent kernel removes one dimension. Restoring the three independent scalar classes gives 3 + 7 − 1 + 3 = 12.
+
+Reference [1] appeared as [There Are Infinitely Many Rational Diophantine Sextuples](https://doi.org/10.1093/imrn/rnv376), *International Mathematics Research Notices* 2017(2), 490–508. The rStation report describes selected independent arithmetic checks. Its reviewer did not run the SageMath computations.
