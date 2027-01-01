@@ -704,6 +704,32 @@
     "archive": "Mathematical Proofs (main)"
   },
   {
+    "id": "aharodni-2027-septuple-order-three-1755",
+    "type": "manuscript",
+    "title": "A genus-seven obstruction and a genus bound of 1755 for the order-three product problem",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2027,
+          1,
+          1
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For the order-three product problem, a double cover carrying the four nonzero squares and a rational point in the admissible chart has genus at least 1755. A genus-seven obstruction excludes an infinite family including (0,17). At genus 1755 only (2,17) remains up to symmetry. A point would force ranks of at least eight and seven on two genus-nineteen Jacobians. Attainment, isolated solutions and the rational septuple problem remain open.",
+    "keyword": "rational Diophantine tuples, elliptic surfaces, genus, hyperelliptic Jacobians, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/order-three-1755/order-three-1755.pdf",
+    "archive": "Mathematical Proofs (main)"
+  },
+  {
     "id": "aharodni-2026-septuple-order-three-gap",
     "type": "manuscript",
     "title": "A genus bound of 1347 for the order-three product problem",

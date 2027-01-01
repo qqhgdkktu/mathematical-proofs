@@ -174,6 +174,10 @@ The [density argument](../tasks/triangular-split/SPLIT.md) has no independent re
 
 ## Rational Diophantine septuples
 
+### Genus-seven obstruction, 1 January 2027
+
+Follow the [package instructions](../tasks/diophantine-septuple/order-three-1755/) to check SHA-256, extract all six directories and run `sh verify.sh full` in `case1725-2027-01-01` using SageMath 10.10 with SymPy and NumPy. Compare the [transcript](../tasks/diophantine-septuple/order-three-1755/checks.log). The two local enumerations share linear algebra. Earlier intervals have separate replays. No external peer review or Lean verification is claimed.
+
 ### Order-three product problem, 31 December 2026
 
 See the [instructions](../tasks/diophantine-septuple/order-three-gap/) and [replay](../tasks/diophantine-septuple/order-three-gap/checks.log). From the package root run `sh verify.sh full` in a SageMath 10.10 environment with SymPy and NumPy. The shorter `sh verify.sh core` reuses the saved projection logs. The computation checks specific descents, local images, class numbers, divisor directions and degrees. The geometric argument and the imported results in rStation 309 are written inputs. No Lean formalization or external peer review is claimed.
